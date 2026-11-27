@@ -16,7 +16,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from gravion_ai.core_model import save_weights, train_local_core  # noqa: E402
+from gravion_ai.core_model import save_weights, train_local_core
+from gravion_ai.training.distill import (
+    class_id_for,
+    merge_examples,
+    read_generated,
+)
 
 DATA = ROOT / "src" / "gravion_ai" / "data"
 
@@ -898,10 +903,55 @@ def build_examples(model_id: str) -> list[tuple[str, str]]:
     return examples
 
 
+def merge_generated_wording(examples, wording_path):
+    """Add the generated wordings for classes the corpus already has.
+
+    The base examples keep their order and their answers. A generated
+    wording only ever adds a new way to ask for an answer the corpus
+    already contains.
+    """
+    path = Path(wording_path)
+    if not path.exists():
+        return examples
+    generated = read_generated(path)
+    if not generated:
+        return examples
+    answers_by_class_id = {class_id_for(answer): answer for _, answer in examples}
+    return merge_examples(
+        examples, generated, answers_by_class_id=answers_by_class_id
+    )
+
+
+def specialist_note(model_id, report, examples, classes, generated_count):
+    """The registry note for one specialist, with the measured counts."""
+    if generated_count:
+        corpus = (
+            f"the bundled Gravion-owned {MODEL_NAMES[model_id]} corpus "
+            f"({examples} examples, {classes} answer classes, including "
+            f"generated request wordings)"
+        )
+        trained = f"trained from {corpus}"
+    else:
+        corpus = (
+            f"the bundled Gravion-owned {MODEL_NAMES[model_id]} seed corpus "
+            f"({examples} examples, {classes} answer classes)"
+        )
+        trained = f"trained only from {corpus}"
+    return (
+        f"Includes local sparse n-gram classifier weights "
+        f"({int(report['parameter_count']):,} parameters counted from stored "
+        f"quantized weights) {trained}, with deterministic "
+        f"fallback when no confident trained match is available. It runs "
+        f"offline with no network and no API key."
+        + MEDIA_NOTES.get(model_id, "")
+    )
+
+
 def main() -> None:
     catalog_path = DATA / "models.json"
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     entries = {entry["id"]: entry for entry in catalog["models"]}
+    any_generated = False
 
     for model_id in MODEL_NAMES:
         examples = build_examples(model_id)
@@ -913,47 +963,60 @@ def main() -> None:
             ),
             encoding="utf-8",
         )
+        wording_path = DATA / f"{model_id}-paraphrases.jsonl"
+        training_examples = merge_generated_wording(examples, wording_path)
+        generated_count = len(training_examples) - len(examples)
+        any_generated = any_generated or bool(generated_count)
         epochs = 96 if model_id == "gravion-omni" else 160
+        source = f"data/{model_id}-seed.jsonl"
+        if generated_count:
+            source = f"{source} and generated request wordings"
         model = train_local_core(
-            examples,
+            training_examples,
             model_id=model_id,
-            source=f"data/{model_id}-seed.jsonl",
+            source=source,
             epochs=epochs,
         )
         weights_path = DATA / f"{model_id}-weights.json"
         report = save_weights(model, weights_path)
-        classes = len({completion for _, completion in examples})
+        classes = len({completion for _, completion in training_examples})
         entry = entries[model_id]
         entry["weights_status"] = "included"
         entry["parameter_count"] = int(report["parameter_count"])
         entry["weights_artifact"] = f"data/{model_id}-weights.json"
         entry["weights_sha256"] = str(report["weights_sha256"])
-        entry["notes"] = (
-            f"Includes local sparse n-gram classifier weights "
-            f"({int(report['parameter_count']):,} parameters counted from stored "
-            f"quantized weights) trained only from the bundled Gravion-owned "
-            f"{MODEL_NAMES[model_id]} seed corpus ({len(examples)} examples, "
-            f"{classes} answer classes), with deterministic fallback when no "
-            f"confident trained match is available. It runs offline with no "
-            f"network and no API key."
-            + MEDIA_NOTES.get(model_id, "")
+        entry["notes"] = specialist_note(
+            model_id, report, len(training_examples), classes, generated_count
         )
         print(
-            f"{model_id}: examples={len(examples)} classes={classes} "
+            f"{model_id}: examples={len(training_examples)} classes={classes} "
             f"parameters={report['parameter_count']}"
         )
 
-    catalog["comment"] = (
-        "The Gravion model registry — Gravion AI's own model entries and "
-        "variants. Status 'available' means the registry entry and "
-        "module/bundle packaging path can be resolved. The weights_status "
-        "field is authoritative for weights: every bundled Gravion entry "
-        "includes local sparse n-gram classifier weights trained only from "
-        "its bundled Gravion-owned seed corpus, with a deterministic "
-        "fallback. A deployment may register private variants by placing "
-        "its own models.json in the deployment home; the same schema and "
-        "validation apply."
-    )
+    if any_generated:
+        catalog["comment"] = (
+            "The Gravion model registry — Gravion AI's own model entries and "
+            "variants. Status 'available' means the registry entry and "
+            "module/bundle packaging path can be resolved. The weights_status "
+            "field is authoritative for weights: every bundled Gravion entry "
+            "includes local sparse n-gram classifier weights trained from its "
+            "bundled Gravion-owned corpus together with the bundled generated "
+            "request wordings, with a deterministic fallback. A deployment may "
+            "register private variants by placing its own models.json in the "
+            "deployment home; the same schema and validation apply."
+        )
+    else:
+        catalog["comment"] = (
+            "The Gravion model registry — Gravion AI's own model entries and "
+            "variants. Status 'available' means the registry entry and "
+            "module/bundle packaging path can be resolved. The weights_status "
+            "field is authoritative for weights: every bundled Gravion entry "
+            "includes local sparse n-gram classifier weights trained only from "
+            "its bundled Gravion-owned corpus, with a deterministic "
+            "fallback. A deployment may register private variants by placing "
+            "its own models.json in the deployment home; the same schema and "
+            "validation apply."
+        )
     catalog_path.write_text(
         json.dumps(catalog, indent=4, sort_keys=True) + "\n", encoding="utf-8"
     )

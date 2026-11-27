@@ -15,9 +15,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Mapping
 
 MIN_PROMPT_CHARS = 3
 MAX_PROMPT_CHARS = 120
@@ -122,12 +122,19 @@ def merge_examples(
     byte-identical on every machine.
     """
     merged = list(base)
+    used = {normalize_prompt(prompt): answer for prompt, answer in base}
     additions = []
     for wording in generated:
         answer = answers_by_class_id.get(wording.class_id)
         if answer is None:
             continue
-        additions.append((wording.class_id, normalize_prompt(wording.prompt), wording.prompt, answer))
+        key = normalize_prompt(wording.prompt)
+        if key in used:
+            # The same request already belongs to another answer. Training
+            # refuses contradictory data, so the wording is dropped.
+            continue
+        used[key] = answer
+        additions.append((wording.class_id, key, wording.prompt, answer))
     additions.sort()
     merged.extend((prompt, answer) for _, _, prompt, answer in additions)
     return merged

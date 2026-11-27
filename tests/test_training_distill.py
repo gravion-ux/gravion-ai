@@ -28,6 +28,12 @@ def test_overlap_is_jaccard():
     assert overlap(frozenset({"a"}), frozenset({"b"})) == 0.0
 
 
+def test_prompt_tokens_are_the_distinct_normalized_words():
+    assert prompt_tokens("How does Gravion CORE work?") == frozenset(
+        {"how", "does", "gravion", "core", "work"}
+    )
+
+
 def test_wording_with_unknown_class_is_rejected():
     reason = reject_reason(
         "how does it work",
@@ -138,6 +144,30 @@ def test_merge_ignores_a_generated_wording_with_no_answer():
     generated = [GeneratedWording(prompt="tell me about z", class_id="deadbeefdeadbeef")]
     merged = merge_examples(base, generated, answers_by_class_id={})
     assert merged == base
+
+
+def test_merge_skips_a_wording_that_conflicts_with_another_class():
+    base = [("what is a", "Answer A.")]
+    generated = [
+        GeneratedWording(prompt="what is a", class_id=class_id_for("Answer B.")),
+    ]
+    answers_by_class_id = {class_id_for("Answer B."): "Answer B."}
+    merged = merge_examples(base, generated, answers_by_class_id=answers_by_class_id)
+    assert merged == base
+
+
+def test_merge_skips_a_second_wording_for_a_request_already_used():
+    base = [("what is a", "Answer A.")]
+    generated = [
+        GeneratedWording(prompt="tell me about a", class_id=class_id_for("Answer A.")),
+        GeneratedWording(prompt="tell me about a", class_id=class_id_for("Answer B.")),
+    ]
+    answers_by_class_id = {
+        class_id_for("Answer A."): "Answer A.",
+        class_id_for("Answer B."): "Answer B.",
+    }
+    merged = merge_examples(base, generated, answers_by_class_id=answers_by_class_id)
+    assert merged == [("what is a", "Answer A."), ("tell me about a", "Answer A.")]
 
 
 def test_split_holdout_removes_one_wording_per_class():

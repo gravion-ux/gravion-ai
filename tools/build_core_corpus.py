@@ -17,12 +17,22 @@ from __future__ import annotations
 import ast
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from gravion_ai.training.distill import (
+    class_id_for,
+    merge_examples,
+    read_generated,
+)
+
 SEED = ROOT / "src" / "gravion_ai" / "data" / "gravion-core-seed.jsonl"
 CORPUS_OUT = ROOT / "src" / "gravion_ai" / "data" / "gravion-core-corpus.jsonl"
+PARAPHRASES = ROOT / "src" / "gravion_ai" / "data" / "gravion-core-paraphrases.jsonl"
 EVAL_OUT = ROOT / "tests" / "fixtures" / "core-eval.jsonl"
 
 _MD_FILES = ["README.md", "ARCHITECTURE.md", "CHANGELOG.md", "examples/policy.md"]
@@ -215,7 +225,42 @@ def _is_self_referential(answer: str) -> bool:
     return bool(re.search(r"\b\d[\d,]*\s+parameters\b", text))
 
 
-def main() -> None:
+def merge_generated_wording(rows, wording_path):
+    """Add the generated wordings for classes the corpus already has.
+
+    The base rows keep their order and their answers. A generated
+    wording only ever adds a new way to ask for an answer the corpus
+    already contains.
+    """
+    path = Path(wording_path)
+    if not path.exists():
+        return rows
+    generated = read_generated(path)
+    if not generated:
+        return rows
+    base = [(row["prompt"], row["completion"]) for row in rows]
+    answers_by_class_id = {class_id_for(answer): answer for _, answer in base}
+    merged = merge_examples(base, generated, answers_by_class_id=answers_by_class_id)
+    return [{"prompt": prompt, "completion": completion} for prompt, completion in merged]
+
+
+def write_eval_file(rows, *, path=EVAL_OUT, force=False):
+    """Write the held-out set only when it is missing or explicitly asked.
+
+    The held-out set is the measurement instrument: it is fixed, so a
+    routine corpus rebuild never rewrites it. The number reported for
+    it is therefore always measured on the same file.
+    """
+    destination = Path(path)
+    if destination.exists() and not force:
+        return False
+    destination.write_text(
+        "\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8"
+    )
+    return True
+
+
+def main(*, write_eval: bool = False) -> None:
     classes: list[tuple[str, str]] = []
     seen_answers: set[str] = set()
 
@@ -257,12 +302,12 @@ def main() -> None:
             if prompt.lower() not in train_prompt_set:
                 evaluation.append({"prompt": prompt, "completion": answer})
 
+    train = merge_generated_wording(train, PARAPHRASES)
+
     CORPUS_OUT.write_text(
         "\n".join(json.dumps(row) for row in train) + "\n", encoding="utf-8"
     )
-    EVAL_OUT.write_text(
-        "\n".join(json.dumps(row) for row in evaluation) + "\n", encoding="utf-8"
-    )
+    write_eval_file(evaluation, force=write_eval)
     tokens = sum(
         len(re.findall(r"[a-z0-9]+", (r["prompt"] + " " + r["completion"]).lower()))
         for r in train
@@ -275,4 +320,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(write_eval="--write-eval" in sys.argv[1:])
