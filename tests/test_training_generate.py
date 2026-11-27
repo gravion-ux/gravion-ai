@@ -124,6 +124,10 @@ def test_parse_wording_list_refuses_anything_else():
         parse_wording_list("not json")
     with pytest.raises(ValueError):
         parse_wording_list('{"wordings": "a"}')
+    with pytest.raises(ValueError):
+        parse_wording_list('["a", "b"]')
+    with pytest.raises(ValueError):
+        parse_wording_list('{"wordings": []}')
 
 
 def test_append_and_read_round_trip(tmp_path):

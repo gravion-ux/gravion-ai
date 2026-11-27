@@ -40,6 +40,18 @@ class Endpoint:
     role: str
 
 
+def _required_text(entry: dict[str, object], key: str, index: int) -> str:
+    """Read a required text field from an endpoint entry."""
+    value = entry.get(key)
+    if value is None:
+        raise ValueError(f"endpoint {index} is missing {key}")
+    if not isinstance(value, str):
+        raise TypeError(f"endpoint {index} {key} must be a string")
+    if not value.strip():
+        raise ValueError(f"endpoint {index} is missing {key}")
+    return value
+
+
 def load_endpoints(path: Path | str) -> list[Endpoint]:
     """Read the endpoints file. It is never committed to the repository."""
     document = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -48,12 +60,8 @@ def load_endpoints(path: Path | str) -> list[Endpoint]:
         role = str(raw.get("role", "train"))
         if role not in ROLES:
             raise ValueError(f"endpoint role must be one of {ROLES}, got {role!r}")
-        base_url = raw.get("base_url")
-        if not isinstance(base_url, str) or not base_url.strip():
-            raise ValueError(f"endpoint {index} is missing base_url")
-        api_key_env = raw.get("api_key_env")
-        if not isinstance(api_key_env, str) or not api_key_env.strip():
-            raise ValueError(f"endpoint {index} is missing api_key_env")
+        base_url = _required_text(raw, "base_url", index)
+        api_key_env = _required_text(raw, "api_key_env", index)
         endpoints.append(
             Endpoint(
                 base_url=base_url.rstrip("/"),
@@ -87,9 +95,7 @@ def build_request_prompt(topic: str, answer: str, count: int) -> str:
 def parse_wording_list(text: str) -> list[str]:
     """Read the generator's strict JSON answer. Anything else is refused."""
     body = json.loads(text)
-    if not isinstance(body, dict):
-        raise ValueError("the generator did not return a JSON object")
-    wordings = body.get("wordings")
+    wordings = body.get("wordings") if isinstance(body, dict) else None
     if not isinstance(wordings, list) or not wordings:
         raise ValueError("the generator did not return a non-empty wordings list")
     return [str(w) for w in wordings]
