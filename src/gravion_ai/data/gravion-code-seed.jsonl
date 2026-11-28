@@ -1114,3 +1114,123 @@
 {"completion": "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i).", "prompt": "please multiplication table program"}
 {"completion": "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i).", "prompt": "gravion code multiplication table program"}
 {"completion": "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i).", "prompt": "help me multiplication table program"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "write code to check if a year is a leap year"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "please write code to check if a year is a leap year"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "gravion code write code to check if a year is a leap year"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "help me write code to check if a year is a leap year"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "check leap year program"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "please check leap year program"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "gravion code check leap year program"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "help me check leap year program"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "write a program to check leap year"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "please write a program to check leap year"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "gravion code write a program to check leap year"}
+{"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "help me write a program to check leap year"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "explain inheritance in python"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "please explain inheritance in python"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "gravion code explain inheritance in python"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "help me explain inheritance in python"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "what is inheritance in python"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "please what is inheritance in python"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "gravion code what is inheritance in python"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "help me what is inheritance in python"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "explain inheritance simply"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "please explain inheritance simply"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "gravion code explain inheritance simply"}
+{"completion": "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour.", "prompt": "help me explain inheritance simply"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "explain try except in python"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "please explain try except in python"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "gravion code explain try except in python"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "help me explain try except in python"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "what is try except in python"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "please what is try except in python"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "gravion code what is try except in python"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "help me what is try except in python"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "explain try and except"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "please explain try and except"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "gravion code explain try and except"}
+{"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "help me explain try and except"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "write a program to find the gcd of two numbers"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "please write a program to find the gcd of two numbers"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "gravion code write a program to find the gcd of two numbers"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "help me write a program to find the gcd of two numbers"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "find gcd of two numbers"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "please find gcd of two numbers"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "gravion code find gcd of two numbers"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "help me find gcd of two numbers"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "gcd program"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "please gcd program"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "gravion code gcd program"}
+{"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "help me gcd program"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "write code to find the smallest number in a list"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "please write code to find the smallest number in a list"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "gravion code write code to find the smallest number in a list"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "help me write code to find the smallest number in a list"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "find the smallest number in a list"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "please find the smallest number in a list"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "gravion code find the smallest number in a list"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "help me find the smallest number in a list"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "smallest number in a list"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "please smallest number in a list"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "gravion code smallest number in a list"}
+{"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "help me smallest number in a list"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "write code to check if a string is empty"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "please write code to check if a string is empty"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "gravion code write code to check if a string is empty"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "help me write code to check if a string is empty"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "check if a string is empty"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "please check if a string is empty"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "gravion code check if a string is empty"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "help me check if a string is empty"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "how to check if a string is empty in python"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "please how to check if a string is empty in python"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "gravion code how to check if a string is empty in python"}
+{"completion": "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty.", "prompt": "help me how to check if a string is empty in python"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "how to create a list in python"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "please how to create a list in python"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "gravion code how to create a list in python"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "help me how to create a list in python"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "create a list in python"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "please create a list in python"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "gravion code create a list in python"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "help me create a list in python"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "how do i create a list"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "please how do i create a list"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "gravion code how do i create a list"}
+{"completion": "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item).", "prompt": "help me how do i create a list"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "how to find the length of a list"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "please how to find the length of a list"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "gravion code how to find the length of a list"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "help me how to find the length of a list"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "find the length of a list"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "please find the length of a list"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "gravion code find the length of a list"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "help me find the length of a list"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "length of a list in python"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "please length of a list in python"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "gravion code length of a list in python"}
+{"completion": "Use len(values) to get the number of items in a list; an empty list gives 0.", "prompt": "help me length of a list in python"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "how to sort numbers in python"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "please how to sort numbers in python"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "gravion code how to sort numbers in python"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "help me how to sort numbers in python"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "sort numbers in python"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "please sort numbers in python"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "gravion code sort numbers in python"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "help me sort numbers in python"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "write code to sort numbers"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "please write code to sort numbers"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "gravion code write code to sort numbers"}
+{"completion": "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest.", "prompt": "help me write code to sort numbers"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "write a program to find the sum of a list"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "please write a program to find the sum of a list"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "gravion code write a program to find the sum of a list"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "help me write a program to find the sum of a list"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "find the sum of a list"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "please find the sum of a list"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "gravion code find the sum of a list"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "help me find the sum of a list"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "sum of a list in python"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "please sum of a list in python"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "gravion code sum of a list in python"}
+{"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "help me sum of a list in python"}

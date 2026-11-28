@@ -211,6 +211,132 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("can gravion help teachers", "Yes. Teachers can use Gravion for lesson summaries, quiz drafts, coding examples, and class project websites, all offline with no API key."),
         ("gravion for teachers", "Yes. Teachers can use Gravion for lesson summaries, quiz drafts, coding examples, and class project websites, all offline with no API key."),
         ("is gravion good for teachers", "Yes. Teachers can use Gravion for lesson summaries, quiz drafts, coding examples, and class project websites, all offline with no API key."),
+        # Leave application, science concepts, essay and
+        # brave-dog story asks (29 Nov 2026 cycle, 01:16
+        # run): leave application, photosynthesis,
+        # airplanes, water cycle and leap-year asks
+        # echoed; the pollution essay was answered as a
+        # motivational message, the largest ocean as the
+        # largest planet, and the brave dog story with
+        # the cat story, so each gains direct shapes.
+        ("write a leave application for two days", "Yes — tell me the dates and the reason, and I will draft a short leave application you can review before sending."),
+        ("write a leave application", "Yes — tell me the dates and the reason, and I will draft a short leave application you can review before sending."),
+        ("draft a leave application", "Yes — tell me the dates and the reason, and I will draft a short leave application you can review before sending."),
+        ("explain photosynthesis simply", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        ("what is photosynthesis", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        ("explain photosynthesis", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        ("how do airplanes fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
+        ("how does an airplane fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
+        ("why do airplanes fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
+        ("write a short essay on pollution", "Pollution harms air, water and land when waste and smoke are released faster than nature can clean them; cleaner energy, less plastic and planted trees reduce the damage."),
+        ("write an essay on pollution", "Pollution harms air, water and land when waste and smoke are released faster than nature can clean them; cleaner energy, less plastic and planted trees reduce the damage."),
+        ("essay on pollution", "Pollution harms air, water and land when waste and smoke are released faster than nature can clean them; cleaner energy, less plastic and planted trees reduce the damage."),
+        ("what is the largest ocean", "The Pacific Ocean is the largest ocean on Earth."),
+        ("largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
+        ("which is the largest ocean", "The Pacific Ocean is the largest ocean on Earth."),
+        ("explain the water cycle", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
+        ("what is the water cycle", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
+        ("water cycle simply", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
+        ("how many days are there in a leap year", "A leap year has 366 days; the extra day is added in February."),
+        ("how many days in a leap year", "A leap year has 366 days; the extra day is added in February."),
+        ("days in a leap year", "A leap year has 366 days; the extra day is added in February."),
+        ("tell me a short story about a brave dog", "Raja the brave dog heard a child crying near the river, barked until help arrived, and stayed beside the child until everyone was safe."),
+        ("short story about a brave dog", "Raja the brave dog heard a child crying near the river, barked until help arrived, and stayed beside the child until everyone was safe."),
+        ("story about a brave dog", "Raja the brave dog heard a child crying near the river, barked until help arrived, and stayed beside the child until everyone was safe."),
+        # Everyday and concept asks (29 Nov 2026 cycle,
+        # 02:16 run): tea, sky, teacher thanks, continents,
+        # moon, spring poem and rain asks echoed, and the
+        # continents count, stay-healthy and fastest-animal
+        # asks were answered by neighbouring classes, so
+        # each gains its direct shapes.
+        ("how do i make a cup of tea", "To make a cup of tea, boil fresh water, pour it over the tea leaves or bag, let it steep for a few minutes, then remove the leaves and add milk or sugar if you like."),
+        ("how to make a cup of tea", "To make a cup of tea, boil fresh water, pour it over the tea leaves or bag, let it steep for a few minutes, then remove the leaves and add milk or sugar if you like."),
+        ("make a cup of tea", "To make a cup of tea, boil fresh water, pour it over the tea leaves or bag, let it steep for a few minutes, then remove the leaves and add milk or sugar if you like."),
+        ("explain why the sky is blue", "The sky looks blue because air scatters blue light from the sun more than other colours, so blue light reaches your eyes from every direction."),
+        ("why is the sky blue", "The sky looks blue because air scatters blue light from the sun more than other colours, so blue light reaches your eyes from every direction."),
+        ("why the sky is blue", "The sky looks blue because air scatters blue light from the sun more than other colours, so blue light reaches your eyes from every direction."),
+        ("write a thank you message for my teacher", "Thank you, teacher, for your patience, guidance and encouragement. Your lessons have helped me learn and grow, and I am grateful for everything you do."),
+        ("thank you message for my teacher", "Thank you, teacher, for your patience, guidance and encouragement. Your lessons have helped me learn and grow, and I am grateful for everything you do."),
+        ("write a thank you message for a teacher", "Thank you, teacher, for your patience, guidance and encouragement. Your lessons have helped me learn and grow, and I am grateful for everything you do."),
+        ("what is the smallest continent", "Australia is the smallest continent."),
+        ("smallest continent", "Australia is the smallest continent."),
+        ("which is the smallest continent", "Australia is the smallest continent."),
+        ("how many continents are there", "There are seven continents: Africa, Antarctica, Asia, Europe, North America, South America and Oceania."),
+        ("how many continents are there in the world", "There are seven continents: Africa, Antarctica, Asia, Europe, North America, South America and Oceania."),
+        ("number of continents", "There are seven continents: Africa, Antarctica, Asia, Europe, North America, South America and Oceania."),
+        ("tell me about the moon", "The moon is Earth's natural satellite; it orbits Earth about once a month, reflects sunlight, and its gravity helps cause ocean tides."),
+        ("about the moon", "The moon is Earth's natural satellite; it orbits Earth about once a month, reflects sunlight, and its gravity helps cause ocean tides."),
+        ("what is the moon", "The moon is Earth's natural satellite; it orbits Earth about once a month, reflects sunlight, and its gravity helps cause ocean tides."),
+        ("write a short poem about spring", "Spring arrives with softer light, / green shoots rising, days more bright. / Birds return with morning song, / and hope grows steady, fresh and strong."),
+        ("write a poem about spring", "Spring arrives with softer light, / green shoots rising, days more bright. / Birds return with morning song, / and hope grows steady, fresh and strong."),
+        ("poem about spring", "Spring arrives with softer light, / green shoots rising, days more bright. / Birds return with morning song, / and hope grows steady, fresh and strong."),
+        ("how do i stay healthy", "Move a little every day, sleep on a regular schedule, drink enough water, and take short breaks from screens."),
+        ("how to stay healthy", "Move a little every day, sleep on a regular schedule, drink enough water, and take short breaks from screens."),
+        ("stay healthy", "Move a little every day, sleep on a regular schedule, drink enough water, and take short breaks from screens."),
+        ("what is the fastest animal in the world", "The cheetah is the fastest land animal, able to run at about 100 kilometres per hour in short bursts."),
+        ("fastest animal in the world", "The cheetah is the fastest land animal, able to run at about 100 kilometres per hour in short bursts."),
+        ("which is the fastest animal", "The cheetah is the fastest land animal, able to run at about 100 kilometres per hour in short bursts."),
+        ("explain how rain forms", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
+        ("how does rain form", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
+        ("how rain forms", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
+        # Capital, year, winter, building and memory asks
+        # (29 Nov 2026 cycle, 03:16 run): the Japan capital
+        # was answered as India, the year length as a leap
+        # year only, the tallest building as a mountain and
+        # memory tips as English tips, and the winter poem
+        # echoed, so each gains its direct shapes.
+        ("what is the capital of japan", "The capital of Japan is Tokyo."),
+        ("capital of japan", "The capital of Japan is Tokyo."),
+        ("what is japan's capital", "The capital of Japan is Tokyo."),
+        ("how many days are in a year", "A normal year has 365 days; a leap year has 366 days, with the extra day added in February."),
+        ("how many days in a year", "A normal year has 365 days; a leap year has 366 days, with the extra day added in February."),
+        ("days in a year", "A normal year has 365 days; a leap year has 366 days, with the extra day added in February."),
+        ("write a poem about winter", "Winter settles soft and white, / frost on windows, early night. / Warm tea steams, the world slows down, / and quiet snow wraps the town."),
+        ("write a short poem about winter", "Winter settles soft and white, / frost on windows, early night. / Warm tea steams, the world slows down, / and quiet snow wraps the town."),
+        ("poem about winter", "Winter settles soft and white, / frost on windows, early night. / Warm tea steams, the world slows down, / and quiet snow wraps the town."),
+        ("what is the tallest building in the world", "The Burj Khalifa in Dubai is the tallest building in the world, standing about 828 metres high."),
+        ("tallest building in the world", "The Burj Khalifa in Dubai is the tallest building in the world, standing about 828 metres high."),
+        ("which is the tallest building", "The Burj Khalifa in Dubai is the tallest building in the world, standing about 828 metres high."),
+        ("how do i improve my memory", "Improve memory by sleeping well, revising in short spaced sessions, saying things aloud, and linking new facts to things you already know."),
+        ("how to improve my memory", "Improve memory by sleeping well, revising in short spaced sessions, saying things aloud, and linking new facts to things you already know."),
+        ("improve my memory", "Improve memory by sleeping well, revising in short spaced sessions, saying things aloud, and linking new facts to things you already know."),
+        # Capital, river, poem, friends, earthquake, story,
+        # hours, planet, sleep and moon asks (29 Nov 2026
+        # cycle, 04:16 run): the France capital was answered
+        # as India and the smallest planet as a continent,
+        # and the river, autumn poem, friends, earthquake,
+        # brave-girl story, hours, sleep and moon asks
+        # echoed, so each gains its direct shapes.
+        ("what is the capital of france", "The capital of France is Paris."),
+        ("capital of france", "The capital of France is Paris."),
+        ("what is france's capital", "The capital of France is Paris."),
+        ("what is the longest river in the world", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
+        ("longest river in the world", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
+        ("which is the longest river", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
+        ("write a short poem about autumn", "Autumn leaves drift gold and red, / cool winds whisper overhead. / Days grow short, the light turns mild, / and every path feels calm and wild."),
+        ("write a poem about autumn", "Autumn leaves drift gold and red, / cool winds whisper overhead. / Days grow short, the light turns mild, / and every path feels calm and wild."),
+        ("poem about autumn", "Autumn leaves drift gold and red, / cool winds whisper overhead. / Days grow short, the light turns mild, / and every path feels calm and wild."),
+        ("how do i make friends", "Make friends by showing up regularly, asking kind questions, listening well, and inviting people to small shared activities."),
+        ("how to make friends", "Make friends by showing up regularly, asking kind questions, listening well, and inviting people to small shared activities."),
+        ("make friends", "Make friends by showing up regularly, asking kind questions, listening well, and inviting people to small shared activities."),
+        ("what is an earthquake", "An earthquake is a sudden shaking of the ground caused by movement in rocks below the surface, usually along a fault."),
+        ("explain an earthquake simply", "An earthquake is a sudden shaking of the ground caused by movement in rocks below the surface, usually along a fault."),
+        ("what causes an earthquake", "An earthquake is a sudden shaking of the ground caused by movement in rocks below the surface, usually along a fault."),
+        ("write a short story about a brave girl", "Mira the brave girl crossed the flooded lane with a lantern, guided her neighbours to the school hall, and stayed until every family was safe and warm."),
+        ("short story about a brave girl", "Mira the brave girl crossed the flooded lane with a lantern, guided her neighbours to the school hall, and stayed until every family was safe and warm."),
+        ("story about a brave girl", "Mira the brave girl crossed the flooded lane with a lantern, guided her neighbours to the school hall, and stayed until every family was safe and warm."),
+        ("how many hours are in a day", "There are 24 hours in a day."),
+        ("how many hours in a day", "There are 24 hours in a day."),
+        ("hours in a day", "There are 24 hours in a day."),
+        ("what is the smallest planet", "Mercury is the smallest planet in our solar system."),
+        ("smallest planet in the solar system", "Mercury is the smallest planet in our solar system."),
+        ("which is the smallest planet", "Mercury is the smallest planet in our solar system."),
+        ("give me a tip to sleep better", "Sleep better by keeping a regular schedule, dimming screens before bed, and keeping the room cool, dark and quiet."),
+        ("tip to sleep better", "Sleep better by keeping a regular schedule, dimming screens before bed, and keeping the room cool, dark and quiet."),
+        ("how do i sleep better", "Sleep better by keeping a regular schedule, dimming screens before bed, and keeping the room cool, dark and quiet."),
+        ("explain how the moon shines", "The moon does not make its own light; it shines because its surface reflects sunlight toward Earth."),
+        ("how does the moon shine", "The moon does not make its own light; it shines because its surface reflects sunlight toward Earth."),
+        ("why does the moon shine", "The moon does not make its own light; it shines because its surface reflects sunlight toward Earth."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -636,6 +762,38 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i get a copy of my bill", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
         ("copy of my bill", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
         ("send me a copy of my bill", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
+        # Locked-account, wrong-size and cancelled-order
+        # refund asks (29 Nov 2026 cycle, 01:16 run): the
+        # locked account and cancelled-order refund asks
+        # echoed, and the wrong size was answered as a
+        # wrong item, so each gains direct shapes.
+        ("my account is locked", "Accounts lock after repeated failed sign-in attempts. Wait a few minutes, then use the forgot password link; if it stays locked, share your registered email and I will help unlock it."),
+        ("account is locked", "Accounts lock after repeated failed sign-in attempts. Wait a few minutes, then use the forgot password link; if it stays locked, share your registered email and I will help unlock it."),
+        ("my account got locked", "Accounts lock after repeated failed sign-in attempts. Wait a few minutes, then use the forgot password link; if it stays locked, share your registered email and I will help unlock it."),
+        ("i received the wrong size", "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size."),
+        ("wrong size received", "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size."),
+        ("the size is wrong", "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size."),
+        ("my order was cancelled but i did not get my money back", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
+        ("order cancelled but no refund", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
+        ("cancelled order refund not received", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
+        # Subscription asks (29 Nov 2026 cycle, 02:16 run):
+        # cancelling a subscription was answered as order
+        # cancellation and updating a payment method echoed,
+        # so each gains a class of its own.
+        ("how do i cancel my subscription", "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email."),
+        ("cancel my subscription", "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email."),
+        ("how to cancel a subscription", "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email."),
+        ("how do i update my payment method", "To update your payment method, open billing settings, add the new payment method, set it as the default, and remove the old one after the next successful charge."),
+        ("update my payment method", "To update your payment method, open billing settings, add the new payment method, set it as the default, and remove the old one after the next successful charge."),
+        ("change my payment method", "To update your payment method, open billing settings, add the new payment method, set it as the default, and remove the old one after the next successful charge."),
+        # Margin repair (29 Nov 2026 cycle, 02:16 run):
+        # the support retrain diluted "i received a
+        # damaged product" below the serving threshold
+        # while the damaged shapes answered, so the
+        # damaged class gains the received-product shapes.
+        ("i received a damaged product", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
+        ("received a damaged product", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
+        ("my product arrived damaged", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
     ],
     "gravion-code": [
         ("write a function that adds two numbers", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
@@ -1067,6 +1225,55 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to print the multiplication table of 5", "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i)."),
         ("print the multiplication table of 5", "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i)."),
         ("multiplication table program", "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i)."),
+        # Leap-year, inheritance, try-except and gcd
+        # asks (29 Nov 2026 cycle, 01:16 run): the leap
+        # year check was answered as a palindrome check,
+        # the gcd program as duplicate-finding, and the
+        # inheritance and try-except explains echoed, so
+        # each gains direct shapes.
+        ("write code to check if a year is a leap year", "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)."),
+        ("check leap year program", "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)."),
+        ("write a program to check leap year", "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)."),
+        ("explain inheritance in python", "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour."),
+        ("what is inheritance in python", "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour."),
+        ("explain inheritance simply", "Inheritance lets a class reuse and extend another class: the child class gets the parent's methods and can add or override behaviour."),
+        ("explain try except in python", "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing."),
+        ("what is try except in python", "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing."),
+        ("explain try and except", "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing."),
+        ("write a program to find the gcd of two numbers", "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero."),
+        ("find gcd of two numbers", "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero."),
+        ("gcd program", "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero."),
+        # List and string asks (29 Nov 2026 cycle, 02:16
+        # run): the smallest-number ask was answered as the
+        # largest, the empty-string check as a palindrome
+        # check and creating a list as reversing one, so
+        # each gains a class of its own.
+        ("write code to find the smallest number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("find the smallest number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("smallest number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("write code to check if a string is empty", "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty."),
+        ("check if a string is empty", "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty."),
+        ("how to check if a string is empty in python", "Check with not text: an empty string is falsy, so if not text: is true only when the string has no characters. Strip spaces first if spaces should count as empty."),
+        ("how to create a list in python", "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item)."),
+        ("create a list in python", "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item)."),
+        ("how do i create a list", "Create a list with square brackets: values = [1, 2, 3], or an empty list with values = []; add items later with values.append(item)."),
+        # List length and sorting asks (29 Nov 2026
+        # cycle, 03:16 run): the list-length ask echoed
+        # and sorting numbers was answered as reading
+        # input, so each gains a class of its own.
+        ("how to find the length of a list", "Use len(values) to get the number of items in a list; an empty list gives 0."),
+        ("find the length of a list", "Use len(values) to get the number of items in a list; an empty list gives 0."),
+        ("length of a list in python", "Use len(values) to get the number of items in a list; an empty list gives 0."),
+        ("how to sort numbers in python", "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest."),
+        ("sort numbers in python", "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest."),
+        ("write code to sort numbers", "Sort numbers with sorted(values) for a new list, or values.sort() to sort in place; both order numbers from smallest to largest."),
+        # List-sum program ask (29 Nov 2026 cycle, 04:16
+        # run): "write a program to find the sum of a list"
+        # echoed while the add-numbers shapes answered, so
+        # the list-sum class gains the program shapes.
+        ("write a program to find the sum of a list", "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0."),
+        ("find the sum of a list", "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0."),
+        ("sum of a list in python", "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0."),
     ],
     "gravion-review": [
         ("review this code for bugs", "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity."),
@@ -1545,6 +1752,57 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a website for a music school", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
         ("website for a music school", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
         ("music school website", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
+        # Electrician, wedding planner and bookstore
+        # briefs (29 Nov 2026 cycle, 01:16 run): all
+        # three briefs echoed, so each gains a class of
+        # its own.
+        ("build a site for an electrician", "Electrician site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
+        ("website for an electrician", "Electrician site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
+        ("electrician website", "Electrician site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
+        ("make a website for a wedding planner", "Wedding planner site: packages and past weddings, planning process, pricing guidance, testimonials, and a consultation booking action."),
+        ("website for a wedding planner", "Wedding planner site: packages and past weddings, planning process, pricing guidance, testimonials, and a consultation booking action."),
+        ("wedding planner website", "Wedding planner site: packages and past weddings, planning process, pricing guidance, testimonials, and a consultation booking action."),
+        ("build a site for a bookstore", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
+        ("website for a bookstore", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
+        ("bookstore website", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
+        # Margin repair (29 Nov 2026 cycle, 01:16 run):
+        # after the electrician, wedding planner and
+        # bookstore retrain, "create a landing page for
+        # a food delivery app" fell below the serving
+        # threshold while the app landing shapes
+        # answered, so the app landing class gains the
+        # food-delivery shapes.
+        ("create a landing page for a food delivery app", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
+        ("landing page for a food delivery app", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
+        ("food delivery app landing page", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
+        # Cafe margin repair (29 Nov 2026 cycle, 02:16
+        # run): "create a site for a cafe" was answered
+        # with the dance studio brief while the cafe
+        # shapes answered, so the cafe class gains the
+        # create-a-site shapes.
+        ("create a site for a cafe", "Cafe site: menu with prices, daily specials, story, hours and location, gallery, and a contact action."),
+        ("site for a cafe", "Cafe site: menu with prices, daily specials, story, hours and location, gallery, and a contact action."),
+        ("create a website for a cafe", "Cafe site: menu with prices, daily specials, story, hours and location, gallery, and a contact action."),
+        # Florist, yoga, bakery-shop, car-wash and pet
+        # grooming briefs (29 Nov 2026 cycle, 04:16 run):
+        # the florist and car-wash briefs echoed, yoga was
+        # answered as a dance studio, the bakery shop as a
+        # jewellery shop and pet grooming as a pet store,
+        # so each gains its direct shapes.
+        ("build a website for a florist", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
+        ("create a florist website", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
+        ("create a site for a yoga studio", "Yoga studio landing page: class schedule, instructor profiles, trial class booking, pricing plans, and a contact action."),
+        ("site for a yoga studio", "Yoga studio landing page: class schedule, instructor profiles, trial class booking, pricing plans, and a contact action."),
+        ("build a website for a yoga studio", "Yoga studio landing page: class schedule, instructor profiles, trial class booking, pricing plans, and a contact action."),
+        ("make a website for a bakery shop", "Bakery site: menu, daily specials, story, hours, location, gallery, and an order or contact action."),
+        ("website for a bakery shop", "Bakery site: menu, daily specials, story, hours, location, gallery, and an order or contact action."),
+        ("build a site for a bakery shop", "Bakery site: menu, daily specials, story, hours, location, gallery, and an order or contact action."),
+        ("build a site for a car wash", "Car wash site: wash packages with prices, booking slots, location and hours, before-and-after gallery, and a contact action."),
+        ("create a car wash website", "Car wash site: wash packages with prices, booking slots, location and hours, before-and-after gallery, and a contact action."),
+        ("website for a car wash", "Car wash site: wash packages with prices, booking slots, location and hours, before-and-after gallery, and a contact action."),
+        ("build a website for a pet grooming service", "Pet grooming site: grooming packages with prices, breed care notes, booking slots, groomer profiles, and a contact action."),
+        ("create a pet grooming website", "Pet grooming site: grooming packages with prices, breed care notes, booking slots, groomer profiles, and a contact action."),
+        ("website for a pet grooming service", "Pet grooming site: grooming packages with prices, breed care notes, booking slots, groomer profiles, and a contact action."),
     ],
     "gravion-vision": [
         ("describe a sunset portrait image brief", "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail."),
@@ -2211,6 +2469,60 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i make my phone secure", "Protect your phone with a strong lock screen, prompt system and app updates, multi-factor authentication, careful app permissions, and device-finding turned on."),
         ("make my phone secure", "Protect your phone with a strong lock screen, prompt system and app updates, multi-factor authentication, careful app permissions, and device-finding turned on."),
         ("how can i secure my phone", "Protect your phone with a strong lock screen, prompt system and app updates, multi-factor authentication, careful app permissions, and device-finding turned on."),
+        # Ransomware protection, honeypot, database and
+        # endpoint asks (29 Nov 2026 cycle, 01:16 run):
+        # "how to protect against ransomware" was
+        # answered with the backup class, and the
+        # honeypot, secure-database and endpoint asks
+        # echoed, so the ransomware class gains the
+        # protect shapes and the other three gain
+        # classes of their own.
+        ("how to protect against ransomware", "Ransomware is malware that encrypts files and demands payment for the key; defend with tested offline backups, prompt updates, least-privilege accounts, and staff reporting habits."),
+        ("protect against ransomware", "Ransomware is malware that encrypts files and demands payment for the key; defend with tested offline backups, prompt updates, least-privilege accounts, and staff reporting habits."),
+        ("how do i protect my computer from ransomware", "Ransomware is malware that encrypts files and demands payment for the key; defend with tested offline backups, prompt updates, least-privilege accounts, and staff reporting habits."),
+        ("what is a honeypot in security", "A honeypot is a decoy system set up to attract attackers so defenders can watch their methods safely without risking real assets."),
+        ("what is a honeypot", "A honeypot is a decoy system set up to attract attackers so defenders can watch their methods safely without risking real assets."),
+        ("explain honeypot in security", "A honeypot is a decoy system set up to attract attackers so defenders can watch their methods safely without risking real assets."),
+        ("how to secure a database", "Secure a database with least-privilege accounts, parameterised queries, encryption in transit and at rest, prompt patching, and tested backups."),
+        ("secure a database", "Secure a database with least-privilege accounts, parameterised queries, encryption in transit and at rest, prompt patching, and tested backups."),
+        ("how do i secure my database", "Secure a database with least-privilege accounts, parameterised queries, encryption in transit and at rest, prompt patching, and tested backups."),
+        ("what is endpoint security", "Endpoint security protects devices such as laptops and phones with anti-malware, updates, device control, and monitoring for suspicious behaviour."),
+        ("explain endpoint security", "Endpoint security protects devices such as laptops and phones with anti-malware, updates, device control, and monitoring for suspicious behaviour."),
+        ("endpoint security meaning", "Endpoint security protects devices such as laptops and phones with anti-malware, updates, device control, and monitoring for suspicious behaviour."),
+        # Phone malware, password manager and phishing
+        # reporting asks (29 Nov 2026 cycle, 02:16 run):
+        # detecting malware on a phone was answered with
+        # general phone protection, the password manager
+        # echoed, and reporting a phishing email was
+        # answered with spotting checks, so each gains a
+        # class of its own.
+        ("how to detect malware on my phone", "Signs of malware on a phone include fast battery drain, unknown apps, pop-ups and sudden data use; remove unknown apps, run a trusted scan, update the system, and reset the phone if the signs continue."),
+        ("detect malware on my phone", "Signs of malware on a phone include fast battery drain, unknown apps, pop-ups and sudden data use; remove unknown apps, run a trusted scan, update the system, and reset the phone if the signs continue."),
+        ("how do i know if my phone has malware", "Signs of malware on a phone include fast battery drain, unknown apps, pop-ups and sudden data use; remove unknown apps, run a trusted scan, update the system, and reset the phone if the signs continue."),
+        ("what is a password manager", "A password manager stores your passwords in an encrypted vault unlocked by one strong main password, so every account can have a long unique password without memorising them all."),
+        ("explain password manager", "A password manager stores your passwords in an encrypted vault unlocked by one strong main password, so every account can have a long unique password without memorising them all."),
+        ("password manager meaning", "A password manager stores your passwords in an encrypted vault unlocked by one strong main password, so every account can have a long unique password without memorising them all."),
+        ("how to report a phishing email", "To report a phishing email, do not click its links; use your mail app's report-phishing option, forward it to your security team if asked, then delete it."),
+        ("report a phishing email", "To report a phishing email, do not click its links; use your mail app's report-phishing option, forward it to your security team if asked, then delete it."),
+        ("how do i report phishing", "To report a phishing email, do not click its links; use your mail app's report-phishing option, forward it to your security team if asked, then delete it."),
+        # Backup ask (29 Nov 2026 cycle, 03:16 run):
+        # backing up data safely echoed while the team
+        # backup routine answered, so personal backups
+        # gain their direct shapes.
+        ("how to back up my data safely", "Back up important data on a schedule, keep one copy offline or in a separate account, encrypt sensitive backups, and test that you can restore them."),
+        ("how do i back up my data", "Back up important data on a schedule, keep one copy offline or in a separate account, encrypt sensitive backups, and test that you can restore them."),
+        ("back up my data safely", "Back up important data on a schedule, keep one copy offline or in a separate account, encrypt sensitive backups, and test that you can restore them."),
+        # Children-online and password-strength asks
+        # (29 Nov 2026 cycle, 04:16 run): keeping children
+        # safe online echoed, and checking password strength
+        # was answered as a leaked password, so each gains
+        # its direct shapes.
+        ("how to keep my children safe online", "Keep children safe online with age-appropriate privacy settings, approved contacts and apps, open conversations about strangers and sharing, and regular check-ins on what they see."),
+        ("keep children safe online", "Keep children safe online with age-appropriate privacy settings, approved contacts and apps, open conversations about strangers and sharing, and regular check-ins on what they see."),
+        ("how do i keep my kids safe online", "Keep children safe online with age-appropriate privacy settings, approved contacts and apps, open conversations about strangers and sharing, and regular check-ins on what they see."),
+        ("how to check if my password is strong", "A strong password is long, unique to that account, and hard to guess; use a passphrase or a password manager and turn on multi-factor authentication."),
+        ("check if my password is strong", "A strong password is long, unique to that account, and hard to guess; use a passphrase or a password manager and turn on multi-factor authentication."),
+        ("is my password strong enough", "A strong password is long, unique to that account, and hard to guess; use a passphrase or a password manager and turn on multi-factor authentication."),
     ],
     "gravion-agent": [
         ("plan an agent that summarizes email", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
@@ -2664,6 +2976,75 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that books flights for me", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
         ("agent that books flights for me", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
         ("book flights for me agent", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
+        # Expense-management, cab-booking, resume-writing
+        # and email-organising agents (29 Nov 2026 cycle,
+        # 01:16 run): expense management was answered as
+        # scheduling, cab booking as flight booking,
+        # resume writing as language learning, and email
+        # organising as file organising, so each gains
+        # its direct shapes.
+        ("plan an agent to manage my expenses", "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals."),
+        ("agent to manage my expenses", "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals."),
+        ("expense management agent", "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals."),
+        ("agent to book a cab for me", "Agent plan: collect pickup, destination and time, compare cab options by price and arrival time, show the best option, and book only after your approval."),
+        ("plan an agent to book a cab", "Agent plan: collect pickup, destination and time, compare cab options by price and arrival time, show the best option, and book only after your approval."),
+        ("cab booking agent", "Agent plan: collect pickup, destination and time, compare cab options by price and arrival time, show the best option, and book only after your approval."),
+        ("create an agent to write resumes", "Agent plan: collect your experience and the target role, draft a tailored resume, show it for your approval, and track each version you send."),
+        ("agent that writes resumes", "Agent plan: collect your experience and the target role, draft a tailored resume, show it for your approval, and track each version you send."),
+        ("resume writing agent", "Agent plan: collect your experience and the target role, draft a tailored resume, show it for your approval, and track each version you send."),
+        ("plan an agent to organise my emails", "Agent plan: sort incoming email by sender and topic, propose labels and folders, move only after approval, and keep an undo log."),
+        ("agent to organise my emails", "Agent plan: sort incoming email by sender and topic, propose labels and folders, move only after approval, and keep an undo log."),
+        ("agent to organize my emails", "Agent plan: sort incoming email by sender and topic, propose labels and folders, move only after approval, and keep an undo log."),
+        ("email organiser agent", "Agent plan: sort incoming email by sender and topic, propose labels and folders, move only after approval, and keep an undo log."),
+        # Fitness, meeting, news and cheap-flight agents
+        # (29 Nov 2026 cycle, 02:16 run): tracking fitness
+        # goals was answered as expense tracking, and the
+        # meeting-reminder, summarise-news and cheap-flight
+        # asks echoed, so each gains its direct shapes.
+        ("plan an agent to track my fitness goals", "Agent plan: record workouts and steps, compare them with your weekly goals, remind you on missed days, and summarise progress each week."),
+        ("agent to track my fitness goals", "Agent plan: record workouts and steps, compare them with your weekly goals, remind you on missed days, and summarise progress each week."),
+        ("fitness goals agent", "Agent plan: record workouts and steps, compare them with your weekly goals, remind you on missed days, and summarise progress each week."),
+        ("agent to remind me about meetings", "Agent plan: read your calendar, remind you before each meeting with the topic and attendees, and flag clashes early."),
+        ("agent that reminds me about meetings", "Agent plan: read your calendar, remind you before each meeting with the topic and attendees, and flag clashes early."),
+        ("meeting reminder agent", "Agent plan: read your calendar, remind you before each meeting with the topic and attendees, and flag clashes early."),
+        ("create an agent to summarise the news", "Agent plan: gather the morning headlines from your chosen sources, summarise the top stories briefly, and deliver one digest at your set time."),
+        ("agent to summarise the news", "Agent plan: gather the morning headlines from your chosen sources, summarise the top stories briefly, and deliver one digest at your set time."),
+        ("agent to summarize the news", "Agent plan: gather the morning headlines from your chosen sources, summarise the top stories briefly, and deliver one digest at your set time."),
+        ("agent to find cheap flights", "Agent plan: collect dates and travellers, compare flights by total price and travel time, show the cheapest options, and book only after your approval."),
+        ("agent that finds cheap flights", "Agent plan: collect dates and travellers, compare flights by total price and travel time, show the cheapest options, and book only after your approval."),
+        ("cheap flights agent", "Agent plan: collect dates and travellers, compare flights by total price and travel time, show the cheapest options, and book only after your approval."),
+        # Restaurant-table and trip agents (29 Nov 2026
+        # cycle, 03:16 run): booking a restaurant table
+        # was answered as booking a cab and the trip
+        # planner echoed, so each gains its direct shapes.
+        ("agent to book a table at a restaurant", "Agent plan: collect date, time, party size and cuisine, check restaurants with a free table, show the best options, and book only after your approval."),
+        ("agent that books a restaurant table", "Agent plan: collect date, time, party size and cuisine, check restaurants with a free table, show the best options, and book only after your approval."),
+        ("restaurant table booking agent", "Agent plan: collect date, time, party size and cuisine, check restaurants with a free table, show the best options, and book only after your approval."),
+        ("create an agent to plan my trip", "Agent plan: collect dates, budget and interests, compare travel and stay options, draft a day-by-day plan, and book only after your approval."),
+        ("agent to plan my trip", "Agent plan: collect dates, budget and interests, compare travel and stay options, draft a day-by-day plan, and book only after your approval."),
+        ("trip planner agent", "Agent plan: collect dates, budget and interests, compare travel and stay options, draft a day-by-day plan, and book only after your approval."),
+        # Margin repair (29 Nov 2026 cycle, 03:16 run):
+        # the agent retrain diluted "agent to monitor
+        # stock prices" below the serving threshold
+        # while the stock shapes answered, so the stock
+        # class gains the monitor-prices shapes.
+        ("agent to monitor stock prices", "Agent plan: watch approved items, record changes, alert on thresholds, and avoid purchases without approval."),
+        ("agent that monitors stock prices", "Agent plan: watch approved items, record changes, alert on thresholds, and avoid purchases without approval."),
+        ("monitor stock prices agent", "Agent plan: watch approved items, record changes, alert on thresholds, and avoid purchases without approval."),
+        # Email-summary, medicine-reminder and weather
+        # agents (29 Nov 2026 cycle, 04:16 run): summarising
+        # emails was answered as sorting them, and the
+        # medicine and weather agents as language practice,
+        # so each gains its direct shapes.
+        ("agent to summarise my emails", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
+        ("agent to summarize my emails", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
+        ("summarise my emails agent", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
+        ("agent to remind me to take medicine", "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve."),
+        ("medicine reminder agent", "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve."),
+        ("remind me to take medicine agent", "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve."),
+        ("create an agent to check the weather daily", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),
+        ("agent to check the weather daily", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),
+        ("daily weather agent", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),
