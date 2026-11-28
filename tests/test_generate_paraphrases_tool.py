@@ -76,6 +76,32 @@ def _train_only_endpoint_file(tmp_path):
     return path
 
 
+def _two_train_endpoint_file(tmp_path):
+    path = tmp_path / "two-train.json"
+    path.write_text(
+        json.dumps(
+            {
+                "endpoints": [
+                    {
+                        "base_url": "https://one.example/v1",
+                        "api_key_env": "KEY_ONE",
+                        "models": ["m-a"],
+                        "role": "train",
+                    },
+                    {
+                        "base_url": "https://three.example/v1",
+                        "api_key_env": "KEY_THREE",
+                        "models": ["m-b"],
+                        "role": "train",
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    return path
+
+
 def _corpus(tmp_path):
     path = tmp_path / "corpus.jsonl"
     path.write_text(
@@ -328,6 +354,85 @@ def test_generate_resumes_the_evaluation_file_without_repeating_a_class(tmp_path
 
     assert report["generated"] == 0
     assert len(calls) == first
+
+
+def test_each_generator_contributes_its_share_of_the_wordings(tmp_path, monkeypatch):
+    tool = _load_tool()
+    monkeypatch.setenv("KEY_ONE", "secret-value")
+    monkeypatch.setenv("KEY_THREE", "secret-value")
+    calls = []
+
+    def fake_urlopen(request, timeout=None):
+        calls.append(request.full_url)
+        if "one.example" in request.full_url:
+            wordings = ["tell me about gravion", "gravion explained please"]
+        else:
+            wordings = ["describe gravion briefly", "gravion in plain words"]
+        if _answer_of(request) == "Tiers are levels.":
+            wordings = [wording.replace("gravion", "tiers") for wording in wordings]
+        return _FakeResponse(
+            {"choices": [{"message": {"content": json.dumps({"wordings": wordings})}}]}
+        )
+
+    monkeypatch.setattr("gravion_ai.training.generate.urllib.request.urlopen", fake_urlopen)
+    out = tmp_path / "out.jsonl"
+
+    tool.generate(
+        endpoints=tool.load_endpoints(_two_train_endpoint_file(tmp_path)),
+        corpus_path=_corpus(tmp_path),
+        out_path=out,
+        role="train",
+        per_class=4,
+        workers=1,
+    )
+
+    rows = tool.read_generated(out)
+    assert len(rows) == 8
+    assert len({row.source_id for row in rows}) == 2
+    assert len([call for call in calls if "one.example" in call]) == 2
+    assert len([call for call in calls if "three.example" in call]) == 2
+    for class_id in {row.class_id for row in rows}:
+        per_class = [row for row in rows if row.class_id == class_id]
+        assert len(per_class) == 4
+        assert len({row.source_id for row in per_class}) == 2
+
+
+def test_a_second_generator_covers_for_a_failed_one(tmp_path, monkeypatch):
+    tool = _load_tool()
+    monkeypatch.setenv("KEY_ONE", "secret-value")
+    monkeypatch.setenv("KEY_THREE", "secret-value")
+    monkeypatch.setattr("gravion_ai.training.generate.time.sleep", lambda _seconds: None)
+    calls = []
+
+    def fake_urlopen(request, timeout=None):
+        calls.append(request.full_url)
+        if "one.example" in request.full_url:
+            raise OSError("upstream is down")
+        answer = _answer_of(request)
+        if answer == "Tiers are levels.":
+            wordings = ["what are the tiers", "describe the tier levels"]
+        else:
+            wordings = ["tell me about gravion", "gravion explained please"]
+        return _FakeResponse(
+            {"choices": [{"message": {"content": json.dumps({"wordings": wordings})}}]}
+        )
+
+    monkeypatch.setattr("gravion_ai.training.generate.urllib.request.urlopen", fake_urlopen)
+    out = tmp_path / "out.jsonl"
+
+    tool.generate(
+        endpoints=tool.load_endpoints(_two_train_endpoint_file(tmp_path)),
+        corpus_path=_corpus(tmp_path),
+        out_path=out,
+        role="train",
+        per_class=4,
+        workers=1,
+    )
+
+    rows = tool.read_generated(out)
+    assert len(rows) == 4
+    assert len({row.source_id for row in rows}) == 1
+    assert all("three.example" in call for call in calls if "one.example" not in call)
 
 
 def test_generate_refuses_a_role_with_no_endpoint(tmp_path):
