@@ -125,6 +125,17 @@ def _write_eval_row(path: Path, model_tag: str, prompt: str, completion: str) ->
         handle.write(line.encode("utf-8") + b"\n")
 
 
+def _shares(per_class: int, count: int) -> list[int]:
+    """How many wordings each generator contributes, in order.
+
+    Every configured generator contributes its share, so the wordings of one
+    class come from more than one style of phrasing. When a generator
+    delivers less than its share, the next one covers the difference.
+    """
+    base, extra = divmod(per_class, count)
+    return [base + (1 if index < extra else 0) for index in range(count)]
+
+
 def _generate_for_class(
     class_id: str,
     answer: str,
@@ -138,24 +149,31 @@ def _generate_for_class(
     accepted: list[GeneratedWording],
     used_prompts: set[str],
 ) -> tuple[list[GeneratedWording], dict[str, int]]:
-    """Ask each endpoint in turn until enough wordings are accepted."""
+    """Ask each endpoint for its share until enough wordings are accepted."""
     collected: list[GeneratedWording] = []
     counts: dict[str, int] = {}
     taken = set(used_prompts)
-    for endpoint, model in endpoints:
+    shares = _shares(per_class, len(endpoints))
+    deficit = 0
+    for index, (endpoint, model) in enumerate(endpoints):
         if len(collected) >= per_class:
             break
+        quota = min(per_class - len(collected), shares[index] + deficit)
+        if quota <= 0:
+            continue
         try:
             candidates = request_wordings(
                 endpoint,
                 model,
                 topic=answer[:80],
                 answer=answer,
-                count=per_class,
+                count=quota,
             )
         except RuntimeError:
             counts["failed"] = counts.get("failed", 0) + 1
+            deficit = quota
             continue
+        accepted_here = 0
         for candidate in candidates:
             text = candidate.strip()
             reason = reject_reason(
@@ -179,8 +197,10 @@ def _generate_for_class(
                 )
             )
             taken.add(normalize_prompt(text))
-            if len(collected) >= per_class:
+            accepted_here += 1
+            if accepted_here >= quota or len(collected) >= per_class:
                 break
+        deficit = quota - accepted_here
     return collected, counts
 
 
