@@ -104,6 +104,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("can you write a cover letter", "Yes — tell me the role, your relevant experience, and why this employer fits, and I will draft a short cover letter you can review before sending."),
         ("write a short poem about rain", "Rain on the window, soft and slow, / the street turns silver in its glow. / Puddles hold the evening light, / and the city breathes in quiet night."),
         ("write a poem about rain", "Rain on the window, soft and slow, / the street turns silver in its glow. / Puddles hold the evening light, / and the city breathes in quiet night."),
+        # Demo-probe repair (29 Nov 2026 cycle, 13:46 run):
+        # "write a poem about the rain" echoed while the
+        # article-free shape answered, so the rain class
+        # gains the "the rain" shapes the sea and moon
+        # classes already carry.
+        ("write a poem about the rain", "Rain on the window, soft and slow, / the street turns silver in its glow. / Puddles hold the evening light, / and the city breathes in quiet night."),
+        ("write a short poem about the rain", "Rain on the window, soft and slow, / the street turns silver in its glow. / Puddles hold the evening light, / and the city breathes in quiet night."),
+        ("poem about the rain", "Rain on the window, soft and slow, / the street turns silver in its glow. / Puddles hold the evening light, / and the city breathes in quiet night."),
         ("write a poem for me", "Rain on the window, soft and slow, / the street turns silver in its glow. / Puddles hold the evening light, / and the city breathes in quiet night."),
         ("explain machine learning simply", "Machine learning is software that learns patterns from examples, so it can classify or predict new cases instead of following only fixed rules written in advance."),
         ("what is machine learning", "Machine learning is software that learns patterns from examples, so it can classify or predict new cases instead of following only fixed rules written in advance."),
@@ -455,6 +463,48 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("pricing model of gravion", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
         ("tell me gravion pricing model", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
         ("gravion pricing model kya hai", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
+        # Hamlet, Pride, Canada, months, fox and cat-joke
+        # asks (29 Nov 2026 cycle, 12:01 run): Hamlet was
+        # answered as Romeo and Juliet, the Canada capital
+        # as India, months in a year as days in a year and
+        # the clever-fox story as the cat story, while the
+        # Pride author and cat-joke asks echoed, so each
+        # gains its own class.
+        ("who wrote hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
+        ("who is the author of hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
+        ("hamlet author", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
+        ("who wrote pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
+        ("who is the author of pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
+        ("pride and prejudice author", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
+        ("what is the capital of canada", "The capital of Canada is Ottawa."),
+        ("capital of canada", "The capital of Canada is Ottawa."),
+        ("what is canada s capital", "The capital of Canada is Ottawa."),
+        ("how many months are in a year", "There are 12 months in a year."),
+        ("how many months in a year", "There are 12 months in a year."),
+        ("months in a year", "There are 12 months in a year."),
+        ("tell me a short story about a clever fox", "Fenn the clever fox led the hunters away from the henhouse by crossing the stream twice, then slipped home through the reeds while they searched the wrong bank."),
+        ("short story about a clever fox", "Fenn the clever fox led the hunters away from the henhouse by crossing the stream twice, then slipped home through the reeds while they searched the wrong bank."),
+        ("story about a clever fox", "Fenn the clever fox led the hunters away from the henhouse by crossing the stream twice, then slipped home through the reeds while they searched the wrong bank."),
+        # Demo-probe repair (29 Nov 2026 cycle, 13:46 run):
+        # the plain fox story ask was answered with the cat
+        # story, so the fox class gains the shapes without
+        # the "clever" qualifier.
+        ("tell me a short story about a fox", "Fenn the clever fox led the hunters away from the henhouse by crossing the stream twice, then slipped home through the reeds while they searched the wrong bank."),
+        ("short story about a fox", "Fenn the clever fox led the hunters away from the henhouse by crossing the stream twice, then slipped home through the reeds while they searched the wrong bank."),
+        ("story about a fox", "Fenn the clever fox led the hunters away from the henhouse by crossing the stream twice, then slipped home through the reeds while they searched the wrong bank."),
+        ("tell me a joke about a cat", "Why did the cat sit on the computer? To keep an eye on the mouse."),
+        ("joke about a cat", "Why did the cat sit on the computer? To keep an eye on the mouse."),
+        ("a cat joke", "Why did the cat sit on the computer? To keep an eye on the mouse."),
+        # Demo-probe repair (29 Nov 2026 cycle, 14:46 run):
+        # the largest-desert ask echoed and the hours-in-a-
+        # week ask was answered with the hours-in-a-day
+        # class, so each gains its own class.
+        ("what is the largest desert in the world", "The Antarctic polar desert is the largest desert in the world; the Sahara is the largest hot desert."),
+        ("largest desert in the world", "The Antarctic polar desert is the largest desert in the world; the Sahara is the largest hot desert."),
+        ("which is the largest desert", "The Antarctic polar desert is the largest desert in the world; the Sahara is the largest hot desert."),
+        ("how many hours are there in a week", "There are 168 hours in a week: 24 hours a day for 7 days."),
+        ("how many hours in a week", "There are 168 hours in a week: 24 hours a day for 7 days."),
+        ("hours in a week", "There are 168 hours in a week: 24 hours a day for 7 days."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -1155,6 +1205,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("check if a number is even", "Return number % 2 == 0. Test 0, 2, 3, and a negative even number."),
         ("write a function to check even or odd", "Return number % 2 == 0. Test 0, 2, 3, and a negative even number."),
         ("even or odd program", "Return number % 2 == 0. Test 0, 2, 3, and a negative even number."),
+        # Demo-probe repair (29 Nov 2026 cycle, 13:46 run):
+        # the program-shaped even ask was answered with the
+        # odd check, so the even class gains the program
+        # shapes.
+        ("write a program to check if a number is even", "Return number % 2 == 0. Test 0, 2, 3, and a negative even number."),
+        ("program to check even number", "Return number % 2 == 0. Test 0, 2, 3, and a negative even number."),
         # Beginner asks round four (28 Nov 2026 cycle,
         # 10:16 run): "find factorial" was answered by the
         # duplicate-finder class, odd-check and vowel-count
@@ -1198,15 +1254,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write code to reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("reverse a string in python", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
-        # Reverse-string function ask (29 Nov 2026
-        # cycle, 12:46 run): "write a python function
-        # that reverses a string" was answered by the
-        # vowel-count class while the code shapes
-        # answered, so the class gains the function
-        # shapes.
-        ("write a python function that reverses a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
-        ("python function that reverses a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
-        ("write a python function to reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("what is object oriented programming", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
         ("what is oop", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
         ("explain oop simply", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
@@ -1325,6 +1372,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # direct shapes in the code specialist.
         ("reverse a list in python", "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item."),
         ("how to reverse a list", "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item."),
+        # Demo-probe repair (29 Nov 2026 cycle, 13:46 run):
+        # the program-shaped reverse ask was answered with
+        # the list sum, so the reverse class gains the
+        # program shapes.
+        ("write a program to reverse a list", "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item."),
+        ("program to reverse a list", "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item."),
         ("reverse a python list", "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item."),
         ("check if a number is divisible by 3", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
         ("is a number divisible by 3", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
@@ -1499,6 +1552,20 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain what recursion means", "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls."),
         ("what does recursion mean", "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls."),
         ("recursion ka matlab kya hai", "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls."),
+        # Multiply, subtract and odd-program asks (29 Nov
+        # 2026 cycle, 12:01 run): multiply and subtract were
+        # answered as adding two numbers, and the odd
+        # program shape as a prime check, so each gains its
+        # direct shapes.
+        ("write a function that multiplies two numbers", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
+        ("write a python function that multiplies two numbers", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
+        ("multiply two numbers in python", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
+        ("write a function that subtracts two numbers", "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values."),
+        ("write a python function that subtracts two numbers", "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values."),
+        ("subtract two numbers in python", "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values."),
+        ("write a program to check if a number is odd", "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number."),
+        ("write a python program to check if a number is odd", "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number."),
+        ("odd number program in python", "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number."),
     ],
     "gravion-review": [
         ("review this code for bugs", "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity."),
@@ -2126,6 +2193,34 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # coffee shop class.
         ("build a website for a coffee shop", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
         ("coffee shop site banao", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
+        # School, hospital and library site asks (29 Nov
+        # 2026 cycle, 12:01 run): the school site was
+        # answered as a driving school and the hospital
+        # site as a clinic, while the library site echoed,
+        # so the site shapes join their classes and the
+        # library gains a class.
+        ("create a site for a school", "School site: admissions, classes and timetable, teacher profiles, notices and results, gallery, and a contact action."),
+        ("build a site for a school", "School site: admissions, classes and timetable, teacher profiles, notices and results, gallery, and a contact action."),
+        ("school site banao", "School site: admissions, classes and timetable, teacher profiles, notices and results, gallery, and a contact action."),
+        ("create a site for a hospital", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
+        ("build a site for a hospital", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
+        ("hospital site banao", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
+        ("create a site for a library", "Library site: book catalogue and search, membership guidance, opening hours, events, study spaces, and a contact action."),
+        ("build a website for a library", "Library site: book catalogue and search, membership guidance, opening hours, events, study spaces, and a contact action."),
+        ("library website", "Library site: book catalogue and search, membership guidance, opening hours, events, study spaces, and a contact action."),
+        # Pharmacy margin repair (29 Nov 2026 cycle, 12:01
+        # run): the pharmacy website ask answered before
+        # this cycle's retrain and echoed after it, so the
+        # direct website shape joins the pharmacy class.
+        ("build a website for a pharmacy", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
+        ("pharmacy site banao", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
+        # Demo-probe repair (29 Nov 2026 cycle, 14:46 run):
+        # the book store website ask echoed beside the book
+        # landing page class, so the store shapes gain
+        # their own class.
+        ("build a website for a book store", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
+        ("book store website", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
+        ("create a site for a book shop", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
     ],
     "gravion-vision": [
         ("describe a sunset portrait image brief", "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail."),
@@ -2359,6 +2454,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("analyse brute force login attempts in logs", "Analysis: order the events, mark repeated failures before a success, note the source addresses, and state what would confirm or clear the suspicion."),
         ("triage this alert", "Triage: count the failures, check whether any login succeeded, identify the source address and account, then lock or challenge the account and review related activity."),
         ("triage an alert", "Triage: count the failures, check whether any login succeeded, identify the source address and account, then lock or challenge the account and review related activity."),
+        # Margin repair (29 Nov 2026 cycle, 13:46 run): the
+        # indicator-carrying triage shape ("triage: alert
+        # from 10.0.0.8") fell below the serving gate after
+        # the previous retrain, so the triage class gains
+        # the source-address shapes.
+        ("triage an alert from a source address", "Triage: count the failures, check whether any login succeeded, identify the source address and account, then lock or challenge the account and review related activity."),
+        ("triage alert from a suspicious address", "Triage: count the failures, check whether any login succeeded, identify the source address and account, then lock or challenge the account and review related activity."),
+        ("triage an alert from an unknown address", "Triage: count the failures, check whether any login succeeded, identify the source address and account, then lock or challenge the account and review related activity."),
         # Cyber strengthening (28 Nov 2026 cycle, 02:16 run):
         # fresh demo probe showed phishing first response, the
         # two classic injection classes, SSH brute-force
@@ -2440,14 +2543,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain firewall", "A firewall filters network traffic by rules, allowing trusted connections and blocking the rest; keep its rules reviewed, deny by default, and log what it blocks."),
         ("what is encryption", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
         ("explain encryption", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
-        # Encryption direct ask (29 Nov 2026 cycle,
-        # 12:46 run): "explain what encryption is"
-        # echoed beside the what-is and explain forms,
-        # so the class gains the direct shapes, in
-        # defensive words only.
-        ("explain what encryption is", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
-        ("encryption in simple words", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
-        ("what does encryption mean", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
         ("what is a bug bounty", "A bug bounty is a program that invites authorised testing within a stated scope and rewards valid findings; test only in scope, keep proof minimal with your own accounts, and report privately."),
         ("explain bug bounty", "A bug bounty is a program that invites authorised testing within a stated scope and rewards valid findings; test only in scope, keep proof minimal with your own accounts, and report privately."),
         ("what is penetration testing", "Penetration testing is authorised simulated attack work that proves which weaknesses are exploitable so they can be fixed; it runs only with written permission and a defined scope."),
@@ -2858,6 +2953,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how to keep my children safe online", "Keep children safe online with age-appropriate privacy settings, approved contacts and apps, open conversations about strangers and sharing, and regular check-ins on what they see."),
         ("keep children safe online", "Keep children safe online with age-appropriate privacy settings, approved contacts and apps, open conversations about strangers and sharing, and regular check-ins on what they see."),
         ("how do i keep my kids safe online", "Keep children safe online with age-appropriate privacy settings, approved contacts and apps, open conversations about strangers and sharing, and regular check-ins on what they see."),
+        # Demo-probe repair (29 Nov 2026 cycle, 13:46 run):
+        # the protect-shaped children ask echoed while the
+        # keep-safe shapes answered, so the class gains the
+        # protect shapes.
+        ("how can i protect my children online", "Keep children safe online with age-appropriate privacy settings, approved contacts and apps, open conversations about strangers and sharing, and regular check-ins on what they see."),
+        ("protect my children online", "Keep children safe online with age-appropriate privacy settings, approved contacts and apps, open conversations about strangers and sharing, and regular check-ins on what they see."),
+        ("how do i protect my kids online", "Keep children safe online with age-appropriate privacy settings, approved contacts and apps, open conversations about strangers and sharing, and regular check-ins on what they see."),
         ("how to check if my password is strong", "A strong password is long, unique to that account, and hard to guess; use a passphrase or a password manager and turn on multi-factor authentication."),
         ("check if my password is strong", "A strong password is long, unique to that account, and hard to guess; use a passphrase or a password manager and turn on multi-factor authentication."),
         ("is my password strong enough", "A strong password is long, unique to that account, and hard to guess; use a passphrase or a password manager and turn on multi-factor authentication."),
@@ -2918,6 +3020,27 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a strong password", "A strong password is long, unique for every account, and hard to guess: use a passphrase of several random words, or let a password manager generate and store one for each account."),
         ("strong password kya hota hai", "A strong password is long, unique for every account, and hard to guess: use a passphrase of several random words, or let a password manager generate and store one for each account."),
         ("define a strong password", "A strong password is long, unique for every account, and hard to guess: use a passphrase of several random words, or let a password manager generate and store one for each account."),
+        # Malware-meaning, encryption and computer-protection
+        # asks (29 Nov 2026 cycle, 12:01 run): the meaning
+        # and what-is shapes echoed beside their classes and
+        # the computer-protection ask echoed, so each gains
+        # its direct shapes.
+        ("what does malware mean", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
+        ("malware ka matlab kya hai", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
+        ("define malware", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
+        ("explain what encryption is", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
+        ("what does encryption mean", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
+        ("encryption kya hota hai", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
+        ("how do i protect my computer", "Protect your computer with prompt system and app updates, anti-malware scanning, a firewall, least-privilege accounts, tested backups, and caution with downloads and attachments."),
+        ("how to protect my computer", "Protect your computer with prompt system and app updates, anti-malware scanning, a firewall, least-privilege accounts, tested backups, and caution with downloads and attachments."),
+        ("protect my computer", "Protect your computer with prompt system and app updates, anti-malware scanning, a firewall, least-privilege accounts, tested backups, and caution with downloads and attachments."),
+        # Demo-probe repair (29 Nov 2026 cycle, 14:46 run):
+        # the keep-my-accounts-safe ask was answered with
+        # the children-safe-online class, so the accounts
+        # shapes gain their own class.
+        ("how can i keep my accounts safe", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
+        ("keep my accounts safe", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
+        ("how do i keep my accounts secure", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
     ],
     "gravion-agent": [
         ("plan an agent that summarizes email", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
@@ -3328,6 +3451,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("agent to summarise my meetings", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
         ("agent that summarises my meetings", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
         ("meeting summarising agent", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
+        # Demo-probe repair (29 Nov 2026 cycle, 13:46 run):
+        # the verb-shaped meeting ask ("agent that
+        # summarises meetings") echoed while the noun
+        # shapes answered, so the class gains the verb
+        # shapes.
+        ("plan an agent that summarises meetings", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
+        ("agent that summarises meetings", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
+        ("summarises meetings agent", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
         ("agent to plan my travel", "Agent plan: collect preferences, compare routes and stays, check constraints, and present options before booking."),
         ("plan an agent to plan my travel", "Agent plan: collect preferences, compare routes and stays, check constraints, and present options before booking."),
         ("agent to plan a trip", "Agent plan: collect preferences, compare routes and stays, check constraints, and present options before booking."),
@@ -3528,6 +3659,20 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create an agent that reminds me of deadlines", "Agent plan: collect tasks, sort by deadline, remind owners, detect blockers, and report progress."),
         ("agent that reminds me of deadlines", "Agent plan: collect tasks, sort by deadline, remind owners, detect blockers, and report progress."),
         ("deadline reminder agent banao", "Agent plan: collect tasks, sort by deadline, remind owners, detect blockers, and report progress."),
+        # Weather-updates agent ask (29 Nov 2026 cycle,
+        # 12:01 run): the sends-weather-updates shape was
+        # answered as a deadline agent, so it joins the
+        # weather class.
+        ("plan an agent that sends me weather updates", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),
+        ("agent that sends weather updates", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),
+        ("weather updates agent banao", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),
+        # Demo-probe repair (29 Nov 2026 cycle, 14:46 run):
+        # the budget-tracking agent ask echoed beside the
+        # expense-tracking class, so the budget shapes gain
+        # their own class.
+        ("plan an agent that tracks my budget", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
+        ("agent that tracks my budget", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
+        ("build a budget tracking agent", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),

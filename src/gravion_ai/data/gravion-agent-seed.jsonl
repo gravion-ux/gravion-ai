@@ -926,6 +926,18 @@
 {"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "please meeting summarising agent"}
 {"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "gravion agent meeting summarising agent"}
 {"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "help me meeting summarising agent"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "plan an agent that summarises meetings"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "please plan an agent that summarises meetings"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "gravion agent plan an agent that summarises meetings"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "help me plan an agent that summarises meetings"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "agent that summarises meetings"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "please agent that summarises meetings"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "gravion agent agent that summarises meetings"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "help me agent that summarises meetings"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "summarises meetings agent"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "please summarises meetings agent"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "gravion agent summarises meetings agent"}
+{"completion": "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "help me summarises meetings agent"}
 {"completion": "Agent plan: collect preferences, compare routes and stays, check constraints, and present options before booking.", "prompt": "agent to plan my travel"}
 {"completion": "Agent plan: collect preferences, compare routes and stays, check constraints, and present options before booking.", "prompt": "please agent to plan my travel"}
 {"completion": "Agent plan: collect preferences, compare routes and stays, check constraints, and present options before booking.", "prompt": "gravion agent agent to plan my travel"}
@@ -1450,3 +1462,27 @@
 {"completion": "Agent plan: collect tasks, sort by deadline, remind owners, detect blockers, and report progress.", "prompt": "please deadline reminder agent banao"}
 {"completion": "Agent plan: collect tasks, sort by deadline, remind owners, detect blockers, and report progress.", "prompt": "gravion agent deadline reminder agent banao"}
 {"completion": "Agent plan: collect tasks, sort by deadline, remind owners, detect blockers, and report progress.", "prompt": "help me deadline reminder agent banao"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "plan an agent that sends me weather updates"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "please plan an agent that sends me weather updates"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "gravion agent plan an agent that sends me weather updates"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "help me plan an agent that sends me weather updates"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "agent that sends weather updates"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "please agent that sends weather updates"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "gravion agent agent that sends weather updates"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "help me agent that sends weather updates"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "weather updates agent banao"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "please weather updates agent banao"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "gravion agent weather updates agent banao"}
+{"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "help me weather updates agent banao"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "plan an agent that tracks my budget"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "please plan an agent that tracks my budget"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "gravion agent plan an agent that tracks my budget"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "help me plan an agent that tracks my budget"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "agent that tracks my budget"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "please agent that tracks my budget"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "gravion agent agent that tracks my budget"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "help me agent that tracks my budget"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "build a budget tracking agent"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "please build a budget tracking agent"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "gravion agent build a budget tracking agent"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "help me build a budget tracking agent"}

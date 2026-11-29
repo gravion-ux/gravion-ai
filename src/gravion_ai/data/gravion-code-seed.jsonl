@@ -566,6 +566,14 @@
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please even or odd program"}
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion code even or odd program"}
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "help me even or odd program"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "write a program to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please write a program to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion code write a program to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "help me write a program to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "program to check even number"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please program to check even number"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion code program to check even number"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "help me program to check even number"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "write a function to find factorial"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "please write a function to find factorial"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "gravion code write a function to find factorial"}
@@ -666,18 +674,6 @@
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please reverse a string in python"}
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion code reverse a string in python"}
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me reverse a string in python"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "write a python function that reverses a string"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please write a python function that reverses a string"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion code write a python function that reverses a string"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me write a python function that reverses a string"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "python function that reverses a string"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please python function that reverses a string"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion code python function that reverses a string"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me python function that reverses a string"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "write a python function to reverse a string"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please write a python function to reverse a string"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion code write a python function to reverse a string"}
-{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me write a python function to reverse a string"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "what is object oriented programming"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "please what is object oriented programming"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "gravion code what is object oriented programming"}
@@ -986,6 +982,14 @@
 {"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "please how to reverse a list"}
 {"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "gravion code how to reverse a list"}
 {"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "help me how to reverse a list"}
+{"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "write a program to reverse a list"}
+{"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "please write a program to reverse a list"}
+{"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "gravion code write a program to reverse a list"}
+{"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "help me write a program to reverse a list"}
+{"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "program to reverse a list"}
+{"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "please program to reverse a list"}
+{"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "gravion code program to reverse a list"}
+{"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "help me program to reverse a list"}
 {"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "reverse a python list"}
 {"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "please reverse a python list"}
 {"completion": "Reverse a list with values[::-1] for a new list, or values.reverse() to reverse it in place; test with an empty list and a single item.", "prompt": "gravion code reverse a python list"}
@@ -1378,3 +1382,39 @@
 {"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "please recursion ka matlab kya hai"}
 {"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "gravion code recursion ka matlab kya hai"}
 {"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "help me recursion ka matlab kya hai"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "write a function that multiplies two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please write a function that multiplies two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion code write a function that multiplies two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me write a function that multiplies two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "write a python function that multiplies two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please write a python function that multiplies two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion code write a python function that multiplies two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me write a python function that multiplies two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "multiply two numbers in python"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please multiply two numbers in python"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion code multiply two numbers in python"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me multiply two numbers in python"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "write a function that subtracts two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "please write a function that subtracts two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "gravion code write a function that subtracts two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "help me write a function that subtracts two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "write a python function that subtracts two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "please write a python function that subtracts two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "gravion code write a python function that subtracts two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "help me write a python function that subtracts two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "subtract two numbers in python"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "please subtract two numbers in python"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "gravion code subtract two numbers in python"}
+{"completion": "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values.", "prompt": "help me subtract two numbers in python"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "write a program to check if a number is odd"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "please write a program to check if a number is odd"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "gravion code write a program to check if a number is odd"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "help me write a program to check if a number is odd"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "write a python program to check if a number is odd"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "please write a python program to check if a number is odd"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "gravion code write a python program to check if a number is odd"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "help me write a python program to check if a number is odd"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "odd number program in python"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "please odd number program in python"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "gravion code odd number program in python"}
+{"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "help me odd number program in python"}
