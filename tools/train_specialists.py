@@ -308,6 +308,17 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i improve my memory", "Improve memory by sleeping well, revising in short spaced sessions, saying things aloud, and linking new facts to things you already know."),
         ("how to improve my memory", "Improve memory by sleeping well, revising in short spaced sessions, saying things aloud, and linking new facts to things you already know."),
         ("improve my memory", "Improve memory by sleeping well, revising in short spaced sessions, saying things aloud, and linking new facts to things you already know."),
+        # Margin repair (29 Nov 2026 cycle, 19:46 run): the
+        # retrain diluted the memory class so the "how can
+        # i" shape echoed, so it joins the memory class.
+        ("how can i improve my memory", "Improve memory by sleeping well, revising in short spaced sessions, saying things aloud, and linking new facts to things you already know."),
+        # Margin repair (29 Nov 2026 cycle, 20:46 run): the
+        # single "how can i" shape still echoed after the
+        # retrain, so the memory class gains further shapes
+        # that share its distinctive terms.
+        ("can i improve my memory", "Improve memory by sleeping well, revising in short spaced sessions, saying things aloud, and linking new facts to things you already know."),
+        ("ways to improve my memory", "Improve memory by sleeping well, revising in short spaced sessions, saying things aloud, and linking new facts to things you already know."),
+        ("how to improve memory", "Improve memory by sleeping well, revising in short spaced sessions, saying things aloud, and linking new facts to things you already know."),
         # Capital, river, poem, friends, earthquake, story,
         # hours, planet, sleep and moon asks (29 Nov 2026
         # cycle, 04:16 run): the France capital was answered
@@ -479,9 +490,40 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the capital of canada", "The capital of Canada is Ottawa."),
         ("capital of canada", "The capital of Canada is Ottawa."),
         ("what is canada s capital", "The capital of Canada is Ottawa."),
+        ("what is the capital of germany", "The capital of Germany is Berlin."),
+        ("capital of germany", "The capital of Germany is Berlin."),
+        ("what is germany s capital", "The capital of Germany is Berlin."),
+        ("what is the deepest ocean trench", "The Mariana Trench in the Pacific Ocean is the deepest ocean trench on Earth."),
+        ("deepest ocean trench", "The Mariana Trench in the Pacific Ocean is the deepest ocean trench on Earth."),
+        ("deepest trench in the ocean", "The Mariana Trench in the Pacific Ocean is the deepest ocean trench on Earth."),
+        ("tell me a joke about a dog", "Why did the dog sit in the shade? Because he did not want to be a hot dog."),
+        ("joke about a dog", "Why did the dog sit in the shade? Because he did not want to be a hot dog."),
+        ("a dog joke", "Why did the dog sit in the shade? Because he did not want to be a hot dog."),
+        ("how can i learn photography", "Learn photography by practising with one camera daily, studying light and composition, and reviewing your shots to see what to change next time."),
+        ("how to learn photography", "Learn photography by practising with one camera daily, studying light and composition, and reviewing your shots to see what to change next time."),
+        ("learn photography", "Learn photography by practising with one camera daily, studying light and composition, and reviewing your shots to see what to change next time."),
+        ("does gravion work on mac", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        ("gravion on mac", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        ("gravion on macos", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        ("what is the slowest animal in the world", "The three-toed sloth is among the slowest animals on land, moving only a few metres a minute."),
+        ("slowest animal in the world", "The three-toed sloth is among the slowest animals on land, moving only a few metres a minute."),
+        ("which is the slowest animal", "The three-toed sloth is among the slowest animals on land, moving only a few metres a minute."),
+        ("tell me a story about a brave sailor", "Ravi the brave sailor steered his small boat through the storm, lit the harbour lamp by hand, and guided three fishing boats safely home before dawn."),
+        ("story about a brave sailor", "Ravi the brave sailor steered his small boat through the storm, lit the harbour lamp by hand, and guided three fishing boats safely home before dawn."),
+        ("a brave sailor story", "Ravi the brave sailor steered his small boat through the storm, lit the harbour lamp by hand, and guided three fishing boats safely home before dawn."),
         ("how many months are in a year", "There are 12 months in a year."),
         ("how many months in a year", "There are 12 months in a year."),
         ("months in a year", "There are 12 months in a year."),
+        # Demo-probe repair (29 Nov 2026 cycle, 20:46 run):
+        # weeks in a year was answered with the months class,
+        # so weeks gains its own class beside months and days.
+        ("how many weeks are in a year", "A year has 52 full weeks and one extra day, or two extra days in a leap year."),
+        ("how many weeks in a year", "A year has 52 full weeks and one extra day, or two extra days in a leap year."),
+        ("weeks in a year", "A year has 52 full weeks and one extra day, or two extra days in a leap year."),
+        # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
+        # the "are there" days-in-a-year shape echoed beside
+        # the months class, so it joins the days class.
+        ("how many days are there in a year", "A normal year has 365 days; a leap year has 366 days, with the extra day added in February."),
         ("tell me a short story about a clever fox", "Fenn the clever fox led the hunters away from the henhouse by crossing the stream twice, then slipped home through the reeds while they searched the wrong bank."),
         ("short story about a clever fox", "Fenn the clever fox led the hunters away from the henhouse by crossing the stream twice, then slipped home through the reeds while they searched the wrong bank."),
         ("story about a clever fox", "Fenn the clever fox led the hunters away from the henhouse by crossing the stream twice, then slipped home through the reeds while they searched the wrong bank."),
@@ -541,6 +583,50 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how can i learn drawing", "Learn drawing by practising basic shapes daily, copying simple objects, studying light and shadow, and finishing small sketches instead of waiting for perfect ones."),
         ("how do i learn drawing", "Learn drawing by practising basic shapes daily, copying simple objects, studying light and shadow, and finishing small sketches instead of waiting for perfect ones."),
         ("learn drawing", "Learn drawing by practising basic shapes daily, copying simple objects, studying light and shadow, and finishing small sketches instead of waiting for perfect ones."),
+        # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
+        # learning guitar echoed beside the drawing and
+        # photography classes, so guitar gains its own class.
+        ("how can i learn guitar", "Learn guitar by practising chord changes and simple strumming daily, keeping your fingers close to the frets, and playing short songs slowly before speeding up."),
+        ("how to learn guitar", "Learn guitar by practising chord changes and simple strumming daily, keeping your fingers close to the frets, and playing short songs slowly before speeding up."),
+        ("learn guitar", "Learn guitar by practising chord changes and simple strumming daily, keeping your fingers close to the frets, and playing short songs slowly before speeding up."),
+        # Demo-probe repair (29 Nov 2026 cycle, 20:46 run):
+        # learning singing echoed beside the guitar, drawing
+        # and photography classes, so singing gains its own
+        # class.
+        ("how can i learn singing", "Learn singing by warming up gently, practising scales and breath control daily, recording short takes to hear your pitch, and singing simple songs slowly before adding range."),
+        ("how to learn singing", "Learn singing by warming up gently, practising scales and breath control daily, recording short takes to hear your pitch, and singing simple songs slowly before adding range."),
+        ("learn singing", "Learn singing by warming up gently, practising scales and breath control daily, recording short takes to hear your pitch, and singing simple songs slowly before adding range."),
+        # Demo-probe repair (29 Nov 2026 cycle, 16:31 run):
+        # the ocean poem and minutes-in-a-day asks echoed,
+        # the largest ocean was answered as the largest
+        # desert, learning painting as learning drawing,
+        # and the Windows compatibility ask got a generic
+        # laptop answer, so each gains its direct shapes.
+        ("write a poem about the ocean", "The ocean keeps its silver tide, / it folds the moonlight, deep and wide. / The waves return, the waves depart, / and carry calm to every heart."),
+        ("write a short poem about the ocean", "The ocean keeps its silver tide, / it folds the moonlight, deep and wide. / The waves return, the waves depart, / and carry calm to every heart."),
+        ("poem about the ocean", "The ocean keeps its silver tide, / it folds the moonlight, deep and wide. / The waves return, the waves depart, / and carry calm to every heart."),
+        ("how many minutes are there in a day", "There are 1,440 minutes in a day: 60 minutes an hour for 24 hours."),
+        ("how many minutes in a day", "There are 1,440 minutes in a day: 60 minutes an hour for 24 hours."),
+        ("minutes in a day", "There are 1,440 minutes in a day: 60 minutes an hour for 24 hours."),
+        ("what is the largest ocean in the world", "The Pacific Ocean is the largest ocean on Earth."),
+        ("largest ocean in the world", "The Pacific Ocean is the largest ocean on Earth."),
+        ("how can i learn painting", "Learn painting by starting with one medium, practising colour mixing, copying simple scenes, and finishing small studies instead of waiting for perfect ones."),
+        ("how do i learn painting", "Learn painting by starting with one medium, practising colour mixing, copying simple scenes, and finishing small studies instead of waiting for perfect ones."),
+        ("learn painting", "Learn painting by starting with one medium, practising colour mixing, copying simple scenes, and finishing small studies instead of waiting for perfect ones."),
+        ("does gravion work on windows", "Yes. Gravion runs on Windows with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        ("can gravion run on windows", "Yes. Gravion runs on Windows with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        ("gravion windows par chalega", "Yes. Gravion runs on Windows with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        # Demo-probe repair (29 Nov 2026 cycle, 17:31 run):
+        # the seconds-in-an-hour ask was answered with the
+        # minutes-in-an-hour class, and the macOS
+        # compatibility ask echoed beside the Windows and
+        # Linux classes, so each gains its direct shapes.
+        ("how many seconds are there in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
+        ("how many seconds in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
+        ("seconds in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
+        ("does gravion work on macos", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        ("can gravion run on macos", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        ("gravion macos par chalega", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -639,6 +725,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("cash on delivery", "Cash on delivery is offered where the checkout shows it as a payment option; the exact availability depends on your location and order."),
         ("do you offer cash on delivery", "Cash on delivery is offered where the checkout shows it as a payment option; the exact availability depends on your location and order."),
         ("pay cash on delivery", "Cash on delivery is offered where the checkout shows it as a payment option; the exact availability depends on your location and order."),
+        # Demo-probe repair (29 Nov 2026 cycle, 17:31 run):
+        # the instalments ask echoed beside the payment
+        # classes, so it gains its own class.
+        ("can i pay in instalments", "Instalment payment is offered where the checkout shows it as a payment option; the number of instalments and any charges are shown before you confirm."),
+        ("can i pay in installments", "Instalment payment is offered where the checkout shows it as a payment option; the number of instalments and any charges are shown before you confirm."),
+        ("pay in instalments", "Instalment payment is offered where the checkout shows it as a payment option; the number of instalments and any charges are shown before you confirm."),
         ("i received the wrong item", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
         ("wrong item received", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
         ("received a wrong item", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
@@ -785,6 +877,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("do you offer gift cards", "Gift cards can be bought and redeemed where the checkout shows them as an option; tell me your location and I will confirm availability."),
         ("gift cards available", "Gift cards can be bought and redeemed where the checkout shows them as an option; tell me your location and I will confirm availability."),
         ("can i buy a gift card", "Gift cards can be bought and redeemed where the checkout shows them as an option; tell me your location and I will confirm availability."),
+        # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
+        # the gift card balance ask echoed beside the gift
+        # card class, so the balance shapes gain their class.
+        ("what is my gift card balance", "Check the balance by entering the gift card code on the balance page or at checkout; if the amount looks wrong, share the code and purchase date and I will check."),
+        ("check my gift card balance", "Check the balance by entering the gift card code on the balance page or at checkout; if the amount looks wrong, share the code and purchase date and I will check."),
+        ("gift card balance", "Check the balance by entering the gift card code on the balance page or at checkout; if the amount looks wrong, share the code and purchase date and I will check."),
         # Receipt, stopped-working, package-tracking,
         # account-help and email-update asks (28 Nov 2026
         # cycle, 13:16 run): the receipt ask was answered
@@ -1284,6 +1382,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # class, so both gain classes of their own.
         ("write a program to count words in a sentence", "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces."),
         ("count words in a sentence", "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces."),
+        # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
+        # counting words in a string echoed beside the
+        # sentence shapes, so the string shapes join the
+        # word-count class.
+        ("write a function to count words in a string", "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces."),
+        ("count words in a string", "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces."),
+        ("function to count words", "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces."),
         ("count the words in a string", "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces."),
         ("what is an array", "An array is an ordered collection of items stored under one name, read by position: the first item is at index 0 in most languages."),
         ("explain arrays", "An array is an ordered collection of items stored under one name, read by position: the first item is at index 0 in most languages."),
@@ -1332,6 +1437,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write code to find duplicate numbers", "Track seen values in a set and collect values that appear again, preserving first duplicate order if needed."),
         ("find duplicate numbers in a list", "Track seen values in a set and collect values that appear again, preserving first duplicate order if needed."),
         ("find duplicates in a list", "Track seen values in a set and collect values that appear again, preserving first duplicate order if needed."),
+        # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
+        # removing duplicates was answered as a list sum,
+        # so removal gains its own class beside the
+        # duplicate-finder class.
+        ("write code to remove duplicates from a list", "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter."),
+        ("remove duplicates from a list", "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter."),
+        ("remove duplicate values from a list", "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter."),
         ("what is a string in programming", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
         ("explain strings in programming", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
         ("what is a string in python", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
@@ -1354,6 +1466,9 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write code to find the average of numbers", "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average."),
         ("find the average of numbers", "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average."),
         ("average of numbers in a list", "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average."),
+        ("write code to find the average of a list", "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average."),
+        ("find the average of a list", "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average."),
+        ("average of a list", "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average."),
         ("what is an if statement", "An if statement runs a block of code only when its condition is true; an else block runs when the condition is false."),
         ("explain if statements", "An if statement runs a block of code only when its condition is true; an else block runs when the condition is false."),
         ("what is an if else statement", "An if statement runs a block of code only when its condition is true; an else block runs when the condition is false."),
@@ -1620,6 +1735,31 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to print even numbers from 1 to 20", "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly."),
         ("print even numbers from 1 to 20", "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly."),
         ("even numbers 1 to 20 program", "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly."),
+        # Demo-probe repair (29 Nov 2026 cycle, 16:31 run):
+        # printing numbers from 10 to 1 was answered with
+        # the ascending 1-to-10 loop, so the countdown
+        # gains its own class.
+        ("write a program to print numbers from 10 to 1", "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1."),
+        ("print numbers from 10 to 1", "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1."),
+        ("countdown from 10 to 1 program", "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1."),
+        # Demo-probe repair (29 Nov 2026 cycle, 17:31 run):
+        # printing numbers from 1 to 100 was answered with
+        # the 1-to-10 loop, and the divisible-by-5 check
+        # was answered as an Armstrong number, so each
+        # gains its own class.
+        ("write a program to print numbers from 1 to 100", "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed."),
+        ("print numbers from 1 to 100", "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed."),
+        ("print 1 to 100 program", "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed."),
+        ("write a program to check if a number is divisible by 5", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
+        ("check if a number is divisible by 5", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
+        ("divisible by 5 check", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
+        # Margin repair (29 Nov 2026 cycle, 17:31 run): the
+        # new divisible-by-5 class captured the program
+        # shape of the divisible-by-3 check, so the by-3
+        # class gains the same program shapes.
+        ("write a program to check if a number is divisible by 3", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
+        ("write a program to check divisibility by 3", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
+        ("divisible by 3 check", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
     ],
     "gravion-review": [
         ("review this code for bugs", "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity."),
@@ -1910,6 +2050,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a landing page for a fitness app", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
         ("landing page for a fitness app", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
         ("fitness app landing page", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
+        # Demo-probe repair (29 Nov 2026 cycle, 20:46 run):
+        # the music app landing ask echoed beside the mobile
+        # and fitness app classes, so its shapes join the
+        # app landing class.
+        ("build a landing page for a music app", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
+        ("landing page for a music app", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
+        ("music app landing page", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
         # Pet store, construction, musician and book briefs
         # (28 Nov 2026 cycle, 12:31 run): the pet store and
         # construction company briefs echoed while the
@@ -2104,6 +2251,9 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a website for a music school", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
         ("website for a music school", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
         ("music school website", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
+        ("create a landing page for a music school", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
+        ("landing page for a music school", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
+        ("music school landing page", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
         # Electrician, wedding planner and bookstore
         # briefs (29 Nov 2026 cycle, 01:16 run): all
         # three briefs echoed, so each gains a class of
@@ -2168,6 +2318,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("make a website for a tailor", "Tailor site: services with prices, fabric and style gallery, measurement booking, turnaround times, and a contact action."),
         ("website for a tailor", "Tailor site: services with prices, fabric and style gallery, measurement booking, turnaround times, and a contact action."),
         ("build a site for a tailor", "Tailor site: services with prices, fabric and style gallery, measurement booking, turnaround times, and a contact action."),
+        # Demo-probe repair (29 Nov 2026 cycle, 17:31 run):
+        # the tailoring-shop brief echoed beside the tailor
+        # class, so the shop shape joins the tailor class.
+        ("build a site for a tailoring shop", "Tailor site: services with prices, fabric and style gallery, measurement booking, turnaround times, and a contact action."),
+        ("build a website for a tailoring shop", "Tailor site: services with prices, fabric and style gallery, measurement booking, turnaround times, and a contact action."),
+        ("website for a tailoring shop", "Tailor site: services with prices, fabric and style gallery, measurement booking, turnaround times, and a contact action."),
         ("build a site for a pharmacy", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
         ("create a pharmacy website", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
         ("website for a pharmacy", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
@@ -2210,6 +2366,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a site for a tattoo studio", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
         ("tattoo studio website", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
         ("tattoo studio site banao", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
+        # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
+        # the tattoo studio brief in the create-a-website
+        # shape was answered as a book store, so that shape
+        # joins the tattoo class.
+        ("create a website for a tattoo studio", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
+        ("build a website for a tattoo studio", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
+        ("website for a tattoo studio", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
         ("create a website for an accounting firm", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
         ("accounting firm website", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
         ("accounting site banao", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
@@ -2220,6 +2383,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # echoed, so each gains direct shapes.
         ("create a site for a driving school", "Driving school site: lesson packages with prices, instructor profiles, booking slots, test preparation notes, and a contact action."),
         ("driving school site banao", "Driving school site: lesson packages with prices, instructor profiles, booking slots, test preparation notes, and a contact action."),
+        # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
+        # the driving school landing page was answered as
+        # a music school, so the landing shapes join the
+        # driving school class.
+        ("create a landing page for a driving school", "Driving school site: lesson packages with prices, instructor profiles, booking slots, test preparation notes, and a contact action."),
+        ("landing page for a driving school", "Driving school site: lesson packages with prices, instructor profiles, booking slots, test preparation notes, and a contact action."),
+        ("driving school landing page", "Driving school site: lesson packages with prices, instructor profiles, booking slots, test preparation notes, and a contact action."),
         ("build a landing page for a language course", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
         ("language course landing page", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
         ("language course site banao", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
@@ -2518,6 +2688,21 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("analyse login logs showing brute force attempts", "Analysis: order the events, mark repeated failures before a success, note the source addresses, and state what would confirm or clear the suspicion."),
         ("analyse brute force login attempts in logs", "Analysis: order the events, mark repeated failures before a success, note the source addresses, and state what would confirm or clear the suspicion."),
         ("triage this alert", "Triage: count the failures, check whether any login succeeded, identify the source address and account, then lock or challenge the account and review related activity."),
+        ("triage account locked after many failed logins", "Triage: keep the account locked, check whether any login succeeded before the lock, identify the source address, reset the password, and review related activity before unlocking."),
+        ("account locked after many failed logins", "Triage: keep the account locked, check whether any login succeeded before the lock, identify the source address, reset the password, and review related activity before unlocking."),
+        ("triage a locked account", "Triage: keep the account locked, check whether any login succeeded before the lock, identify the source address, reset the password, and review related activity before unlocking."),
+        # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
+        # the suspicious-email triage echoed beside the
+        # login triage classes, so it gains its own class.
+        ("triage suspicious email with an attachment", "Triage: do not open the attachment, check the sender address and headers, scan the file in isolation, search for other recipients, and block the sender while you verify the claim through another channel."),
+        ("suspicious email with an attachment", "Triage: do not open the attachment, check the sender address and headers, scan the file in isolation, search for other recipients, and block the sender while you verify the claim through another channel."),
+        ("triage an email attachment", "Triage: do not open the attachment, check the sender address and headers, scan the file in isolation, search for other recipients, and block the sender while you verify the claim through another channel."),
+        ("how do i protect my laptop from viruses", "Protect your laptop from viruses with prompt system updates, anti-malware scanning, careful downloads from trusted sources, and tested backups."),
+        ("protect my laptop from viruses", "Protect your laptop from viruses with prompt system updates, anti-malware scanning, careful downloads from trusted sources, and tested backups."),
+        ("protect laptop from virus", "Protect your laptop from viruses with prompt system updates, anti-malware scanning, careful downloads from trusted sources, and tested backups."),
+        ("how can i tell if an email is fake", "Check the sender address closely, hover over links without clicking, watch for urgent pressure or unexpected attachments, and verify the request through another channel before acting."),
+        ("how to tell if an email is fake", "Check the sender address closely, hover over links without clicking, watch for urgent pressure or unexpected attachments, and verify the request through another channel before acting."),
+        ("tell if an email is fake", "Check the sender address closely, hover over links without clicking, watch for urgent pressure or unexpected attachments, and verify the request through another channel before acting."),
         ("triage an alert", "Triage: count the failures, check whether any login succeeded, identify the source address and account, then lock or challenge the account and review related activity."),
         # Margin repair (29 Nov 2026 cycle, 13:46 run): the
         # indicator-carrying triage shape ("triage: alert
@@ -3113,12 +3298,35 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i spot a scam call", "Spot a scam call by pressure to act at once, requests for codes, money or remote access, and threats or secrecy; hang up and contact the organisation through its official number."),
         ("spot a scam call", "Spot a scam call by pressure to act at once, requests for codes, money or remote access, and threats or secrecy; hang up and contact the organisation through its official number."),
         ("scam call kaise pehchanu", "Spot a scam call by pressure to act at once, requests for codes, money or remote access, and threats or secrecy; hang up and contact the organisation through its official number."),
+        # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
+        # the scam text message ask was answered as a scam
+        # call, so the text message gains its own class.
+        ("how can i spot a scam text message", "Spot a scam text by an unknown sender, urgent pressure, shortened links, and requests for codes or payment; do not tap the link, and check the claim through the official app or number."),
+        ("spot a scam text message", "Spot a scam text by an unknown sender, urgent pressure, shortened links, and requests for codes or payment; do not tap the link, and check the claim through the official app or number."),
+        ("scam text message kaise pehchanu", "Spot a scam text by an unknown sender, urgent pressure, shortened links, and requests for codes or payment; do not tap the link, and check the claim through the official app or number."),
         ("how can i keep my email safe", "Keep email safe with a unique password, two-factor authentication, recovery options you control, careful checks of sender addresses and links, and regular reviews of forwarding rules and signed-in sessions."),
         ("keep my email safe", "Keep email safe with a unique password, two-factor authentication, recovery options you control, careful checks of sender addresses and links, and regular reviews of forwarding rules and signed-in sessions."),
         ("email safe kaise rakhu", "Keep email safe with a unique password, two-factor authentication, recovery options you control, careful checks of sender addresses and links, and regular reviews of forwarding rules and signed-in sessions."),
         ("how do i secure my router", "Secure your router by changing the default admin password, using WPA3 or WPA2 with a strong wifi password, updating firmware, disabling remote administration and WPS, and reviewing connected devices."),
         ("secure my router", "Secure your router by changing the default admin password, using WPA3 or WPA2 with a strong wifi password, updating firmware, disabling remote administration and WPS, and reviewing connected devices."),
         ("router secure kaise karu", "Secure your router by changing the default admin password, using WPA3 or WPA2 with a strong wifi password, updating firmware, disabling remote administration and WPS, and reviewing connected devices."),
+        # Demo-probe repair (29 Nov 2026 cycle, 16:31 run):
+        # the keylogger concept echoed beside the malware
+        # class, so it gains its own class.
+        ("what is a keylogger", "A keylogger records keystrokes, often to steal passwords and messages; defend with prompt updates, anti-malware scanning, careful downloads, and multi-factor authentication."),
+        ("explain what a keylogger is", "A keylogger records keystrokes, often to steal passwords and messages; defend with prompt updates, anti-malware scanning, careful downloads, and multi-factor authentication."),
+        ("keylogger kya hota hai", "A keylogger records keystrokes, often to steal passwords and messages; defend with prompt updates, anti-malware scanning, careful downloads, and multi-factor authentication."),
+        # Demo-probe repair (29 Nov 2026 cycle, 17:31 run):
+        # the rootkit concept echoed beside the malware
+        # class, and spotting a fake login page was
+        # answered as spotting a scam call, so each gains
+        # its own class.
+        ("what is a rootkit", "A rootkit hides malicious software deep in a system so it stays hard to detect; defend with prompt updates, anti-malware scanning, careful downloads, and rebuilding a system you no longer trust."),
+        ("explain what a rootkit is", "A rootkit hides malicious software deep in a system so it stays hard to detect; defend with prompt updates, anti-malware scanning, careful downloads, and rebuilding a system you no longer trust."),
+        ("rootkit kya hota hai", "A rootkit hides malicious software deep in a system so it stays hard to detect; defend with prompt updates, anti-malware scanning, careful downloads, and rebuilding a system you no longer trust."),
+        ("how do i spot a fake login page", "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links."),
+        ("spot a fake login page", "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links."),
+        ("fake login page kaise pehchane", "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links."),
     ],
     "gravion-agent": [
         ("plan an agent that summarizes email", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
@@ -3128,6 +3336,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent for research briefs", "Agent plan: define the question, gather sources, compare claims, cite evidence, and produce a brief."),
         ("design an agent that drafts replies", "Agent design: read context, draft in the right tone, check facts, and wait for human approval before sending."),
         ("plan an agent for calendar scheduling", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
+        # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
+        # the restaurant-table agent was answered as a
+        # calendar agent and the habit agent as a budget
+        # agent, so each gains its own class.
+        ("plan an agent that books restaurant tables", "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation."),
+        ("build an agent that books restaurant tables", "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation."),
+        ("agent that books restaurant tables", "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation."),
+        ("build an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
+        ("plan an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
+        ("agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
         ("describe how agents should handle errors", "On error, an agent should stop risky actions, record what happened, try safe recovery, and ask for help when unsure."),
         ("plan an agent that monitors prices", "Agent plan: watch approved items, record changes, alert on thresholds, and avoid purchases without approval."),
         ("design an agent for document filing", "Agent design: classify documents, name them consistently, store in the right folder, and log every move."),
@@ -3387,6 +3605,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build an agent to organise my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
         ("agent to organise my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
         ("organise my files agent", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
+        # Demo-probe repair (29 Nov 2026 cycle, 20:46 run):
+        # sorting the downloads folder echoed beside the
+        # organise-files class, so the downloads shapes join
+        # it.
+        ("build an agent that sorts my downloads folder", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
+        ("agent that sorts my downloads folder", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
+        ("agent to sort my downloads", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
         ("plan an agent that summarizes meetings", "Agent design: capture notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
         ("agent that summarizes meetings", "Agent design: capture notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
         ("meeting summary agent", "Agent design: capture notes, extract decisions and owners, draft follow-ups, and store the approved summary."),

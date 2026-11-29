@@ -646,6 +646,18 @@
 {"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "please count words in a sentence"}
 {"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "gravion code count words in a sentence"}
 {"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "help me count words in a sentence"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "write a function to count words in a string"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "please write a function to count words in a string"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "gravion code write a function to count words in a string"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "help me write a function to count words in a string"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "count words in a string"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "please count words in a string"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "gravion code count words in a string"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "help me count words in a string"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "function to count words"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "please function to count words"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "gravion code function to count words"}
+{"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "help me function to count words"}
 {"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "count the words in a string"}
 {"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "please count the words in a string"}
 {"completion": "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces.", "prompt": "gravion code count the words in a string"}
@@ -758,6 +770,18 @@
 {"completion": "Track seen values in a set and collect values that appear again, preserving first duplicate order if needed.", "prompt": "please find duplicates in a list"}
 {"completion": "Track seen values in a set and collect values that appear again, preserving first duplicate order if needed.", "prompt": "gravion code find duplicates in a list"}
 {"completion": "Track seen values in a set and collect values that appear again, preserving first duplicate order if needed.", "prompt": "help me find duplicates in a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "write code to remove duplicates from a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "please write code to remove duplicates from a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "gravion code write code to remove duplicates from a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "help me write code to remove duplicates from a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "remove duplicates from a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "please remove duplicates from a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "gravion code remove duplicates from a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "help me remove duplicates from a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "remove duplicate values from a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "please remove duplicate values from a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "gravion code remove duplicate values from a list"}
+{"completion": "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter.", "prompt": "help me remove duplicate values from a list"}
 {"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "what is a string in programming"}
 {"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "please what is a string in programming"}
 {"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "gravion code what is a string in programming"}
@@ -806,6 +830,18 @@
 {"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "please average of numbers in a list"}
 {"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "gravion code average of numbers in a list"}
 {"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "help me average of numbers in a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "write code to find the average of a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "please write code to find the average of a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "gravion code write code to find the average of a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "help me write code to find the average of a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "find the average of a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "please find the average of a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "gravion code find the average of a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "help me find the average of a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "average of a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "please average of a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "gravion code average of a list"}
+{"completion": "Add the values and divide by how many there are: sum(values) / len(values); guard against an empty list, which has no average.", "prompt": "help me average of a list"}
 {"completion": "An if statement runs a block of code only when its condition is true; an else block runs when the condition is false.", "prompt": "what is an if statement"}
 {"completion": "An if statement runs a block of code only when its condition is true; an else block runs when the condition is false.", "prompt": "please what is an if statement"}
 {"completion": "An if statement runs a block of code only when its condition is true; an else block runs when the condition is false.", "prompt": "gravion code what is an if statement"}
@@ -1442,3 +1478,51 @@
 {"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "please even numbers 1 to 20 program"}
 {"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "gravion code even numbers 1 to 20 program"}
 {"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "help me even numbers 1 to 20 program"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "write a program to print numbers from 10 to 1"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "please write a program to print numbers from 10 to 1"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "gravion code write a program to print numbers from 10 to 1"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "help me write a program to print numbers from 10 to 1"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "print numbers from 10 to 1"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "please print numbers from 10 to 1"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "gravion code print numbers from 10 to 1"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "help me print numbers from 10 to 1"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "countdown from 10 to 1 program"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "please countdown from 10 to 1 program"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "gravion code countdown from 10 to 1 program"}
+{"completion": "Loop over range(10, 0, -1) and print each value; the negative step counts down from 10 to 1.", "prompt": "help me countdown from 10 to 1 program"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "write a program to print numbers from 1 to 100"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 100"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 100"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 100"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "print numbers from 1 to 100"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "please print numbers from 1 to 100"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "gravion code print numbers from 1 to 100"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "help me print numbers from 1 to 100"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "print 1 to 100 program"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "please print 1 to 100 program"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "gravion code print 1 to 100 program"}
+{"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "help me print 1 to 100 program"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "write a program to check if a number is divisible by 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "please write a program to check if a number is divisible by 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "gravion code write a program to check if a number is divisible by 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "help me write a program to check if a number is divisible by 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "check if a number is divisible by 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "please check if a number is divisible by 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "gravion code check if a number is divisible by 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "help me check if a number is divisible by 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "divisible by 5 check"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "please divisible by 5 check"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "gravion code divisible by 5 check"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "help me divisible by 5 check"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "write a program to check if a number is divisible by 3"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "please write a program to check if a number is divisible by 3"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "gravion code write a program to check if a number is divisible by 3"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "help me write a program to check if a number is divisible by 3"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "write a program to check divisibility by 3"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "please write a program to check divisibility by 3"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "gravion code write a program to check divisibility by 3"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "help me write a program to check divisibility by 3"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "divisible by 3 check"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "please divisible by 3 check"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "gravion code divisible by 3 check"}
+{"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "help me divisible by 3 check"}

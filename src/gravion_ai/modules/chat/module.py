@@ -143,6 +143,17 @@ LAPTOP_RESPONSE = (
     "key, so a normal laptop is enough for the local modules."
 )
 
+# Windows compatibility (29 Nov 2026 cycle, 16:31 run): the
+# Windows ask was answered with the generic laptop reply
+# while the Linux ask named its platform, so Windows gets
+# its own direct answer beside the laptop reply.
+WINDOWS_RESPONSE = (
+    "Yes. Gravion runs on Windows with Python 3.10 or newer "
+    "— it runs on your own machine: install it locally, "
+    "run gravion init, and the built-in models work offline "
+    "with no API key."
+)
+
 DIFFERENT_RESPONSE = (
     "Gravion is one modular platform instead of separate "
     "tools: chat, support, coding, website building, image, "
@@ -526,17 +537,17 @@ _LAPTOP = re.compile(
     # "my laptop" form answered.
     r"can gravion run on a laptop|run on a laptop|"
     r"run on a computer|"
-    # The Windows form (28 Nov 2026 cycle, 16:46 run):
-    # "does Gravion work on Windows?" echoed while the
-    # laptop forms answered.
-    r"does gravion work on windows|gravion on windows|"
-    r"work on windows|run on windows|gravion windows|"
     # The phone form (28 Nov 2026 cycle, 17:46 run):
     # "can Gravion run on my phone?" echoed while the
     # laptop forms answered; the reply stays honest
     # that a normal laptop is the local path.
     r"can gravion run on my phone|run on my phone|"
     r"gravion on my phone|run on a phone)\b"
+)
+_WINDOWS = re.compile(
+    r"\b(?:does gravion work on windows|gravion on windows|"
+    r"work on windows|run on windows|gravion windows|"
+    r"can gravion run on windows|gravion windows par chalega)\b"
 )
 _DIFFERENT = re.compile(
     r"\b(?:how is gravion different|what makes gravion different|"
@@ -775,6 +786,8 @@ def opening_response(prompt: str) -> str | None:
         return AUDIENCE_RESPONSE
     if _HARDWARE.search(text) and words <= 8:
         return HARDWARE_RESPONSE
+    if _WINDOWS.search(text) and words <= 9:
+        return WINDOWS_RESPONSE
     if _LAPTOP.search(text) and words <= 9:
         return LAPTOP_RESPONSE
     if _DIFFERENT.search(text) and words <= 8:

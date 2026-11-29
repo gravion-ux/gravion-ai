@@ -26,6 +26,30 @@
 {"completion": "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely.", "prompt": "please plan an agent for calendar scheduling"}
 {"completion": "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely.", "prompt": "gravion agent plan an agent for calendar scheduling"}
 {"completion": "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely.", "prompt": "help me plan an agent for calendar scheduling"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "plan an agent that books restaurant tables"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "please plan an agent that books restaurant tables"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "gravion agent plan an agent that books restaurant tables"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "help me plan an agent that books restaurant tables"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "build an agent that books restaurant tables"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "please build an agent that books restaurant tables"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "gravion agent build an agent that books restaurant tables"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "help me build an agent that books restaurant tables"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "agent that books restaurant tables"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "please agent that books restaurant tables"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "gravion agent agent that books restaurant tables"}
+{"completion": "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation.", "prompt": "help me agent that books restaurant tables"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "build an agent that tracks my habits"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "please build an agent that tracks my habits"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "gravion agent build an agent that tracks my habits"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "help me build an agent that tracks my habits"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "plan an agent that tracks my habits"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "please plan an agent that tracks my habits"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "gravion agent plan an agent that tracks my habits"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "help me plan an agent that tracks my habits"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "agent that tracks my habits"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "please agent that tracks my habits"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "gravion agent agent that tracks my habits"}
+{"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "help me agent that tracks my habits"}
 {"completion": "On error, an agent should stop risky actions, record what happened, try safe recovery, and ask for help when unsure.", "prompt": "describe how agents should handle errors"}
 {"completion": "On error, an agent should stop risky actions, record what happened, try safe recovery, and ask for help when unsure.", "prompt": "please describe how agents should handle errors"}
 {"completion": "On error, an agent should stop risky actions, record what happened, try safe recovery, and ask for help when unsure.", "prompt": "gravion agent describe how agents should handle errors"}
@@ -646,6 +670,18 @@
 {"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "please organise my files agent"}
 {"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "gravion agent organise my files agent"}
 {"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "help me organise my files agent"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "build an agent that sorts my downloads folder"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "please build an agent that sorts my downloads folder"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "gravion agent build an agent that sorts my downloads folder"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "help me build an agent that sorts my downloads folder"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "agent that sorts my downloads folder"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "please agent that sorts my downloads folder"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "gravion agent agent that sorts my downloads folder"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "help me agent that sorts my downloads folder"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "agent to sort my downloads"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "please agent to sort my downloads"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "gravion agent agent to sort my downloads"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "help me agent to sort my downloads"}
 {"completion": "Agent design: capture notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "plan an agent that summarizes meetings"}
 {"completion": "Agent design: capture notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "please plan an agent that summarizes meetings"}
 {"completion": "Agent design: capture notes, extract decisions and owners, draft follow-ups, and store the approved summary.", "prompt": "gravion agent plan an agent that summarizes meetings"}
