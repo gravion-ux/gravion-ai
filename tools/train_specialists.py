@@ -213,6 +213,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("give me a money saving tip", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
         ("money saving tip", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
         ("how do i save money", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
+        # 30 Nov 2026 demo-day probe: "Give me a tip to save money"
+        # was answered as a water-saving tip, so the tip shapes join
+        # the money-saving class directly.
+        ("give me a tip to save money", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
+        ("tip to save money", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
         ("how do i learn programming faster", "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go."),
         ("learn programming faster", "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go."),
         ("how to learn programming quickly", "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go."),
@@ -354,6 +359,10 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("who wrote romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("who is the author of romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("romeo and juliet author", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
+        # 30 Nov 2026 demo-day probe: "Who wrote the play Hamlet?"
+        # echoed beside the existing Hamlet class, so the play shape
+        # joins that class directly.
+        ("who wrote the play hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
         ("how many hours are in a day", "There are 24 hours in a day."),
         ("how many hours in a day", "There are 24 hours in a day."),
         ("hours in a day", "There are 24 hours in a day."),
