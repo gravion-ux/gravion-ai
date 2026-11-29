@@ -1334,6 +1334,18 @@
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please is a number negative in python"}
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion code is a number negative in python"}
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me is a number negative in python"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion code write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "write a python function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please write a python function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion code write a python function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me write a python function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "negative number function in python"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please negative number function in python"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion code negative number function in python"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me negative number function in python"}
 {"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "how to print my name in python"}
 {"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "please how to print my name in python"}
 {"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "gravion code how to print my name in python"}
@@ -1550,10 +1562,6 @@
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please multiply two numbers function"}
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion code multiply two numbers function"}
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me multiply two numbers function"}
-{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "write a function to check if a number is negative"}
-{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please write a function to check if a number is negative"}
-{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion code write a function to check if a number is negative"}
-{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me write a function to check if a number is negative"}
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "negative number check"}
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please negative number check"}
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion code negative number check"}

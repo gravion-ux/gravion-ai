@@ -756,14 +756,6 @@
 {"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "please how do i save money"}
 {"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "gravion omni how do i save money"}
 {"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "help me how do i save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "give me a tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "please give me a tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "gravion omni give me a tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "help me give me a tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "please tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "gravion omni tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "help me tip to save money"}
 {"completion": "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go.", "prompt": "how do i learn programming faster"}
 {"completion": "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go.", "prompt": "please how do i learn programming faster"}
 {"completion": "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go.", "prompt": "gravion omni how do i learn programming faster"}
@@ -1176,10 +1168,6 @@
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "please romeo and juliet author"}
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "gravion omni romeo and juliet author"}
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "help me romeo and juliet author"}
-{"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "who wrote the play hamlet"}
-{"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "please who wrote the play hamlet"}
-{"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "gravion omni who wrote the play hamlet"}
-{"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "help me who wrote the play hamlet"}
 {"completion": "There are 24 hours in a day.", "prompt": "how many hours are in a day"}
 {"completion": "There are 24 hours in a day.", "prompt": "please how many hours are in a day"}
 {"completion": "There are 24 hours in a day.", "prompt": "gravion omni how many hours are in a day"}
@@ -1544,6 +1532,18 @@
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "please who wrote hamlet"}
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "gravion omni who wrote hamlet"}
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "help me who wrote hamlet"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "who wrote the play macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "please who wrote the play macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "gravion omni who wrote the play macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "help me who wrote the play macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "who wrote macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "please who wrote macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "gravion omni who wrote macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "help me who wrote macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "macbeth author"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "please macbeth author"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "gravion omni macbeth author"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "help me macbeth author"}
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "who is the author of hamlet"}
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "please who is the author of hamlet"}
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "gravion omni who is the author of hamlet"}
@@ -1808,6 +1808,54 @@
 {"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "please poem about the stars"}
 {"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "gravion omni poem about the stars"}
 {"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "help me poem about the stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "write a short poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "please write a short poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "gravion omni write a short poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "help me write a short poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "write a poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "please write a poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "gravion omni write a poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "help me write a poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "please poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "gravion omni poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "help me poem about stars"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "what is the largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "please what is the largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "gravion omni what is the largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "help me what is the largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "please largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "gravion omni largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "help me largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "which is the largest country"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "please which is the largest country"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "gravion omni which is the largest country"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "help me which is the largest country"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "what is the currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "please what is the currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "gravion omni what is the currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "help me what is the currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "please currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "gravion omni currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "help me currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "what currency does japan use"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "please what currency does japan use"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "gravion omni what currency does japan use"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "help me what currency does japan use"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "write a short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "please write a short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "gravion omni write a short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "help me write a short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "please short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "gravion omni short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "help me short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "please story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "gravion omni story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "help me story about a kind teacher"}
 {"completion": "There are 60 seconds in a minute.", "prompt": "how many seconds are there in a minute"}
 {"completion": "There are 60 seconds in a minute.", "prompt": "please how many seconds are there in a minute"}
 {"completion": "There are 60 seconds in a minute.", "prompt": "gravion omni how many seconds are there in a minute"}
@@ -1984,6 +2032,54 @@
 {"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "please learn cooking"}
 {"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "gravion omni learn cooking"}
 {"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "help me learn cooking"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "write a short poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "please write a short poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "gravion omni write a short poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "help me write a short poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "write a poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "please write a poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "gravion omni write a poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "help me write a poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "please poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "gravion omni poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "help me poem about a river"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "write a short poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "please write a short poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "gravion omni write a short poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "help me write a short poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "write a poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "please write a poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "gravion omni write a poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "help me write a poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "please poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "gravion omni poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "help me poem about a mountain"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "how can i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "please how can i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "gravion omni how can i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "help me how can i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "how do i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "please how do i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "gravion omni how do i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "help me how do i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "please learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "gravion omni learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "help me learn swimming"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "what is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "please what is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "gravion omni what is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "help me what is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "please longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "gravion omni longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "help me longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "which is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "please which is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "gravion omni which is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "help me which is the longest river in asia"}
 {"completion": "Share your order number and I will check its current status and tell you the next step.", "prompt": "check the status of an order"}
 {"completion": "Share your order number and I will check its current status and tell you the next step.", "prompt": "please check the status of an order"}
 {"completion": "Share your order number and I will check its current status and tell you the next step.", "prompt": "gravion omni check the status of an order"}
@@ -2308,6 +2404,14 @@
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "please wrong item received"}
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "gravion omni wrong item received"}
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "help me wrong item received"}
+{"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "i received the wrong item in my parcel"}
+{"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "please i received the wrong item in my parcel"}
+{"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "gravion omni i received the wrong item in my parcel"}
+{"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "help me i received the wrong item in my parcel"}
+{"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "wrong item in my parcel"}
+{"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "please wrong item in my parcel"}
+{"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "gravion omni wrong item in my parcel"}
+{"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "help me wrong item in my parcel"}
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "received a wrong item"}
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "please received a wrong item"}
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "gravion omni received a wrong item"}
@@ -4600,6 +4704,18 @@
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please is a number negative in python"}
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion omni is a number negative in python"}
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me is a number negative in python"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion omni write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "write a python function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please write a python function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion omni write a python function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me write a python function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "negative number function in python"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please negative number function in python"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion omni negative number function in python"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me negative number function in python"}
 {"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "how to print my name in python"}
 {"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "please how to print my name in python"}
 {"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "gravion omni how to print my name in python"}
@@ -4816,10 +4932,6 @@
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please multiply two numbers function"}
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion omni multiply two numbers function"}
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me multiply two numbers function"}
-{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "write a function to check if a number is negative"}
-{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please write a function to check if a number is negative"}
-{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion omni write a function to check if a number is negative"}
-{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me write a function to check if a number is negative"}
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "negative number check"}
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please negative number check"}
 {"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion omni negative number check"}
@@ -5632,6 +5744,30 @@
 {"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "please musician portfolio"}
 {"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "gravion omni musician portfolio"}
 {"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "help me musician portfolio"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "build a landing page for a travel app"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "please build a landing page for a travel app"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "gravion omni build a landing page for a travel app"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "help me build a landing page for a travel app"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "landing page for a travel app"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "please landing page for a travel app"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "gravion omni landing page for a travel app"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "help me landing page for a travel app"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "travel app landing page"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "please travel app landing page"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "gravion omni travel app landing page"}
+{"completion": "App landing page: what the app does, key features, screenshots, user reviews, and a download action.", "prompt": "help me travel app landing page"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "make a portfolio website for a musician"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "please make a portfolio website for a musician"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "gravion omni make a portfolio website for a musician"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "help me make a portfolio website for a musician"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "build a portfolio website for a musician"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "please build a portfolio website for a musician"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "gravion omni build a portfolio website for a musician"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "help me build a portfolio website for a musician"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "portfolio website for a musician"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "please portfolio website for a musician"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "gravion omni portfolio website for a musician"}
+{"completion": "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action.", "prompt": "help me portfolio website for a musician"}
 {"completion": "Book landing page: cover and summary, author profile, reader reviews, sample chapter, and a buy action.", "prompt": "create a landing page for a book"}
 {"completion": "Book landing page: cover and summary, author profile, reader reviews, sample chapter, and a buy action.", "prompt": "please create a landing page for a book"}
 {"completion": "Book landing page: cover and summary, author profile, reader reviews, sample chapter, and a buy action.", "prompt": "gravion omni create a landing page for a book"}
@@ -5900,6 +6036,18 @@
 {"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "please plumber website"}
 {"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "gravion omni plumber website"}
 {"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "help me plumber website"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "make a website for a plumbing service"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "please make a website for a plumbing service"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "gravion omni make a website for a plumbing service"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "help me make a website for a plumbing service"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "website for a plumbing service"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "please website for a plumbing service"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "gravion omni website for a plumbing service"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "help me website for a plumbing service"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "plumbing service website"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "please plumbing service website"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "gravion omni plumbing service website"}
+{"completion": "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "help me plumbing service website"}
 {"completion": "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location.", "prompt": "build a site for a car repair shop"}
 {"completion": "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location.", "prompt": "please build a site for a car repair shop"}
 {"completion": "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location.", "prompt": "gravion omni build a site for a car repair shop"}
@@ -6060,6 +6208,18 @@
 {"completion": "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action.", "prompt": "please music school landing page"}
 {"completion": "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action.", "prompt": "gravion omni music school landing page"}
 {"completion": "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action.", "prompt": "help me music school landing page"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "build a landing page for a music teacher"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "please build a landing page for a music teacher"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "gravion omni build a landing page for a music teacher"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "help me build a landing page for a music teacher"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "landing page for a music teacher"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "please landing page for a music teacher"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "gravion omni landing page for a music teacher"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "help me landing page for a music teacher"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "music teacher landing page"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "please music teacher landing page"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "gravion omni music teacher landing page"}
+{"completion": "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action.", "prompt": "help me music teacher landing page"}
 {"completion": "Electrician site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "build a site for an electrician"}
 {"completion": "Electrician site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "please build a site for an electrician"}
 {"completion": "Electrician site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours.", "prompt": "gravion omni build a site for an electrician"}
@@ -6528,6 +6688,30 @@
 {"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "please podcast website banao"}
 {"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "gravion omni podcast website banao"}
 {"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "help me podcast website banao"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "build a landing page for a photography studio"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "please build a landing page for a photography studio"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "gravion omni build a landing page for a photography studio"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "help me build a landing page for a photography studio"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "photography studio landing page"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "please photography studio landing page"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "gravion omni photography studio landing page"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "help me photography studio landing page"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "photography studio website banao"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "please photography studio website banao"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "gravion omni photography studio website banao"}
+{"completion": "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action.", "prompt": "help me photography studio website banao"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "build a landing page for a pet grooming service"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "please build a landing page for a pet grooming service"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "gravion omni build a landing page for a pet grooming service"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "help me build a landing page for a pet grooming service"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "pet grooming landing page"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "please pet grooming landing page"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "gravion omni pet grooming landing page"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "help me pet grooming landing page"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "pet grooming website banao"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "please pet grooming website banao"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "gravion omni pet grooming website banao"}
+{"completion": "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details.", "prompt": "help me pet grooming website banao"}
 {"completion": "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail.", "prompt": "describe a sunset portrait image brief"}
 {"completion": "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail.", "prompt": "please describe a sunset portrait image brief"}
 {"completion": "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail.", "prompt": "gravion omni describe a sunset portrait image brief"}
@@ -10328,6 +10512,18 @@
 {"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "please build a budget tracking agent"}
 {"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "gravion omni build a budget tracking agent"}
 {"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "help me build a budget tracking agent"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "create an agent that tracks my daily expenses"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "please create an agent that tracks my daily expenses"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "gravion omni create an agent that tracks my daily expenses"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "help me create an agent that tracks my daily expenses"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "agent that tracks my daily expenses"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "please agent that tracks my daily expenses"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "gravion omni agent that tracks my daily expenses"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "help me agent that tracks my daily expenses"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "daily expense tracker agent"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "please daily expense tracker agent"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "gravion omni daily expense tracker agent"}
+{"completion": "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over.", "prompt": "help me daily expense tracker agent"}
 {"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "plan an agent that tracks my water intake"}
 {"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "please plan an agent that tracks my water intake"}
 {"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "gravion omni plan an agent that tracks my water intake"}
@@ -10364,6 +10560,18 @@
 {"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "please meal planning agent banao"}
 {"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "gravion omni meal planning agent banao"}
 {"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "help me meal planning agent banao"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "create an agent that reminds me to take medicine"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "please create an agent that reminds me to take medicine"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "gravion omni create an agent that reminds me to take medicine"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "help me create an agent that reminds me to take medicine"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "agent that reminds me to take medicine"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "please agent that reminds me to take medicine"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "gravion omni agent that reminds me to take medicine"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "help me agent that reminds me to take medicine"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "medicine reminder agent banao"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "please medicine reminder agent banao"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "gravion omni medicine reminder agent banao"}
+{"completion": "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve.", "prompt": "help me medicine reminder agent banao"}
 {"completion": "Hello in Hindi is namaste (\u0928\u092e\u0938\u094d\u0924\u0947), the warm everyday greeting.", "prompt": "translate a greeting into hindi"}
 {"completion": "Hello in Hindi is namaste (\u0928\u092e\u0938\u094d\u0924\u0947), the warm everyday greeting.", "prompt": "please translate a greeting into hindi"}
 {"completion": "Hello in Hindi is namaste (\u0928\u092e\u0938\u094d\u0924\u0947), the warm everyday greeting.", "prompt": "gravion omni translate a greeting into hindi"}

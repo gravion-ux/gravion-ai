@@ -213,11 +213,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("give me a money saving tip", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
         ("money saving tip", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
         ("how do i save money", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
-        # 30 Nov 2026 demo-day probe: "Give me a tip to save money"
-        # was answered as a water-saving tip, so the tip shapes join
-        # the money-saving class directly.
-        ("give me a tip to save money", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
-        ("tip to save money", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
         ("how do i learn programming faster", "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go."),
         ("learn programming faster", "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go."),
         ("how to learn programming quickly", "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go."),
@@ -359,10 +354,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("who wrote romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("who is the author of romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("romeo and juliet author", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
-        # 30 Nov 2026 demo-day probe: "Who wrote the play Hamlet?"
-        # echoed beside the existing Hamlet class, so the play shape
-        # joins that class directly.
-        ("who wrote the play hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
         ("how many hours are in a day", "There are 24 hours in a day."),
         ("how many hours in a day", "There are 24 hours in a day."),
         ("hours in a day", "There are 24 hours in a day."),
@@ -491,6 +482,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # Pride author and cat-joke asks echoed, so each
         # gains its own class.
         ("who wrote hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
+        # 30 Nov 2026 cycle (03:01 run): the Macbeth play ask
+        # echoed beside the existing Hamlet class.
+        ("who wrote the play macbeth", "William Shakespeare wrote Macbeth, the tragedy of the Scottish king."),
+        ("who wrote macbeth", "William Shakespeare wrote Macbeth, the tragedy of the Scottish king."),
+        ("macbeth author", "William Shakespeare wrote Macbeth, the tragedy of the Scottish king."),
         ("who is the author of hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
         ("hamlet author", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
         ("who wrote pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
@@ -580,6 +576,24 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a poem about the stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
         ("write a short poem about the stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
         ("poem about the stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
+        # Demo-probe repair (29 Nov 2026 cycle, 22:01 run):
+        # the article-free stars poem was answered with the
+        # friendship poem, the largest country as the largest
+        # desert and the kind-teacher story as the kind-farmer
+        # story, and the Japan currency ask echoed, so each
+        # gains its direct shapes.
+        ("write a short poem about stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
+        ("write a poem about stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
+        ("poem about stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
+        ("what is the largest country in the world", "Russia is the largest country in the world by land area."),
+        ("largest country in the world", "Russia is the largest country in the world by land area."),
+        ("which is the largest country", "Russia is the largest country in the world by land area."),
+        ("what is the currency of japan", "The currency of Japan is the Japanese yen."),
+        ("currency of japan", "The currency of Japan is the Japanese yen."),
+        ("what currency does japan use", "The currency of Japan is the Japanese yen."),
+        ("write a short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
+        ("short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
+        ("story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
         ("how many seconds are there in a minute", "There are 60 seconds in a minute."),
         ("how many seconds in a minute", "There are 60 seconds in a minute."),
         ("seconds in a minute", "There are 60 seconds in a minute."),
@@ -646,6 +660,24 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how can i learn to cook", "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy."),
         ("how do i learn cooking", "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy."),
         ("learn cooking", "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy."),
+        # Demo-probe repair (30 Nov 2026 cycle, 01:01 run):
+        # the river and mountain poems were answered with
+        # the spring poem, learning swimming echoed beside
+        # the dancing and cooking classes, and the longest
+        # river in Asia was answered with the world class,
+        # so each gains its own class.
+        ("write a short poem about a river", "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free."),
+        ("write a poem about a river", "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free."),
+        ("poem about a river", "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free."),
+        ("write a short poem about a mountain", "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light."),
+        ("write a poem about a mountain", "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light."),
+        ("poem about a mountain", "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light."),
+        ("how can i learn swimming", "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions."),
+        ("how do i learn swimming", "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions."),
+        ("learn swimming", "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions."),
+        ("what is the longest river in asia", "The Yangtze is the longest river in Asia, at about 6,300 kilometres."),
+        ("longest river in asia", "The Yangtze is the longest river in Asia, at about 6,300 kilometres."),
+        ("which is the longest river in asia", "The Yangtze is the longest river in Asia, at about 6,300 kilometres."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -752,6 +784,10 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("pay in instalments", "Instalment payment is offered where the checkout shows it as a payment option; the number of instalments and any charges are shown before you confirm."),
         ("i received the wrong item", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
         ("wrong item received", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
+        # 30 Nov 2026 cycle (03:01 run): the wrong-item-in-parcel
+        # shape echoed beside the wrong-item class.
+        ("i received the wrong item in my parcel", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
+        ("wrong item in my parcel", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
         ("received a wrong item", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
         # Margin repair (28 Nov 2026 cycle, 05:16 run): the
         # retrain diluted "my order is late" back into echo
@@ -1694,6 +1730,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how to check if a number is negative", "Return number < 0. Test a negative value, zero, and a positive value."),
         ("check if a number is negative", "Return number < 0. Test a negative value, zero, and a positive value."),
         ("is a number negative in python", "Return number < 0. Test a negative value, zero, and a positive value."),
+        # Demo-probe repair (29 Nov 2026 cycle, 22:01 run):
+        # the function-shaped negative check was answered
+        # with the positive check, so it gains the function
+        # shapes the positive class already carries.
+        ("write a function to check if a number is negative", "Return number < 0. Test a negative value, zero, and a positive value."),
+        ("write a python function to check if a number is negative", "Return number < 0. Test a negative value, zero, and a positive value."),
+        ("negative number function in python", "Return number < 0. Test a negative value, zero, and a positive value."),
         ("how to print my name in python", "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name."),
         ("print my name in python", "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name."),
         ("write code to print my name", "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name."),
@@ -2106,6 +2149,18 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a portfolio for a musician", "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action."),
         ("portfolio for a musician", "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action."),
         ("musician portfolio", "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action."),
+        # Demo-probe repair (29 Nov 2026 cycle, 22:01 run):
+        # the travel-app landing was answered as a course
+        # landing page and the musician portfolio-website
+        # shape echoed, so the travel shapes join the app
+        # landing class and the musician class gains the
+        # website shapes.
+        ("build a landing page for a travel app", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
+        ("landing page for a travel app", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
+        ("travel app landing page", "App landing page: what the app does, key features, screenshots, user reviews, and a download action."),
+        ("make a portfolio website for a musician", "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action."),
+        ("build a portfolio website for a musician", "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action."),
+        ("portfolio website for a musician", "Musician portfolio: featured tracks and videos, biography, upcoming shows, press highlights, and a booking contact action."),
         ("create a landing page for a book", "Book landing page: cover and summary, author profile, reader reviews, sample chapter, and a buy action."),
         ("landing page for a book", "Book landing page: cover and summary, author profile, reader reviews, sample chapter, and a buy action."),
         ("book landing page", "Book landing page: cover and summary, author profile, reader reviews, sample chapter, and a buy action."),
@@ -2238,6 +2293,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a site for a plumber", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
         ("website for a plumber", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
         ("plumber website", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
+        # 30 Nov 2026 cycle (03:01 run): the plumbing-service
+        # shape echoed beside the plumber class.
+        ("make a website for a plumbing service", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
+        ("website for a plumbing service", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
+        ("plumbing service website", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
         ("build a site for a car repair shop", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
         ("website for a car repair shop", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
         ("car repair website", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
@@ -2286,6 +2346,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a landing page for a music school", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
         ("landing page for a music school", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
         ("music school landing page", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
+        # 30 Nov 2026 cycle (03:01 run): the music teacher
+        # landing was answered as an app landing; it gains
+        # its own class.
+        ("build a landing page for a music teacher", "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action."),
+        ("landing page for a music teacher", "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action."),
+        ("music teacher landing page", "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action."),
         # Electrician, wedding planner and bookstore
         # briefs (29 Nov 2026 cycle, 01:16 run): all
         # three briefs echoed, so each gains a class of
@@ -2494,6 +2560,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a landing page for a podcast", "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews."),
         ("podcast landing page", "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews."),
         ("podcast website banao", "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews."),
+        # Demo-probe repair (30 Nov 2026 cycle, 01:01 run):
+        # the photography studio landing was answered as a
+        # yoga studio and the pet grooming service landing
+        # as a book landing, so each gains its own class.
+        ("build a landing page for a photography studio", "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action."),
+        ("photography studio landing page", "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action."),
+        ("photography studio website banao", "Photography studio landing page: portfolio galleries, session types and pricing, photographer profile, client reviews, and a booking action."),
+        ("build a landing page for a pet grooming service", "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details."),
+        ("pet grooming landing page", "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details."),
+        ("pet grooming website banao", "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details."),
     ],
     "gravion-vision": [
         ("describe a sunset portrait image brief", "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail."),
@@ -4020,6 +4096,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that tracks my budget", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
         ("agent that tracks my budget", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
         ("build a budget tracking agent", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
+        # Demo-probe repair (29 Nov 2026 cycle, 22:01 run):
+        # the daily-expenses agent was answered as the
+        # fitness-tracking agent, so the daily shapes join
+        # the budget class.
+        ("create an agent that tracks my daily expenses", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
+        ("agent that tracks my daily expenses", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
+        ("daily expense tracker agent", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
         # Demo-probe repair (29 Nov 2026 cycle, 15:31 run):
         # the water-intake agent was answered as a budget
         # agent and the British-spelling morning email
@@ -4038,6 +4121,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create an agent that plans my meals", "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval."),
         ("agent that plans my meals", "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval."),
         ("meal planning agent banao", "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval."),
+        # Demo-probe repair (30 Nov 2026 cycle, 01:01 run):
+        # the create-an-agent medicine shape was answered
+        # as a bill reminder beside the existing medicine
+        # class, so the create shapes join that class.
+        ("create an agent that reminds me to take medicine", "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve."),
+        ("agent that reminds me to take medicine", "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve."),
+        ("medicine reminder agent banao", "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),

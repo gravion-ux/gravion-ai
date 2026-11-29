@@ -572,14 +572,6 @@
 {"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "please how do i save money"}
 {"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "gravion chat how do i save money"}
 {"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "help me how do i save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "give me a tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "please give me a tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "gravion chat give me a tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "help me give me a tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "please tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "gravion chat tip to save money"}
-{"completion": "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday.", "prompt": "help me tip to save money"}
 {"completion": "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go.", "prompt": "how do i learn programming faster"}
 {"completion": "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go.", "prompt": "please how do i learn programming faster"}
 {"completion": "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go.", "prompt": "gravion chat how do i learn programming faster"}
@@ -992,10 +984,6 @@
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "please romeo and juliet author"}
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "gravion chat romeo and juliet author"}
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "help me romeo and juliet author"}
-{"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "who wrote the play hamlet"}
-{"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "please who wrote the play hamlet"}
-{"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "gravion chat who wrote the play hamlet"}
-{"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "help me who wrote the play hamlet"}
 {"completion": "There are 24 hours in a day.", "prompt": "how many hours are in a day"}
 {"completion": "There are 24 hours in a day.", "prompt": "please how many hours are in a day"}
 {"completion": "There are 24 hours in a day.", "prompt": "gravion chat how many hours are in a day"}
@@ -1360,6 +1348,18 @@
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "please who wrote hamlet"}
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "gravion chat who wrote hamlet"}
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "help me who wrote hamlet"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "who wrote the play macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "please who wrote the play macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "gravion chat who wrote the play macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "help me who wrote the play macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "who wrote macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "please who wrote macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "gravion chat who wrote macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "help me who wrote macbeth"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "macbeth author"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "please macbeth author"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "gravion chat macbeth author"}
+{"completion": "William Shakespeare wrote Macbeth, the tragedy of the Scottish king.", "prompt": "help me macbeth author"}
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "who is the author of hamlet"}
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "please who is the author of hamlet"}
 {"completion": "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark.", "prompt": "gravion chat who is the author of hamlet"}
@@ -1624,6 +1624,54 @@
 {"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "please poem about the stars"}
 {"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "gravion chat poem about the stars"}
 {"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "help me poem about the stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "write a short poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "please write a short poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "gravion chat write a short poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "help me write a short poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "write a poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "please write a poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "gravion chat write a poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "help me write a poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "please poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "gravion chat poem about stars"}
+{"completion": "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep.", "prompt": "help me poem about stars"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "what is the largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "please what is the largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "gravion chat what is the largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "help me what is the largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "please largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "gravion chat largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "help me largest country in the world"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "which is the largest country"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "please which is the largest country"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "gravion chat which is the largest country"}
+{"completion": "Russia is the largest country in the world by land area.", "prompt": "help me which is the largest country"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "what is the currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "please what is the currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "gravion chat what is the currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "help me what is the currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "please currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "gravion chat currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "help me currency of japan"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "what currency does japan use"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "please what currency does japan use"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "gravion chat what currency does japan use"}
+{"completion": "The currency of Japan is the Japanese yen.", "prompt": "help me what currency does japan use"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "write a short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "please write a short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "gravion chat write a short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "help me write a short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "please short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "gravion chat short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "help me short story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "please story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "gravion chat story about a kind teacher"}
+{"completion": "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn.", "prompt": "help me story about a kind teacher"}
 {"completion": "There are 60 seconds in a minute.", "prompt": "how many seconds are there in a minute"}
 {"completion": "There are 60 seconds in a minute.", "prompt": "please how many seconds are there in a minute"}
 {"completion": "There are 60 seconds in a minute.", "prompt": "gravion chat how many seconds are there in a minute"}
@@ -1800,3 +1848,51 @@
 {"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "please learn cooking"}
 {"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "gravion chat learn cooking"}
 {"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "help me learn cooking"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "write a short poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "please write a short poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "gravion chat write a short poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "help me write a short poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "write a poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "please write a poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "gravion chat write a poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "help me write a poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "please poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "gravion chat poem about a river"}
+{"completion": "The river bends through morning light, / it carries leaves and dreams alike. / From quiet hills to the wide sea, / it sings of journeys, calm and free.", "prompt": "help me poem about a river"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "write a short poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "please write a short poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "gravion chat write a short poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "help me write a short poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "write a poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "please write a poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "gravion chat write a poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "help me write a poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "please poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "gravion chat poem about a mountain"}
+{"completion": "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light.", "prompt": "help me poem about a mountain"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "how can i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "please how can i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "gravion chat how can i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "help me how can i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "how do i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "please how do i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "gravion chat how do i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "help me how do i learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "please learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "gravion chat learn swimming"}
+{"completion": "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions.", "prompt": "help me learn swimming"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "what is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "please what is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "gravion chat what is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "help me what is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "please longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "gravion chat longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "help me longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "which is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "please which is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "gravion chat which is the longest river in asia"}
+{"completion": "The Yangtze is the longest river in Asia, at about 6,300 kilometres.", "prompt": "help me which is the longest river in asia"}
