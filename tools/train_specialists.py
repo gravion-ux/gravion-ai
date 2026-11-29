@@ -1198,6 +1198,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write code to reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("reverse a string in python", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
+        # Reverse-string function ask (29 Nov 2026
+        # cycle, 12:46 run): "write a python function
+        # that reverses a string" was answered by the
+        # vowel-count class while the code shapes
+        # answered, so the class gains the function
+        # shapes.
+        ("write a python function that reverses a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
+        ("python function that reverses a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
+        ("write a python function to reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("what is object oriented programming", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
         ("what is oop", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
         ("explain oop simply", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
@@ -2431,6 +2440,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain firewall", "A firewall filters network traffic by rules, allowing trusted connections and blocking the rest; keep its rules reviewed, deny by default, and log what it blocks."),
         ("what is encryption", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
         ("explain encryption", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
+        # Encryption direct ask (29 Nov 2026 cycle,
+        # 12:46 run): "explain what encryption is"
+        # echoed beside the what-is and explain forms,
+        # so the class gains the direct shapes, in
+        # defensive words only.
+        ("explain what encryption is", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
+        ("encryption in simple words", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
+        ("what does encryption mean", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
         ("what is a bug bounty", "A bug bounty is a program that invites authorised testing within a stated scope and rewards valid findings; test only in scope, keep proof minimal with your own accounts, and report privately."),
         ("explain bug bounty", "A bug bounty is a program that invites authorised testing within a stated scope and rewards valid findings; test only in scope, keep proof minimal with your own accounts, and report privately."),
         ("what is penetration testing", "Penetration testing is authorised simulated attack work that proves which weaknesses are exploitable so they can be fixed; it runs only with written permission and a defined scope."),

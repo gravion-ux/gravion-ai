@@ -3412,6 +3412,18 @@
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please reverse a string in python"}
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion omni reverse a string in python"}
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me reverse a string in python"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "write a python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please write a python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion omni write a python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me write a python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion omni python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "write a python function to reverse a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please write a python function to reverse a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion omni write a python function to reverse a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me write a python function to reverse a string"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "what is object oriented programming"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "please what is object oriented programming"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "gravion omni what is object oriented programming"}
@@ -6676,6 +6688,18 @@
 {"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "please explain encryption"}
 {"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "gravion omni explain encryption"}
 {"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "help me explain encryption"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "explain what encryption is"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "please explain what encryption is"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "gravion omni explain what encryption is"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "help me explain what encryption is"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "encryption in simple words"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "please encryption in simple words"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "gravion omni encryption in simple words"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "help me encryption in simple words"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "what does encryption mean"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "please what does encryption mean"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "gravion omni what does encryption mean"}
+{"completion": "Encryption scrambles readable data with a key so only authorized holders of the key can read it.", "prompt": "help me what does encryption mean"}
 {"completion": "A bug bounty is a program that invites authorised testing within a stated scope and rewards valid findings; test only in scope, keep proof minimal with your own accounts, and report privately.", "prompt": "what is a bug bounty"}
 {"completion": "A bug bounty is a program that invites authorised testing within a stated scope and rewards valid findings; test only in scope, keep proof minimal with your own accounts, and report privately.", "prompt": "please what is a bug bounty"}
 {"completion": "A bug bounty is a program that invites authorised testing within a stated scope and rewards valid findings; test only in scope, keep proof minimal with your own accounts, and report privately.", "prompt": "gravion omni what is a bug bounty"}
