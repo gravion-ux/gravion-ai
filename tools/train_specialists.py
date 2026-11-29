@@ -325,6 +325,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a short story about a brave girl", "Mira the brave girl crossed the flooded lane with a lantern, guided her neighbours to the school hall, and stayed until every family was safe and warm."),
         ("short story about a brave girl", "Mira the brave girl crossed the flooded lane with a lantern, guided her neighbours to the school hall, and stayed until every family was safe and warm."),
         ("story about a brave girl", "Mira the brave girl crossed the flooded lane with a lantern, guided her neighbours to the school hall, and stayed until every family was safe and warm."),
+        # Brave-cat story and Romeo author asks (29 Nov 2026
+        # cycle, 11:01 run): "write a story about a brave cat"
+        # was answered as the brave-girl story, and "who wrote
+        # Romeo and Juliet?" echoed, so each gains its own class.
+        ("write a story about a brave cat", "Billi the brave cat slipped through the rain to the stranded kitten, nudged it under the dry awning, and stayed guard until the children arrived with a warm blanket."),
+        ("story about a brave cat", "Billi the brave cat slipped through the rain to the stranded kitten, nudged it under the dry awning, and stayed guard until the children arrived with a warm blanket."),
+        ("short story about a brave cat", "Billi the brave cat slipped through the rain to the stranded kitten, nudged it under the dry awning, and stayed guard until the children arrived with a warm blanket."),
+        ("who wrote romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
+        ("who is the author of romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
+        ("romeo and juliet author", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("how many hours are in a day", "There are 24 hours in a day."),
         ("how many hours in a day", "There are 24 hours in a day."),
         ("hours in a day", "There are 24 hours in a day."),
@@ -337,6 +347,114 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain how the moon shines", "The moon does not make its own light; it shines because its surface reflects sunlight toward Earth."),
         ("how does the moon shine", "The moon does not make its own light; it shines because its surface reflects sunlight toward Earth."),
         ("why does the moon shine", "The moon does not make its own light; it shines because its surface reflects sunlight toward Earth."),
+        # Farmer story, week days, water and motivation asks
+        # (29 Nov 2026 cycle, 05:16 run): the kind-farmer
+        # story echoed, days in a week was answered as days
+        # in a year, saving water as sleeping better and
+        # staying motivated as a health tip, so each gains
+        # its direct shapes.
+        ("write a short story about a kind farmer", "A kind farmer named Dev shared his spare grain with every neighbour during the dry month, and when the rains came the whole village helped him sow his fields again."),
+        ("short story about a kind farmer", "A kind farmer named Dev shared his spare grain with every neighbour during the dry month, and when the rains came the whole village helped him sow his fields again."),
+        ("story about a kind farmer", "A kind farmer named Dev shared his spare grain with every neighbour during the dry month, and when the rains came the whole village helped him sow his fields again."),
+        ("how many days are in a week", "There are seven days in a week."),
+        ("how many days in a week", "There are seven days in a week."),
+        ("days in a week", "There are seven days in a week."),
+        ("give me a tip to save water", "Save water by fixing leaks, taking shorter showers, turning off the tap while brushing, and reusing rinse water for plants."),
+        ("tip to save water", "Save water by fixing leaks, taking shorter showers, turning off the tap while brushing, and reusing rinse water for plants."),
+        ("how do i save water", "Save water by fixing leaks, taking shorter showers, turning off the tap while brushing, and reusing rinse water for plants."),
+        ("how do i stay motivated", "Stay motivated by setting one clear small goal, tracking daily progress, rewarding finished steps, and restarting gently after a missed day."),
+        ("how to stay motivated", "Stay motivated by setting one clear small goal, tracking daily progress, rewarding finished steps, and restarting gently after a missed day."),
+        ("stay motivated", "Stay motivated by setting one clear small goal, tracking daily progress, rewarding finished steps, and restarting gently after a missed day."),
+        # Capital, minutes, moon poem, magnets, spider,
+        # puppy, star and handwriting asks (29 Nov 2026
+        # cycle, 06:16 run): the Australia capital was
+        # answered as India, the moon poem as the sea poem
+        # and the puppy story as the robot story, and the
+        # minutes, magnets, spider, star and handwriting
+        # asks echoed, so each gains its direct shapes.
+        ("what is the capital of australia", "The capital of Australia is Canberra."),
+        ("capital of australia", "The capital of Australia is Canberra."),
+        ("what is australia's capital", "The capital of Australia is Canberra."),
+        ("how many minutes are in an hour", "There are 60 minutes in an hour."),
+        ("how many minutes in an hour", "There are 60 minutes in an hour."),
+        ("minutes in an hour", "There are 60 minutes in an hour."),
+        ("write a short poem about the moon", "The moon climbs quiet over the hill, / silver light on windows still. / Stars keep watch in the deep blue, / and night dreams softly over you."),
+        ("write a poem about the moon", "The moon climbs quiet over the hill, / silver light on windows still. / Stars keep watch in the deep blue, / and night dreams softly over you."),
+        ("poem about the moon", "The moon climbs quiet over the hill, / silver light on windows still. / Stars keep watch in the deep blue, / and night dreams softly over you."),
+        ("explain how magnets work", "Magnets attract iron and some other metals; like poles push apart and opposite poles pull together, which is how they stick and repel."),
+        ("how do magnets work", "Magnets attract iron and some other metals; like poles push apart and opposite poles pull together, which is how they stick and repel."),
+        ("how magnets work", "Magnets attract iron and some other metals; like poles push apart and opposite poles pull together, which is how they stick and repel."),
+        ("how many legs does a spider have", "A spider has eight legs."),
+        ("how many legs do spiders have", "A spider has eight legs."),
+        ("spider legs", "A spider has eight legs."),
+        ("write a short story about a lost puppy", "Pip the lost puppy followed the smell of warm bread to the bakery door, where a kind girl read his tag and walked him home to his family."),
+        ("short story about a lost puppy", "Pip the lost puppy followed the smell of warm bread to the bakery door, where a kind girl read his tag and walked him home to his family."),
+        ("story about a lost puppy", "Pip the lost puppy followed the smell of warm bread to the bakery door, where a kind girl read his tag and walked him home to his family."),
+        ("what is the nearest star to earth", "The Sun is the nearest star to Earth."),
+        ("nearest star to earth", "The Sun is the nearest star to Earth."),
+        ("which is the nearest star", "The Sun is the nearest star to Earth."),
+        ("how do i improve my handwriting", "Improve handwriting by slowing down, holding the pen lightly, practising letter shapes daily, and keeping spacing even."),
+        ("how to improve my handwriting", "Improve handwriting by slowing down, holding the pen lightly, practising letter shapes daily, and keeping spacing even."),
+        ("improve my handwriting", "Improve handwriting by slowing down, holding the pen lightly, practising letter shapes daily, and keeping spacing even."),
+        # Investor server, free-evaluation, startup, business
+        # and pricing asks (29 Nov 2026 cycle, 07:31 run):
+        # the own-server, free-tier, small-startup-team and
+        # Roman Hindi business asks echoed, and the pricing
+        # model ask was answered with the general Gravion
+        # introduction, so each gains its direct shapes.
+        ("can gravion run on my own server", "Yes. Gravion can run on your own machine or server: install it, run gravion init, and the built-in models work fully offline with no network and no API key, so your data stays on your own infrastructure."),
+        ("run gravion on my own server", "Yes. Gravion can run on your own machine or server: install it, run gravion init, and the built-in models work fully offline with no network and no API key, so your data stays on your own infrastructure."),
+        ("gravion apne server par chal sakta hai", "Yes. Gravion can run on your own machine or server: install it, run gravion init, and the built-in models work fully offline with no network and no API key, so your data stays on your own infrastructure."),
+        ("what do i get in the free tier", "Development and evaluation are free, with no agreement needed, so you can install Gravion, try the modules and built-in offline models, and evaluate the platform before production use under a commercial agreement."),
+        ("what is included in the free tier", "Development and evaluation are free, with no agreement needed, so you can install Gravion, try the modules and built-in offline models, and evaluate the platform before production use under a commercial agreement."),
+        ("free tier me kya milta hai", "Development and evaluation are free, with no agreement needed, so you can install Gravion, try the modules and built-in offline models, and evaluate the platform before production use under a commercial agreement."),
+        ("can gravion work for a small startup team", "Yes. Gravion is built for startups and small teams: one modular platform gives your team chat, support, coding, website building, cyber security and agentic tools without building each one from scratch."),
+        ("gravion for a small startup team", "Yes. Gravion is built for startups and small teams: one modular platform gives your team chat, support, coding, website building, cyber security and agentic tools without building each one from scratch."),
+        ("small startup team ke liye gravion", "Yes. Gravion is built for startups and small teams: one modular platform gives your team chat, support, coding, website building, cyber security and agentic tools without building each one from scratch."),
+        ("gravion mere business ke liye kaise kaam karega", "Gravion aapke business ko ek hi platform par chat, support, coding, website, cyber security aur agent tools deta hai, taaki aapko har cheez alag se na banani pade. Built-in models offline chalte hain, isliye data aapke paas rehta hai."),
+        ("mere business ke liye gravion kaise kaam karega", "Gravion aapke business ko ek hi platform par chat, support, coding, website, cyber security aur agent tools deta hai, taaki aapko har cheez alag se na banani pade. Built-in models offline chalte hain, isliye data aapke paas rehta hai."),
+        ("business ke liye gravion ka fayda", "Gravion aapke business ko ek hi platform par chat, support, coding, website, cyber security aur agent tools deta hai, taaki aapko har cheez alag se na banani pade. Built-in models offline chalte hain, isliye data aapke paas rehta hai."),
+        ("gravion pricing model", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
+        ("what is the gravion pricing model", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
+        ("gravion ka pricing model kya hai", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
+        # Computer, focus, small-business and Roman Hindi
+        # story asks (29 Nov 2026 cycle, 09:01 run): the
+        # computer, focus-tip and kahani asks echoed, and
+        # the small-business ask was answered as a
+        # money-saving tip, so each gains direct shapes.
+        ("explain what a computer is", "A computer is a machine that takes input, processes it by following stored instructions, and produces output. It stores data, does calculations quickly, and runs programs for work, study and play."),
+        ("what is a computer", "A computer is a machine that takes input, processes it by following stored instructions, and produces output. It stores data, does calculations quickly, and runs programs for work, study and play."),
+        ("computer kya hota hai", "A computer is a machine that takes input, processes it by following stored instructions, and produces output. It stores data, does calculations quickly, and runs programs for work, study and play."),
+        ("give me a tip to stay focused", "Stay focused by removing distractions, working in timed blocks on one task, and taking short breaks between blocks."),
+        ("a tip to stay focused", "Stay focused by removing distractions, working in timed blocks on one task, and taking short breaks between blocks."),
+        ("how do i start a small business", "Start small: name the problem you solve and who pays for it, test the idea with a few real customers, keep costs low, complete the required registration, and track income and costs from day one."),
+        ("start a small business", "Start small: name the problem you solve and who pays for it, test the idea with a few real customers, keep costs low, complete the required registration, and track income and costs from day one."),
+        ("chota business kaise shuru karun", "Start small: name the problem you solve and who pays for it, test the idea with a few real customers, keep costs low, complete the required registration, and track income and costs from day one."),
+        ("mujhe ek choti si kahani sunao", "Ek chota sa khargosh roz subah bagh me khelta tha. Ek din usne ek zakhmi chidiya dekhi, use paani pilaya aur apne ghar le gaya. Kuch din me chidiya theek ho gayi aur dono ache dost ban gaye."),
+        ("ek kahani sunao", "Ek chota sa khargosh roz subah bagh me khelta tha. Ek din usne ek zakhmi chidiya dekhi, use paani pilaya aur apne ghar le gaya. Kuch din me chidiya theek ho gayi aur dono ache dost ban gaye."),
+        ("kahani sunao", "Ek chota sa khargosh roz subah bagh me khelta tha. Ek din usne ek zakhmi chidiya dekhi, use paani pilaya aur apne ghar le gaya. Kuch din me chidiya theek ho gayi aur dono ache dost ban gaye."),
+        # Kavita, tallest-mountain, two-days and pricing
+        # margin asks (29 Nov 2026 cycle, 10:01 run): the
+        # Roman Hindi kavita, tallest-mountain and
+        # two-days-hours asks echoed, and the pricing-model
+        # ask fell back to the general introduction after
+        # the previous retrain, so each gains direct shapes.
+        ("mujhe ek achi si kavita sunao", "Subah ki pehli kiran aayi, bagh me phool muskuraye. Chidiyon ne geet sunaya, hawa ne sabko jagaya. Mehnat karne wala har din, apni manzil khud banaye."),
+        ("ek kavita sunao", "Subah ki pehli kiran aayi, bagh me phool muskuraye. Chidiyon ne geet sunaya, hawa ne sabko jagaya. Mehnat karne wala har din, apni manzil khud banaye."),
+        ("kavita sunao", "Subah ki pehli kiran aayi, bagh me phool muskuraye. Chidiyon ne geet sunaya, hawa ne sabko jagaya. Mehnat karne wala har din, apni manzil khud banaye."),
+        ("what is the tallest mountain on earth", "Mount Everest is the tallest mountain on Earth, rising about 8,849 metres above sea level."),
+        ("tallest mountain on earth", "Mount Everest is the tallest mountain on Earth, rising about 8,849 metres above sea level."),
+        ("sabse uncha pahad kaun sa hai", "Mount Everest is the tallest mountain on Earth, rising about 8,849 metres above sea level."),
+        ("how many hours are there in two days", "There are 48 hours in two days: 24 hours in each day, multiplied by two."),
+        ("how many hours in two days", "There are 48 hours in two days: 24 hours in each day, multiplied by two."),
+        ("do din me kitne ghante hote hain", "There are 48 hours in two days: 24 hours in each day, multiplied by two."),
+        ("what is gravion s pricing model", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
+        ("gravion s pricing model", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
+        ("how does gravion pricing work", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
+        ("what is gravion pricing model", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
+        ("pricing model of gravion", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
+        ("tell me gravion pricing model", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
+        ("gravion pricing model kya hai", "Development and evaluation are free, with no agreement needed. Production pricing runs under a commercial agreement by tier, and there is no per-token or API-key cost because the built-in models run offline on your own machine."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -794,6 +912,45 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("i received a damaged product", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
         ("received a damaged product", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
         ("my product arrived damaged", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
+        # Delivery-date, invoice, replacement and address
+        # asks (29 Nov 2026 cycle, 05:16 run): changing the
+        # delivery date was answered as changing the address,
+        # and the invoice, replacement and add-address asks
+        # echoed, so each gains its direct shapes.
+        ("how do i change my delivery date", "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet."),
+        ("change my delivery date", "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet."),
+        ("can i reschedule my delivery", "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet."),
+        ("how do i download my invoice", "You can download your invoice from the orders section of your account; open the order and choose the invoice or receipt option, or share the order number and I will help."),
+        ("download my invoice", "You can download your invoice from the orders section of your account; open the order and choose the invoice or receipt option, or share the order number and I will help."),
+        ("where is my invoice", "You can download your invoice from the orders section of your account; open the order and choose the invoice or receipt option, or share the order number and I will help."),
+        ("can i get a replacement for my item", "Yes, share your order number and what is wrong with the item, and I will arrange a replacement or a refund if a replacement is not available."),
+        ("get a replacement for my item", "Yes, share your order number and what is wrong with the item, and I will arrange a replacement or a refund if a replacement is not available."),
+        ("i want a replacement item", "Yes, share your order number and what is wrong with the item, and I will arrange a replacement or a refund if a replacement is not available."),
+        ("how do i add a new address", "To add a new address, open the addresses section of your account, choose add address, fill in the details, and save it before your next order."),
+        ("add a new address", "To add a new address, open the addresses section of your account, choose add address, fill in the details, and save it before your next order."),
+        ("how to add an address to my account", "To add a new address, open the addresses section of your account, choose add address, fill in the details, and save it before your next order."),
+        # Marketing-email and delivery-instruction asks
+        # (29 Nov 2026 cycle, 06:16 run): stopping marketing
+        # emails echoed, and updating delivery instructions
+        # was answered as changing the delivery date, so
+        # each gains its direct shapes.
+        ("how do i stop marketing emails", "To stop marketing emails, use the unsubscribe link at the bottom of any marketing message, or update your notification preferences in account settings; order updates still arrive."),
+        ("stop marketing emails", "To stop marketing emails, use the unsubscribe link at the bottom of any marketing message, or update your notification preferences in account settings; order updates still arrive."),
+        ("how do i unsubscribe from marketing emails", "To stop marketing emails, use the unsubscribe link at the bottom of any marketing message, or update your notification preferences in account settings; order updates still arrive."),
+        ("how do i update my delivery instructions", "To update delivery instructions, share your order number and the new instructions, and I will add them if the order has not shipped yet."),
+        ("update my delivery instructions", "To update delivery instructions, share your order number and the new instructions, and I will add them if the order has not shipped yet."),
+        ("change my delivery instructions", "To update delivery instructions, share your order number and the new instructions, and I will add them if the order has not shipped yet."),
+        # Missing-item and subscription-plan asks (29 Nov
+        # 2026 cycle, 07:31 run): reporting a missing
+        # parcel item and changing a subscription plan
+        # echoed through the support specialist, so each
+        # gains its direct shapes.
+        ("how do i report a missing item from my parcel", "Sorry an item is missing from your parcel. Share your order number and the missing item's name, and I will arrange a replacement or a refund for that item."),
+        ("item missing from my parcel", "Sorry an item is missing from your parcel. Share your order number and the missing item's name, and I will arrange a replacement or a refund for that item."),
+        ("parcel me item kam hai", "Sorry an item is missing from your parcel. Share your order number and the missing item's name, and I will arrange a replacement or a refund for that item."),
+        ("how do i change my subscription plan", "To change your subscription plan, open subscription settings, choose the new plan, and confirm. The change applies from the next billing cycle unless you choose immediate effect."),
+        ("change my subscription plan", "To change your subscription plan, open subscription settings, choose the new plan, and confirm. The change applies from the next billing cycle unless you choose immediate effect."),
+        ("subscription plan kaise badlu", "To change your subscription plan, open subscription settings, choose the new plan, and confirm. The change applies from the next billing cycle unless you choose immediate effect."),
     ],
     "gravion-code": [
         ("write a function that adds two numbers", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
@@ -1079,6 +1236,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a string in programming", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
         ("explain strings in programming", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
         ("what is a string in python", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
+        # Plural strings concept (29 Nov 2026 cycle, 11:01
+        # run): "explain strings in python" echoed beside the
+        # string class, so the plural shapes join it.
+        ("explain strings in python", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
+        ("explain strings", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
+        ("what are strings in python", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
         ("write code to check if a number is positive", "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative."),
         ("check if a number is positive", "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative."),
         ("positive or negative program", "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative."),
@@ -1163,6 +1326,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # answered, so each gains its direct shapes.
         ("write code to count vowels", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
         ("count vowels", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
+        # Function-shaped vowel ask (29 Nov 2026 cycle, 11:01
+        # run): "write a python function that counts vowels"
+        # echoed beside the vowel class, so the function
+        # shapes join it.
+        ("write a python function that counts vowels", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
+        ("python function to count vowels", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
+        ("function that counts vowels", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
         ("find the second largest number in a list", "Track the largest and second largest values in one pass, skipping duplicates of the maximum; test a list with fewer than two distinct values separately."),
         ("second largest number in a list", "Track the largest and second largest values in one pass, skipping duplicates of the maximum; test a list with fewer than two distinct values separately."),
         ("find second largest in a list", "Track the largest and second largest values in one pass, skipping duplicates of the maximum; test a list with fewer than two distinct values separately."),
@@ -1274,6 +1444,52 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to find the sum of a list", "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0."),
         ("find the sum of a list", "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0."),
         ("sum of a list in python", "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0."),
+        # Multiply, negative-check and print-name asks
+        # (29 Nov 2026 cycle, 05:16 run): multiplying two
+        # numbers was answered as sorting, the negative
+        # check as an odd check, and printing a name as
+        # reading input, so each gains its direct shapes.
+        ("how to multiply two numbers in python", "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values."),
+        ("multiply two numbers", "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values."),
+        ("write code to multiply two numbers", "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values."),
+        ("how to check if a number is negative", "Return number < 0. Test a negative value, zero, and a positive value."),
+        ("check if a number is negative", "Return number < 0. Test a negative value, zero, and a positive value."),
+        ("is a number negative in python", "Return number < 0. Test a negative value, zero, and a positive value."),
+        ("how to print my name in python", "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name."),
+        ("print my name in python", "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name."),
+        ("write code to print my name", "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name."),
+        # Divide, zero-check, square and character-count
+        # asks (29 Nov 2026 cycle, 06:16 run): dividing and
+        # the square program echoed, the zero check was
+        # answered as a negative check and counting
+        # characters as counting vowels, so each gains its
+        # direct shapes.
+        ("how to divide two numbers in python", "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero."),
+        ("divide two numbers in python", "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero."),
+        ("how do i divide two numbers", "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero."),
+        ("how to check if a number is zero", "Return number == 0. Test zero, a positive value, and a negative value."),
+        ("check if a number is zero", "Return number == 0. Test zero, a positive value, and a negative value."),
+        ("how do i check if a number is zero", "Return number == 0. Test zero, a positive value, and a negative value."),
+        ("write a program to find the square of a number", "Square a number with result = number * number, or number ** 2. Test with zero and a negative value."),
+        ("find the square of a number", "Square a number with result = number * number, or number ** 2. Test with zero and a negative value."),
+        ("square of a number program", "Square a number with result = number * number, or number ** 2. Test with zero and a negative value."),
+        ("how to count characters in a string", "Count characters with len(text). Test an empty string and a string with spaces."),
+        ("count characters in a string", "Count characters with len(text). Test an empty string and a string with spaces."),
+        ("how do i count characters in a string", "Count characters with len(text). Test an empty string and a string with spaces."),
+        # Armstrong-number ask (29 Nov 2026 cycle, 07:31
+        # run): the Armstrong check was answered as a
+        # positive-number check, so it gains its direct
+        # shapes.
+        ("write a program to check if a number is an armstrong number", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        ("armstrong number check program", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        ("check armstrong number in python", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        # Recursion-meaning ask (29 Nov 2026 cycle, 10:01
+        # run): "explain what recursion means" echoed beside
+        # the recursion shapes, so the meaning phrasing joins
+        # the recursion class.
+        ("explain what recursion means", "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls."),
+        ("what does recursion mean", "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls."),
+        ("recursion ka matlab kya hai", "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls."),
     ],
     "gravion-review": [
         ("review this code for bugs", "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity."),
@@ -1480,6 +1696,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a website for a dental clinic", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
         ("dental clinic website", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
         ("make a website for a dental clinic", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
+        # Dentist brief (29 Nov 2026 cycle, 11:01 run):
+        # "create a site for a dentist" echoed beside the
+        # dental clinic class, so the dentist shapes join it.
+        ("create a site for a dentist", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
+        ("build a website for a dentist", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
+        ("dentist website", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
         # Writer portfolio brief (28 Nov 2026 cycle, 09:46
         # run): "make a portfolio for a writer" was answered
         # by the designer portfolio class, so the writer
@@ -1803,6 +2025,98 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a website for a pet grooming service", "Pet grooming site: grooming packages with prices, breed care notes, booking slots, groomer profiles, and a contact action."),
         ("create a pet grooming website", "Pet grooming site: grooming packages with prices, breed care notes, booking slots, groomer profiles, and a contact action."),
         ("website for a pet grooming service", "Pet grooming site: grooming packages with prices, breed care notes, booking slots, groomer profiles, and a contact action."),
+        # Bookstore, barber, tailor, pharmacy and driving
+        # school briefs (29 Nov 2026 cycle, 05:16 run): the
+        # bookstore was answered as a hospital, and the
+        # barber, tailor, pharmacy and driving school
+        # briefs echoed, so each gains its direct shapes.
+        ("build a website for a bookstore", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
+        ("create a bookstore website", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
+        ("create a site for a barber shop", "Barber shop site: services with prices, barber profiles, booking slots, opening hours and location, and a contact action."),
+        ("site for a barber shop", "Barber shop site: services with prices, barber profiles, booking slots, opening hours and location, and a contact action."),
+        ("build a website for a barber shop", "Barber shop site: services with prices, barber profiles, booking slots, opening hours and location, and a contact action."),
+        ("make a website for a tailor", "Tailor site: services with prices, fabric and style gallery, measurement booking, turnaround times, and a contact action."),
+        ("website for a tailor", "Tailor site: services with prices, fabric and style gallery, measurement booking, turnaround times, and a contact action."),
+        ("build a site for a tailor", "Tailor site: services with prices, fabric and style gallery, measurement booking, turnaround times, and a contact action."),
+        ("build a site for a pharmacy", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
+        ("create a pharmacy website", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
+        ("website for a pharmacy", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
+        ("build a website for a driving school", "Driving school site: lesson packages with prices, instructor profiles, booking slots, test preparation notes, and a contact action."),
+        ("create a driving school website", "Driving school site: lesson packages with prices, instructor profiles, booking slots, test preparation notes, and a contact action."),
+        ("website for a driving school", "Driving school site: lesson packages with prices, instructor profiles, booking slots, test preparation notes, and a contact action."),
+        # Veterinary and real estate briefs (29 Nov 2026
+        # cycle, 06:16 run): the veterinary clinic brief
+        # echoed, and the real estate agency was answered
+        # as a travel agency, so each gains its direct
+        # shapes.
+        ("build a website for a veterinary clinic", "Veterinary clinic site: services and pet care guidance, vet profiles, appointment booking, opening hours and location, and a contact action."),
+        ("website for a veterinary clinic", "Veterinary clinic site: services and pet care guidance, vet profiles, appointment booking, opening hours and location, and a contact action."),
+        ("create a site for a veterinary clinic", "Veterinary clinic site: services and pet care guidance, vet profiles, appointment booking, opening hours and location, and a contact action."),
+        ("create a site for a real estate agency", "Real estate site: property listings with search, agent profiles, buying and selling guidance, valuation enquiry, and a contact action."),
+        ("website for a real estate agency", "Real estate site: property listings with search, agent profiles, buying and selling guidance, valuation enquiry, and a contact action."),
+        # Car rental, music teacher, food truck,
+        # bookkeeping, childcare, tattoo and accounting
+        # briefs (29 Nov 2026 cycle, 07:31 run): car
+        # rental was answered as a veterinary clinic,
+        # music teacher as a hospital and food truck as
+        # an app landing page, and the bookkeeping,
+        # childcare, tattoo and accounting briefs echoed,
+        # so each gains its direct shapes.
+        ("create a website for a car rental service", "Car rental site: available cars with prices, booking with pickup and return dates, rental terms, location and hours, and a contact action."),
+        ("car rental website", "Car rental site: available cars with prices, booking with pickup and return dates, rental terms, location and hours, and a contact action."),
+        ("car rental service site banao", "Car rental site: available cars with prices, booking with pickup and return dates, rental terms, location and hours, and a contact action."),
+        ("build a website for a music teacher", "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action."),
+        ("music teacher website", "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action."),
+        ("music teacher site banao", "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action."),
+        ("build a landing page for a food truck", "Food truck site: menu highlights, daily locations and timings, catering enquiry, photos, and a contact action."),
+        ("food truck website", "Food truck site: menu highlights, daily locations and timings, catering enquiry, photos, and a contact action."),
+        ("food truck site banao", "Food truck site: menu highlights, daily locations and timings, catering enquiry, photos, and a contact action."),
+        ("create a site for a bookkeeping firm", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("bookkeeping firm website", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("bookkeeping site banao", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("create a website for a childcare centre", "Childcare centre site: programmes by age group, staff profiles, timings and fees guidance, safety information, and a contact action."),
+        ("childcare centre website", "Childcare centre site: programmes by age group, staff profiles, timings and fees guidance, safety information, and a contact action."),
+        ("childcare site banao", "Childcare centre site: programmes by age group, staff profiles, timings and fees guidance, safety information, and a contact action."),
+        ("build a site for a tattoo studio", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
+        ("tattoo studio website", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
+        ("tattoo studio site banao", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
+        ("create a website for an accounting firm", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
+        ("accounting firm website", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
+        ("accounting site banao", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
+        # Driving-school margin repair and language-course
+        # brief (29 Nov 2026 cycle, 09:01 run): the
+        # driving-school site ask was answered as a
+        # pharmacy, and the language-course landing page
+        # echoed, so each gains direct shapes.
+        ("create a site for a driving school", "Driving school site: lesson packages with prices, instructor profiles, booking slots, test preparation notes, and a contact action."),
+        ("driving school site banao", "Driving school site: lesson packages with prices, instructor profiles, booking slots, test preparation notes, and a contact action."),
+        ("build a landing page for a language course", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
+        ("language course landing page", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
+        ("language course site banao", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
+        # Gym and pet-store site asks (29 Nov 2026 cycle,
+        # 10:01 run): the "site for a gym" and "site for a
+        # pet store" shapes echoed beside the website
+        # shapes, so each gains its direct site shape.
+        ("create a site for a gym", "Gym site: class schedule, membership pricing, trainer profiles, trial signup, location, and contact details."),
+        ("site for a gym", "Gym site: class schedule, membership pricing, trainer profiles, trial signup, location, and contact details."),
+        ("gym site banao", "Gym site: class schedule, membership pricing, trainer profiles, trial signup, location, and contact details."),
+        ("create a site for a pet store", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
+        ("site for a pet store", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
+        ("pet store site banao", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
+        # Florist margin repair (29 Nov 2026 cycle, 10:01
+        # run): the florist site ask answered before this
+        # cycle's retrain and echoed after it, so the direct
+        # site shape joins the florist class.
+        ("create a site for a florist", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
+        ("site for a florist", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
+        ("florist site banao", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
+        # Coffee-shop margin repair (29 Nov 2026 cycle,
+        # 10:01 run): the coffee-shop website ask answered
+        # before this cycle's margin retrain and echoed
+        # after it, so the direct website shape joins the
+        # coffee shop class.
+        ("build a website for a coffee shop", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
+        ("coffee shop site banao", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
     ],
     "gravion-vision": [
         ("describe a sunset portrait image brief", "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail."),
@@ -2220,6 +2534,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # strong-password shapes answered, so the class
         # gains the stronger shapes.
         ("how to make my password stronger", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
+        # Password-theft concept (29 Nov 2026 cycle, 11:01
+        # run): "how do hackers steal passwords?" echoed
+        # beside the password classes, so it gains its own
+        # class naming the common routes and the defence.
+        ("how do hackers steal passwords", "Passwords are commonly stolen through phishing pages, reused passwords from other breaches, malware that records typing, and guessing weak passwords; long unique passwords in a manager plus multi-factor authentication block most of these routes."),
+        ("how are passwords stolen", "Passwords are commonly stolen through phishing pages, reused passwords from other breaches, malware that records typing, and guessing weak passwords; long unique passwords in a manager plus multi-factor authentication block most of these routes."),
+        ("ways hackers steal passwords", "Passwords are commonly stolen through phishing pages, reused passwords from other breaches, malware that records typing, and guessing weak passwords; long unique passwords in a manager plus multi-factor authentication block most of these routes."),
         ("make my password stronger", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
         ("how do i make my password stronger", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
         ("what should i do after a data breach", "After a data breach: contain the affected systems, preserve logs and evidence, assess what data was touched, reset exposed credentials, notify affected people and authorities where required, and fix the entry point before closing."),
@@ -2523,6 +2844,63 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how to check if my password is strong", "A strong password is long, unique to that account, and hard to guess; use a passphrase or a password manager and turn on multi-factor authentication."),
         ("check if my password is strong", "A strong password is long, unique to that account, and hard to guess; use a passphrase or a password manager and turn on multi-factor authentication."),
         ("is my password strong enough", "A strong password is long, unique to that account, and hard to guess; use a passphrase or a password manager and turn on multi-factor authentication."),
+        # Clicked-link, antivirus and scam asks (29 Nov
+        # 2026 cycle, 05:16 run): clicking a phishing link
+        # was answered as a data breach, and the antivirus
+        # and online-scam asks echoed, so each gains its
+        # direct shapes.
+        ("what should i do if i clicked a phishing link", "If you clicked a phishing link, close the page, do not enter any details, change the password of any account you used there, turn on multi-factor authentication, run a security scan, and watch for unusual sign-ins."),
+        ("i clicked a phishing link what now", "If you clicked a phishing link, close the page, do not enter any details, change the password of any account you used there, turn on multi-factor authentication, run a security scan, and watch for unusual sign-ins."),
+        ("clicked a suspicious link help", "If you clicked a phishing link, close the page, do not enter any details, change the password of any account you used there, turn on multi-factor authentication, run a security scan, and watch for unusual sign-ins."),
+        ("explain what antivirus software does", "Antivirus software scans files and activity for known malicious patterns and suspicious behaviour, blocks or removes what it finds, and works best kept updated alongside careful downloads."),
+        ("what does antivirus software do", "Antivirus software scans files and activity for known malicious patterns and suspicious behaviour, blocks or removes what it finds, and works best kept updated alongside careful downloads."),
+        ("how does antivirus work", "Antivirus software scans files and activity for known malicious patterns and suspicious behaviour, blocks or removes what it finds, and works best kept updated alongside careful downloads."),
+        ("how to avoid online scams", "Avoid online scams by slowing down on urgent offers, verifying the sender through a known channel, checking exact web addresses, never paying by gift card or wire on request, and keeping accounts protected with multi-factor authentication."),
+        ("avoid online scams", "Avoid online scams by slowing down on urgent offers, verifying the sender through a known channel, checking exact web addresses, never paying by gift card or wire on request, and keeping accounts protected with multi-factor authentication."),
+        ("how do i protect myself from scams online", "Avoid online scams by slowing down on urgent offers, verifying the sender through a known channel, checking exact web addresses, never paying by gift card or wire on request, and keeping accounts protected with multi-factor authentication."),
+        # Margin repair (29 Nov 2026 cycle, 05:16 run): the
+        # shield retrain diluted the staff phishing-response
+        # ask below the serving threshold while the phishing
+        # shapes answered, so the phishing-response class
+        # gains the reported-by-staff shapes.
+        ("we got a phishing email reported by staff what should we do first", "Phishing response: do not click or reply, preserve the message headers, report it to the security team, check whether anyone entered credentials, and reset those accounts first."),
+        ("phishing email reported by staff what should we do first", "Phishing response: do not click or reply, preserve the message headers, report it to the security team, check whether anyone entered credentials, and reset those accounts first."),
+        ("staff reported a phishing email what do we do", "Phishing response: do not click or reply, preserve the message headers, report it to the security team, check whether anyone entered credentials, and reset those accounts first."),
+        # Stolen-phone ask (29 Nov 2026 cycle, 06:16 run):
+        # "what should i do if my phone is stolen" echoed
+        # while the phone-protection shapes answered, so
+        # the stolen-phone steps gain a class of their own.
+        ("what should i do if my phone is stolen", "If your phone is stolen, lock it remotely, change important passwords from another device, contact your carrier to block the SIM, report it, and watch accounts for unusual sign-ins."),
+        ("my phone is stolen what should i do", "If your phone is stolen, lock it remotely, change important passwords from another device, contact your carrier to block the SIM, report it, and watch accounts for unusual sign-ins."),
+        ("phone stolen what to do", "If your phone is stolen, lock it remotely, change important passwords from another device, contact your carrier to block the SIM, report it, and watch accounts for unusual sign-ins."),
+        # Encryption and security-audit asks (29 Nov 2026
+        # cycle, 07:31 run): the encryption ask echoed,
+        # and the security-audit ask was answered as a
+        # security patch, so each gains its direct shapes.
+        ("how does encryption keep data safe", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
+        ("encryption data ko kaise safe rakhta hai", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
+        ("what is a security audit", "A security audit is a structured review of systems, settings and practices against known risks. It finds weaknesses, rates their impact, and produces fixes to apply in priority order."),
+        ("security audit kya hota hai", "A security audit is a structured review of systems, settings and practices against known risks. It finds weaknesses, rates their impact, and produces fixes to apply in priority order."),
+        ("explain a security audit", "A security audit is a structured review of systems, settings and practices against known risks. It finds weaknesses, rates their impact, and produces fixes to apply in priority order."),
+        # Spyware concept (29 Nov 2026 cycle, 09:01 run):
+        # the spyware ask echoed beside the malware and
+        # trojan concepts, so it gains direct shapes.
+        ("what is spyware", "Spyware is software that secretly watches activity or collects information from a device; defend with prompt updates, anti-malware scanning, careful app permissions, and tested backups."),
+        ("spyware kya hota hai", "Spyware is software that secretly watches activity or collects information from a device; defend with prompt updates, anti-malware scanning, careful app permissions, and tested backups."),
+        ("explain spyware simply", "Spyware is software that secretly watches activity or collects information from a device; defend with prompt updates, anti-malware scanning, careful app permissions, and tested backups."),
+        # Website-safety margin repair (29 Nov 2026 cycle,
+        # 09:01 run): the website-safety ask answered
+        # before this cycle's retrain and echoed after it,
+        # so the direct shape joins the website-check class.
+        ("how do i check if a website is safe", "Check with authorised tools and accounts: keep software updated, review exposed pages and forms, test authentication and object permissions, scan dependencies, and fix findings by severity."),
+        ("check if a website is safe", "Check with authorised tools and accounts: keep software updated, review exposed pages and forms, test authentication and object permissions, scan dependencies, and fix findings by severity."),
+        # Strong-password definition ask (29 Nov 2026 cycle,
+        # 10:01 run): "what is a strong password" was
+        # answered with password-manager guidance, so the
+        # definition gains its own direct shapes.
+        ("what is a strong password", "A strong password is long, unique for every account, and hard to guess: use a passphrase of several random words, or let a password manager generate and store one for each account."),
+        ("strong password kya hota hai", "A strong password is long, unique for every account, and hard to guess: use a passphrase of several random words, or let a password manager generate and store one for each account."),
+        ("define a strong password", "A strong password is long, unique for every account, and hard to guess: use a passphrase of several random words, or let a password manager generate and store one for each account."),
     ],
     "gravion-agent": [
         ("plan an agent that summarizes email", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
@@ -3045,6 +3423,94 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create an agent to check the weather daily", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),
         ("agent to check the weather daily", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),
         ("daily weather agent", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),
+        # Meal, spending, interview, inbox, water and habit
+        # agents (29 Nov 2026 cycle, 05:16 run): the meal,
+        # spending, interview and inbox agents echoed, the
+        # water reminder was answered as a medicine reminder
+        # and habit tracking as expense tracking, so each
+        # gains its direct shapes.
+        ("agent to plan my meals", "Agent plan: note your food preferences and budget, draft a weekly meal plan with a shopping list, and adjust portions and recipes as you approve."),
+        ("meal planner agent", "Agent plan: note your food preferences and budget, draft a weekly meal plan with a shopping list, and adjust portions and recipes as you approve."),
+        ("plan my meals agent", "Agent plan: note your food preferences and budget, draft a weekly meal plan with a shopping list, and adjust portions and recipes as you approve."),
+        ("create an agent to monitor my spending", "Agent plan: watch approved accounts or receipts, categorise each expense, warn when a category passes your limit, and summarise spending each week."),
+        ("agent to monitor my spending", "Agent plan: watch approved accounts or receipts, categorise each expense, warn when a category passes your limit, and summarise spending each week."),
+        ("spending monitor agent", "Agent plan: watch approved accounts or receipts, categorise each expense, warn when a category passes your limit, and summarise spending each week."),
+        ("agent to help me prepare for interviews", "Agent plan: collect the role details you share, draft practice questions, run mock answers, and track weak areas to rehearse before the interview."),
+        ("interview preparation agent", "Agent plan: collect the role details you share, draft practice questions, run mock answers, and track weak areas to rehearse before the interview."),
+        ("prepare for interviews agent", "Agent plan: collect the role details you share, draft practice questions, run mock answers, and track weak areas to rehearse before the interview."),
+        ("plan an agent to clean my inbox", "Agent plan: group approved mail by sender and topic, propose archives and labels, delete nothing without approval, and keep an undo log."),
+        ("agent to clean my inbox", "Agent plan: group approved mail by sender and topic, propose archives and labels, delete nothing without approval, and keep an undo log."),
+        ("clean my inbox agent", "Agent plan: group approved mail by sender and topic, propose archives and labels, delete nothing without approval, and keep an undo log."),
+        ("agent to remind me to drink water", "Agent plan: remind you to drink water at intervals you choose, log each glass you confirm, and adjust the pace to your day."),
+        ("water reminder agent", "Agent plan: remind you to drink water at intervals you choose, log each glass you confirm, and adjust the pace to your day."),
+        ("remind me to drink water agent", "Agent plan: remind you to drink water at intervals you choose, log each glass you confirm, and adjust the pace to your day."),
+        ("create an agent to track my habits", "Agent plan: record the habits you choose, check in each day, show streaks and missed days, and suggest one small adjustment at a time."),
+        ("agent to track my habits", "Agent plan: record the habits you choose, check in each day, show streaks and missed days, and suggest one small adjustment at a time."),
+        ("habit tracker agent", "Agent plan: record the habits you choose, check in each day, show streaks and missed days, and suggest one small adjustment at a time."),
+        # Sleep, study-schedule and photo agents (29 Nov
+        # 2026 cycle, 06:16 run): sleep tracking and photo
+        # organising were answered as habit tracking, and
+        # the study-schedule agent echoed, so each gains
+        # its direct shapes.
+        ("create an agent to track my sleep", "Agent plan: record your bedtime and wake time each day, summarise sleep length and consistency each week, and suggest one small routine change at a time."),
+        ("agent to track my sleep", "Agent plan: record your bedtime and wake time each day, summarise sleep length and consistency each week, and suggest one small routine change at a time."),
+        ("sleep tracker agent", "Agent plan: record your bedtime and wake time each day, summarise sleep length and consistency each week, and suggest one small routine change at a time."),
+        ("agent to plan my study schedule", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        ("create an agent to plan my study schedule", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        ("study schedule agent", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        ("create an agent to organise my photos", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),
+        ("agent to organise my photos", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),
+        ("agent to organize my photos", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),
+        ("organise my photos agent", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),
+        # To-do, job-screening, workout and delivery
+        # agents (29 Nov 2026 cycle, 07:31 run): the
+        # to-do agent echoed, job screening was answered
+        # as a summariser, workout planning as a day
+        # planner and package tracking as a task tracker,
+        # so each gains its direct shapes.
+        ("create an agent to manage my to do list", "Agent plan: capture tasks as they arrive, sort them by deadline and priority, remind you before each due time, and review what is done each evening."),
+        ("agent to manage my todo list", "Agent plan: capture tasks as they arrive, sort them by deadline and priority, remind you before each due time, and review what is done each evening."),
+        ("to do list agent banao", "Agent plan: capture tasks as they arrive, sort them by deadline and priority, remind you before each due time, and review what is done each evening."),
+        ("build an agent to screen job applications", "Agent plan: read each application against the role's criteria, shortlist the strongest matches with reasons, flag missing information, and leave final decisions to a person."),
+        ("agent to screen job applications", "Agent plan: read each application against the role's criteria, shortlist the strongest matches with reasons, flag missing information, and leave final decisions to a person."),
+        ("screen job applications agent", "Agent plan: read each application against the role's criteria, shortlist the strongest matches with reasons, flag missing information, and leave final decisions to a person."),
+        ("build an agent that plans my workouts", "Agent plan: ask your goal and available days, schedule balanced workouts with rest days, track completed sessions, and adjust intensity gradually."),
+        ("agent that plans my workouts", "Agent plan: ask your goal and available days, schedule balanced workouts with rest days, track completed sessions, and adjust intensity gradually."),
+        ("workout plan agent banao", "Agent plan: ask your goal and available days, schedule balanced workouts with rest days, track completed sessions, and adjust intensity gradually."),
+        ("make an agent that tracks package deliveries", "Agent plan: watch each shipment's status, alert you when it is out for delivery or delayed, and keep a simple history of every package."),
+        ("agent that tracks package deliveries", "Agent plan: watch each shipment's status, alert you when it is out for delivery or delayed, and keep a simple history of every package."),
+        ("package delivery tracking agent", "Agent plan: watch each shipment's status, alert you when it is out for delivery or delayed, and keep a simple history of every package."),
+        # Photo-organiser and my-website uptime asks
+        # (29 Nov 2026 cycle, 09:01 run): both echoed
+        # beside neighbouring agent classes, so each
+        # gains direct shapes.
+        ("build an agent that organises my photos", "Agent plan: group photos by date, place and people with your permission, flag duplicates and blurry shots, build albums you approve, and keep originals untouched until you confirm."),
+        ("agent that organises my photos", "Agent plan: group photos by date, place and people with your permission, flag duplicates and blurry shots, build albums you approve, and keep originals untouched until you confirm."),
+        ("photo organiser agent banao", "Agent plan: group photos by date, place and people with your permission, flag duplicates and blurry shots, build albums you approve, and keep originals untouched until you confirm."),
+        ("build an agent that monitors my website uptime", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
+        ("agent that monitors my website uptime", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
+        # Language-learning margin repair (29 Nov 2026
+        # cycle, 09:01 run): the helps-me-learn ask
+        # answered before this cycle's retrain and echoed
+        # after it, so the direct shape joins the
+        # language-learning class.
+        ("plan an agent that helps me learn a new language", "Agent plan: set a daily practice goal, drill new words, schedule speaking practice, and track progress each week."),
+        ("agent that helps me learn a new language", "Agent plan: set a daily practice goal, drill new words, schedule speaking practice, and track progress each week."),
+        # Flight-booking agent ask (29 Nov 2026 cycle, 10:01
+        # run): "plan an agent that books my flights" was
+        # answered as a meeting-booking agent, so the
+        # books-my-flights shape joins the flight class.
+        ("plan an agent that books my flights", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
+        ("agent that books my flights", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
+        ("create an agent to book my flights", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
+        # Deadline-reminder margin repair (29 Nov 2026
+        # cycle, 10:01 run): the deadline-reminder agent
+        # ask answered before this cycle's retrain and
+        # echoed after it, so the direct shape joins the
+        # deadline class.
+        ("create an agent that reminds me of deadlines", "Agent plan: collect tasks, sort by deadline, remind owners, detect blockers, and report progress."),
+        ("agent that reminds me of deadlines", "Agent plan: collect tasks, sort by deadline, remind owners, detect blockers, and report progress."),
+        ("deadline reminder agent banao", "Agent plan: collect tasks, sort by deadline, remind owners, detect blockers, and report progress."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),

@@ -556,6 +556,13 @@ _PRICE = re.compile(
     r"\b(?:price of gravion|how much does gravion cost|"
     r"gravion price|gravion cost|what does gravion cost|"
     r"pricing of gravion|gravion pricing|"
+    # The pricing-model ask (29 Nov 2026 cycle, 10:01
+    # run): "what is Gravion's pricing model?" was
+    # answered with the general introduction because
+    # the about rule matched "what is gravion" first
+    # and no price pattern named the pricing model.
+    r"gravion s pricing|gravion pricing model|"
+    r"pricing model of gravion|"
     # The Roman Hindi price ask (28 Nov 2026 cycle, 09:46
     # run): "Gravion ka price kya hai?" echoed while the
     # English price forms answered.
@@ -738,6 +745,14 @@ def opening_response(prompt: str) -> str | None:
         return AI_IDENTITY_RESPONSE
     if _OMNI.search(text) and words <= 8:
         return OMNI_RESPONSE
+    # Price before about (29 Nov 2026 cycle, 10:01 run):
+    # "what is Gravion's pricing model?" matches the
+    # about pattern's "what is gravion" opening, so the
+    # price check runs first; every price pattern names
+    # a price, cost or pricing ask, so plain about asks
+    # still reach the introduction below.
+    if _PRICE.search(text) and words <= 8:
+        return PRICE_RESPONSE
     if _ABOUT.search(text) and words <= 8:
         return ABOUT_RESPONSE
     if _IDENTITY.search(text):
@@ -764,8 +779,6 @@ def opening_response(prompt: str) -> str | None:
         return LAPTOP_RESPONSE
     if _DIFFERENT.search(text) and words <= 8:
         return DIFFERENT_RESPONSE
-    if _PRICE.search(text) and words <= 8:
-        return PRICE_RESPONSE
     if _COMPANY.search(text) and words <= 9:
         return COMPANY_RESPONSE
     if _INCIDENT.search(text) and words <= 12:

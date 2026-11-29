@@ -762,6 +762,18 @@
 {"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "please what is a string in python"}
 {"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "gravion code what is a string in python"}
 {"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "help me what is a string in python"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "explain strings in python"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "please explain strings in python"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "gravion code explain strings in python"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "help me explain strings in python"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "explain strings"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "please explain strings"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "gravion code explain strings"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "help me explain strings"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "what are strings in python"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "please what are strings in python"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "gravion code what are strings in python"}
+{"completion": "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0.", "prompt": "help me what are strings in python"}
 {"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "write code to check if a number is positive"}
 {"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "please write code to check if a number is positive"}
 {"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "gravion code write code to check if a number is positive"}
@@ -986,6 +998,18 @@
 {"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "please count vowels"}
 {"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "gravion code count vowels"}
 {"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "help me count vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "write a python function that counts vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "please write a python function that counts vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "gravion code write a python function that counts vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "help me write a python function that counts vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "python function to count vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "please python function to count vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "gravion code python function to count vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "help me python function to count vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "function that counts vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "please function that counts vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "gravion code function that counts vowels"}
+{"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "help me function that counts vowels"}
 {"completion": "Track the largest and second largest values in one pass, skipping duplicates of the maximum; test a list with fewer than two distinct values separately.", "prompt": "find the second largest number in a list"}
 {"completion": "Track the largest and second largest values in one pass, skipping duplicates of the maximum; test a list with fewer than two distinct values separately.", "prompt": "please find the second largest number in a list"}
 {"completion": "Track the largest and second largest values in one pass, skipping duplicates of the maximum; test a list with fewer than two distinct values separately.", "prompt": "gravion code find the second largest number in a list"}
@@ -1234,3 +1258,111 @@
 {"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "please sum of a list in python"}
 {"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "gravion code sum of a list in python"}
 {"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "help me sum of a list in python"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "how to multiply two numbers in python"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "please how to multiply two numbers in python"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "gravion code how to multiply two numbers in python"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "help me how to multiply two numbers in python"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "multiply two numbers"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "please multiply two numbers"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "gravion code multiply two numbers"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "help me multiply two numbers"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "write code to multiply two numbers"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "please write code to multiply two numbers"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "gravion code write code to multiply two numbers"}
+{"completion": "Multiply two numbers with the star operator: result = first * second. Test with zero and negative values.", "prompt": "help me write code to multiply two numbers"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "how to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please how to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion code how to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me how to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion code check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "is a number negative in python"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please is a number negative in python"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion code is a number negative in python"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me is a number negative in python"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "how to print my name in python"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "please how to print my name in python"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "gravion code how to print my name in python"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "help me how to print my name in python"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "print my name in python"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "please print my name in python"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "gravion code print my name in python"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "help me print my name in python"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "write code to print my name"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "please write code to print my name"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "gravion code write code to print my name"}
+{"completion": "Print your name with print and the name in quotes: print('Your Name'). Replace the text inside the quotes with your own name.", "prompt": "help me write code to print my name"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "how to divide two numbers in python"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "please how to divide two numbers in python"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "gravion code how to divide two numbers in python"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "help me how to divide two numbers in python"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "divide two numbers in python"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "please divide two numbers in python"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "gravion code divide two numbers in python"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "help me divide two numbers in python"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "how do i divide two numbers"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "please how do i divide two numbers"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "gravion code how do i divide two numbers"}
+{"completion": "Divide two numbers with the slash operator: result = first / second. Guard against dividing by zero.", "prompt": "help me how do i divide two numbers"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "how to check if a number is zero"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "please how to check if a number is zero"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "gravion code how to check if a number is zero"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "help me how to check if a number is zero"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "check if a number is zero"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "please check if a number is zero"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "gravion code check if a number is zero"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "help me check if a number is zero"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "how do i check if a number is zero"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "please how do i check if a number is zero"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "gravion code how do i check if a number is zero"}
+{"completion": "Return number == 0. Test zero, a positive value, and a negative value.", "prompt": "help me how do i check if a number is zero"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "write a program to find the square of a number"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "please write a program to find the square of a number"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "gravion code write a program to find the square of a number"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "help me write a program to find the square of a number"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "find the square of a number"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "please find the square of a number"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "gravion code find the square of a number"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "help me find the square of a number"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "square of a number program"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "please square of a number program"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "gravion code square of a number program"}
+{"completion": "Square a number with result = number * number, or number ** 2. Test with zero and a negative value.", "prompt": "help me square of a number program"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "how to count characters in a string"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "please how to count characters in a string"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "gravion code how to count characters in a string"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "help me how to count characters in a string"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "count characters in a string"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "please count characters in a string"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "gravion code count characters in a string"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "help me count characters in a string"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "how do i count characters in a string"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "please how do i count characters in a string"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "gravion code how do i count characters in a string"}
+{"completion": "Count characters with len(text). Test an empty string and a string with spaces.", "prompt": "help me how do i count characters in a string"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "write a program to check if a number is an armstrong number"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "please write a program to check if a number is an armstrong number"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "gravion code write a program to check if a number is an armstrong number"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "help me write a program to check if a number is an armstrong number"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "armstrong number check program"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "please armstrong number check program"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "gravion code armstrong number check program"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "help me armstrong number check program"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "check armstrong number in python"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "please check armstrong number in python"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "gravion code check armstrong number in python"}
+{"completion": "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false.", "prompt": "help me check armstrong number in python"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "explain what recursion means"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "please explain what recursion means"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "gravion code explain what recursion means"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "help me explain what recursion means"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "what does recursion mean"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "please what does recursion mean"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "gravion code what does recursion mean"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "help me what does recursion mean"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "recursion ka matlab kya hai"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "please recursion ka matlab kya hai"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "gravion code recursion ka matlab kya hai"}
+{"completion": "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls.", "prompt": "help me recursion ka matlab kya hai"}
