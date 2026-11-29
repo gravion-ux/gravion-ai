@@ -505,6 +505,42 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many hours are there in a week", "There are 168 hours in a week: 24 hours a day for 7 days."),
         ("how many hours in a week", "There are 168 hours in a week: 24 hours a day for 7 days."),
         ("hours in a week", "There are 168 hours in a week: 24 hours a day for 7 days."),
+        # Demo-probe repair (29 Nov 2026 cycle, 15:31 run):
+        # Linux compatibility was answered as pricing, the
+        # brave-elephant story as the brave-dog story, the
+        # largest mammal as the largest desert, the stars
+        # poem as the sea poem, the smallest country as the
+        # smallest planet and learning drawing as learning
+        # coding, while concentration, seconds-in-a-minute
+        # and the elephant joke echoed, so each gains its
+        # own direct shapes.
+        ("does gravion work on linux", "Yes. Gravion runs on Linux with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        ("can gravion run on linux", "Yes. Gravion runs on Linux with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        ("gravion linux par chalega", "Yes. Gravion runs on Linux with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        ("tell me a story about a brave elephant", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
+        ("story about a brave elephant", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
+        ("short story about a brave elephant", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
+        ("how can i improve my concentration", "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block."),
+        ("how do i improve my concentration", "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block."),
+        ("improve my concentration", "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block."),
+        ("what is the largest mammal in the world", "The blue whale is the largest mammal in the world and the largest animal known to have lived."),
+        ("largest mammal in the world", "The blue whale is the largest mammal in the world and the largest animal known to have lived."),
+        ("which is the largest mammal", "The blue whale is the largest mammal in the world and the largest animal known to have lived."),
+        ("write a poem about the stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
+        ("write a short poem about the stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
+        ("poem about the stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
+        ("how many seconds are there in a minute", "There are 60 seconds in a minute."),
+        ("how many seconds in a minute", "There are 60 seconds in a minute."),
+        ("seconds in a minute", "There are 60 seconds in a minute."),
+        ("what is the smallest country in the world", "Vatican City is the smallest country in the world by area and population."),
+        ("smallest country in the world", "Vatican City is the smallest country in the world by area and population."),
+        ("which is the smallest country", "Vatican City is the smallest country in the world by area and population."),
+        ("tell me a joke about an elephant", "Why did the elephant bring a suitcase to the jungle? It wanted to pack its trunk."),
+        ("joke about an elephant", "Why did the elephant bring a suitcase to the jungle? It wanted to pack its trunk."),
+        ("an elephant joke", "Why did the elephant bring a suitcase to the jungle? It wanted to pack its trunk."),
+        ("how can i learn drawing", "Learn drawing by practising basic shapes daily, copying simple objects, studying light and shadow, and finishing small sketches instead of waiting for perfect ones."),
+        ("how do i learn drawing", "Learn drawing by practising basic shapes daily, copying simple objects, studying light and shadow, and finishing small sketches instead of waiting for perfect ones."),
+        ("learn drawing", "Learn drawing by practising basic shapes daily, copying simple objects, studying light and shadow, and finishing small sketches instead of waiting for perfect ones."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -1001,6 +1037,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i change my subscription plan", "To change your subscription plan, open subscription settings, choose the new plan, and confirm. The change applies from the next billing cycle unless you choose immediate effect."),
         ("change my subscription plan", "To change your subscription plan, open subscription settings, choose the new plan, and confirm. The change applies from the next billing cycle unless you choose immediate effect."),
         ("subscription plan kaise badlu", "To change your subscription plan, open subscription settings, choose the new plan, and confirm. The change applies from the next billing cycle unless you choose immediate effect."),
+        # Demo-probe repair (29 Nov 2026 cycle, 15:31 run):
+        # the account-password reset ask echoed beside the
+        # existing password-reset shapes, so the account
+        # wording joins the reset class.
+        ("how do i reset my account password", "Use the forgot password link on the sign-in page; a reset link will be sent to your registered email address."),
+        ("reset my account password", "Use the forgot password link on the sign-in page; a reset link will be sent to your registered email address."),
+        ("account password reset karna hai", "Use the forgot password link on the sign-in page; a reset link will be sent to your registered email address."),
     ],
     "gravion-code": [
         ("write a function that adds two numbers", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
@@ -1566,6 +1609,17 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to check if a number is odd", "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number."),
         ("write a python program to check if a number is odd", "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number."),
         ("odd number program in python", "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number."),
+        # Demo-probe repair (29 Nov 2026 cycle, 15:31 run):
+        # the function-shaped positive check was answered
+        # as an odd check and printing even numbers to 20
+        # as printing 1 to 10, so both direct shapes join
+        # their classes.
+        ("write a function to check if a number is positive", "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative."),
+        ("write a python function to check if a number is positive", "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative."),
+        ("positive number function in python", "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative."),
+        ("write a program to print even numbers from 1 to 20", "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly."),
+        ("print even numbers from 1 to 20", "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly."),
+        ("even numbers 1 to 20 program", "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly."),
     ],
     "gravion-review": [
         ("review this code for bugs", "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity."),
@@ -2221,6 +2275,17 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a website for a book store", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
         ("book store website", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
         ("create a site for a book shop", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
+        # Demo-probe repair (29 Nov 2026 cycle, 15:31 run):
+        # the toy-store website ask echoed and the
+        # accounting-firm site shape was answered as an
+        # electrician site, so the toy store gains a class
+        # and the firm site shape joins its class.
+        ("build a website for a toy store", "Toy store site: age-group collections, featured toys, new arrivals, gift guidance, store hours and location, and a contact action."),
+        ("toy store website", "Toy store site: age-group collections, featured toys, new arrivals, gift guidance, store hours and location, and a contact action."),
+        ("create a site for a toy shop", "Toy store site: age-group collections, featured toys, new arrivals, gift guidance, store hours and location, and a contact action."),
+        ("build a site for an accounting firm", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
+        ("site for an accounting firm", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
+        ("accounting firm site banao", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
     ],
     "gravion-vision": [
         ("describe a sunset portrait image brief", "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail."),
@@ -3041,6 +3106,19 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how can i keep my accounts safe", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
         ("keep my accounts safe", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
         ("how do i keep my accounts secure", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
+        # Demo-probe repair (29 Nov 2026 cycle, 15:31 run):
+        # the scam-call ask was answered with email-phishing
+        # checks, while keeping email safe and securing a
+        # router echoed, so each gains its own class.
+        ("how do i spot a scam call", "Spot a scam call by pressure to act at once, requests for codes, money or remote access, and threats or secrecy; hang up and contact the organisation through its official number."),
+        ("spot a scam call", "Spot a scam call by pressure to act at once, requests for codes, money or remote access, and threats or secrecy; hang up and contact the organisation through its official number."),
+        ("scam call kaise pehchanu", "Spot a scam call by pressure to act at once, requests for codes, money or remote access, and threats or secrecy; hang up and contact the organisation through its official number."),
+        ("how can i keep my email safe", "Keep email safe with a unique password, two-factor authentication, recovery options you control, careful checks of sender addresses and links, and regular reviews of forwarding rules and signed-in sessions."),
+        ("keep my email safe", "Keep email safe with a unique password, two-factor authentication, recovery options you control, careful checks of sender addresses and links, and regular reviews of forwarding rules and signed-in sessions."),
+        ("email safe kaise rakhu", "Keep email safe with a unique password, two-factor authentication, recovery options you control, careful checks of sender addresses and links, and regular reviews of forwarding rules and signed-in sessions."),
+        ("how do i secure my router", "Secure your router by changing the default admin password, using WPA3 or WPA2 with a strong wifi password, updating firmware, disabling remote administration and WPS, and reviewing connected devices."),
+        ("secure my router", "Secure your router by changing the default admin password, using WPA3 or WPA2 with a strong wifi password, updating firmware, disabling remote administration and WPS, and reviewing connected devices."),
+        ("router secure kaise karu", "Secure your router by changing the default admin password, using WPA3 or WPA2 with a strong wifi password, updating firmware, disabling remote administration and WPS, and reviewing connected devices."),
     ],
     "gravion-agent": [
         ("plan an agent that summarizes email", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
@@ -3673,6 +3751,17 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that tracks my budget", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
         ("agent that tracks my budget", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
         ("build a budget tracking agent", "Agent plan: record approved income and spending, group expenses by category, compare weekly totals with your budget, and alert you before a category runs over."),
+        # Demo-probe repair (29 Nov 2026 cycle, 15:31 run):
+        # the water-intake agent was answered as a budget
+        # agent and the British-spelling morning email
+        # summary echoed, so water intake gains a class
+        # and the summarises shape joins the email class.
+        ("plan an agent that tracks my water intake", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
+        ("agent that tracks my water intake", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
+        ("build a water intake tracking agent", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
+        ("build an agent that summarises my emails every morning", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
+        ("agent that summarises my emails every morning", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
+        ("morning email summary agent banao", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),

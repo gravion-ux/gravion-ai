@@ -1418,3 +1418,27 @@
 {"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "please odd number program in python"}
 {"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "gravion code odd number program in python"}
 {"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "help me odd number program in python"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "write a function to check if a number is positive"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "please write a function to check if a number is positive"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "gravion code write a function to check if a number is positive"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "help me write a function to check if a number is positive"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "write a python function to check if a number is positive"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "please write a python function to check if a number is positive"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "gravion code write a python function to check if a number is positive"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "help me write a python function to check if a number is positive"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "positive number function in python"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "please positive number function in python"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "gravion code positive number function in python"}
+{"completion": "Return number > 0. Test 0, a positive value, and a negative value; zero is neither positive nor negative.", "prompt": "help me positive number function in python"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "write a program to print even numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "please write a program to print even numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "gravion code write a program to print even numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "help me write a program to print even numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "print even numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "please print even numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "gravion code print even numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "help me print even numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "even numbers 1 to 20 program"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "please even numbers 1 to 20 program"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "gravion code even numbers 1 to 20 program"}
+{"completion": "Loop over range(1, 21) and print values where number % 2 == 0, or use range(2, 21, 2) to step through the even numbers directly.", "prompt": "help me even numbers 1 to 20 program"}
