@@ -372,3 +372,47 @@ Priyanshu Kumar Thakur — [github.com/gravion-ux](https://github.com/gravion-ux
 Source code: MIT (see [LICENSE](LICENSE)). Production deployments are
 additionally governed by the commercial agreement —
 [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md).
+
+## Case study
+
+**Problem.** A startup building an AI product spends months on plumbing
+— model routing, licensing, identity, module wiring — before the first
+useful answer. Gravion AI is the base that removes that start-from-zero
+cost: one module system carrying chat, support, coding, website
+building, music, image, video, security, and agentic tools under a
+single licensing and identity layer.
+
+**Design decisions.**
+
+- **Four tiers of readiness.** Capabilities are labelled by how real
+  they are locally (implemented and tested, provider-backed, or an
+  operations decision), and the README's capability/limitation notes
+  are the source of truth — no capability is marketed beyond its tier.
+- **Measured, stored-weight accounting.** Parameter counts come only
+  from stored weights in the catalog (33,212,384 across 17 models at
+  last verification); larger targets are stated as targets, never as
+  shipped claims.
+- **Mistake learning with regression gates.** Corrected cases become
+  regression tests; a change ships only when the full suite passes and
+  measured accuracy holds or improves.
+- **Rename-and-repolicy ready.** Branding, policy, and identity are
+  configuration, so the platform can run as another product's base.
+
+**Threat model and scope.** Modules treat model output and user input
+as untrusted; security modules are defensive (auditing, detection,
+hardening guidance) and operate on the operator's own systems and
+data.
+
+**Test strategy.** 1,930 automated tests cover the module system,
+catalog integrity, routing, mistake learning, and tier labelling. CI
+enforces at least 85% coverage and runs CodeQL on every push.
+
+**Measured outcomes.** Full suite: 1,930 passed. Catalog verified from
+stored weights: 33,212,384 parameters across 17 models. Release
+v0.11.0 is published.
+
+**One-command setup.**
+
+```bash
+pip install -e ".[dev]" && gravion --help
+```
