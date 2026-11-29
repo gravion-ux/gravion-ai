@@ -627,6 +627,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("does gravion work on macos", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
         ("can gravion run on macos", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
         ("gravion macos par chalega", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
+        # Demo-probe repair (29 Nov 2026 cycle, 23:06 run):
+        # learning dancing echoed and learning to cook was
+        # answered as learning drawing, so each gains its
+        # own class beside the singing class.
+        ("how can i learn dancing", "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up."),
+        ("how to learn dancing", "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up."),
+        ("learn dancing", "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up."),
+        ("how can i learn to cook", "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy."),
+        ("how do i learn cooking", "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy."),
+        ("learn cooking", "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -1760,6 +1770,19 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to check if a number is divisible by 3", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
         ("write a program to check divisibility by 3", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
         ("divisible by 3 check", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
+        # Demo-probe repair (29 Nov 2026 cycle, 23:06 run):
+        # the boolean concept and the multiply function
+        # echoed, and the negative check was answered with
+        # the positive check, so each gains its own class.
+        ("what is a boolean", "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs."),
+        ("explain what a boolean is", "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs."),
+        ("boolean kya hota hai", "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs."),
+        ("write a function to multiply two numbers", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
+        ("function to multiply two numbers", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
+        ("multiply two numbers function", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
+        ("write a function to check if a number is negative", "Return number < 0. Test a negative value, zero, and a positive value."),
+        ("check if a number is negative", "Return number < 0. Test a negative value, zero, and a positive value."),
+        ("negative number check", "Return number < 0. Test a negative value, zero, and a positive value."),
     ],
     "gravion-review": [
         ("review this code for bugs", "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity."),
@@ -2456,6 +2479,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a site for an accounting firm", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
         ("site for an accounting firm", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
         ("accounting firm site banao", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
+        # Demo-probe repair (29 Nov 2026 cycle, 23:06 run):
+        # the podcast landing page ask echoed beside the
+        # app landing classes, so it gains its own class.
+        ("build a landing page for a podcast", "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews."),
+        ("podcast landing page", "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews."),
+        ("podcast website banao", "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews."),
     ],
     "gravion-vision": [
         ("describe a sunset portrait image brief", "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail."),
@@ -3327,6 +3356,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i spot a fake login page", "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links."),
         ("spot a fake login page", "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links."),
         ("fake login page kaise pehchane", "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links."),
+        # Demo-probe repair (29 Nov 2026 cycle, 23:06 run):
+        # the identity theft concept echoed beside the
+        # data breach class, so it gains its own class.
+        ("what is identity theft", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
+        ("explain what identity theft is", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
+        ("identity theft kya hota hai", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
     ],
     "gravion-agent": [
         ("plan an agent that summarizes email", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
@@ -3987,6 +4022,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build an agent that summarises my emails every morning", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
         ("agent that summarises my emails every morning", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
         ("morning email summary agent banao", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
+        # Demo-probe repair (29 Nov 2026 cycle, 23:06 run):
+        # the meal-planning agent ask echoed beside the
+        # budget and water classes, so it gains its own
+        # class.
+        ("create an agent that plans my meals", "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval."),
+        ("agent that plans my meals", "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval."),
+        ("meal planning agent banao", "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),

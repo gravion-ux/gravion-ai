@@ -1526,3 +1526,35 @@
 {"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "please divisible by 3 check"}
 {"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "gravion code divisible by 3 check"}
 {"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "help me divisible by 3 check"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "what is a boolean"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "please what is a boolean"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "gravion code what is a boolean"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "help me what is a boolean"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "explain what a boolean is"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "please explain what a boolean is"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "gravion code explain what a boolean is"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "help me explain what a boolean is"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "boolean kya hota hai"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "please boolean kya hota hai"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "gravion code boolean kya hota hai"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "help me boolean kya hota hai"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "write a function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please write a function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion code write a function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me write a function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion code function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "multiply two numbers function"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please multiply two numbers function"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion code multiply two numbers function"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me multiply two numbers function"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion code write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "negative number check"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please negative number check"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion code negative number check"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me negative number check"}

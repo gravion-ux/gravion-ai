@@ -1948,6 +1948,30 @@
 {"completion": "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key.", "prompt": "please gravion macos par chalega"}
 {"completion": "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key.", "prompt": "gravion omni gravion macos par chalega"}
 {"completion": "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key.", "prompt": "help me gravion macos par chalega"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "how can i learn dancing"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "please how can i learn dancing"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "gravion omni how can i learn dancing"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "help me how can i learn dancing"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "how to learn dancing"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "please how to learn dancing"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "gravion omni how to learn dancing"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "help me how to learn dancing"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "learn dancing"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "please learn dancing"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "gravion omni learn dancing"}
+{"completion": "Learn dancing by practising basic steps slowly to music daily, recording short sessions to check timing, and adding one new step at a time before speeding up.", "prompt": "help me learn dancing"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "how can i learn to cook"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "please how can i learn to cook"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "gravion omni how can i learn to cook"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "help me how can i learn to cook"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "how do i learn cooking"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "please how do i learn cooking"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "gravion omni how do i learn cooking"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "help me how do i learn cooking"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "learn cooking"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "please learn cooking"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "gravion omni learn cooking"}
+{"completion": "Learn cooking by starting with simple recipes, practising basic knife and heat control safely, tasting as you go, and repeating one dish until it feels easy.", "prompt": "help me learn cooking"}
 {"completion": "Share your order number and I will check its current status and tell you the next step.", "prompt": "check the status of an order"}
 {"completion": "Share your order number and I will check its current status and tell you the next step.", "prompt": "please check the status of an order"}
 {"completion": "Share your order number and I will check its current status and tell you the next step.", "prompt": "gravion omni check the status of an order"}
@@ -4756,6 +4780,38 @@
 {"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "please divisible by 3 check"}
 {"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "gravion omni divisible by 3 check"}
 {"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "help me divisible by 3 check"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "what is a boolean"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "please what is a boolean"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "gravion omni what is a boolean"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "help me what is a boolean"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "explain what a boolean is"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "please explain what a boolean is"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "gravion omni explain what a boolean is"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "help me explain what a boolean is"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "boolean kya hota hai"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "please boolean kya hota hai"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "gravion omni boolean kya hota hai"}
+{"completion": "A boolean is a value that is either true or false; programs use booleans in conditions to choose which branch runs.", "prompt": "help me boolean kya hota hai"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "write a function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please write a function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion omni write a function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me write a function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion omni function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me function to multiply two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "multiply two numbers function"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please multiply two numbers function"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion omni multiply two numbers function"}
+{"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me multiply two numbers function"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion omni write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me write a function to check if a number is negative"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "negative number check"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "please negative number check"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "gravion omni negative number check"}
+{"completion": "Return number < 0. Test a negative value, zero, and a positive value.", "prompt": "help me negative number check"}
 {"completion": "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity.", "prompt": "review this code for bugs"}
 {"completion": "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity.", "prompt": "please review this code for bugs"}
 {"completion": "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity.", "prompt": "gravion omni review this code for bugs"}
@@ -6448,6 +6504,18 @@
 {"completion": "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action.", "prompt": "please accounting firm site banao"}
 {"completion": "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action.", "prompt": "gravion omni accounting firm site banao"}
 {"completion": "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action.", "prompt": "help me accounting firm site banao"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "build a landing page for a podcast"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "please build a landing page for a podcast"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "gravion omni build a landing page for a podcast"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "help me build a landing page for a podcast"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "podcast landing page"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "please podcast landing page"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "gravion omni podcast landing page"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "help me podcast landing page"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "podcast website banao"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "please podcast website banao"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "gravion omni podcast website banao"}
+{"completion": "Podcast landing page: show description, latest episodes with play actions, host profile, subscribe actions, and listener reviews.", "prompt": "help me podcast website banao"}
 {"completion": "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail.", "prompt": "describe a sunset portrait image brief"}
 {"completion": "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail.", "prompt": "please describe a sunset portrait image brief"}
 {"completion": "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail.", "prompt": "gravion omni describe a sunset portrait image brief"}
@@ -8712,6 +8780,18 @@
 {"completion": "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links.", "prompt": "please fake login page kaise pehchane"}
 {"completion": "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links.", "prompt": "gravion omni fake login page kaise pehchane"}
 {"completion": "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links.", "prompt": "help me fake login page kaise pehchane"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "what is identity theft"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "please what is identity theft"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "gravion omni what is identity theft"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "help me what is identity theft"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "explain what identity theft is"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "please explain what identity theft is"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "gravion omni explain what identity theft is"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "help me explain what identity theft is"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "identity theft kya hota hai"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "please identity theft kya hota hai"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "gravion omni identity theft kya hota hai"}
+{"completion": "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity.", "prompt": "help me identity theft kya hota hai"}
 {"completion": "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything.", "prompt": "plan an agent that summarizes email"}
 {"completion": "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything.", "prompt": "please plan an agent that summarizes email"}
 {"completion": "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything.", "prompt": "gravion omni plan an agent that summarizes email"}
@@ -10260,6 +10340,18 @@
 {"completion": "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything.", "prompt": "please morning email summary agent banao"}
 {"completion": "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything.", "prompt": "gravion omni morning email summary agent banao"}
 {"completion": "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything.", "prompt": "help me morning email summary agent banao"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "create an agent that plans my meals"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "please create an agent that plans my meals"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "gravion omni create an agent that plans my meals"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "help me create an agent that plans my meals"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "agent that plans my meals"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "please agent that plans my meals"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "gravion omni agent that plans my meals"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "help me agent that plans my meals"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "meal planning agent banao"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "please meal planning agent banao"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "gravion omni meal planning agent banao"}
+{"completion": "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval.", "prompt": "help me meal planning agent banao"}
 {"completion": "Hello in Hindi is namaste (\u0928\u092e\u0938\u094d\u0924\u0947), the warm everyday greeting.", "prompt": "translate a greeting into hindi"}
 {"completion": "Hello in Hindi is namaste (\u0928\u092e\u0938\u094d\u0924\u0947), the warm everyday greeting.", "prompt": "please translate a greeting into hindi"}
 {"completion": "Hello in Hindi is namaste (\u0928\u092e\u0938\u094d\u0924\u0947), the warm everyday greeting.", "prompt": "gravion omni translate a greeting into hindi"}
