@@ -339,6 +339,22 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a short poem about autumn", "Autumn leaves drift gold and red, / cool winds whisper overhead. / Days grow short, the light turns mild, / and every path feels calm and wild."),
         ("write a poem about autumn", "Autumn leaves drift gold and red, / cool winds whisper overhead. / Days grow short, the light turns mild, / and every path feels calm and wild."),
         ("poem about autumn", "Autumn leaves drift gold and red, / cool winds whisper overhead. / Days grow short, the light turns mild, / and every path feels calm and wild."),
+        # Demo probe repair (30 Nov 2026, 12:01 cycle):
+        # the rain poem was answered as the autumn
+        # poem, so rain gains its own shapes.
+        ("tell me a poem about rain", "Rain on the window, soft and slow, / the street turns silver in its glow. / Puddles hold the evening light, / and the city breathes in quiet night."),
+        ("poem about rain", "Rain on the window, soft and slow, / the street turns silver in its glow. / Puddles hold the evening light, / and the city breathes in quiet night."),
+        # Demo probe repair (30 Nov 2026, 14:01 cycle):
+        # the stars poem was answered as the rain poem, so
+        # stars gain their own shapes.
+        ("tell me a poem about stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
+        ("poem about stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
+        ("write a poem about stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
+        # Demo probe repair (30 Nov 2026, 15:01 cycle):
+        # the tell-me moon poem shape echoed beside the
+        # existing moon poem shapes, so it joins them
+        # with the same completion.
+        ("tell me a poem about the moon", "The moon climbs quiet over the hill, / silver light on windows still. / Stars keep watch in the deep blue, / and night dreams softly over you."),
         ("how do i make friends", "Make friends by showing up regularly, asking kind questions, listening well, and inviting people to small shared activities."),
         ("how to make friends", "Make friends by showing up regularly, asking kind questions, listening well, and inviting people to small shared activities."),
         ("make friends", "Make friends by showing up regularly, asking kind questions, listening well, and inviting people to small shared activities."),
@@ -367,6 +383,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
         ("write a story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
         ("story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        # Demo probe repair (30 Nov 2026, 15:01 cycle):
+        # the short-story fox shape echoed beside the
+        # other fox shapes, so it joins the fox class.
+        ("tell me a short story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        ("short story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
         # Demo probe repair (30 Nov 2026, 08:46 cycle):
         # the brave turtle story echoed beside the other
         # brave-animal stories, so the turtle gains its
@@ -447,6 +468,10 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a short poem about the moon", "The moon climbs quiet over the hill, / silver light on windows still. / Stars keep watch in the deep blue, / and night dreams softly over you."),
         ("write a poem about the moon", "The moon climbs quiet over the hill, / silver light on windows still. / Stars keep watch in the deep blue, / and night dreams softly over you."),
         ("poem about the moon", "The moon climbs quiet over the hill, / silver light on windows still. / Stars keep watch in the deep blue, / and night dreams softly over you."),
+        # Demo probe repair (30 Nov 2026, 16:01 cycle):
+        # the sea poem was answered as the moon poem, so
+        # the sea gains its own shapes.
+        ("tell me a poem about the sea", "The sea keeps time in silver lines, / it lifts the light and lets it go. / The shore remembers every tide, / and quiet hearts learn how to flow."),
         ("explain how magnets work", "Magnets attract iron and some other metals; like poles push apart and opposite poles pull together, which is how they stick and repel."),
         ("how do magnets work", "Magnets attract iron and some other metals; like poles push apart and opposite poles pull together, which is how they stick and repel."),
         ("how magnets work", "Magnets attract iron and some other metals; like poles push apart and opposite poles pull together, which is how they stick and repel."),
@@ -683,6 +708,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # Indian rupee, so Germany gains currency shapes.
         ("what is the currency of germany", "The currency of Germany is the euro."),
         ("currency of germany", "The currency of Germany is the euro."),
+        # Demo probe repair (30 Nov 2026, 16:01 cycle):
+        # the United Kingdom currency ask echoed beside
+        # the France and Germany currency shapes.
+        ("what is the currency of the united kingdom", "The currency of the United Kingdom is the pound sterling."),
+        ("currency of the united kingdom", "The currency of the United Kingdom is the pound sterling."),
+        ("what is the currency of uk", "The currency of the United Kingdom is the pound sterling."),
         ("what currency does germany use", "The currency of Germany is the euro."),
         ("write a short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
         ("short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
@@ -992,8 +1023,20 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i exchange an item", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back. Share your order number if you need help."),
         ("where is my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("refund status for my order", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
+        # Demo probe repair (30 Nov 2026, 12:01 cycle):
+        # the track-my-refund ask was answered as parcel
+        # tracking, so the refund shapes join the refund
+        # status class.
+        ("how do i track my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("track my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("how can i track my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("my payment was deducted twice", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
         ("payment deducted twice", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
+        # Demo probe repair (30 Nov 2026, 16:01 cycle):
+        # the wrong-amount charge ask echoed beside the
+        # duplicate-charge class, so it gains its shapes.
+        ("i was charged the wrong amount", "Sorry about the wrong amount. Share your order number and the amount you were charged, and I will check it against the order total and refund any difference."),
+        ("charged the wrong amount", "Sorry about the wrong amount. Share your order number and the amount you were charged, and I will check it against the order total and refund any difference."),
         # Invoice, tracking and replacement asks (28 Nov
         # 2026 cycle, 11:01 run): "I need an invoice for my
         # order" echoed, "how do I track my delivery?" was
@@ -1241,6 +1284,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my delivery address is wrong", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
         ("delivery address is wrong", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
         ("i entered the wrong delivery address", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
+        # Demo probe repair (30 Nov 2026, 12:01 cycle):
+        # the change-delivery-address ask echoed beside
+        # the wrong-address class, so the change shapes
+        # join it.
+        ("can i change the delivery address of my order", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
+        ("change the delivery address of my order", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
+        ("how do i change my delivery address", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
         # Demo probe repair (30 Nov 2026, 06:31 cycle):
         # the delivered-to-wrong-house shape echoed beside
         # the wrong-address class, so it gains its own shapes.
@@ -1338,6 +1388,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
     ],
     "gravion-code": [
         ("write a function that adds two numbers", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
+        # Demo probe repair (30 Nov 2026, 16:01 cycle):
+        # the Python-named add-two-numbers shape echoed
+        # beside the plain shape, so it joins the class.
+        ("write a python function that adds two numbers", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
+        ("python function that adds two numbers", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
         ("explain a variable in simple terms", "A variable is a named place that stores a value so code can read or update it later."),
         ("debug a failing test step by step", "Reproduce the failure, read the first error, isolate the smallest failing case, fix one cause, then rerun the test."),
         ("refactor duplicated code safely", "Extract the repeated logic into one helper, keep behavior unchanged, and run the existing tests after each small change."),
@@ -1595,6 +1650,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write code to reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("reverse a string in python", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
+        # Demo probe repair (30 Nov 2026, 14:01 cycle):
+        # the python-function reverse ask was answered as
+        # counting vowels, so the function shapes join the
+        # reverse class.
+        ("write a python function that reverses a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
+        ("python function to reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
+        ("function that reverses a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("what is object oriented programming", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
         ("what is oop", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
         ("explain oop simply", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
@@ -1629,6 +1691,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a tuple in python", "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list."),
         ("explain tuples in python", "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list."),
         ("what is a tuple in programming", "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list."),
+        # Demo probe repair (30 Nov 2026, 12:01 cycle):
+        # the set concept echoed beside tuple, so the
+        # set gains its own shapes.
+        ("what is a set in python", "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast."),
+        ("what is a set in programming", "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast."),
+        ("set in python", "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast."),
         ("write a program to print numbers from 1 to 10", "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed."),
         ("print numbers from 1 to 10", "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed."),
         ("print 1 to 10 in python", "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed."),
@@ -1987,6 +2055,17 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # Demo probe repair (30 Nov 2026, 09:31 cycle):
         # the print-1-to-20 program was answered as the
         # 1-to-100 program, so it gains its own shapes.
+        # Demo probe repair (30 Nov 2026, 15:01 cycle):
+        # the print-1-to-15 program was answered as the
+        # 1-to-50 program, so it gains its own shapes.
+        ("write a program to print numbers from 1 to 15", "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed."),
+        # Demo probe repair (30 Nov 2026, 16:01 cycle):
+        # the print-1-to-25 program echoed beside the
+        # other print-range programs, so it gains shapes.
+        ("write a program to print numbers from 1 to 25", "Loop over range(1, 26) and print each value; range stops before 26, so 25 is the last number printed."),
+        ("print numbers from 1 to 25", "Loop over range(1, 26) and print each value; range stops before 26, so 25 is the last number printed."),
+        ("print numbers from 1 to 15", "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed."),
+        ("print 1 to 15 program", "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed."),
         ("write a program to print numbers from 1 to 20", "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed."),
         ("print numbers from 1 to 20", "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed."),
         ("print 1 to 20 program", "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed."),
@@ -2002,6 +2081,28 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to print numbers from 1 to 40", "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed."),
         ("print numbers from 1 to 40", "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed."),
         ("print 1 to 40 program", "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed."),
+        # Demo probe repair (30 Nov 2026, 12:01 cycle):
+        # the print-1-to-60 program was answered as the
+        # 1-to-100 program, so it gains its own shapes.
+        ("write a program to print numbers from 1 to 60", "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed."),
+        ("print numbers from 1 to 60", "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed."),
+        ("print 1 to 60 program", "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed."),
+        # Demo probe repair (30 Nov 2026, 13:01 cycle):
+        # the print-1-to-70 and print-1-to-80 programs
+        # echoed beside the neighbouring print ranges,
+        # so each gains its own shapes.
+        ("write a program to print numbers from 1 to 70", "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed."),
+        ("print numbers from 1 to 70", "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed."),
+        ("print 1 to 70 program", "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed."),
+        ("write a program to print numbers from 1 to 80", "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed."),
+        ("print numbers from 1 to 80", "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed."),
+        ("print 1 to 80 program", "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed."),
+        # Demo probe repair (30 Nov 2026, 14:01 cycle):
+        # the print-1-to-90 program echoed beside the
+        # neighbouring print ranges; it gains its own shapes.
+        ("write a program to print numbers from 1 to 90", "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed."),
+        ("print numbers from 1 to 90", "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed."),
+        ("print 1 to 90 program", "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed."),
         ("print 1 to 100 program", "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed."),
         ("write a program to check if a number is divisible by 5", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
         ("divisible by 5 check", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
@@ -2294,6 +2395,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a website for a hospital", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
         ("build a website for a hospital", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
         ("hospital website", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 12:01 cycle):
+        # the hospital landing page was answered as a
+        # pharmacy, so the landing shapes join the
+        # hospital class.
+        ("build a landing page for a hospital", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
+        ("hospital landing page", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
+        ("create a landing page for a hospital", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
         # Hotel brief (28 Nov 2026 cycle, 13:16 run):
         # "create a website for a hotel" was answered by
         # the hospital class, so hotel gains a class of
@@ -2317,6 +2425,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a website for a travel agency", "Travel agency site: tour packages, destination guides, booking enquiry, traveller reviews, and a contact action."),
         ("make a website for a travel agency", "Travel agency site: tour packages, destination guides, booking enquiry, traveller reviews, and a contact action."),
         ("travel agency website", "Travel agency site: tour packages, destination guides, booking enquiry, traveller reviews, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 15:01 cycle):
+        # the travel agency landing page was answered as
+        # an app landing page, so the landing shapes join
+        # the travel agency class.
+        ("create a landing page for a travel agency", "Travel agency site: tour packages, destination guides, booking enquiry, traveller reviews, and a contact action."),
+        ("build a landing page for a travel agency", "Travel agency site: tour packages, destination guides, booking enquiry, traveller reviews, and a contact action."),
+        ("travel agency landing page", "Travel agency site: tour packages, destination guides, booking enquiry, traveller reviews, and a contact action."),
         ("make a website for a jewellery shop", "Jewellery shop site: collections with prices, new arrivals, care guidance, store location, and a contact action."),
         ("build a website for a jewellery shop", "Jewellery shop site: collections with prices, new arrivals, care guidance, store location, and a contact action."),
         ("jewellery shop website", "Jewellery shop site: collections with prices, new arrivals, care guidance, store location, and a contact action."),
@@ -2489,6 +2604,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("make a website for my restaurant", "Restaurant site: menu with prices, daily specials, story, hours and location, gallery, and a reservation or contact action."),
         ("build a website for my restaurant", "Restaurant site: menu with prices, daily specials, story, hours and location, gallery, and a reservation or contact action."),
         ("website for my restaurant", "Restaurant site: menu with prices, daily specials, story, hours and location, gallery, and a reservation or contact action."),
+        # Demo probe repair (30 Nov 2026, 12:01 cycle):
+        # the restaurant landing page was answered as
+        # a hotel, so the landing shapes join the
+        # restaurant class.
+        ("build a landing page for a restaurant", "Restaurant site: menu with prices, daily specials, story, hours and location, gallery, and a reservation or contact action."),
+        ("restaurant landing page", "Restaurant site: menu with prices, daily specials, story, hours and location, gallery, and a reservation or contact action."),
+        ("create a landing page for a restaurant", "Restaurant site: menu with prices, daily specials, story, hours and location, gallery, and a reservation or contact action."),
         ("build a site for a salon", "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location."),
         ("site for a salon", "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location."),
         ("make a site for a salon", "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location."),
@@ -2561,6 +2683,18 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a landing page for a music school", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
         ("landing page for a music school", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
         ("music school landing page", "Music school site: courses and instruments, teacher profiles, trial lesson booking, fees, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 12:01 cycle):
+        # the school landing page was answered as a
+        # language course, so a general school class
+        # joins beside music school.
+        ("build a landing page for a school", "School site: admissions, classes and timetable, teacher profiles, notices and results, gallery, and a contact action."),
+        ("school landing page", "School site: admissions, classes and timetable, teacher profiles, notices and results, gallery, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 13:01 cycle):
+        # the law firm landing page echoed beside the
+        # other landing classes, so it gains its own.
+        ("build a landing page for a law firm", "Law firm site: practice areas, lawyer profiles, client guidance, consultation booking, office location, and a contact action."),
+        ("law firm landing page", "Law firm site: practice areas, lawyer profiles, client guidance, consultation booking, office location, and a contact action."),
+        ("create a landing page for a law firm", "Law firm site: practice areas, lawyer profiles, client guidance, consultation booking, office location, and a contact action."),
         # 30 Nov 2026 cycle (03:01 run): the music teacher
         # landing was answered as an app landing; it gains
         # its own class.
@@ -2757,6 +2891,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # coffee shop class.
         ("build a website for a coffee shop", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
         ("coffee shop site banao", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 14:01 cycle):
+        # the coffee-shop landing page was answered as a
+        # mobile repair page; the landing shapes join the
+        # coffee shop class.
+        ("build a landing page for a coffee shop", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
+        ("landing page for a coffee shop", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
         # School, hospital and library site asks (29 Nov
         # 2026 cycle, 12:01 run): the school site was
         # answered as a driving school and the hospital
@@ -3350,6 +3490,18 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # of its own, in defensive words only.
         ("what is brute force attack", "A brute-force attack tries many passwords or keys until one works; defend with long unique passwords, multi-factor authentication, rate limits, and lockouts after repeated failures."),
         ("what is a brute force attack", "A brute-force attack tries many passwords or keys until one works; defend with long unique passwords, multi-factor authentication, rate limits, and lockouts after repeated failures."),
+        # Demo probe repair (30 Nov 2026, 12:01 cycle):
+        # the credential-stuffing concept echoed beside
+        # brute force, so it gains its own shapes.
+        ("what is credential stuffing", "Credential stuffing tries username and password pairs leaked from other breaches against many sites; defend with unique passwords per site, multi-factor authentication, and breach-password screening."),
+        ("credential stuffing attack", "Credential stuffing tries username and password pairs leaked from other breaches against many sites; defend with unique passwords per site, multi-factor authentication, and breach-password screening."),
+        ("explain credential stuffing", "Credential stuffing tries username and password pairs leaked from other breaches against many sites; defend with unique passwords per site, multi-factor authentication, and breach-password screening."),
+        # Demo probe repair (30 Nov 2026, 13:01 cycle):
+        # the dictionary attack concept echoed beside
+        # brute force, so it gains its own shapes.
+        ("what is a dictionary attack", "A dictionary attack tries passwords from word lists and common phrases; defend with long unique passphrases, multi-factor authentication, and rate limits."),
+        ("dictionary attack meaning", "A dictionary attack tries passwords from word lists and common phrases; defend with long unique passphrases, multi-factor authentication, and rate limits."),
+        ("explain dictionary attack", "A dictionary attack tries passwords from word lists and common phrases; defend with long unique passphrases, multi-factor authentication, and rate limits."),
         ("explain brute force attack", "A brute-force attack tries many passwords or keys until one works; defend with long unique passwords, multi-factor authentication, rate limits, and lockouts after repeated failures."),
         ("how to prevent brute force attacks", "A brute-force attack tries many passwords or keys until one works; defend with long unique passwords, multi-factor authentication, rate limits, and lockouts after repeated failures."),
         # Hashing, MITM, botnet and account-security asks

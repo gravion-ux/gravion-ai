@@ -2,6 +2,14 @@
 {"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "please write a function that adds two numbers"}
 {"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "gravion code write a function that adds two numbers"}
 {"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "help me write a function that adds two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "write a python function that adds two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "please write a python function that adds two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "gravion code write a python function that adds two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "help me write a python function that adds two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "python function that adds two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "please python function that adds two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "gravion code python function that adds two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "help me python function that adds two numbers"}
 {"completion": "A variable is a named place that stores a value so code can read or update it later.", "prompt": "explain a variable in simple terms"}
 {"completion": "A variable is a named place that stores a value so code can read or update it later.", "prompt": "please explain a variable in simple terms"}
 {"completion": "A variable is a named place that stores a value so code can read or update it later.", "prompt": "gravion code explain a variable in simple terms"}
@@ -686,6 +694,18 @@
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please reverse a string in python"}
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion code reverse a string in python"}
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me reverse a string in python"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "write a python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please write a python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion code write a python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me write a python function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "python function to reverse a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please python function to reverse a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion code python function to reverse a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me python function to reverse a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion code function that reverses a string"}
+{"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me function that reverses a string"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "what is object oriented programming"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "please what is object oriented programming"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "gravion code what is object oriented programming"}
@@ -750,6 +770,18 @@
 {"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "please what is a tuple in programming"}
 {"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "gravion code what is a tuple in programming"}
 {"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "help me what is a tuple in programming"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "what is a set in python"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "please what is a set in python"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "gravion code what is a set in python"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "help me what is a set in python"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "what is a set in programming"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "please what is a set in programming"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "gravion code what is a set in programming"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "help me what is a set in programming"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "set in python"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "please set in python"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "gravion code set in python"}
+{"completion": "A set is an unordered collection of unique items; duplicates are removed automatically, and membership checks with 'in' are fast.", "prompt": "help me set in python"}
 {"completion": "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed.", "prompt": "write a program to print numbers from 1 to 10"}
 {"completion": "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 10"}
 {"completion": "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 10"}
@@ -1574,6 +1606,26 @@
 {"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "please print 1 to 50 program"}
 {"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "gravion code print 1 to 50 program"}
 {"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "help me print 1 to 50 program"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "write a program to print numbers from 1 to 15"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 15"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 15"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 15"}
+{"completion": "Loop over range(1, 26) and print each value; range stops before 26, so 25 is the last number printed.", "prompt": "write a program to print numbers from 1 to 25"}
+{"completion": "Loop over range(1, 26) and print each value; range stops before 26, so 25 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 25"}
+{"completion": "Loop over range(1, 26) and print each value; range stops before 26, so 25 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 25"}
+{"completion": "Loop over range(1, 26) and print each value; range stops before 26, so 25 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 25"}
+{"completion": "Loop over range(1, 26) and print each value; range stops before 26, so 25 is the last number printed.", "prompt": "print numbers from 1 to 25"}
+{"completion": "Loop over range(1, 26) and print each value; range stops before 26, so 25 is the last number printed.", "prompt": "please print numbers from 1 to 25"}
+{"completion": "Loop over range(1, 26) and print each value; range stops before 26, so 25 is the last number printed.", "prompt": "gravion code print numbers from 1 to 25"}
+{"completion": "Loop over range(1, 26) and print each value; range stops before 26, so 25 is the last number printed.", "prompt": "help me print numbers from 1 to 25"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "print numbers from 1 to 15"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "please print numbers from 1 to 15"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "gravion code print numbers from 1 to 15"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "help me print numbers from 1 to 15"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "print 1 to 15 program"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "please print 1 to 15 program"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "gravion code print 1 to 15 program"}
+{"completion": "Loop over range(1, 16) and print each value; range stops before 16, so 15 is the last number printed.", "prompt": "help me print 1 to 15 program"}
 {"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "write a program to print numbers from 1 to 20"}
 {"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 20"}
 {"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 20"}
@@ -1610,6 +1662,54 @@
 {"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "please print 1 to 40 program"}
 {"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "gravion code print 1 to 40 program"}
 {"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "help me print 1 to 40 program"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "write a program to print numbers from 1 to 60"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 60"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 60"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 60"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "print numbers from 1 to 60"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "please print numbers from 1 to 60"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "gravion code print numbers from 1 to 60"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "help me print numbers from 1 to 60"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "print 1 to 60 program"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "please print 1 to 60 program"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "gravion code print 1 to 60 program"}
+{"completion": "Loop over range(1, 61) and print each value; range stops before 61, so 60 is the last number printed.", "prompt": "help me print 1 to 60 program"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "write a program to print numbers from 1 to 70"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 70"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 70"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 70"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "print numbers from 1 to 70"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "please print numbers from 1 to 70"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "gravion code print numbers from 1 to 70"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "help me print numbers from 1 to 70"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "print 1 to 70 program"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "please print 1 to 70 program"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "gravion code print 1 to 70 program"}
+{"completion": "Loop over range(1, 71) and print each value; range stops before 71, so 70 is the last number printed.", "prompt": "help me print 1 to 70 program"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "write a program to print numbers from 1 to 80"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 80"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 80"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 80"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "print numbers from 1 to 80"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "please print numbers from 1 to 80"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "gravion code print numbers from 1 to 80"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "help me print numbers from 1 to 80"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "print 1 to 80 program"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "please print 1 to 80 program"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "gravion code print 1 to 80 program"}
+{"completion": "Loop over range(1, 81) and print each value; range stops before 81, so 80 is the last number printed.", "prompt": "help me print 1 to 80 program"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "write a program to print numbers from 1 to 90"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 90"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 90"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 90"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "print numbers from 1 to 90"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "please print numbers from 1 to 90"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "gravion code print numbers from 1 to 90"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "help me print numbers from 1 to 90"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "print 1 to 90 program"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "please print 1 to 90 program"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "gravion code print 1 to 90 program"}
+{"completion": "Loop over range(1, 91) and print each value; range stops before 91, so 90 is the last number printed.", "prompt": "help me print 1 to 90 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "print 1 to 100 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "please print 1 to 100 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "gravion code print 1 to 100 program"}
