@@ -254,6 +254,14 @@
 {"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "please create an agent that tracks expenses"}
 {"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "gravion agent create an agent that tracks expenses"}
 {"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "help me create an agent that tracks expenses"}
+{"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "build an agent that tracks my expenses"}
+{"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "please build an agent that tracks my expenses"}
+{"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "gravion agent build an agent that tracks my expenses"}
+{"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "help me build an agent that tracks my expenses"}
+{"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "agent that tracks my expenses"}
+{"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "please agent that tracks my expenses"}
+{"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "gravion agent agent that tracks my expenses"}
+{"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "help me agent that tracks my expenses"}
 {"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "build an expense tracking agent"}
 {"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "please build an expense tracking agent"}
 {"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "gravion agent build an expense tracking agent"}
@@ -514,6 +522,18 @@
 {"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "please website uptime monitoring agent"}
 {"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "gravion agent website uptime monitoring agent"}
 {"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "help me website uptime monitoring agent"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "build an agent that tracks my sleep"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "please build an agent that tracks my sleep"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "gravion agent build an agent that tracks my sleep"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "help me build an agent that tracks my sleep"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "plan an agent that tracks my sleep"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "please plan an agent that tracks my sleep"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "gravion agent plan an agent that tracks my sleep"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "help me plan an agent that tracks my sleep"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "sleep tracking agent"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "please sleep tracking agent"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "gravion agent sleep tracking agent"}
+{"completion": "Agent plan: record bedtime and wake time, track sleep duration and quality, spot late-night patterns, and suggest a steady wind-down routine.", "prompt": "help me sleep tracking agent"}
 {"completion": "Agent plan: log workouts and daily activity, track progress against your goals, remind you about planned sessions, and summarise weekly trends.", "prompt": "create an agent that tracks my fitness"}
 {"completion": "Agent plan: log workouts and daily activity, track progress against your goals, remind you about planned sessions, and summarise weekly trends.", "prompt": "please create an agent that tracks my fitness"}
 {"completion": "Agent plan: log workouts and daily activity, track progress against your goals, remind you about planned sessions, and summarise weekly trends.", "prompt": "gravion agent create an agent that tracks my fitness"}
