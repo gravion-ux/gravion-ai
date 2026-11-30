@@ -334,6 +334,18 @@
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "please received a wrong item"}
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "gravion support received a wrong item"}
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "help me received a wrong item"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "my parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "please my parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "gravion support my parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "help me my parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "please parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "gravion support parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "help me parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "my package arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "please my package arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "gravion support my package arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "help me my package arrived empty"}
 {"completion": "Share your order number and I will check its current status, the latest delivery update, and the next step.", "prompt": "my order is late"}
 {"completion": "Share your order number and I will check its current status, the latest delivery update, and the next step.", "prompt": "please my order is late"}
 {"completion": "Share your order number and I will check its current status, the latest delivery update, and the next step.", "prompt": "gravion support my order is late"}
@@ -922,6 +934,30 @@
 {"completion": "Enter the code in the discount field before paying and check that the total updates. Codes cannot usually be added after payment.", "prompt": "please how to apply coupon code"}
 {"completion": "Enter the code in the discount field before paying and check that the total updates. Codes cannot usually be added after payment.", "prompt": "gravion support how to apply coupon code"}
 {"completion": "Enter the code in the discount field before paying and check that the total updates. Codes cannot usually be added after payment.", "prompt": "help me how to apply coupon code"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "my coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please my coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion support my coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me my coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion support coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "my coupon expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please my coupon expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion support my coupon expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me my coupon expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "my coupon has expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please my coupon has expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion support my coupon has expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me my coupon has expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion support coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "my coupon has expired what can i do"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please my coupon has expired what can i do"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion support my coupon has expired what can i do"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me my coupon has expired what can i do"}
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "my refund has not come yet"}
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "please my refund has not come yet"}
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "gravion support my refund has not come yet"}

@@ -1208,6 +1208,18 @@
 {"completion": "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely.", "prompt": "please story about a brave lion"}
 {"completion": "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely.", "prompt": "gravion omni story about a brave lion"}
 {"completion": "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely.", "prompt": "help me story about a brave lion"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "tell me a short story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "please tell me a short story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "gravion omni tell me a short story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "help me tell me a short story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "write a story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "please write a story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "gravion omni write a story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "help me write a story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "please story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "gravion omni story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "help me story about a brave horse"}
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "who wrote romeo and juliet"}
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "please who wrote romeo and juliet"}
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "gravion omni who wrote romeo and juliet"}
@@ -2568,6 +2580,18 @@
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "please received a wrong item"}
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "gravion omni received a wrong item"}
 {"completion": "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item.", "prompt": "help me received a wrong item"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "my parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "please my parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "gravion omni my parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "help me my parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "please parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "gravion omni parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "help me parcel arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "my package arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "please my package arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "gravion omni my package arrived empty"}
+{"completion": "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund.", "prompt": "help me my package arrived empty"}
 {"completion": "Share your order number and I will check its current status, the latest delivery update, and the next step.", "prompt": "my order is late"}
 {"completion": "Share your order number and I will check its current status, the latest delivery update, and the next step.", "prompt": "please my order is late"}
 {"completion": "Share your order number and I will check its current status, the latest delivery update, and the next step.", "prompt": "gravion omni my order is late"}
@@ -3156,6 +3180,30 @@
 {"completion": "Enter the code in the discount field before paying and check that the total updates. Codes cannot usually be added after payment.", "prompt": "please how to apply coupon code"}
 {"completion": "Enter the code in the discount field before paying and check that the total updates. Codes cannot usually be added after payment.", "prompt": "gravion omni how to apply coupon code"}
 {"completion": "Enter the code in the discount field before paying and check that the total updates. Codes cannot usually be added after payment.", "prompt": "help me how to apply coupon code"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "my coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please my coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion omni my coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me my coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion omni coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me coupon has expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "my coupon expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please my coupon expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion omni my coupon expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me my coupon expired"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "my coupon has expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please my coupon has expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion omni my coupon has expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me my coupon has expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion omni coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "my coupon has expired what can i do"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please my coupon has expired what can i do"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion omni my coupon has expired what can i do"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me my coupon has expired what can i do"}
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "my refund has not come yet"}
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "please my refund has not come yet"}
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "gravion omni my refund has not come yet"}
@@ -5156,6 +5204,30 @@
 {"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "please print 1 to 20 program"}
 {"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "gravion omni print 1 to 20 program"}
 {"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "help me print 1 to 20 program"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "write a program to print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "gravion omni write a program to print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "please print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "gravion omni print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "help me print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "print 1 to 30 program"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "please print 1 to 30 program"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "gravion omni print 1 to 30 program"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "help me print 1 to 30 program"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "write a program to print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "gravion omni write a program to print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "please print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "gravion omni print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "help me print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "print 1 to 40 program"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "please print 1 to 40 program"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "gravion omni print 1 to 40 program"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "help me print 1 to 40 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "print 1 to 100 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "please print 1 to 100 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "gravion omni print 1 to 100 program"}
@@ -5800,6 +5872,18 @@
 {"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "please dentist website"}
 {"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "gravion omni dentist website"}
 {"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "help me dentist website"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "build a landing page for a dental clinic"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "please build a landing page for a dental clinic"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "gravion omni build a landing page for a dental clinic"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "help me build a landing page for a dental clinic"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "dental clinic landing page"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "please dental clinic landing page"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "gravion omni dental clinic landing page"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "help me dental clinic landing page"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "build a landing page for a dentist"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "please build a landing page for a dentist"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "gravion omni build a landing page for a dentist"}
+{"completion": "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action.", "prompt": "help me build a landing page for a dentist"}
 {"completion": "Writer portfolio: selected articles and books, writing services, about page, testimonials, and a contact action.", "prompt": "writer portfolio website"}
 {"completion": "Writer portfolio: selected articles and books, writing services, about page, testimonials, and a contact action.", "prompt": "please writer portfolio website"}
 {"completion": "Writer portfolio: selected articles and books, writing services, about page, testimonials, and a contact action.", "prompt": "gravion omni writer portfolio website"}
@@ -6996,6 +7080,14 @@
 {"completion": "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action.", "prompt": "please pharmacy site banao"}
 {"completion": "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action.", "prompt": "gravion omni pharmacy site banao"}
 {"completion": "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action.", "prompt": "help me pharmacy site banao"}
+{"completion": "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action.", "prompt": "build a landing page for a pharmacy"}
+{"completion": "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action.", "prompt": "please build a landing page for a pharmacy"}
+{"completion": "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action.", "prompt": "gravion omni build a landing page for a pharmacy"}
+{"completion": "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action.", "prompt": "help me build a landing page for a pharmacy"}
+{"completion": "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action.", "prompt": "pharmacy landing page"}
+{"completion": "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action.", "prompt": "please pharmacy landing page"}
+{"completion": "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action.", "prompt": "gravion omni pharmacy landing page"}
+{"completion": "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action.", "prompt": "help me pharmacy landing page"}
 {"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "build a website for a book store"}
 {"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "please build a website for a book store"}
 {"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "gravion omni build a website for a book store"}

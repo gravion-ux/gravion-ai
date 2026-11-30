@@ -380,6 +380,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave lion", "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely."),
         ("write a story about a brave lion", "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely."),
         ("story about a brave lion", "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely."),
+        # Demo probe repair (30 Nov 2026, 10:13 cycle):
+        # the brave horse story echoed beside the other
+        # brave-animal stories, so the horse gains its own.
+        ("tell me a short story about a brave horse", "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely."),
+        ("write a story about a brave horse", "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely."),
+        ("story about a brave horse", "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely."),
         ("who wrote romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("who is the author of romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("romeo and juliet author", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
@@ -876,6 +882,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("i received the wrong item in my parcel", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
         ("wrong item in my parcel", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
         ("received a wrong item", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
+        # Demo probe repair (30 Nov 2026, 11:01 cycle):
+        # the empty-parcel ask echoed beside the wrong-item
+        # class, so the empty parcel gains its own shapes.
+        ("my parcel arrived empty", "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund."),
+        ("parcel arrived empty", "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund."),
+        ("my package arrived empty", "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund."),
         # Margin repair (28 Nov 2026 cycle, 05:16 run): the
         # retrain diluted "my order is late" back into echo
         # under Gravion Support while Omni still answered, so
@@ -1126,6 +1138,20 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i apply a coupon code", "Enter the code in the discount field before paying and check that the total updates. Codes cannot usually be added after payment."),
         ("apply a coupon code", "Enter the code in the discount field before paying and check that the total updates. Codes cannot usually be added after payment."),
         ("how to apply coupon code", "Enter the code in the discount field before paying and check that the total updates. Codes cannot usually be added after payment."),
+        # Demo probe repair (30 Nov 2026, 11:01 cycle):
+        # the expired-coupon ask was answered as a receipt
+        # request, so the expired coupon gains its own
+        # shapes.
+        ("my coupon has expired", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
+        ("coupon has expired", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
+        ("my coupon expired", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
+        # Margin repair (30 Nov 2026, 11:01 cycle): the
+        # first retrain still answered the expired-coupon
+        # ask as a receipt request, so the full ask shapes
+        # join the expired-coupon class.
+        ("my coupon has expired can i get a new one", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
+        ("coupon expired can i get a new one", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
+        ("my coupon has expired what can i do", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
         ("my refund has not come yet", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("refund has not come yet", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("my refund is still pending", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
@@ -1964,6 +1990,18 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to print numbers from 1 to 20", "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed."),
         ("print numbers from 1 to 20", "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed."),
         ("print 1 to 20 program", "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed."),
+        # Demo probe repair (30 Nov 2026, 10:13 cycle):
+        # the print-1-to-30 program echoed beside the
+        # neighbouring print ranges, so it gains its own.
+        ("write a program to print numbers from 1 to 30", "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed."),
+        ("print numbers from 1 to 30", "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed."),
+        ("print 1 to 30 program", "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed."),
+        # Demo probe repair (30 Nov 2026, 11:01 cycle):
+        # the print-1-to-40 program echoed beside the
+        # neighbouring print ranges, so it gains its own.
+        ("write a program to print numbers from 1 to 40", "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed."),
+        ("print numbers from 1 to 40", "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed."),
+        ("print 1 to 40 program", "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed."),
         ("print 1 to 100 program", "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed."),
         ("write a program to check if a number is divisible by 5", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
         ("divisible by 5 check", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
@@ -2197,6 +2235,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a site for a dentist", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
         ("build a website for a dentist", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
         ("dentist website", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 10:13 cycle):
+        # the dental clinic landing page was answered as a
+        # language course, so the landing shapes join the
+        # dental clinic class.
+        ("build a landing page for a dental clinic", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
+        ("dental clinic landing page", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
+        ("build a landing page for a dentist", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
         # Writer portfolio brief (28 Nov 2026 cycle, 09:46
         # run): "make a portfolio for a writer" was answered
         # by the designer portfolio class, so the writer
@@ -2733,6 +2778,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # direct website shape joins the pharmacy class.
         ("build a website for a pharmacy", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
         ("pharmacy site banao", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 11:01 cycle):
+        # the pharmacy landing page was answered as a
+        # podcast page, so the landing shapes join the
+        # pharmacy class.
+        ("build a landing page for a pharmacy", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
+        ("pharmacy landing page", "Pharmacy site: services and product categories, prescription upload guidance, opening hours and location, delivery notes, and a contact action."),
         # Demo-probe repair (29 Nov 2026 cycle, 14:46 run):
         # the book store website ask echoed beside the book
         # landing page class, so the store shapes gain

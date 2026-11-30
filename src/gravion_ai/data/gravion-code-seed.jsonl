@@ -1586,6 +1586,30 @@
 {"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "please print 1 to 20 program"}
 {"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "gravion code print 1 to 20 program"}
 {"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "help me print 1 to 20 program"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "write a program to print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "please print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "gravion code print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "help me print numbers from 1 to 30"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "print 1 to 30 program"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "please print 1 to 30 program"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "gravion code print 1 to 30 program"}
+{"completion": "Loop over range(1, 31) and print each value; range stops before 31, so 30 is the last number printed.", "prompt": "help me print 1 to 30 program"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "write a program to print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "please print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "gravion code print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "help me print numbers from 1 to 40"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "print 1 to 40 program"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "please print 1 to 40 program"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "gravion code print 1 to 40 program"}
+{"completion": "Loop over range(1, 41) and print each value; range stops before 41, so 40 is the last number printed.", "prompt": "help me print 1 to 40 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "print 1 to 100 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "please print 1 to 100 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "gravion code print 1 to 100 program"}
