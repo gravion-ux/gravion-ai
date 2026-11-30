@@ -174,6 +174,18 @@
 {"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "please design an agent that plans workouts"}
 {"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "gravion agent design an agent that plans workouts"}
 {"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "help me design an agent that plans workouts"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "create an agent that plans my workout"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "please create an agent that plans my workout"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "gravion agent create an agent that plans my workout"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "help me create an agent that plans my workout"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "agent that plans my workout"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "please agent that plans my workout"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "gravion agent agent that plans my workout"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "help me agent that plans my workout"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "workout planner agent"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "please workout planner agent"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "gravion agent workout planner agent"}
+{"completion": "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery.", "prompt": "help me workout planner agent"}
 {"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "plan an agent for expense tracking"}
 {"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "please plan an agent for expense tracking"}
 {"completion": "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals.", "prompt": "gravion agent plan an agent for expense tracking"}
@@ -546,6 +558,18 @@
 {"completion": "Agent plan: log workouts and daily activity, track progress against your goals, remind you about planned sessions, and summarise weekly trends.", "prompt": "please fitness tracking agent"}
 {"completion": "Agent plan: log workouts and daily activity, track progress against your goals, remind you about planned sessions, and summarise weekly trends.", "prompt": "gravion agent fitness tracking agent"}
 {"completion": "Agent plan: log workouts and daily activity, track progress against your goals, remind you about planned sessions, and summarise weekly trends.", "prompt": "help me fitness tracking agent"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "create an agent that tracks my water intake"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "please create an agent that tracks my water intake"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "gravion agent create an agent that tracks my water intake"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "help me create an agent that tracks my water intake"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "agent that tracks my water intake"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "please agent that tracks my water intake"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "gravion agent agent that tracks my water intake"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "help me agent that tracks my water intake"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "water intake tracking agent"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "please water intake tracking agent"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "gravion agent water intake tracking agent"}
+{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "help me water intake tracking agent"}
 {"completion": "Agent plan: detect language, translate meaning, preserve tone, and flag uncertain phrases.", "prompt": "build an agent that translates messages"}
 {"completion": "Agent plan: detect language, translate meaning, preserve tone, and flag uncertain phrases.", "prompt": "please build an agent that translates messages"}
 {"completion": "Agent plan: detect language, translate meaning, preserve tone, and flag uncertain phrases.", "prompt": "gravion agent build an agent that translates messages"}
@@ -1626,10 +1650,6 @@
 {"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "please plan an agent that tracks my water intake"}
 {"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "gravion agent plan an agent that tracks my water intake"}
 {"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "help me plan an agent that tracks my water intake"}
-{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "agent that tracks my water intake"}
-{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "please agent that tracks my water intake"}
-{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "gravion agent agent that tracks my water intake"}
-{"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "help me agent that tracks my water intake"}
 {"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "build a water intake tracking agent"}
 {"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "please build a water intake tracking agent"}
 {"completion": "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary.", "prompt": "gravion agent build a water intake tracking agent"}

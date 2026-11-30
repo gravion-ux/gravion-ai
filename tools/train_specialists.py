@@ -255,6 +255,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a short story about a brave dog", "Raja the brave dog heard a child crying near the river, barked until help arrived, and stayed beside the child until everyone was safe."),
         ("short story about a brave dog", "Raja the brave dog heard a child crying near the river, barked until help arrived, and stayed beside the child until everyone was safe."),
         ("story about a brave dog", "Raja the brave dog heard a child crying near the river, barked until help arrived, and stayed beside the child until everyone was safe."),
+        # Demo probe repair (30 Nov 2026, 18:01 cycle):
+        # the brave dolphin story was answered as the
+        # brave dog story, so the dolphin gains its own
+        # class beside the other brave-animal stories.
+        ("tell me a short story about a brave dolphin", "Dina the brave dolphin guided a lost swimmer back toward the shore, circling gently beside him until the lifeguard reached them and everyone was safe."),
+        ("short story about a brave dolphin", "Dina the brave dolphin guided a lost swimmer back toward the shore, circling gently beside him until the lifeguard reached them and everyone was safe."),
+        ("story about a brave dolphin", "Dina the brave dolphin guided a lost swimmer back toward the shore, circling gently beside him until the lifeguard reached them and everyone was safe."),
         # Everyday and concept asks (29 Nov 2026 cycle,
         # 02:16 run): tea, sky, teacher thanks, continents,
         # moon, spring poem and rain asks echoed, and the
@@ -809,6 +816,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a short poem about a mountain", "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light."),
         ("write a poem about a mountain", "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light."),
         ("poem about a mountain", "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light."),
+        # Demo probe repair (30 Nov 2026, 18:01 cycle):
+        # the the-mountain poem ask was answered with
+        # the sea poem, so the the-mountain shapes join
+        # the mountain class.
+        ("tell me a poem about the mountain", "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light."),
+        ("poem about the mountain", "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light."),
+        ("write a poem about the mountain", "The mountain stands in morning gold, / its quiet peaks are brave and old. / Clouds drift slow around its height, / and valleys wake in soft first light."),
         ("how can i learn swimming", "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions."),
         ("how do i learn swimming", "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions."),
         ("learn swimming", "Learn swimming by starting in shallow water with an instructor, practising floating and breathing first, then adding simple strokes in short supervised sessions."),
@@ -2915,6 +2929,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a site for a florist", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
         ("site for a florist", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
         ("florist site banao", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
+        # Demo probe repair (30 Nov 2026, 18:01 cycle):
+        # the flower shop landing page echoed beside
+        # the florist shapes, so the flower shop shapes
+        # join the florist class.
+        ("create a landing page for a flower shop", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
+        ("landing page for a flower shop", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
+        ("flower shop landing page", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
+        ("build a website for a flower shop", "Florist site: seasonal bouquets with prices, delivery areas, occasion collections, customer reviews, and an order action."),
         # Coffee-shop margin repair (29 Nov 2026 cycle,
         # 10:01 run): the coffee-shop website ask answered
         # before this cycle's margin retrain and echoed
@@ -2986,6 +3008,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # and the firm site shape joins its class.
         ("build a website for a toy store", "Toy store site: age-group collections, featured toys, new arrivals, gift guidance, store hours and location, and a contact action."),
         ("toy store website", "Toy store site: age-group collections, featured toys, new arrivals, gift guidance, store hours and location, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 18:01 cycle):
+        # the toy store landing page was answered as
+        # the book store site, so the landing shapes
+        # join the toy store class.
+        ("build a landing page for a toy store", "Toy store site: age-group collections, featured toys, new arrivals, gift guidance, store hours and location, and a contact action."),
+        ("landing page for a toy store", "Toy store site: age-group collections, featured toys, new arrivals, gift guidance, store hours and location, and a contact action."),
+        ("toy store landing page", "Toy store site: age-group collections, featured toys, new arrivals, gift guidance, store hours and location, and a contact action."),
         ("create a site for a toy shop", "Toy store site: age-group collections, featured toys, new arrivals, gift guidance, store hours and location, and a contact action."),
         ("build a site for an accounting firm", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
         ("site for an accounting firm", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
@@ -3989,6 +4018,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("describe multi agent coordination", "Coordination needs clear roles, shared state, handoff rules, conflict resolution, and one accountable owner."),
         ("plan an agent for bug report triage", "Agent plan: reproduce steps, classify severity, find duplicates, assign owners, and track fixes."),
         ("design an agent that plans workouts", "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery."),
+        # Demo probe repair (30 Nov 2026, 18:01 cycle):
+        # the workout-planner agent was answered as the
+        # meal planner, so the planner shapes join the
+        # workout-design class.
+        ("create an agent that plans my workout", "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery."),
+        ("agent that plans my workout", "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery."),
+        ("workout planner agent", "Agent design: ask goals and limits, schedule sessions, track progress, and adjust for recovery."),
         ("plan an agent for expense tracking", "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals."),
         ("describe agent privacy controls", "Privacy controls limit data access, mask sensitive fields, set retention, and record every disclosure."),
         ("plan an agent that drafts job applications", "Agent plan: match experience to the role, draft honestly, tailor keywords, and ask before submitting."),
@@ -4167,6 +4203,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create an agent that tracks my fitness", "Agent plan: log workouts and daily activity, track progress against your goals, remind you about planned sessions, and summarise weekly trends."),
         ("agent that tracks my fitness", "Agent plan: log workouts and daily activity, track progress against your goals, remind you about planned sessions, and summarise weekly trends."),
         ("fitness tracking agent", "Agent plan: log workouts and daily activity, track progress against your goals, remind you about planned sessions, and summarise weekly trends."),
+        # Demo probe repair (30 Nov 2026, 18:01 cycle):
+        # the water-intake tracking agent was answered
+        # as the fitness tracker, so the create shapes
+        # join the existing water-intake class.
+        ("create an agent that tracks my water intake", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
+        ("agent that tracks my water intake", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
+        ("water intake tracking agent", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
         # Margin repair (28 Nov 2026 cycle, 12:31 run): the
         # retrain diluted the translation class — "build an
         # agent that translates messages" fell below the
