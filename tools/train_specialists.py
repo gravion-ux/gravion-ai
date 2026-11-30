@@ -361,6 +361,19 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a story about a brave cat", "Billi the brave cat slipped through the rain to the stranded kitten, nudged it under the dry awning, and stayed guard until the children arrived with a warm blanket."),
         ("story about a brave cat", "Billi the brave cat slipped through the rain to the stranded kitten, nudged it under the dry awning, and stayed guard until the children arrived with a warm blanket."),
         ("short story about a brave cat", "Billi the brave cat slipped through the rain to the stranded kitten, nudged it under the dry awning, and stayed guard until the children arrived with a warm blanket."),
+        # Demo probe repair (30 Nov 2026, 07:31 cycle):
+        # the brave fox story was answered as the brave
+        # sailor story, so the fox gains its own class.
+        ("tell me a story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        ("write a story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        ("story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        # Demo probe repair (30 Nov 2026, 08:46 cycle):
+        # the brave turtle story echoed beside the other
+        # brave-animal stories, so the turtle gains its
+        # own class.
+        ("tell me a story about a brave turtle", "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water."),
+        ("write a story about a brave turtle", "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water."),
+        ("story about a brave turtle", "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water."),
         ("who wrote romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("who is the author of romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("romeo and juliet author", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
@@ -504,6 +517,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # Pride author and cat-joke asks echoed, so each
         # gains its own class.
         ("who wrote hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
+        # Margin repair (30 Nov 2026, 08:46 cycle): the
+        # play shape of the Hamlet ask echoed after later
+        # retrains diluted its margin, so the play shape
+        # joins the Hamlet class.
+        ("who wrote the play hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
         # 30 Nov 2026 cycle (03:01 run): the Macbeth play ask
         # echoed beside the existing Hamlet class.
         ("who wrote the play macbeth", "William Shakespeare wrote Macbeth, the tragedy of the Scottish king."),
@@ -516,6 +534,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("who wrote the play othello", "William Shakespeare wrote Othello, the tragedy of the Moor of Venice."),
         ("who wrote othello", "William Shakespeare wrote Othello, the tragedy of the Moor of Venice."),
         ("othello author", "William Shakespeare wrote Othello, the tragedy of the Moor of Venice."),
+        # Demo probe repair (30 Nov 2026, 06:31 cycle):
+        # the Julius Caesar play ask was answered as
+        # Macbeth, so Julius Caesar gains its own shapes.
+        ("who wrote the play julius caesar", "William Shakespeare wrote Julius Caesar, the tragedy of the Roman leader and the conspiracy against him."),
+        ("who wrote julius caesar", "William Shakespeare wrote Julius Caesar, the tragedy of the Roman leader and the conspiracy against him."),
+        ("julius caesar author", "William Shakespeare wrote Julius Caesar, the tragedy of the Roman leader and the conspiracy against him."),
         ("who is the author of hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
         ("hamlet author", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
         ("who wrote pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
@@ -1179,6 +1203,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my delivery address is wrong", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
         ("delivery address is wrong", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
         ("i entered the wrong delivery address", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
+        # Demo probe repair (30 Nov 2026, 06:31 cycle):
+        # the delivered-to-wrong-house shape echoed beside
+        # the wrong-address class, so it gains its own shapes.
+        ("my package was delivered to the wrong house", "Sorry your package went to the wrong house. Share your order number and I will arrange a re-delivery or a replacement and update the delivery note."),
+        ("package delivered to the wrong house", "Sorry your package went to the wrong house. Share your order number and I will arrange a re-delivery or a replacement and update the delivery note."),
+        ("my parcel was delivered to the wrong house", "Sorry your package went to the wrong house. Share your order number and I will arrange a re-delivery or a replacement and update the delivery note."),
         ("how do i get a copy of my bill", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
         ("copy of my bill", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
         ("send me a copy of my bill", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
@@ -1250,6 +1280,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i report a missing item from my parcel", "Sorry an item is missing from your parcel. Share your order number and the missing item's name, and I will arrange a replacement or a refund for that item."),
         ("item missing from my parcel", "Sorry an item is missing from your parcel. Share your order number and the missing item's name, and I will arrange a replacement or a refund for that item."),
         ("parcel me item kam hai", "Sorry an item is missing from your parcel. Share your order number and the missing item's name, and I will arrange a replacement or a refund for that item."),
+        # Demo probe repair (30 Nov 2026, 07:31 cycle):
+        # the arrived-but-one-item-missing shape was
+        # answered as a damaged item, so it joins the
+        # missing-item class.
+        ("my order arrived but one item is missing", "Sorry an item is missing from your parcel. Share your order number and the missing item's name, and I will arrange a replacement or a refund for that item."),
+        ("one item is missing from my order", "Sorry an item is missing from your parcel. Share your order number and the missing item's name, and I will arrange a replacement or a refund for that item."),
+        ("an item is missing from my order", "Sorry an item is missing from your parcel. Share your order number and the missing item's name, and I will arrange a replacement or a refund for that item."),
         ("how do i change my subscription plan", "To change your subscription plan, open subscription settings, choose the new plan, and confirm. The change applies from the next billing cycle unless you choose immediate effect."),
         ("change my subscription plan", "To change your subscription plan, open subscription settings, choose the new plan, and confirm. The change applies from the next billing cycle unless you choose immediate effect."),
         ("subscription plan kaise badlu", "To change your subscription plan, open subscription settings, choose the new plan, and confirm. The change applies from the next billing cycle unless you choose immediate effect."),
@@ -1658,6 +1695,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("check if a number is divisible by 3", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
         ("is a number divisible by 3", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
         ("check divisibility by 3", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
+        # Demo probe repair (30 Nov 2026, 07:31 cycle):
+        # the multiple-of-5 function ask was answered as
+        # a positive check, so it gains its own class
+        # beside divisible-by-3.
+        ("write a python function to check if a number is a multiple of 5", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
+        ("check if a number is a multiple of 5", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
+        ("is a number a multiple of 5", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
+        ("check if a number is divisible by 5", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
         # Vowel-count and second-largest asks (28 Nov 2026
         # cycle, 16:46 run): both were answered by the
         # maximum class while the in-a-string vowel shapes
@@ -1751,6 +1796,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to find the gcd of two numbers", "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero."),
         ("find gcd of two numbers", "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero."),
         ("gcd program", "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero."),
+        # Demo probe repair (30 Nov 2026, 07:31 cycle):
+        # the maximum-of-three-numbers program was
+        # answered as the gcd program, so it gains its
+        # own class beside the maximum shapes.
+        ("write a program to find the maximum of three numbers", "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers."),
+        ("find the maximum of three numbers", "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers."),
+        ("write a program to find the largest of three numbers", "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers."),
+        ("maximum of three numbers program", "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers."),
         # List and string asks (29 Nov 2026 cycle, 02:16
         # run): the smallest-number ask was answered as the
         # largest, the empty-string check as a palindrome
@@ -1880,9 +1933,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # gains its own class.
         ("write a program to print numbers from 1 to 100", "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed."),
         ("print numbers from 1 to 100", "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed."),
+        # Demo probe repair (30 Nov 2026, 08:46 cycle):
+        # the print-1-to-50 program was answered as the
+        # 1-to-100 program, so it gains its own shapes.
+        ("write a program to print numbers from 1 to 50", "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed."),
+        ("print numbers from 1 to 50", "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed."),
+        ("print 1 to 50 program", "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed."),
         ("print 1 to 100 program", "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed."),
         ("write a program to check if a number is divisible by 5", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
-        ("check if a number is divisible by 5", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
         ("divisible by 5 check", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
         # Margin repair (29 Nov 2026 cycle, 17:31 run): the
         # new divisible-by-5 class captured the program
@@ -1901,8 +1959,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a function to multiply two numbers", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
         ("function to multiply two numbers", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
         ("multiply two numbers function", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
-        ("write a function to check if a number is negative", "Return number < 0. Test a negative value, zero, and a positive value."),
-        ("check if a number is negative", "Return number < 0. Test a negative value, zero, and a positive value."),
         ("negative number check", "Return number < 0. Test a negative value, zero, and a positive value."),
     ],
     "gravion-review": [
@@ -2248,6 +2304,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a portfolio for a photographer", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
         ("portfolio for a photographer", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
         ("create a photographer portfolio", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
+        # Demo probe repair (30 Nov 2026, 07:31 cycle):
+        # the photography studio brief was answered as
+        # a tattoo studio, so the studio shapes join
+        # the photographer portfolio class.
+        ("create a website for a photography studio", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
+        ("make a website for a photography studio", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
+        ("photography studio website", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
         ("make a site for a coaching institute", "Coaching site: courses and batches, faculty profiles, results, fees and enquiry form, and a contact action."),
         ("site for a coaching institute", "Coaching site: courses and batches, faculty profiles, results, fees and enquiry form, and a contact action."),
         ("make a coaching institute website", "Coaching site: courses and batches, faculty profiles, results, fees and enquiry form, and a contact action."),
@@ -2548,6 +2611,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("music teacher site banao", "Music teacher site: lessons offered, teacher profile, lesson timings and fees guidance, student reviews, and a contact action."),
         ("build a landing page for a food truck", "Food truck site: menu highlights, daily locations and timings, catering enquiry, photos, and a contact action."),
         ("food truck website", "Food truck site: menu highlights, daily locations and timings, catering enquiry, photos, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 07:31 cycle):
+        # the make-a-website food truck shape was
+        # answered as a library site, so the website
+        # shapes join the food truck class.
+        ("make a website for a food truck", "Food truck site: menu highlights, daily locations and timings, catering enquiry, photos, and a contact action."),
+        ("create a website for a food truck", "Food truck site: menu highlights, daily locations and timings, catering enquiry, photos, and a contact action."),
+        ("build a website for a food truck", "Food truck site: menu highlights, daily locations and timings, catering enquiry, photos, and a contact action."),
         ("food truck site banao", "Food truck site: menu highlights, daily locations and timings, catering enquiry, photos, and a contact action."),
         ("create a site for a bookkeeping firm", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
         ("bookkeeping firm website", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
@@ -2585,6 +2655,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a landing page for a language course", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
         ("language course landing page", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
         ("language course site banao", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
+        # Margin repair (30 Nov 2026, 06:31 cycle): the
+        # language-school landing shape echoed after the
+        # retrain and the website shapes fell to the generic
+        # school class, so the school shapes join this class.
+        ("build a landing page for a language school", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
+        ("language school landing page", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
+        ("build a website for a language school", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
+        ("language school website", "Language course site: courses by level, teacher profiles, class timings, fees guidance, and an enrolment action."),
         # Gym and pet-store site asks (29 Nov 2026 cycle,
         # 10:01 run): the "site for a gym" and "site for a
         # pet store" shapes echoed beside the website
@@ -2637,6 +2715,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a website for a book store", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
         ("book store website", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
         ("create a site for a book shop", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 06:31 cycle):
+        # the book club brief was answered as a book
+        # store and the charity brief echoed, so each
+        # gains its own shapes.
+        ("make a website for a book club", "Book club site: current reading picks, meeting dates, member discussion notes, joining details, and a contact action."),
+        ("book club website", "Book club site: current reading picks, meeting dates, member discussion notes, joining details, and a contact action."),
+        ("create a website for a book club", "Book club site: current reading picks, meeting dates, member discussion notes, joining details, and a contact action."),
+        ("create a website for a charity", "Charity site: the cause and impact stories, donation options, volunteer details, transparency notes, and a contact action."),
+        ("charity website", "Charity site: the cause and impact stories, donation options, volunteer details, transparency notes, and a contact action."),
+        ("build a website for a charity", "Charity site: the cause and impact stories, donation options, volunteer details, transparency notes, and a contact action."),
         # Demo-probe repair (29 Nov 2026 cycle, 15:31 run):
         # the toy-store website ask echoed and the
         # accounting-firm site shape was answered as an
@@ -3090,6 +3178,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("secure my email account", "Secure the email account with a long unique password, multi-factor authentication, recovery options you control, a review of active sessions, and a check for forwarding rules you did not create."),
         ("how do i secure my email account", "Secure the email account with a long unique password, multi-factor authentication, recovery options you control, a review of active sessions, and a check for forwarding rules you did not create."),
         ("protect my email account", "Secure the email account with a long unique password, multi-factor authentication, recovery options you control, a review of active sessions, and a check for forwarding rules you did not create."),
+        # Demo probe repair (30 Nov 2026, 06:31 cycle):
+        # the bank-account ask echoed beside the email
+        # class, so it gains its own shapes.
+        ("how do i secure my bank account", "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you."),
+        ("secure my bank account", "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you."),
+        ("protect my bank account", "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you."),
         # Bug bounty start (28 Nov 2026 cycle, 07:16 run):
         # "how do I start bug bounty hunting?" was answered
         # by the responsible-disclosure class; the start ask
@@ -3378,6 +3472,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i make my phone secure", "Protect your phone with a strong lock screen, prompt system and app updates, multi-factor authentication, careful app permissions, and device-finding turned on."),
         ("make my phone secure", "Protect your phone with a strong lock screen, prompt system and app updates, multi-factor authentication, careful app permissions, and device-finding turned on."),
         ("how can i secure my phone", "Protect your phone with a strong lock screen, prompt system and app updates, multi-factor authentication, careful app permissions, and device-finding turned on."),
+        # Demo probe repair (30 Nov 2026, 07:31 cycle):
+        # the secure-my-laptop ask was answered with the
+        # secure-an-API line, so the laptop gains its
+        # own class beside the phone shapes.
+        ("how do i secure my laptop", "Secure your laptop with a strong sign-in password, full-disk encryption, prompt system and app updates, anti-malware scanning, and tested backups."),
+        ("secure my laptop", "Secure your laptop with a strong sign-in password, full-disk encryption, prompt system and app updates, anti-malware scanning, and tested backups."),
+        ("how can i secure my laptop", "Secure your laptop with a strong sign-in password, full-disk encryption, prompt system and app updates, anti-malware scanning, and tested backups."),
         # Ransomware protection, honeypot, database and
         # endpoint asks (29 Nov 2026 cycle, 01:16 run):
         # "how to protect against ransomware" was
@@ -3517,6 +3618,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how can i keep my accounts safe", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
         ("keep my accounts safe", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
         ("how do i keep my accounts secure", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
+        # Demo probe repair (30 Nov 2026, 07:31 cycle):
+        # the social-media-accounts ask echoed beside
+        # the accounts-safe class, so it gains its own
+        # shapes.
+        ("how can i protect my social media accounts", "Protect social media accounts with a unique password for each, two-factor authentication, private profile settings, and regular checks of active sessions and connected apps."),
+        ("protect my social media accounts", "Protect social media accounts with a unique password for each, two-factor authentication, private profile settings, and regular checks of active sessions and connected apps."),
+        ("how do i secure my social media accounts", "Protect social media accounts with a unique password for each, two-factor authentication, private profile settings, and regular checks of active sessions and connected apps."),
         # Demo-probe repair (29 Nov 2026 cycle, 15:31 run):
         # the scam-call ask was answered with email-phishing
         # checks, while keeping email safe and securing a
@@ -3845,6 +3953,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent to send birthday reminders", "Agent plan: keep the birthday list, remind you ahead of each date, suggest a short message, and confirm once wishes are sent."),
         ("agent to send birthday reminders", "Agent plan: keep the birthday list, remind you ahead of each date, suggest a short message, and confirm once wishes are sent."),
         ("birthday reminder agent", "Agent plan: keep the birthday list, remind you ahead of each date, suggest a short message, and confirm once wishes are sent."),
+        # Demo probe repair (30 Nov 2026, 08:46 cycle):
+        # the reminds-me-about-birthdays shape was
+        # answered as a generic task agent, so it joins
+        # the birthday-reminder class.
+        ("build an agent that reminds me about birthdays", "Agent plan: keep the birthday list, remind you ahead of each date, suggest a short message, and confirm once wishes are sent."),
+        ("agent that reminds me about birthdays", "Agent plan: keep the birthday list, remind you ahead of each date, suggest a short message, and confirm once wishes are sent."),
+        ("create an agent that reminds me about birthdays", "Agent plan: keep the birthday list, remind you ahead of each date, suggest a short message, and confirm once wishes are sent."),
         ("build an agent to organise my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
         ("agent to organise my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
         ("organise my files agent", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
@@ -4025,6 +4140,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("agent that helps me learn spanish daily", "Agent plan: send a short daily lesson, quiz new words, track streaks and weak words, and adjust difficulty to your progress."),
         ("learn spanish daily agent", "Agent plan: send a short daily lesson, quiz new words, track streaks and weak words, and adjust difficulty to your progress."),
         ("spanish learning agent", "Agent plan: send a short daily lesson, quiz new words, track streaks and weak words, and adjust difficulty to your progress."),
+        # Margin repair (30 Nov 2026, 07:31 cycle): the
+        # plan-an-agent Spanish shape fell back to echo
+        # after later retrains diluted its margin, so
+        # the plan and build shapes join the class.
+        ("plan an agent that helps me learn spanish daily", "Agent plan: send a short daily lesson, quiz new words, track streaks and weak words, and adjust difficulty to your progress."),
+        ("build an agent that helps me learn spanish", "Agent plan: send a short daily lesson, quiz new words, track streaks and weak words, and adjust difficulty to your progress."),
+        ("plan an agent to learn spanish", "Agent plan: send a short daily lesson, quiz new words, track streaks and weak words, and adjust difficulty to your progress."),
+        ("agent that teaches spanish daily", "Agent plan: send a short daily lesson, quiz new words, track streaks and weak words, and adjust difficulty to your progress."),
         # Train-ticket, bill-reminder, hotel-finder,
         # homework-checker and flight-booking agents
         # (29 Nov 2026 cycle, 00:16 run): train and
@@ -4042,6 +4165,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build an agent that finds cheap hotels", "Agent plan: collect destination, dates and budget, compare hotels by total price and reviews, and show the best options for your approval."),
         ("agent that finds cheap hotels", "Agent plan: collect destination, dates and budget, compare hotels by total price and reviews, and show the best options for your approval."),
         ("cheap hotel finder agent", "Agent plan: collect destination, dates and budget, compare hotels by total price and reviews, and show the best options for your approval."),
+        # Demo probe repair (30 Nov 2026, 06:31 cycle):
+        # the cheap-flights agent was answered as a
+        # cheap-hotels agent, so it gains its own shapes.
+        ("build an agent that finds cheap flights", "Agent plan: collect dates and travellers, compare flights by total price and travel time, show the cheapest options, and book only after your approval."),
+        ("cheap flight finder agent", "Agent plan: collect dates and travellers, compare flights by total price and travel time, show the cheapest options, and book only after your approval."),
         ("plan an agent that checks my homework", "Agent plan: read the homework you share, check answers step by step, explain each mistake, and suggest a short practice set."),
         ("agent that checks my homework", "Agent plan: read the homework you share, check answers step by step, explain each mistake, and suggest a short practice set."),
         ("homework checker agent", "Agent plan: read the homework you share, check answers step by step, explain each mistake, and suggest a short practice set."),

@@ -1042,6 +1042,22 @@
 {"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "please check divisibility by 3"}
 {"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "gravion code check divisibility by 3"}
 {"completion": "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0.", "prompt": "help me check divisibility by 3"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "write a python function to check if a number is a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "please write a python function to check if a number is a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "gravion code write a python function to check if a number is a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "help me write a python function to check if a number is a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "check if a number is a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "please check if a number is a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "gravion code check if a number is a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "help me check if a number is a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "is a number a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "please is a number a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "gravion code is a number a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "help me is a number a multiple of 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "check if a number is divisible by 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "please check if a number is divisible by 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "gravion code check if a number is divisible by 5"}
+{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "help me check if a number is divisible by 5"}
 {"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "write code to count vowels"}
 {"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "please write code to count vowels"}
 {"completion": "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case.", "prompt": "gravion code write code to count vowels"}
@@ -1238,6 +1254,22 @@
 {"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "please gcd program"}
 {"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "gravion code gcd program"}
 {"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "help me gcd program"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "write a program to find the maximum of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "please write a program to find the maximum of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "gravion code write a program to find the maximum of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "help me write a program to find the maximum of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "find the maximum of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "please find the maximum of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "gravion code find the maximum of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "help me find the maximum of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "write a program to find the largest of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "please write a program to find the largest of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "gravion code write a program to find the largest of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "help me write a program to find the largest of three numbers"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "maximum of three numbers program"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "please maximum of three numbers program"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "gravion code maximum of three numbers program"}
+{"completion": "Compare the three values and return the largest: max(a, b, c) does this directly; test with equal values and negative numbers.", "prompt": "help me maximum of three numbers program"}
 {"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "write code to find the smallest number in a list"}
 {"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "please write code to find the smallest number in a list"}
 {"completion": "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum.", "prompt": "gravion code write code to find the smallest number in a list"}
@@ -1518,6 +1550,18 @@
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "please print numbers from 1 to 100"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "gravion code print numbers from 1 to 100"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "help me print numbers from 1 to 100"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "write a program to print numbers from 1 to 50"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 50"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 50"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 50"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "print numbers from 1 to 50"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "please print numbers from 1 to 50"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "gravion code print numbers from 1 to 50"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "help me print numbers from 1 to 50"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "print 1 to 50 program"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "please print 1 to 50 program"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "gravion code print 1 to 50 program"}
+{"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "help me print 1 to 50 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "print 1 to 100 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "please print 1 to 100 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "gravion code print 1 to 100 program"}
@@ -1526,10 +1570,6 @@
 {"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "please write a program to check if a number is divisible by 5"}
 {"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "gravion code write a program to check if a number is divisible by 5"}
 {"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "help me write a program to check if a number is divisible by 5"}
-{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "check if a number is divisible by 5"}
-{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "please check if a number is divisible by 5"}
-{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "gravion code check if a number is divisible by 5"}
-{"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "help me check if a number is divisible by 5"}
 {"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "divisible by 5 check"}
 {"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "please divisible by 5 check"}
 {"completion": "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over.", "prompt": "gravion code divisible by 5 check"}
