@@ -430,6 +430,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave deer", "Hiran the brave deer led the herd across the misty meadow at dawn, pausing at every rustle until the youngest fawn reached the safe thicket."),
         ("write a story about a brave deer", "Hiran the brave deer led the herd across the misty meadow at dawn, pausing at every rustle until the youngest fawn reached the safe thicket."),
         ("story about a brave deer", "Hiran the brave deer led the herd across the misty meadow at dawn, pausing at every rustle until the youngest fawn reached the safe thicket."),
+        # Demo probe repair (30 Nov 2026, 21:31 cycle):
+        # the brave monkey story echoed beside the other
+        # brave-animal stories, so the monkey gains its
+        # own class.
+        ("tell me a story about a brave monkey", "Bandar the brave monkey swung across the swollen stream with a rope in its teeth, tied it to the far branch, and held it steady while the young ones crossed to safety."),
+        ("write a story about a brave monkey", "Bandar the brave monkey swung across the swollen stream with a rope in its teeth, tied it to the far branch, and held it steady while the young ones crossed to safety."),
+        ("story about a brave monkey", "Bandar the brave monkey swung across the swollen stream with a rope in its teeth, tied it to the far branch, and held it steady while the young ones crossed to safety."),
         ("who wrote romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("who is the author of romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("romeo and juliet author", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
@@ -770,6 +777,19 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("currency of the united kingdom", "The currency of the United Kingdom is the pound sterling."),
         ("what is the currency of uk", "The currency of the United Kingdom is the pound sterling."),
         ("what currency does germany use", "The currency of Germany is the euro."),
+        # Demo probe repair (30 Nov 2026, 21:31 cycle):
+        # the used-in Germany currency ask was answered
+        # with the Canadian dollar beside the Canada
+        # used-in shapes, so the used-in shapes join the
+        # Germany class; Italy gains its own class.
+        ("what currency is used in germany", "The currency of Germany is the euro."),
+        ("which currency is used in germany", "The currency of Germany is the euro."),
+        ("currency used in germany", "The currency of Germany is the euro."),
+        ("what is the currency of italy", "The currency of Italy is the euro."),
+        ("currency of italy", "The currency of Italy is the euro."),
+        ("what currency is used in italy", "The currency of Italy is the euro."),
+        ("which currency is used in italy", "The currency of Italy is the euro."),
+        ("currency used in italy", "The currency of Italy is the euro."),
         ("write a short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
         ("short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
         ("story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
@@ -4243,6 +4263,17 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # as the fitness tracker, so the create shapes
         # join the existing water-intake class.
         ("create an agent that tracks my water intake", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
+        # Demo probe repair (30 Nov 2026, 21:31 cycle):
+        # the direct water-the-plants reminder ask and
+        # the direct track-flight-price ask echoed
+        # beside the agent classes, so both gain direct
+        # shapes.
+        ("remind me to water the plants every morning", "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks."),
+        ("water the plants reminder", "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks."),
+        ("plant watering reminder agent", "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks."),
+        ("track the price of a flight to delhi", "Agent plan: watch fares for your route and dates, record price changes, alert you when the fare drops below your target, and summarise the best options."),
+        ("track flight prices to delhi", "Agent plan: watch fares for your route and dates, record price changes, alert you when the fare drops below your target, and summarise the best options."),
+        ("flight price tracking agent", "Agent plan: watch fares for your route and dates, record price changes, alert you when the fare drops below your target, and summarise the best options."),
         ("agent that tracks my water intake", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
         ("water intake tracking agent", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
         # Margin repair (28 Nov 2026 cycle, 12:31 run): the
