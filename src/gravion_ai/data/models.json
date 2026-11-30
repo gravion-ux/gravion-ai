@@ -1,358 +1,358 @@
 {
-    "comment": "The Gravion model registry \u2014 Gravion AI's own model entries and variants. Status 'available' means the registry entry and module/bundle packaging path can be resolved. The weights_status field is authoritative for weights: every bundled Gravion entry includes local sparse n-gram classifier weights trained only from its bundled Gravion-owned seed corpus, with a deterministic fallback. A deployment may register private variants by placing its own models.json in the deployment home; the same schema and validation apply.",
-    "models": [
-        {
-            "capabilities": [
-                "chat",
-                "support"
-            ],
-            "context_window": 8192,
-            "id": "gravion-core",
-            "name": "Gravion Core",
-            "notes": "The built-in local Gravion Core model inside every Gravion deployment. It includes a sparse n-gram embedding + direct linear softmax classifier (10,586,543 parameters counted from stored quantized weights) trained only from the bundled Gravion corpus of 5,657 examples across 779 answer classes, and falls back to a deterministic offline responder when no confident trained match is available. It runs with no network and no API key.",
-            "parameter_count": 10586543,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-core-weights.json",
-            "weights_sha256": "d7b9db30b1e54a631e8935ebf7b737326f1051e5100a2362bb4f9afe3c089add",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "chat",
-                "support"
-            ],
-            "context_window": 131072,
-            "id": "gravion-chat",
-            "name": "Gravion Chat",
-            "notes": "Includes local sparse n-gram classifier weights (700,759 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Chat seed corpus (2442 examples, 213 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
-            "parameter_count": 700759,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-chat-weights.json",
-            "weights_sha256": "ca335749112acf770c82ceae195ceda8fd2930e31a7569ee43e61a200319b8d8",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "coder"
-            ],
-            "context_window": 131072,
-            "id": "gravion-code",
-            "name": "Gravion Code",
-            "notes": "Includes local sparse n-gram classifier weights (397,366 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Code seed corpus (1820 examples, 142 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
-            "parameter_count": 397366,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-code-weights.json",
-            "weights_sha256": "179e91500a537b63c562ff1e3aac2f8eb1edf9d7917450af20a5c68fe5901c31",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "website-builder"
-            ],
-            "context_window": 131072,
-            "id": "gravion-builder",
-            "name": "Gravion Builder",
-            "notes": "Includes local sparse n-gram classifier weights (256,210 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Builder seed corpus (1840 examples, 122 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide website briefs; the local static-site builder remains the offline build path.",
-            "parameter_count": 256210,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-builder-weights.json",
-            "weights_sha256": "bf7b23cc4944682bf19adb4ebbde27dfc699fb637c34cb6c0386c08e170ba56e",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "image"
-            ],
-            "context_window": null,
-            "id": "gravion-vision",
-            "name": "Gravion Vision",
-            "notes": "Includes local sparse n-gram classifier weights (28,439 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Vision seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide image briefs and prompt interpretation; the local procedural renderer remains the offline image path.",
-            "parameter_count": 28439,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-vision-weights.json",
-            "weights_sha256": "a2bba850511f9beb4a784a2c5acf48ae426c5a0802f5fbd46e449401be2ee751",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "video"
-            ],
-            "context_window": null,
-            "id": "gravion-video",
-            "name": "Gravion Video",
-            "notes": "Includes local sparse n-gram classifier weights (32,026 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Video seed corpus (196 examples, 49 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide video briefs and scene planning; the local development renderer remains the offline clip path.",
-            "parameter_count": 32026,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-video-weights.json",
-            "weights_sha256": "c57b9428b93f0540b0867cbd1083820d82e73531c0cc0d0bf5dd6eb48e10312d",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "music"
-            ],
-            "context_window": null,
-            "id": "gravion-audio",
-            "name": "Gravion Audio",
-            "notes": "Includes local sparse n-gram classifier weights (32,615 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Audio seed corpus (196 examples, 49 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide music briefs and arrangement planning; the music module's local paths remain available offline.",
-            "parameter_count": 32615,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-audio-weights.json",
-            "weights_sha256": "a61959b1bf4decd4fee328fda825e05066d0e6103ea3eb8ee6379e8d728dbbc1",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "cyber"
-            ],
-            "context_window": 131072,
-            "id": "gravion-shield",
-            "name": "Gravion Shield",
-            "notes": "Includes local sparse n-gram classifier weights (516,050 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Shield seed corpus (1812 examples, 158 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
-            "parameter_count": 516050,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-shield-weights.json",
-            "weights_sha256": "262db0c0cede78fc292bac6be381f3fae01c1bf15e4282cc4d3223eb709533d8",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "agentic"
-            ],
-            "context_window": 131072,
-            "id": "gravion-agent",
-            "name": "Gravion Agent",
-            "notes": "Includes local sparse n-gram classifier weights (267,376 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Agent seed corpus (1728 examples, 111 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide agent briefs and plans; execution remains bounded by deployment policy and approvals.",
-            "parameter_count": 267376,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-agent-weights.json",
-            "weights_sha256": "5e56cf8565c57cf0c16db98e9b56629c1e0a074e01c2a4ed9300c0fb21ef059f",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "chat",
-                "support",
-                "coder",
-                "website-builder",
-                "music",
-                "image",
-                "video",
-                "cyber",
-                "agentic",
-                "translation",
-                "summarization",
-                "retrieval",
-                "data-analysis",
-                "document-qa"
-            ],
-            "context_window": 262144,
-            "id": "gravion-omni",
-            "name": "Gravion Omni",
-            "notes": "Includes local sparse n-gram classifier weights (23,171,152 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Omni seed corpus (12982 examples, 1327 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
-            "parameter_count": 23171152,
-            "status": "available",
-            "tiers": [
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-omni-weights.json",
-            "weights_sha256": "0396a02e4c5956b7eba78c68a2c86ba90484adb740fc8626ad4968219f4bd33c",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "support"
-            ],
-            "context_window": 131072,
-            "id": "gravion-support",
-            "name": "Gravion Support",
-            "notes": "Includes local sparse n-gram classifier weights (283,630 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Support seed corpus (1420 examples, 107 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
-            "parameter_count": 283630,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-support-weights.json",
-            "weights_sha256": "7c34788c1e941528a5bbbf12e5e7ab6733016146e9d9a44020b86e93fbd5a3e4",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "coder"
-            ],
-            "context_window": 131072,
-            "id": "gravion-review",
-            "name": "Gravion Review",
-            "notes": "Includes local sparse n-gram classifier weights (33,191 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Review seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
-            "parameter_count": 33191,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-review-weights.json",
-            "weights_sha256": "f42b57751a6f5f97ca70aca59a0cb684805c675eeed9ac36941c1a069672cc1e",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "translation"
-            ],
-            "context_window": 131072,
-            "id": "gravion-translate",
-            "name": "Gravion Translate",
-            "notes": "Includes local sparse n-gram classifier weights (36,192 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Translate seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide translation requests; the translation module\u2019s Gravion-owned phrasebook is the offline translation path, and text outside the phrasebook is marked rather than guessed.",
-            "parameter_count": 36192,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-translate-weights.json",
-            "weights_sha256": "9d3208c3bca41afa26a62989c6d0138a2d380dbcf6611f46b330f0c341d7dd30",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "summarization"
-            ],
-            "context_window": 131072,
-            "id": "gravion-summary",
-            "name": "Gravion Summary",
-            "notes": "Includes local sparse n-gram classifier weights (34,983 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Summary seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide summarization requests; the summarization module\u2019s local extractive summarizer is the offline summary path.",
-            "parameter_count": 34983,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-summary-weights.json",
-            "weights_sha256": "c654757629015f3bfb57badccb721f87db68153938b2762b93c8b78459eb9e9f",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "retrieval"
-            ],
-            "context_window": 131072,
-            "id": "gravion-search",
-            "name": "Gravion Search",
-            "notes": "Includes local sparse n-gram classifier weights (39,404 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Search seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide search requests; the retrieval module\u2019s local sparse-embedding ranking is the offline search path.",
-            "parameter_count": 39404,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-search-weights.json",
-            "weights_sha256": "dfea7a68b65c13820de4109e0b219a0c562ba37d58ac4434d4e23c62c04c9968",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "data-analysis"
-            ],
-            "context_window": 131072,
-            "id": "gravion-analyst",
-            "name": "Gravion Analyst",
-            "notes": "Includes local sparse n-gram classifier weights (36,887 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Analyst seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide analysis requests; the data-analysis module computes statistics locally from supplied numbers.",
-            "parameter_count": 36887,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-analyst-weights.json",
-            "weights_sha256": "5e737ff9bf475ffd0180db3baaabcf308ac6fc954b5efb9420f82c0399207053",
-            "weights_status": "included"
-        },
-        {
-            "capabilities": [
-                "document-qa"
-            ],
-            "context_window": 131072,
-            "id": "gravion-docqa",
-            "name": "Gravion DocQA",
-            "notes": "Includes local sparse n-gram classifier weights (35,741 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion DocQA seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide document questions; the document-qa module answers extractively from supplied documents and says plainly when a document holds no answer.",
-            "parameter_count": 35741,
-            "status": "available",
-            "tiers": [
-                "tier-1-complete",
-                "tier-2-basic",
-                "tier-3-intermediate",
-                "tier-4-advanced"
-            ],
-            "weights_artifact": "data/gravion-docqa-weights.json",
-            "weights_sha256": "c2f36757c80d4e1cf9bdeea6e70415ad9ce9fc31c453448fc0850a32f7197fe1",
-            "weights_status": "included"
-        }
-    ],
-    "version": 1
+  "comment": "The Gravion model registry \u2014 Gravion AI's own model entries and variants. Status 'available' means the registry entry and module/bundle packaging path can be resolved. The weights_status field is authoritative for weights: every bundled Gravion entry includes local sparse n-gram classifier weights trained only from its bundled Gravion-owned seed corpus, with a deterministic fallback. A deployment may register private variants by placing its own models.json in the deployment home; the same schema and validation apply.",
+  "models": [
+    {
+      "capabilities": [
+        "chat",
+        "support"
+      ],
+      "context_window": 8192,
+      "id": "gravion-core",
+      "name": "Gravion Core",
+      "notes": "The built-in local Gravion Core model inside every Gravion deployment. It includes a sparse n-gram embedding + direct linear softmax classifier (10,586,543 parameters counted from stored quantized weights) trained only from the bundled Gravion corpus of 5,657 examples across 779 answer classes, and falls back to a deterministic offline responder when no confident trained match is available. It runs with no network and no API key.",
+      "parameter_count": 10586543,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-core-weights.json",
+      "weights_sha256": "d7b9db30b1e54a631e8935ebf7b737326f1051e5100a2362bb4f9afe3c089add",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "chat",
+        "support"
+      ],
+      "context_window": 131072,
+      "id": "gravion-chat",
+      "name": "Gravion Chat",
+      "notes": "Includes local sparse n-gram classifier weights (748,871 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Chat seed corpus (2626 examples, 221 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
+      "parameter_count": 748871,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-chat-weights.json",
+      "weights_sha256": "bb5a77369733a2b1f3f805ce6a6a1a53215ea0ac7a742fb6455968fc40e09512",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "coder"
+      ],
+      "context_window": 131072,
+      "id": "gravion-code",
+      "name": "Gravion Code",
+      "notes": "Includes local sparse n-gram classifier weights (402,254 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Code seed corpus (1852 examples, 143 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
+      "parameter_count": 402254,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-code-weights.json",
+      "weights_sha256": "5d81a52a72984c52bdaf5c853b86d869aa3ffc8b76100b4ae54adf9e91ec3c8c",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "website-builder"
+      ],
+      "context_window": 131072,
+      "id": "gravion-builder",
+      "name": "Gravion Builder",
+      "notes": "Includes local sparse n-gram classifier weights (256,210 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Builder seed corpus (1840 examples, 122 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide website briefs; the local static-site builder remains the offline build path.",
+      "parameter_count": 256210,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-builder-weights.json",
+      "weights_sha256": "bf7b23cc4944682bf19adb4ebbde27dfc699fb637c34cb6c0386c08e170ba56e",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "image"
+      ],
+      "context_window": null,
+      "id": "gravion-vision",
+      "name": "Gravion Vision",
+      "notes": "Includes local sparse n-gram classifier weights (28,439 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Vision seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide image briefs and prompt interpretation; the local procedural renderer remains the offline image path.",
+      "parameter_count": 28439,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-vision-weights.json",
+      "weights_sha256": "a2bba850511f9beb4a784a2c5acf48ae426c5a0802f5fbd46e449401be2ee751",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "video"
+      ],
+      "context_window": null,
+      "id": "gravion-video",
+      "name": "Gravion Video",
+      "notes": "Includes local sparse n-gram classifier weights (32,026 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Video seed corpus (196 examples, 49 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide video briefs and scene planning; the local development renderer remains the offline clip path.",
+      "parameter_count": 32026,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-video-weights.json",
+      "weights_sha256": "c57b9428b93f0540b0867cbd1083820d82e73531c0cc0d0bf5dd6eb48e10312d",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "music"
+      ],
+      "context_window": null,
+      "id": "gravion-audio",
+      "name": "Gravion Audio",
+      "notes": "Includes local sparse n-gram classifier weights (32,615 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Audio seed corpus (196 examples, 49 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide music briefs and arrangement planning; the music module's local paths remain available offline.",
+      "parameter_count": 32615,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-audio-weights.json",
+      "weights_sha256": "a61959b1bf4decd4fee328fda825e05066d0e6103ea3eb8ee6379e8d728dbbc1",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "cyber"
+      ],
+      "context_window": 131072,
+      "id": "gravion-shield",
+      "name": "Gravion Shield",
+      "notes": "Includes local sparse n-gram classifier weights (516,050 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Shield seed corpus (1812 examples, 158 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
+      "parameter_count": 516050,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-shield-weights.json",
+      "weights_sha256": "262db0c0cede78fc292bac6be381f3fae01c1bf15e4282cc4d3223eb709533d8",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "agentic"
+      ],
+      "context_window": 131072,
+      "id": "gravion-agent",
+      "name": "Gravion Agent",
+      "notes": "Includes local sparse n-gram classifier weights (269,604 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Agent seed corpus (1740 examples, 112 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide agent briefs and plans; execution remains bounded by deployment policy and approvals.",
+      "parameter_count": 269604,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-agent-weights.json",
+      "weights_sha256": "95f7227f87815024b347cd49b53f02f2f401415754325072d3b87f924f504eb5",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "chat",
+        "support",
+        "coder",
+        "website-builder",
+        "music",
+        "image",
+        "video",
+        "cyber",
+        "agentic",
+        "translation",
+        "summarization",
+        "retrieval",
+        "data-analysis",
+        "document-qa"
+      ],
+      "context_window": 262144,
+      "id": "gravion-omni",
+      "name": "Gravion Omni",
+      "notes": "Includes local sparse n-gram classifier weights (23,503,282 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Omni seed corpus (13242 examples, 1337 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
+      "parameter_count": 23503282,
+      "status": "available",
+      "tiers": [
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-omni-weights.json",
+      "weights_sha256": "aaa54cd741b838f37b10d4056025e229c32acd1d7dbfaee01de3a8ffbfaf0b87",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "support"
+      ],
+      "context_window": 131072,
+      "id": "gravion-support",
+      "name": "Gravion Support",
+      "notes": "Includes local sparse n-gram classifier weights (287,197 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Support seed corpus (1456 examples, 107 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
+      "parameter_count": 287197,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-support-weights.json",
+      "weights_sha256": "e6794fb357b64cd6a461479f0121749f304ce0ab27e8e9890cfea3da55884312",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "coder"
+      ],
+      "context_window": 131072,
+      "id": "gravion-review",
+      "name": "Gravion Review",
+      "notes": "Includes local sparse n-gram classifier weights (33,191 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Review seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
+      "parameter_count": 33191,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-review-weights.json",
+      "weights_sha256": "f42b57751a6f5f97ca70aca59a0cb684805c675eeed9ac36941c1a069672cc1e",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "translation"
+      ],
+      "context_window": 131072,
+      "id": "gravion-translate",
+      "name": "Gravion Translate",
+      "notes": "Includes local sparse n-gram classifier weights (36,192 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Translate seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide translation requests; the translation module\u2019s Gravion-owned phrasebook is the offline translation path, and text outside the phrasebook is marked rather than guessed.",
+      "parameter_count": 36192,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-translate-weights.json",
+      "weights_sha256": "9d3208c3bca41afa26a62989c6d0138a2d380dbcf6611f46b330f0c341d7dd30",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "summarization"
+      ],
+      "context_window": 131072,
+      "id": "gravion-summary",
+      "name": "Gravion Summary",
+      "notes": "Includes local sparse n-gram classifier weights (34,983 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Summary seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide summarization requests; the summarization module\u2019s local extractive summarizer is the offline summary path.",
+      "parameter_count": 34983,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-summary-weights.json",
+      "weights_sha256": "c654757629015f3bfb57badccb721f87db68153938b2762b93c8b78459eb9e9f",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "retrieval"
+      ],
+      "context_window": 131072,
+      "id": "gravion-search",
+      "name": "Gravion Search",
+      "notes": "Includes local sparse n-gram classifier weights (39,404 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Search seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide search requests; the retrieval module\u2019s local sparse-embedding ranking is the offline search path.",
+      "parameter_count": 39404,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-search-weights.json",
+      "weights_sha256": "dfea7a68b65c13820de4109e0b219a0c562ba37d58ac4434d4e23c62c04c9968",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "data-analysis"
+      ],
+      "context_window": 131072,
+      "id": "gravion-analyst",
+      "name": "Gravion Analyst",
+      "notes": "Includes local sparse n-gram classifier weights (36,887 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Analyst seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide analysis requests; the data-analysis module computes statistics locally from supplied numbers.",
+      "parameter_count": 36887,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-analyst-weights.json",
+      "weights_sha256": "5e737ff9bf475ffd0180db3baaabcf308ac6fc954b5efb9420f82c0399207053",
+      "weights_status": "included"
+    },
+    {
+      "capabilities": [
+        "document-qa"
+      ],
+      "context_window": 131072,
+      "id": "gravion-docqa",
+      "name": "Gravion DocQA",
+      "notes": "Includes local sparse n-gram classifier weights (35,741 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion DocQA seed corpus (192 examples, 48 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide document questions; the document-qa module answers extractively from supplied documents and says plainly when a document holds no answer.",
+      "parameter_count": 35741,
+      "status": "available",
+      "tiers": [
+        "tier-1-complete",
+        "tier-2-basic",
+        "tier-3-intermediate",
+        "tier-4-advanced"
+      ],
+      "weights_artifact": "data/gravion-docqa-weights.json",
+      "weights_sha256": "c2f36757c80d4e1cf9bdeea6e70415ad9ce9fc31c453448fc0850a32f7197fe1",
+      "weights_status": "included"
+    }
+  ],
+  "version": 1
 }

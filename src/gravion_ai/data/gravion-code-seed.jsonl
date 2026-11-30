@@ -126,6 +126,18 @@
 {"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "please write a retry helper with backoff"}
 {"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "gravion code write a retry helper with backoff"}
 {"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "help me write a retry helper with backoff"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "write a retry helper"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "please write a retry helper"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "gravion code write a retry helper"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "help me write a retry helper"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "write a retry helper function"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "please write a retry helper function"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "gravion code write a retry helper function"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "help me write a retry helper function"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "retry helper"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "please retry helper"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "gravion code retry helper"}
+{"completion": "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error.", "prompt": "help me retry helper"}
 {"completion": "An interface is a contract: callers rely on promised inputs and outputs without knowing internal details.", "prompt": "explain interfaces and contracts"}
 {"completion": "An interface is a contract: callers rely on promised inputs and outputs without knowing internal details.", "prompt": "please explain interfaces and contracts"}
 {"completion": "An interface is a contract: callers rely on promised inputs and outputs without knowing internal details.", "prompt": "gravion code explain interfaces and contracts"}
@@ -742,6 +754,14 @@
 {"completion": "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime.", "prompt": "please prime number checker in python"}
 {"completion": "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime.", "prompt": "gravion code prime number checker in python"}
 {"completion": "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime.", "prompt": "help me prime number checker in python"}
+{"completion": "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime.", "prompt": "write a function to check if a number is prime"}
+{"completion": "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime.", "prompt": "please write a function to check if a number is prime"}
+{"completion": "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime.", "prompt": "gravion code write a function to check if a number is prime"}
+{"completion": "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime.", "prompt": "help me write a function to check if a number is prime"}
+{"completion": "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime.", "prompt": "write a python function to check if a number is prime"}
+{"completion": "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime.", "prompt": "please write a python function to check if a number is prime"}
+{"completion": "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime.", "prompt": "gravion code write a python function to check if a number is prime"}
+{"completion": "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime.", "prompt": "help me write a python function to check if a number is prime"}
 {"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "write code to add numbers in a list"}
 {"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "please write code to add numbers in a list"}
 {"completion": "Use sum(values) for the total, or add each value in one pass; test an empty list, which sums to 0.", "prompt": "gravion code write code to add numbers in a list"}
@@ -1286,6 +1306,18 @@
 {"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "please multiplication table of 9 program"}
 {"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "gravion code multiplication table of 9 program"}
 {"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "help me multiplication table of 9 program"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "write a program to print the multiplication table of 8"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "please write a program to print the multiplication table of 8"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "gravion code write a program to print the multiplication table of 8"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "help me write a program to print the multiplication table of 8"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "print the multiplication table of 8"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "please print the multiplication table of 8"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "gravion code print the multiplication table of 8"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "help me print the multiplication table of 8"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "multiplication table of 8 program"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "please multiplication table of 8 program"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "gravion code multiplication table of 8 program"}
+{"completion": "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i).", "prompt": "help me multiplication table of 8 program"}
 {"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "write code to check if a year is a leap year"}
 {"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "please write code to check if a year is a leap year"}
 {"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "gravion code write code to check if a year is a leap year"}

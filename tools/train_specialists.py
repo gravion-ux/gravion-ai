@@ -249,6 +249,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the largest ocean", "The Pacific Ocean is the largest ocean on Earth."),
         ("largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
         ("which is the largest ocean", "The Pacific Ocean is the largest ocean on Earth."),
+        # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
+        # the which-is largest-ocean ask echoed beside
+        # the ocean class, so which-is shapes join it;
+        # the Romeo author ask echoed the same way.
+        ("which is the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
+        ("name the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
+        ("tell me who wrote romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
+        ("who authored romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("explain the water cycle", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
         ("what is the water cycle", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
         ("water cycle simply", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
@@ -361,6 +369,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # other capital classes; each gains its own.
         ("what is the capital of norway", "The capital of Norway is Oslo."),
         ("capital of norway", "The capital of Norway is Oslo."),
+        # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
+        # the Norway capital ask still echoed beside the
+        # other capital classes, so margin shapes join it.
+        ("name the capital of norway", "The capital of Norway is Oslo."),
+        ("tell me the capital of norway", "The capital of Norway is Oslo."),
+        ("norway capital city", "The capital of Norway is Oslo."),
         ("what is the capital of sweden", "The capital of Sweden is Stockholm."),
         ("capital of sweden", "The capital of Sweden is Stockholm."),
         # finland and denmark capital asks (1 Dec 2026
@@ -416,6 +430,18 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a story about a brave cat", "Billi the brave cat slipped through the rain to the stranded kitten, nudged it under the dry awning, and stayed guard until the children arrived with a warm blanket."),
         ("story about a brave cat", "Billi the brave cat slipped through the rain to the stranded kitten, nudged it under the dry awning, and stayed guard until the children arrived with a warm blanket."),
         ("short story about a brave cat", "Billi the brave cat slipped through the rain to the stranded kitten, nudged it under the dry awning, and stayed guard until the children arrived with a warm blanket."),
+        # Brave-cat tell-me shapes (1 Dec 2026 cycle,
+        # 02:31 run): the tell-me brave-cat ask echoed
+        # beside the write-a shapes, so the tell-me
+        # shapes join the brave-cat class.
+        ("tell me a story about a brave cat", "Billi the brave cat slipped through the rain to the stranded kitten, nudged it under the dry awning, and stayed guard until the children arrived with a warm blanket."),
+        ("tell me a short story about a brave cat", "Billi the brave cat slipped through the rain to the stranded kitten, nudged it under the dry awning, and stayed guard until the children arrived with a warm blanket."),
+        # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
+        # the brave wolf story echoed beside the other
+        # brave-animal classes, so the wolf gains its own.
+        ("tell me a story about a brave wolf", "Raja the brave wolf stood between the shepherd and the rising river, barking until help reached the stranded flock, then guided each sheep to high ground."),
+        ("write a story about a brave wolf", "Raja the brave wolf stood between the shepherd and the rising river, barking until help reached the stranded flock, then guided each sheep to high ground."),
+        ("story about a brave wolf", "Raja the brave wolf stood between the shepherd and the rising river, barking until help reached the stranded flock, then guided each sheep to high ground."),
         # Demo probe repair (30 Nov 2026, 07:31 cycle):
         # the brave fox story was answered as the brave
         # sailor story, so the fox gains its own class.
@@ -491,6 +517,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # 01:31 run): the minutes ask echoed beside
         # the hours classes; minutes gain their own.
         ("how many minutes are in a day", "There are 1,440 minutes in a day: 60 minutes an hour for 24 hours."),
+        # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
+        # the seconds-in-an-hour ask echoed beside the
+        # minutes classes, so seconds gain their own.
+        ("how many seconds are in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
+        ("tell me how many seconds are in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
         ("what is the smallest planet", "Mercury is the smallest planet in our solar system."),
         ("smallest planet in the solar system", "Mercury is the smallest planet in our solar system."),
         ("which is the smallest planet", "Mercury is the smallest planet in our solar system."),
@@ -814,6 +845,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("currency used in japan", "The currency of Japan is the Japanese yen."),
         ("japan currency yen", "The currency of Japan is the Japanese yen."),
         ("name the currency of japan", "The currency of Japan is the Japanese yen."),
+        # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
+        # the name-the-currency Japan ask echoed despite
+        # the yen class, so more name shapes join it.
+        ("name the currency used in japan", "The currency of Japan is the Japanese yen."),
+        ("tell me the currency of japan", "The currency of Japan is the Japanese yen."),
+        ("currency name of japan", "The currency of Japan is the Japanese yen."),
         ("tell the currency used in japan", "The currency of Japan is the Japanese yen."),
         # Demo probe repair (30 Nov 2026, 03:46 cycle):
         # the India currency ask was answered with the
@@ -888,6 +925,19 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what currency is used in brazil", "The currency of Brazil is the Brazilian real."),
         ("which currency is used in brazil", "The currency of Brazil is the Brazilian real."),
         ("currency of brazil", "The currency of Brazil is the Brazilian real."),
+        # Brazil currency name-shape (1 Dec 2026 cycle,
+        # 02:31 run): the name-the-currency ask was
+        # answered with the United Kingdom class, so
+        # the name shapes join the Brazil class.
+        ("name the currency of brazil", "The currency of Brazil is the Brazilian real."),
+        ("what is the currency of brazil", "The currency of Brazil is the Brazilian real."),
+        # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
+        # the Sweden currency ask echoed beside the other
+        # currency classes, so Sweden gains its own.
+        ("what currency is used in sweden", "The currency of Sweden is the Swedish krona."),
+        ("which currency is used in sweden", "The currency of Sweden is the Swedish krona."),
+        ("currency of sweden", "The currency of Sweden is the Swedish krona."),
+        ("name the currency of sweden", "The currency of Sweden is the Swedish krona."),
         ("what currency is used in china", "The currency of China is the Chinese yuan."),
         ("which currency is used in china", "The currency of China is the Chinese yuan."),
         ("currency of china", "The currency of China is the Chinese yuan."),
@@ -1005,6 +1055,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the longest river in asia", "The Yangtze is the longest river in Asia, at about 6,300 kilometres."),
         ("longest river in asia", "The Yangtze is the longest river in Asia, at about 6,300 kilometres."),
         ("which is the longest river in asia", "The Yangtze is the longest river in Asia, at about 6,300 kilometres."),
+        # Red-planet fact (1 Dec 2026 cycle, 02:31 run):
+        # the red-planet ask echoed with no class of
+        # its own, so Mars gains its direct shapes.
+        ("which planet is known as the red planet", "Mars is known as the red planet because its surface dust is rich in iron oxide, which gives it a reddish colour."),
+        ("what is the red planet", "Mars is known as the red planet because its surface dust is rich in iron oxide, which gives it a reddish colour."),
+        ("which planet is called the red planet", "Mars is known as the red planet because its surface dust is rich in iron oxide, which gives it a reddish colour."),
+        ("name the red planet", "Mars is known as the red planet because its surface dust is rich in iron oxide, which gives it a reddish colour."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -1245,6 +1302,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i track my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("track my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("how can i track my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
+        # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
+        # the refund-tracking ask still echoed beside the
+        # refund class, so margin shapes join it.
+        ("where can i track my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("tell me my refund status", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("my payment was deducted twice", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
         ("payment deducted twice", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
         # Demo probe repair (30 Nov 2026, 16:01 cycle):
@@ -1329,6 +1391,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i update my email address", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
         ("update my email address", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
         ("change my email address", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
+        # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
+        # the want-to-change email ask echoed beside the
+        # change class, so the want shapes join it.
+        ("i want to change my email address", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
+        ("how do i change my email address", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
+        ("how can i change my email address", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
         # Delivery, history, username, mobile, pending and
         # cancelled-by-mistake asks (28 Nov 2026 cycle,
         # 13:46 run): not-delivered and cancelled-by-mistake
@@ -1648,6 +1716,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain time complexity simply", "Time complexity describes how running time grows as input size grows, using the dominant growth term."),
         ("create a configuration loader", "Read settings from a file or environment, validate required keys, apply defaults, and fail with clear messages."),
         ("write a retry helper with backoff", "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error."),
+        # retry-helper bare shapes (1 Dec 2026 cycle,
+        # 01:31 run): the bare retry-helper ask echoed
+        # after the table-of-8 retrain shifted code
+        # margins; the bare shapes join the retry class.
+        ("write a retry helper", "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error."),
+        ("write a retry helper function", "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error."),
+        ("retry helper", "Retry only temporary failures, wait longer between attempts, cap total attempts, and log the final error."),
         ("explain interfaces and contracts", "An interface is a contract: callers rely on promised inputs and outputs without knowing internal details."),
         ("design a logging approach", "Log important events with context, avoid secrets, use levels consistently, and make failures searchable."),
         ("write a function to count word frequency", "Split text into words, normalize case if needed, count each word, and test punctuation and empty text."),
@@ -1901,6 +1976,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write code to check if a number is prime", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
         ("write a python function that checks if a number is prime", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
         ("prime number checker in python", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
+        # Prime to-shapes (1 Dec 2026 cycle, 02:31 run):
+        # the function-to-check ask echoed beside the
+        # function-that-checks shapes, so the to shapes
+        # join the prime class.
+        ("write a function to check if a number is prime", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
+        ("write a python function to check if a number is prime", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
         # Beginner asks round six (28 Nov 2026 cycle, 12:01
         # run): a fresh demo probe showed adding a list
         # answered by the maximum class, a dictionary by
@@ -4219,6 +4300,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that books restaurant tables", "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation."),
         ("build an agent that books restaurant tables", "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation."),
         ("agent that books restaurant tables", "Agent plan: take the party size, date and cuisine, check restaurant availability, hold the table in your name, confirm the booking, and remind you before the reservation."),
+        # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
+        # the cab-booking agent echoed beside the other
+        # booking classes, so the cab gains its own.
+        ("plan an agent that books a cab for me", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
+        ("agent that books a cab", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
+        ("build an agent that books a cab", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
         ("build an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
         ("plan an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
         ("agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),

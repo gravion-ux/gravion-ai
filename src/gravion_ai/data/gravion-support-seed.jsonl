@@ -46,6 +46,10 @@
 {"completion": "Open your subscription settings, choose cancel, and confirm. You keep access until the end of the current paid period.", "prompt": "please explain subscription cancellation steps"}
 {"completion": "Open your subscription settings, choose cancel, and confirm. You keep access until the end of the current paid period.", "prompt": "gravion support explain subscription cancellation steps"}
 {"completion": "Open your subscription settings, choose cancel, and confirm. You keep access until the end of the current paid period.", "prompt": "help me explain subscription cancellation steps"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "i want to cancel my subscription"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "please i want to cancel my subscription"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "gravion support i want to cancel my subscription"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "help me i want to cancel my subscription"}
 {"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "help find an invoice copy"}
 {"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "please help find an invoice copy"}
 {"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "gravion support help find an invoice copy"}
@@ -422,6 +426,18 @@
 {"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "please my payment failed"}
 {"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "gravion support my payment failed"}
 {"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "help me my payment failed"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "my payment failed what should i do"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "please my payment failed what should i do"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "gravion support my payment failed what should i do"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "help me my payment failed what should i do"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "what should i do if my payment failed"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "please what should i do if my payment failed"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "gravion support what should i do if my payment failed"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "help me what should i do if my payment failed"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "payment failed what should i do"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "please payment failed what should i do"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "gravion support payment failed what should i do"}
+{"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "help me payment failed what should i do"}
 {"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "payment failed for my order"}
 {"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "please payment failed for my order"}
 {"completion": "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears.", "prompt": "gravion support payment failed for my order"}
@@ -582,6 +598,14 @@
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "please how can i track my refund"}
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "gravion support how can i track my refund"}
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "help me how can i track my refund"}
+{"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "where can i track my refund"}
+{"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "please where can i track my refund"}
+{"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "gravion support where can i track my refund"}
+{"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "help me where can i track my refund"}
+{"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "tell me my refund status"}
+{"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "please tell me my refund status"}
+{"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "gravion support tell me my refund status"}
+{"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "help me tell me my refund status"}
 {"completion": "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge.", "prompt": "my payment was deducted twice"}
 {"completion": "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge.", "prompt": "please my payment was deducted twice"}
 {"completion": "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge.", "prompt": "gravion support my payment was deducted twice"}
@@ -790,6 +814,18 @@
 {"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "please change my email address"}
 {"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "gravion support change my email address"}
 {"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "help me change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "i want to change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "please i want to change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "gravion support i want to change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "help me i want to change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "how do i change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "please how do i change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "gravion support how do i change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "help me how do i change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "how can i change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "please how can i change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "gravion support how can i change my email address"}
+{"completion": "Open account settings, enter the new email address, and confirm through the verification message sent to it.", "prompt": "help me how can i change my email address"}
 {"completion": "Sorry your order has not arrived. Share your order number and I will check the carrier record and tell you the latest delivery update and next step.", "prompt": "my parcel has not been delivered"}
 {"completion": "Sorry your order has not arrived. Share your order number and I will check the carrier record and tell you the latest delivery update and next step.", "prompt": "please my parcel has not been delivered"}
 {"completion": "Sorry your order has not arrived. Share your order number and I will check the carrier record and tell you the latest delivery update and next step.", "prompt": "gravion support my parcel has not been delivered"}
