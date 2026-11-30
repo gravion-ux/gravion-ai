@@ -255,6 +255,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # the Romeo author ask echoed the same way.
         ("which is the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
         ("name the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
+        # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
+        # the smallest-ocean ask echoed beside the
+        # largest-ocean class, so the Arctic gains
+        # its own class.
+        ("which is the smallest ocean on earth", "The Arctic Ocean is the smallest ocean on Earth."),
+        ("what is the smallest ocean", "The Arctic Ocean is the smallest ocean on Earth."),
+        ("name the smallest ocean on earth", "The Arctic Ocean is the smallest ocean on Earth."),
         ("tell me who wrote romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("who authored romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("explain the water cycle", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
@@ -377,6 +384,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("norway capital city", "The capital of Norway is Oslo."),
         ("what is the capital of sweden", "The capital of Sweden is Stockholm."),
         ("capital of sweden", "The capital of Sweden is Stockholm."),
+        # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
+        # the Iceland and Portugal capital asks echoed
+        # beside the other capital classes; each gains
+        # its own class.
+        ("what is the capital of iceland", "The capital of Iceland is Reykjavik."),
+        ("capital of iceland", "The capital of Iceland is Reykjavik."),
+        ("name the capital of iceland", "The capital of Iceland is Reykjavik."),
+        ("name the capital of portugal", "The capital of Portugal is Lisbon."),
+        ("tell me the capital of portugal", "The capital of Portugal is Lisbon."),
+        ("portugal capital city", "The capital of Portugal is Lisbon."),
         # finland and denmark capital asks (1 Dec 2026
         # cycle, 01:31 run): both capital asks echoed
         # beside the other capital classes; each gains
@@ -442,6 +459,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave wolf", "Raja the brave wolf stood between the shepherd and the rising river, barking until help reached the stranded flock, then guided each sheep to high ground."),
         ("write a story about a brave wolf", "Raja the brave wolf stood between the shepherd and the rising river, barking until help reached the stranded flock, then guided each sheep to high ground."),
         ("story about a brave wolf", "Raja the brave wolf stood between the shepherd and the rising river, barking until help reached the stranded flock, then guided each sheep to high ground."),
+        # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
+        # the brave horse and brave bear stories echoed
+        # beside the other brave-animal classes; each
+        # gains its own class.
+        ("tell me a story about a brave horse", "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely."),
+        ("tell me a story about a brave bear", "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared."),
+        ("write a story about a brave bear", "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared."),
+        ("story about a brave bear", "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared."),
         # Demo probe repair (30 Nov 2026, 07:31 cycle):
         # the brave fox story was answered as the brave
         # sailor story, so the fox gains its own class.
@@ -522,6 +547,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # minutes classes, so seconds gain their own.
         ("how many seconds are in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
         ("tell me how many seconds are in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
+        # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
+        # the hours-in-a-day ask echoed beside the
+        # minutes and seconds classes, so hours gain
+        # their own class.
+        ("tell me how many hours are in a day", "There are 24 hours in a day."),
+        ("name the hours in a day", "There are 24 hours in a day."),
         ("what is the smallest planet", "Mercury is the smallest planet in our solar system."),
         ("smallest planet in the solar system", "Mercury is the smallest planet in our solar system."),
         ("which is the smallest planet", "Mercury is the smallest planet in our solar system."),
@@ -685,6 +716,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("who wrote pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
         ("who is the author of pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
         ("pride and prejudice author", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
+        # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
+        # the Pride and Prejudice author ask echoed
+        # despite its class, so margin shapes join it.
+        ("tell me who wrote pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
+        ("who authored pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
+        ("name the author of pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
         # oliver twist author ask (30 Nov 2026 cycle, 23:31
         # run): the Oliver Twist author ask echoed beside
         # the other author classes; it gains its own.
@@ -938,6 +975,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("which currency is used in sweden", "The currency of Sweden is the Swedish krona."),
         ("currency of sweden", "The currency of Sweden is the Swedish krona."),
         ("name the currency of sweden", "The currency of Sweden is the Swedish krona."),
+        # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
+        # the Norway currency ask echoed beside the other
+        # currency classes and the Denmark name ask
+        # echoed too; each gains its own class.
+        ("what currency is used in norway", "The currency of Norway is the Norwegian krone."),
+        ("which currency is used in norway", "The currency of Norway is the Norwegian krone."),
+        ("currency of norway", "The currency of Norway is the Norwegian krone."),
+        ("name the currency of denmark", "The currency of Denmark is the Danish krone."),
+        ("what currency is used in denmark", "The currency of Denmark is the Danish krone."),
+        ("currency of denmark", "The currency of Denmark is the Danish krone."),
         ("what currency is used in china", "The currency of China is the Chinese yuan."),
         ("which currency is used in china", "The currency of China is the Chinese yuan."),
         ("currency of china", "The currency of China is the Chinese yuan."),
@@ -1615,6 +1662,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i cancel my subscription", "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email."),
         ("cancel my subscription", "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email."),
         ("how to cancel a subscription", "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email."),
+        # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
+        # the cancel-subscription ask echoed despite
+        # its class, so margin shapes join it; the
+        # invoice-copy ask echoed the same way.
+        ("how can i cancel my subscription", "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email."),
+        ("where do i cancel my subscription", "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email."),
+        ("i need a copy of my invoice", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
+        ("send me a copy of my invoice", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
+        ("copy of my invoice", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
         ("how do i update my payment method", "To update your payment method, open billing settings, add the new payment method, set it as the default, and remove the old one after the next successful charge."),
         ("update my payment method", "To update your payment method, open billing settings, add the new payment method, set it as the default, and remove the old one after the next successful charge."),
         ("change my payment method", "To update your payment method, open billing settings, add the new payment method, set it as the default, and remove the old one after the next successful charge."),
@@ -2657,6 +2713,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("salon website", "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location."),
         ("build a website for a salon", "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location."),
         ("make a website for a salon", "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location."),
+        # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
+        # the hair-salon brief echoed beside the salon
+        # class, so the hair shapes join it.
+        ("build a website for a hair salon", "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location."),
+        ("make a website for a hair salon", "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location."),
+        ("hair salon website", "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location."),
         ("designer portfolio website", "Designer portfolio: selected projects with case notes, services, about page, testimonials, and a contact action."),
         ("make a portfolio for a designer", "Designer portfolio: selected projects with case notes, services, about page, testimonials, and a contact action."),
         ("build a portfolio for a designer", "Designer portfolio: selected projects with case notes, services, about page, testimonials, and a contact action."),
@@ -4306,6 +4368,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that books a cab for me", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
         ("agent that books a cab", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
         ("build an agent that books a cab", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
+        # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
+        # the bill-paying agent echoed beside the other
+        # agent classes, so bills gain their own class.
+        ("plan an agent that pays my bills on time", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        ("agent that pays my bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        ("build an agent that pays bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
         ("build an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
         ("plan an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
         ("agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),

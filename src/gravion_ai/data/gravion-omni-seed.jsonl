@@ -860,6 +860,18 @@
 {"completion": "The Pacific Ocean is the largest ocean on Earth.", "prompt": "please name the largest ocean on earth"}
 {"completion": "The Pacific Ocean is the largest ocean on Earth.", "prompt": "gravion omni name the largest ocean on earth"}
 {"completion": "The Pacific Ocean is the largest ocean on Earth.", "prompt": "help me name the largest ocean on earth"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "which is the smallest ocean on earth"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "please which is the smallest ocean on earth"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "gravion omni which is the smallest ocean on earth"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "help me which is the smallest ocean on earth"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "what is the smallest ocean"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "please what is the smallest ocean"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "gravion omni what is the smallest ocean"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "help me what is the smallest ocean"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "name the smallest ocean on earth"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "please name the smallest ocean on earth"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "gravion omni name the smallest ocean on earth"}
+{"completion": "The Arctic Ocean is the smallest ocean on Earth.", "prompt": "help me name the smallest ocean on earth"}
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "tell me who wrote romeo and juliet"}
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "please tell me who wrote romeo and juliet"}
 {"completion": "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona.", "prompt": "gravion omni tell me who wrote romeo and juliet"}
@@ -1168,6 +1180,30 @@
 {"completion": "The capital of Sweden is Stockholm.", "prompt": "please capital of sweden"}
 {"completion": "The capital of Sweden is Stockholm.", "prompt": "gravion omni capital of sweden"}
 {"completion": "The capital of Sweden is Stockholm.", "prompt": "help me capital of sweden"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "what is the capital of iceland"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "please what is the capital of iceland"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "gravion omni what is the capital of iceland"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "help me what is the capital of iceland"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "capital of iceland"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "please capital of iceland"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "gravion omni capital of iceland"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "help me capital of iceland"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "name the capital of iceland"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "please name the capital of iceland"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "gravion omni name the capital of iceland"}
+{"completion": "The capital of Iceland is Reykjavik.", "prompt": "help me name the capital of iceland"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "name the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "please name the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "gravion omni name the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "help me name the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "tell me the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "please tell me the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "gravion omni tell me the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "help me tell me the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "portugal capital city"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "please portugal capital city"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "gravion omni portugal capital city"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "help me portugal capital city"}
 {"completion": "The capital of Finland is Helsinki.", "prompt": "what is the capital of finland"}
 {"completion": "The capital of Finland is Helsinki.", "prompt": "please what is the capital of finland"}
 {"completion": "The capital of Finland is Helsinki.", "prompt": "gravion omni what is the capital of finland"}
@@ -1316,6 +1352,22 @@
 {"completion": "Raja the brave wolf stood between the shepherd and the rising river, barking until help reached the stranded flock, then guided each sheep to high ground.", "prompt": "please story about a brave wolf"}
 {"completion": "Raja the brave wolf stood between the shepherd and the rising river, barking until help reached the stranded flock, then guided each sheep to high ground.", "prompt": "gravion omni story about a brave wolf"}
 {"completion": "Raja the brave wolf stood between the shepherd and the rising river, barking until help reached the stranded flock, then guided each sheep to high ground.", "prompt": "help me story about a brave wolf"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "tell me a story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "please tell me a story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "gravion omni tell me a story about a brave horse"}
+{"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "help me tell me a story about a brave horse"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "tell me a story about a brave bear"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "please tell me a story about a brave bear"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "gravion omni tell me a story about a brave bear"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "help me tell me a story about a brave bear"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "write a story about a brave bear"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "please write a story about a brave bear"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "gravion omni write a story about a brave bear"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "help me write a story about a brave bear"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "story about a brave bear"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "please story about a brave bear"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "gravion omni story about a brave bear"}
+{"completion": "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared.", "prompt": "help me story about a brave bear"}
 {"completion": "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep.", "prompt": "tell me a story about a brave fox"}
 {"completion": "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep.", "prompt": "please tell me a story about a brave fox"}
 {"completion": "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep.", "prompt": "gravion omni tell me a story about a brave fox"}
@@ -1480,6 +1532,14 @@
 {"completion": "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes.", "prompt": "please tell me how many seconds are in an hour"}
 {"completion": "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes.", "prompt": "gravion omni tell me how many seconds are in an hour"}
 {"completion": "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes.", "prompt": "help me tell me how many seconds are in an hour"}
+{"completion": "There are 24 hours in a day.", "prompt": "tell me how many hours are in a day"}
+{"completion": "There are 24 hours in a day.", "prompt": "please tell me how many hours are in a day"}
+{"completion": "There are 24 hours in a day.", "prompt": "gravion omni tell me how many hours are in a day"}
+{"completion": "There are 24 hours in a day.", "prompt": "help me tell me how many hours are in a day"}
+{"completion": "There are 24 hours in a day.", "prompt": "name the hours in a day"}
+{"completion": "There are 24 hours in a day.", "prompt": "please name the hours in a day"}
+{"completion": "There are 24 hours in a day.", "prompt": "gravion omni name the hours in a day"}
+{"completion": "There are 24 hours in a day.", "prompt": "help me name the hours in a day"}
 {"completion": "Mercury is the smallest planet in our solar system.", "prompt": "what is the smallest planet"}
 {"completion": "Mercury is the smallest planet in our solar system.", "prompt": "please what is the smallest planet"}
 {"completion": "Mercury is the smallest planet in our solar system.", "prompt": "gravion omni what is the smallest planet"}
@@ -1900,6 +1960,18 @@
 {"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "please pride and prejudice author"}
 {"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "gravion omni pride and prejudice author"}
 {"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "help me pride and prejudice author"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "tell me who wrote pride and prejudice"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "please tell me who wrote pride and prejudice"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "gravion omni tell me who wrote pride and prejudice"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "help me tell me who wrote pride and prejudice"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "who authored pride and prejudice"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "please who authored pride and prejudice"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "gravion omni who authored pride and prejudice"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "help me who authored pride and prejudice"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "name the author of pride and prejudice"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "please name the author of pride and prejudice"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "gravion omni name the author of pride and prejudice"}
+{"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "help me name the author of pride and prejudice"}
 {"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "who wrote oliver twist"}
 {"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "please who wrote oliver twist"}
 {"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "gravion omni who wrote oliver twist"}
@@ -2480,6 +2552,30 @@
 {"completion": "The currency of Sweden is the Swedish krona.", "prompt": "please name the currency of sweden"}
 {"completion": "The currency of Sweden is the Swedish krona.", "prompt": "gravion omni name the currency of sweden"}
 {"completion": "The currency of Sweden is the Swedish krona.", "prompt": "help me name the currency of sweden"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "what currency is used in norway"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "please what currency is used in norway"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "gravion omni what currency is used in norway"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "help me what currency is used in norway"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "which currency is used in norway"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "please which currency is used in norway"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "gravion omni which currency is used in norway"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "help me which currency is used in norway"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "currency of norway"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "please currency of norway"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "gravion omni currency of norway"}
+{"completion": "The currency of Norway is the Norwegian krone.", "prompt": "help me currency of norway"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "name the currency of denmark"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "please name the currency of denmark"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "gravion omni name the currency of denmark"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "help me name the currency of denmark"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "what currency is used in denmark"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "please what currency is used in denmark"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "gravion omni what currency is used in denmark"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "help me what currency is used in denmark"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "currency of denmark"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "please currency of denmark"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "gravion omni currency of denmark"}
+{"completion": "The currency of Denmark is the Danish krone.", "prompt": "help me currency of denmark"}
 {"completion": "The currency of China is the Chinese yuan.", "prompt": "what currency is used in china"}
 {"completion": "The currency of China is the Chinese yuan.", "prompt": "please what currency is used in china"}
 {"completion": "The currency of China is the Chinese yuan.", "prompt": "gravion omni what currency is used in china"}
@@ -4116,6 +4212,26 @@
 {"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "please how to cancel a subscription"}
 {"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "gravion omni how to cancel a subscription"}
 {"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "help me how to cancel a subscription"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "how can i cancel my subscription"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "please how can i cancel my subscription"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "gravion omni how can i cancel my subscription"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "help me how can i cancel my subscription"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "where do i cancel my subscription"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "please where do i cancel my subscription"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "gravion omni where do i cancel my subscription"}
+{"completion": "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email.", "prompt": "help me where do i cancel my subscription"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "i need a copy of my invoice"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "please i need a copy of my invoice"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "gravion omni i need a copy of my invoice"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "help me i need a copy of my invoice"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "send me a copy of my invoice"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "please send me a copy of my invoice"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "gravion omni send me a copy of my invoice"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "help me send me a copy of my invoice"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "copy of my invoice"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "please copy of my invoice"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "gravion omni copy of my invoice"}
+{"completion": "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy.", "prompt": "help me copy of my invoice"}
 {"completion": "To update your payment method, open billing settings, add the new payment method, set it as the default, and remove the old one after the next successful charge.", "prompt": "how do i update my payment method"}
 {"completion": "To update your payment method, open billing settings, add the new payment method, set it as the default, and remove the old one after the next successful charge.", "prompt": "please how do i update my payment method"}
 {"completion": "To update your payment method, open billing settings, add the new payment method, set it as the default, and remove the old one after the next successful charge.", "prompt": "gravion omni how do i update my payment method"}
@@ -6668,6 +6784,18 @@
 {"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "please make a website for a salon"}
 {"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "gravion omni make a website for a salon"}
 {"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "help me make a website for a salon"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "build a website for a hair salon"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "please build a website for a hair salon"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "gravion omni build a website for a hair salon"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "help me build a website for a hair salon"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "make a website for a hair salon"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "please make a website for a hair salon"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "gravion omni make a website for a hair salon"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "help me make a website for a hair salon"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "hair salon website"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "please hair salon website"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "gravion omni hair salon website"}
+{"completion": "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location.", "prompt": "help me hair salon website"}
 {"completion": "Designer portfolio: selected projects with case notes, services, about page, testimonials, and a contact action.", "prompt": "designer portfolio website"}
 {"completion": "Designer portfolio: selected projects with case notes, services, about page, testimonials, and a contact action.", "prompt": "please designer portfolio website"}
 {"completion": "Designer portfolio: selected projects with case notes, services, about page, testimonials, and a contact action.", "prompt": "gravion omni designer portfolio website"}
@@ -10592,6 +10720,18 @@
 {"completion": "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval.", "prompt": "please build an agent that books a cab"}
 {"completion": "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval.", "prompt": "gravion omni build an agent that books a cab"}
 {"completion": "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval.", "prompt": "help me build an agent that books a cab"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "plan an agent that pays my bills on time"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "please plan an agent that pays my bills on time"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "gravion omni plan an agent that pays my bills on time"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "help me plan an agent that pays my bills on time"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "agent that pays my bills"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "please agent that pays my bills"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "gravion omni agent that pays my bills"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "help me agent that pays my bills"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "build an agent that pays bills"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "please build an agent that pays bills"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "gravion omni build an agent that pays bills"}
+{"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "help me build an agent that pays bills"}
 {"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "build an agent that tracks my habits"}
 {"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "please build an agent that tracks my habits"}
 {"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "gravion omni build an agent that tracks my habits"}
