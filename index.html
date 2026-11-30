@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravion AI — Browser Demo</title>
+<meta name="description" content="Try Gravion AI specialist models directly in your browser.">
+<style>
+  :root { color-scheme: dark; --bg:#0b1020; --panel:#121a33; --panel2:#0f1730; --line:#26335f; --text:#eef2ff; --muted:#a9b4d8; --accent:#6ea8fe; --accent2:#7ef0c1; --warn:#ffd166; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: radial-gradient(1200px 600px at 20% -10%, #1b2a5e 0, var(--bg) 55%); color:var(--text); }
+  header { max-width: 980px; margin: 0 auto; padding: 40px 20px 8px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); margin: 0 0 8px; letter-spacing: .2px; }
+  .sub { color: var(--muted); max-width: 720px; line-height: 1.55; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 20px; }
+  .card { background: linear-gradient(180deg, var(--panel), var(--panel2)); border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .modules { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin: 6px 0 16px; }
+  .module { text-align:left; background:#0d1530; color:var(--text); border:1px solid var(--line); border-radius:14px; padding:12px; cursor:pointer; }
+  .module strong { display:block; font-size:16px; margin-bottom:4px; }
+  .module span { color:var(--muted); font-size:12.5px; line-height:1.35; display:block; }
+  .module[aria-pressed="true"] { border-color: var(--accent); outline: 2px solid rgba(110,168,254,.35); }
+  label { display:block; font-weight:650; margin: 10px 0 8px; }
+  textarea { width:100%; min-height:110px; resize:vertical; border-radius:14px; border:1px solid var(--line); background:#0a1229; color:var(--text); padding:14px; font-size:16px; line-height:1.5; }
+  textarea:focus { outline:2px solid rgba(110,168,254,.45); border-color: var(--accent); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .chip { border:1px solid var(--line); background:#0d1530; color:var(--muted); border-radius:999px; padding:7px 11px; cursor:pointer; font-size:13px; }
+  .chip:hover { color:var(--text); border-color:var(--accent); }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+  button.primary { background: linear-gradient(90deg, var(--accent), #9d7bff); color:#071022; border:0; border-radius:12px; padding:12px 20px; font-weight:750; cursor:pointer; font-size:15px; }
+  button.primary:disabled { opacity:.55; cursor:wait; }
+  .status { color:var(--muted); font-size:14px; }
+  .result { margin-top:18px; border-top:1px solid var(--line); padding-top:16px; }
+  .answer { white-space:pre-wrap; line-height:1.65; font-size:16.5px; background:#0a1229; border:1px solid var(--line); border-radius:14px; padding:16px; min-height:74px; }
+  .answer.fallback { color:var(--warn); }
+  .meta { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px; margin-top:12px; }
+  .meta div { background:#0d1530; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .meta small { display:block; color:var(--muted); margin-bottom:3px; }
+  .bar { height:9px; background:#0a1229; border:1px solid var(--line); border-radius:999px; overflow:hidden; margin-top:8px; }
+  .bar i { display:block; height:100%; width:0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .25s ease; }
+  .note { color:var(--muted); line-height:1.6; font-size:14px; margin-top:16px; }
+  .note a { color:var(--accent); }
+  footer { max-width:980px; margin:0 auto; padding: 4px 20px 34px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gravion AI</h1>
+  <p class="sub">Try Gravion specialist models directly in your browser. Pick a module, ask a question, and the bundled Gravion weights run locally on this page — no account and no server call for the answer.</p>
+</header>
+<main>
+  <section class="card" aria-label="Gravion browser demo">
+    <div id="modules" class="modules" role="group" aria-label="Choose a module"></div>
+
+    <label for="prompt">Your prompt</label>
+    <textarea id="prompt" placeholder="Ask Gravion something…"></textarea>
+    <div id="chips" class="chips" aria-label="Example prompts"></div>
+
+    <div class="row">
+      <button id="run" class="primary" type="button" disabled>Loading models…</button>
+      <span id="status" class="status">Preparing the browser demo…</span>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div id="answer" class="answer">Choose a module and run a prompt to see Gravion answer here.</div>
+      <div class="meta">
+        <div><small>Module</small><strong id="meta-module">—</strong></div>
+        <div><small>Model</small><strong id="meta-model">—</strong></div>
+        <div><small>Confidence</small><strong id="meta-confidence">—</strong><div class="bar" aria-hidden="true"><i id="confidence-bar"></i></div></div>
+        <div><small>Match</small><strong id="meta-match">—</strong></div>
+      </div>
+    </div>
+
+    <p class="note">This is a public browser demo running a compact set of Gravion specialist weights in your browser. Answers come from those weights with a confidence threshold; when the demo model is not confident, it says so instead of guessing. The full Gravion deployment is self-hosted/local — see the project on <a href="https://github.com/gravion-ux/gravion-ai">GitHub</a>.</p>
+  </section>
+</main>
+<footer>Gravion AI by Priyanshu Kumar Thakur.</footer>
+<script src="inference.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
