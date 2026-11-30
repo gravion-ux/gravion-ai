@@ -738,6 +738,18 @@
 {"completion": "A dictionary stores key-value pairs: look a value up by its key instead of by position, and keys must be unique.", "prompt": "please what is a dictionary in programming"}
 {"completion": "A dictionary stores key-value pairs: look a value up by its key instead of by position, and keys must be unique.", "prompt": "gravion code what is a dictionary in programming"}
 {"completion": "A dictionary stores key-value pairs: look a value up by its key instead of by position, and keys must be unique.", "prompt": "help me what is a dictionary in programming"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "what is a tuple in python"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "please what is a tuple in python"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "gravion code what is a tuple in python"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "help me what is a tuple in python"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "explain tuples in python"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "please explain tuples in python"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "gravion code explain tuples in python"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "help me explain tuples in python"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "what is a tuple in programming"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "please what is a tuple in programming"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "gravion code what is a tuple in programming"}
+{"completion": "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list.", "prompt": "help me what is a tuple in programming"}
 {"completion": "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed.", "prompt": "write a program to print numbers from 1 to 10"}
 {"completion": "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 10"}
 {"completion": "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 10"}
@@ -1562,6 +1574,18 @@
 {"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "please print 1 to 50 program"}
 {"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "gravion code print 1 to 50 program"}
 {"completion": "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed.", "prompt": "help me print 1 to 50 program"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "write a program to print numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "please write a program to print numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "gravion code write a program to print numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "help me write a program to print numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "print numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "please print numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "gravion code print numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "help me print numbers from 1 to 20"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "print 1 to 20 program"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "please print 1 to 20 program"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "gravion code print 1 to 20 program"}
+{"completion": "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed.", "prompt": "help me print 1 to 20 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "print 1 to 100 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "please print 1 to 100 program"}
 {"completion": "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed.", "prompt": "gravion code print 1 to 100 program"}

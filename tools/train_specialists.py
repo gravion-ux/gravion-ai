@@ -374,6 +374,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave turtle", "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water."),
         ("write a story about a brave turtle", "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water."),
         ("story about a brave turtle", "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water."),
+        # Demo probe repair (30 Nov 2026, 09:31 cycle):
+        # the brave lion story echoed beside the other
+        # brave-animal stories, so the lion gains its own.
+        ("tell me a story about a brave lion", "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely."),
+        ("write a story about a brave lion", "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely."),
+        ("story about a brave lion", "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely."),
         ("who wrote romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("who is the author of romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("romeo and juliet author", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
@@ -540,6 +546,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("who wrote the play julius caesar", "William Shakespeare wrote Julius Caesar, the tragedy of the Roman leader and the conspiracy against him."),
         ("who wrote julius caesar", "William Shakespeare wrote Julius Caesar, the tragedy of the Roman leader and the conspiracy against him."),
         ("julius caesar author", "William Shakespeare wrote Julius Caesar, the tragedy of the Roman leader and the conspiracy against him."),
+        # Demo probe repair (30 Nov 2026, 09:31 cycle):
+        # the As You Like It play ask echoed beside the
+        # other Shakespeare plays, so it gains its own shapes.
+        ("who wrote the play as you like it", "William Shakespeare wrote As You Like It, the comedy of Rosalind and Orlando in the Forest of Arden."),
+        ("who wrote as you like it", "William Shakespeare wrote As You Like It, the comedy of Rosalind and Orlando in the Forest of Arden."),
+        ("as you like it author", "William Shakespeare wrote As You Like It, the comedy of Rosalind and Orlando in the Forest of Arden."),
         ("who is the author of hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
         ("hamlet author", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
         ("who wrote pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
@@ -1584,6 +1596,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a dictionary in python", "A dictionary stores key-value pairs: look a value up by its key instead of by position, and keys must be unique."),
         ("explain dictionaries in python", "A dictionary stores key-value pairs: look a value up by its key instead of by position, and keys must be unique."),
         ("what is a dictionary in programming", "A dictionary stores key-value pairs: look a value up by its key instead of by position, and keys must be unique."),
+        # Demo probe repair (30 Nov 2026, 09:31 cycle):
+        # the direct tuple concept echoed beside the
+        # list-versus-tuple comparison, so the tuple
+        # concept gains its own shapes.
+        ("what is a tuple in python", "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list."),
+        ("explain tuples in python", "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list."),
+        ("what is a tuple in programming", "A tuple is an ordered collection whose items cannot be changed after creation; use it for fixed values that belong together, and index items by position like a list."),
         ("write a program to print numbers from 1 to 10", "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed."),
         ("print numbers from 1 to 10", "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed."),
         ("print 1 to 10 in python", "Loop over range(1, 11) and print each value; range stops before 11, so 10 is the last number printed."),
@@ -1939,6 +1958,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to print numbers from 1 to 50", "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed."),
         ("print numbers from 1 to 50", "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed."),
         ("print 1 to 50 program", "Loop over range(1, 51) and print each value; range stops before 51, so 50 is the last number printed."),
+        # Demo probe repair (30 Nov 2026, 09:31 cycle):
+        # the print-1-to-20 program was answered as the
+        # 1-to-100 program, so it gains its own shapes.
+        ("write a program to print numbers from 1 to 20", "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed."),
+        ("print numbers from 1 to 20", "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed."),
+        ("print 1 to 20 program", "Loop over range(1, 21) and print each value; range stops before 21, so 20 is the last number printed."),
         ("print 1 to 100 program", "Loop over range(1, 101) and print each value; range stops before 101, so 100 is the last number printed."),
         ("write a program to check if a number is divisible by 5", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
         ("divisible by 5 check", "Check number % 5 == 0: the remainder is zero exactly when the number divides by 5 with nothing left over."),
@@ -3097,6 +3122,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a malware attack", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
         ("malware attack", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
         ("explain malware attack", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
+        # Demo probe repair (30 Nov 2026, 09:31 cycle):
+        # the adware concept echoed beside spyware and
+        # malware, so adware gains its own shapes.
+        ("what is adware", "Adware is software that pushes unwanted advertisements and may track browsing to target them; remove it with anti-malware scanning, review installed programs and browser extensions, and keep software updated."),
+        ("explain adware", "Adware is software that pushes unwanted advertisements and may track browsing to target them; remove it with anti-malware scanning, review installed programs and browser extensions, and keep software updated."),
+        ("adware in simple words", "Adware is software that pushes unwanted advertisements and may track browsing to target them; remove it with anti-malware scanning, review installed programs and browser extensions, and keep software updated."),
         ("what is a firewall", "A firewall filters network traffic by rules, allowing trusted connections and blocking the rest; keep its rules reviewed, deny by default, and log what it blocks."),
         ("explain firewall", "A firewall filters network traffic by rules, allowing trusted connections and blocking the rest; keep its rules reviewed, deny by default, and log what it blocks."),
         ("what is encryption", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
@@ -4212,6 +4243,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("agent to summarize the news", "Agent plan: gather the morning headlines from your chosen sources, summarise the top stories briefly, and deliver one digest at your set time."),
         ("agent to find cheap flights", "Agent plan: collect dates and travellers, compare flights by total price and travel time, show the cheapest options, and book only after your approval."),
         ("agent that finds cheap flights", "Agent plan: collect dates and travellers, compare flights by total price and travel time, show the cheapest options, and book only after your approval."),
+        # Demo probe repair (30 Nov 2026, 09:31 cycle):
+        # the cheap-train-tickets agent was answered as
+        # cheap hotels, and the flight-price tracker as a
+        # generic price watcher, so both gain own shapes.
+        ("create an agent that finds cheap train tickets", "Agent plan: collect route, dates and travellers, compare trains by total fare and journey time, and show the cheapest options for your approval."),
+        ("build an agent that finds cheap train tickets", "Agent plan: collect route, dates and travellers, compare trains by total fare and journey time, and show the cheapest options for your approval."),
+        ("agent that finds cheap train tickets", "Agent plan: collect route, dates and travellers, compare trains by total fare and journey time, and show the cheapest options for your approval."),
+        ("create an agent that tracks flight prices", "Agent plan: record your route, dates and price limit, watch flight fares, alert you when a fare drops below your limit, and book only after your approval."),
+        ("build an agent that tracks flight prices", "Agent plan: record your route, dates and price limit, watch flight fares, alert you when a fare drops below your limit, and book only after your approval."),
+        ("agent that tracks flight prices", "Agent plan: record your route, dates and price limit, watch flight fares, alert you when a fare drops below your limit, and book only after your approval."),
         ("cheap flights agent", "Agent plan: collect dates and travellers, compare flights by total price and travel time, show the cheapest options, and book only after your approval."),
         # Restaurant-table and trip agents (29 Nov 2026
         # cycle, 03:16 run): booking a restaurant table
