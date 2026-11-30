@@ -1104,6 +1104,30 @@
 {"completion": "The capital of Australia is Canberra.", "prompt": "please capital of australia"}
 {"completion": "The capital of Australia is Canberra.", "prompt": "gravion omni capital of australia"}
 {"completion": "The capital of Australia is Canberra.", "prompt": "help me capital of australia"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "what is the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "please what is the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "gravion omni what is the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "help me what is the capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "please capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "gravion omni capital of portugal"}
+{"completion": "The capital of Portugal is Lisbon.", "prompt": "help me capital of portugal"}
+{"completion": "The capital of Norway is Oslo.", "prompt": "what is the capital of norway"}
+{"completion": "The capital of Norway is Oslo.", "prompt": "please what is the capital of norway"}
+{"completion": "The capital of Norway is Oslo.", "prompt": "gravion omni what is the capital of norway"}
+{"completion": "The capital of Norway is Oslo.", "prompt": "help me what is the capital of norway"}
+{"completion": "The capital of Norway is Oslo.", "prompt": "capital of norway"}
+{"completion": "The capital of Norway is Oslo.", "prompt": "please capital of norway"}
+{"completion": "The capital of Norway is Oslo.", "prompt": "gravion omni capital of norway"}
+{"completion": "The capital of Norway is Oslo.", "prompt": "help me capital of norway"}
+{"completion": "The capital of Sweden is Stockholm.", "prompt": "what is the capital of sweden"}
+{"completion": "The capital of Sweden is Stockholm.", "prompt": "please what is the capital of sweden"}
+{"completion": "The capital of Sweden is Stockholm.", "prompt": "gravion omni what is the capital of sweden"}
+{"completion": "The capital of Sweden is Stockholm.", "prompt": "help me what is the capital of sweden"}
+{"completion": "The capital of Sweden is Stockholm.", "prompt": "capital of sweden"}
+{"completion": "The capital of Sweden is Stockholm.", "prompt": "please capital of sweden"}
+{"completion": "The capital of Sweden is Stockholm.", "prompt": "gravion omni capital of sweden"}
+{"completion": "The capital of Sweden is Stockholm.", "prompt": "help me capital of sweden"}
 {"completion": "The capital of France is Paris.", "prompt": "what is france's capital"}
 {"completion": "The capital of France is Paris.", "prompt": "please what is france's capital"}
 {"completion": "The capital of France is Paris.", "prompt": "gravion omni what is france's capital"}
@@ -1788,6 +1812,30 @@
 {"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "please pride and prejudice author"}
 {"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "gravion omni pride and prejudice author"}
 {"completion": "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy.", "prompt": "help me pride and prejudice author"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "who wrote oliver twist"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "please who wrote oliver twist"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "gravion omni who wrote oliver twist"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "help me who wrote oliver twist"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "who is the author of oliver twist"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "please who is the author of oliver twist"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "gravion omni who is the author of oliver twist"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "help me who is the author of oliver twist"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "oliver twist author"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "please oliver twist author"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "gravion omni oliver twist author"}
+{"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "help me oliver twist author"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "who wrote the odyssey"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "please who wrote the odyssey"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "gravion omni who wrote the odyssey"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "help me who wrote the odyssey"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "who is the author of the odyssey"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "please who is the author of the odyssey"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "gravion omni who is the author of the odyssey"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "help me who is the author of the odyssey"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "the odyssey author"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "please the odyssey author"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "gravion omni the odyssey author"}
+{"completion": "Homer wrote The Odyssey, the epic of Odysseus and his long journey home.", "prompt": "help me the odyssey author"}
 {"completion": "The capital of Canada is Ottawa.", "prompt": "what is the capital of canada"}
 {"completion": "The capital of Canada is Ottawa.", "prompt": "please what is the capital of canada"}
 {"completion": "The capital of Canada is Ottawa.", "prompt": "gravion omni what is the capital of canada"}
@@ -2012,6 +2060,50 @@
 {"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "please write a story about a brave elephant"}
 {"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "gravion omni write a story about a brave elephant"}
 {"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "help me write a story about a brave elephant"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "tell me a short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "please tell me a short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "gravion omni tell me a short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "help me tell me a short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "write a short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "please write a short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "gravion omni write a short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "help me write a short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "please short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "gravion omni short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "help me short story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "please story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "gravion omni story about a brave panda"}
+{"completion": "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely.", "prompt": "help me story about a brave panda"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "tell me a short story about a brave turtle"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "please tell me a short story about a brave turtle"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "gravion omni tell me a short story about a brave turtle"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "help me tell me a short story about a brave turtle"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "write a short story about a brave turtle"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "please write a short story about a brave turtle"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "gravion omni write a short story about a brave turtle"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "help me write a short story about a brave turtle"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "short story about a brave turtle"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "please short story about a brave turtle"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "gravion omni short story about a brave turtle"}
+{"completion": "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water.", "prompt": "help me short story about a brave turtle"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "tell me a short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "please tell me a short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "gravion omni tell me a short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "help me tell me a short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "write a short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "please write a short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "gravion omni write a short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "help me write a short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "please short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "gravion omni short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "help me short story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "please story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "gravion omni story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "help me story about a brave owl"}
 {"completion": "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block.", "prompt": "how can i improve my concentration"}
 {"completion": "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block.", "prompt": "please how can i improve my concentration"}
 {"completion": "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block.", "prompt": "gravion omni how can i improve my concentration"}
@@ -2232,6 +2324,54 @@
 {"completion": "The currency of Spain is the euro.", "prompt": "please currency of spain"}
 {"completion": "The currency of Spain is the euro.", "prompt": "gravion omni currency of spain"}
 {"completion": "The currency of Spain is the euro.", "prompt": "help me currency of spain"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "what currency is used in brazil"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "please what currency is used in brazil"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "gravion omni what currency is used in brazil"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "help me what currency is used in brazil"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "which currency is used in brazil"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "please which currency is used in brazil"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "gravion omni which currency is used in brazil"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "help me which currency is used in brazil"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "currency of brazil"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "please currency of brazil"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "gravion omni currency of brazil"}
+{"completion": "The currency of Brazil is the Brazilian real.", "prompt": "help me currency of brazil"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "what currency is used in china"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "please what currency is used in china"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "gravion omni what currency is used in china"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "help me what currency is used in china"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "which currency is used in china"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "please which currency is used in china"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "gravion omni which currency is used in china"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "help me which currency is used in china"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "currency of china"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "please currency of china"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "gravion omni currency of china"}
+{"completion": "The currency of China is the Chinese yuan.", "prompt": "help me currency of china"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "what currency is used in egypt"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "please what currency is used in egypt"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "gravion omni what currency is used in egypt"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "help me what currency is used in egypt"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "which currency is used in egypt"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "please which currency is used in egypt"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "gravion omni which currency is used in egypt"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "help me which currency is used in egypt"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "currency of egypt"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "please currency of egypt"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "gravion omni currency of egypt"}
+{"completion": "The currency of Egypt is the Egyptian pound.", "prompt": "help me currency of egypt"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "what currency is used in thailand"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "please what currency is used in thailand"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "gravion omni what currency is used in thailand"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "help me what currency is used in thailand"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "which currency is used in thailand"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "please which currency is used in thailand"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "gravion omni which currency is used in thailand"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "help me which currency is used in thailand"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "currency of thailand"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "please currency of thailand"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "gravion omni currency of thailand"}
+{"completion": "The currency of Thailand is the Thai baht.", "prompt": "help me currency of thailand"}
 {"completion": "The currency of Italy is the euro.", "prompt": "currency used in italy"}
 {"completion": "The currency of Italy is the euro.", "prompt": "please currency used in italy"}
 {"completion": "The currency of Italy is the euro.", "prompt": "gravion omni currency used in italy"}
@@ -5168,6 +5308,30 @@
 {"completion": "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i).", "prompt": "please multiplication table program"}
 {"completion": "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i).", "prompt": "gravion omni multiplication table program"}
 {"completion": "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i).", "prompt": "help me multiplication table program"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "write a program to print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "please write a program to print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "gravion omni write a program to print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "help me write a program to print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "please print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "gravion omni print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "help me print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "multiplication table of 7 program"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "please multiplication table of 7 program"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "gravion omni multiplication table of 7 program"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "help me multiplication table of 7 program"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "write a program to print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "please write a program to print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "gravion omni write a program to print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "help me write a program to print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "please print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "gravion omni print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "help me print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "multiplication table of 9 program"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "please multiplication table of 9 program"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "gravion omni multiplication table of 9 program"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "help me multiplication table of 9 program"}
 {"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "write code to check if a year is a leap year"}
 {"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "please write code to check if a year is a leap year"}
 {"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "gravion omni write code to check if a year is a leap year"}
@@ -5204,6 +5368,18 @@
 {"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "please explain try and except"}
 {"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "gravion omni explain try and except"}
 {"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "help me explain try and except"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "explain what an exception is in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "please explain what an exception is in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "gravion omni explain what an exception is in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "help me explain what an exception is in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "what is an exception in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "please what is an exception in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "gravion omni what is an exception in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "help me what is an exception in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "explain exceptions in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "please explain exceptions in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "gravion omni explain exceptions in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "help me explain exceptions in python"}
 {"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "write a program to find the gcd of two numbers"}
 {"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "please write a program to find the gcd of two numbers"}
 {"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "gravion omni write a program to find the gcd of two numbers"}
@@ -10868,6 +11044,18 @@
 {"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "please organise my files agent"}
 {"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "gravion omni organise my files agent"}
 {"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "help me organise my files agent"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "plan an agent that organises my files"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "please plan an agent that organises my files"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "gravion omni plan an agent that organises my files"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "help me plan an agent that organises my files"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "agent that organises my files"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "please agent that organises my files"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "gravion omni agent that organises my files"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "help me agent that organises my files"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "create an agent that organises my files"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "please create an agent that organises my files"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "gravion omni create an agent that organises my files"}
+{"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "help me create an agent that organises my files"}
 {"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "build an agent that sorts my downloads folder"}
 {"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "please build an agent that sorts my downloads folder"}
 {"completion": "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log.", "prompt": "gravion omni build an agent that sorts my downloads folder"}

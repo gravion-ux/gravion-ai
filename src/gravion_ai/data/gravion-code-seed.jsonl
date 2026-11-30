@@ -1262,6 +1262,30 @@
 {"completion": "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i).", "prompt": "please multiplication table program"}
 {"completion": "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i).", "prompt": "gravion code multiplication table program"}
 {"completion": "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i).", "prompt": "help me multiplication table program"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "write a program to print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "please write a program to print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "gravion code write a program to print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "help me write a program to print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "please print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "gravion code print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "help me print the multiplication table of 7"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "multiplication table of 7 program"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "please multiplication table of 7 program"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "gravion code multiplication table of 7 program"}
+{"completion": "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i).", "prompt": "help me multiplication table of 7 program"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "write a program to print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "please write a program to print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "gravion code write a program to print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "help me write a program to print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "please print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "gravion code print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "help me print the multiplication table of 9"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "multiplication table of 9 program"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "please multiplication table of 9 program"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "gravion code multiplication table of 9 program"}
+{"completion": "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i).", "prompt": "help me multiplication table of 9 program"}
 {"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "write code to check if a year is a leap year"}
 {"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "please write code to check if a year is a leap year"}
 {"completion": "A year is a leap year when it is divisible by 4, except century years, which must be divisible by 400: return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0).", "prompt": "gravion code write code to check if a year is a leap year"}
@@ -1298,6 +1322,18 @@
 {"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "please explain try and except"}
 {"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "gravion code explain try and except"}
 {"completion": "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing.", "prompt": "help me explain try and except"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "explain what an exception is in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "please explain what an exception is in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "gravion code explain what an exception is in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "help me explain what an exception is in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "what is an exception in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "please what is an exception in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "gravion code what is an exception in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "help me what is an exception in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "explain exceptions in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "please explain exceptions in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "gravion code explain exceptions in python"}
+{"completion": "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it.", "prompt": "help me explain exceptions in python"}
 {"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "write a program to find the gcd of two numbers"}
 {"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "please write a program to find the gcd of two numbers"}
 {"completion": "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero.", "prompt": "gravion code write a program to find the gcd of two numbers"}

@@ -179,6 +179,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("story about a cat", "Milo the cat slipped through the garden gate at dawn, chased a butterfly across three yards, and came home for breakfast as if nothing had happened."),
         ("what is the tallest mountain in the world", "Mount Everest is the tallest mountain in the world above sea level."),
         ("tallest mountain in the world", "Mount Everest is the tallest mountain in the world above sea level."),
+        # tallest-mountain direct shapes (1 Dec 2026
+        # cycle, 01:31 run): the tallest-mountain ask
+        # echoed beside the tallest-building class;
+        # the mountain class gains direct shapes.
+        ("which is the tallest mountain in the world", "Mount Everest is the tallest mountain in the world above sea level."),
+        ("which is the tallest mountain", "Mount Everest is the tallest mountain in the world above sea level."),
+        ("name the tallest mountain in the world", "Mount Everest is the tallest mountain in the world above sea level."),
         ("can gravion work for students", "Yes. Students can use Gravion for study help, coding practice, summaries, and project websites, all offline with no API key."),
         ("gravion for students", "Yes. Students can use Gravion for study help, coding practice, summaries, and project websites, all offline with no API key."),
         ("is gravion good for students", "Yes. Students can use Gravion for study help, coding practice, summaries, and project websites, all offline with no API key."),
@@ -344,6 +351,26 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # France class; Australia gains its own.
         ("what is the capital of australia", "The capital of Australia is Canberra."),
         ("capital of australia", "The capital of Australia is Canberra."),
+        # portugal capital ask (30 Nov 2026 cycle, 23:31
+        # run): the Portugal capital ask echoed beside the
+        # other capital classes; Portugal gains its own.
+        ("what is the capital of portugal", "The capital of Portugal is Lisbon."),
+        ("capital of portugal", "The capital of Portugal is Lisbon."),
+        # norway and sweden capital asks (1 Dec 2026
+        # cycle): both capital asks echoed beside the
+        # other capital classes; each gains its own.
+        ("what is the capital of norway", "The capital of Norway is Oslo."),
+        ("capital of norway", "The capital of Norway is Oslo."),
+        ("what is the capital of sweden", "The capital of Sweden is Stockholm."),
+        ("capital of sweden", "The capital of Sweden is Stockholm."),
+        # finland and denmark capital asks (1 Dec 2026
+        # cycle, 01:31 run): both capital asks echoed
+        # beside the other capital classes; each gains
+        # its own.
+        ("what is the capital of finland", "The capital of Finland is Helsinki."),
+        ("capital of finland", "The capital of Finland is Helsinki."),
+        ("what is the capital of denmark", "The capital of Denmark is Copenhagen."),
+        ("capital of denmark", "The capital of Denmark is Copenhagen."),
         ("what is france's capital", "The capital of France is Paris."),
         ("what is the longest river in the world", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
         ("longest river in the world", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
@@ -460,6 +487,10 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many hours are in a day", "There are 24 hours in a day."),
         ("how many hours in a day", "There are 24 hours in a day."),
         ("hours in a day", "There are 24 hours in a day."),
+        # minutes-in-a-day ask (1 Dec 2026 cycle,
+        # 01:31 run): the minutes ask echoed beside
+        # the hours classes; minutes gain their own.
+        ("how many minutes are in a day", "There are 1,440 minutes in a day: 60 minutes an hour for 24 hours."),
         ("what is the smallest planet", "Mercury is the smallest planet in our solar system."),
         ("smallest planet in the solar system", "Mercury is the smallest planet in our solar system."),
         ("which is the smallest planet", "Mercury is the smallest planet in our solar system."),
@@ -623,6 +654,24 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("who wrote pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
         ("who is the author of pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
         ("pride and prejudice author", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
+        # oliver twist author ask (30 Nov 2026 cycle, 23:31
+        # run): the Oliver Twist author ask echoed beside
+        # the other author classes; it gains its own.
+        ("who wrote oliver twist", "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver."),
+        ("who is the author of oliver twist", "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver."),
+        ("oliver twist author", "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver."),
+        # odyssey author ask (1 Dec 2026 cycle): the
+        # Odyssey author ask was answered with Macbeth;
+        # it gains its own class.
+        ("who wrote the odyssey", "Homer wrote The Odyssey, the epic of Odysseus and his long journey home."),
+        ("who is the author of the odyssey", "Homer wrote The Odyssey, the epic of Odysseus and his long journey home."),
+        ("the odyssey author", "Homer wrote The Odyssey, the epic of Odysseus and his long journey home."),
+        # iliad author ask (1 Dec 2026 cycle, 01:31
+        # run): the Iliad author ask echoed beside the
+        # other author classes; it gains its own.
+        ("who wrote the iliad", "Homer wrote The Iliad, the epic of Achilles and the Trojan War."),
+        ("who is the author of the iliad", "Homer wrote The Iliad, the epic of Achilles and the Trojan War."),
+        ("the iliad author", "Homer wrote The Iliad, the epic of Achilles and the Trojan War."),
         ("what is the capital of canada", "The capital of Canada is Ottawa."),
         ("capital of canada", "The capital of Canada is Ottawa."),
         ("what is canada s capital", "The capital of Canada is Ottawa."),
@@ -708,6 +757,32 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("a story about a brave elephant", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
         ("brave elephant story", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
         ("write a story about a brave elephant", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
+        # brave panda story (30 Nov 2026 cycle, 23:31 run):
+        # the brave panda story echoed beside the other
+        # brave-animal classes; the panda gains its own.
+        ("tell me a short story about a brave panda", "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely."),
+        ("write a short story about a brave panda", "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely."),
+        ("short story about a brave panda", "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely."),
+        ("story about a brave panda", "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely."),
+        # brave turtle short-story shapes and brave owl
+        # story (1 Dec 2026 cycle): the turtle short-story
+        # shapes and the owl story were answered with the
+        # brave dog story; the short-story shapes join
+        # the turtle class and the owl gains its own.
+        ("tell me a short story about a brave turtle", "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water."),
+        ("write a short story about a brave turtle", "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water."),
+        ("short story about a brave turtle", "Tara the brave turtle crossed the wide road at dawn to reach the pond, stopping traffic with her slow steady steps until every hatchling behind her reached the water."),
+        ("tell me a short story about a brave owl", "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground."),
+        ("write a short story about a brave owl", "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground."),
+        ("short story about a brave owl", "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground."),
+        ("story about a brave owl", "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground."),
+        # brave fox short-story shapes (1 Dec 2026
+        # cycle, 01:31 run): the brave fox short-story
+        # ask echoed beside the other brave-animal
+        # classes; the short-story shapes join the
+        # existing fox class.
+        ("write a short story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        ("brave fox short story", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
         ("how can i improve my concentration", "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block."),
         ("how do i improve my concentration", "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block."),
         ("improve my concentration", "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block."),
@@ -806,6 +881,35 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what currency is used in spain", "The currency of Spain is the euro."),
         ("which currency is used in spain", "The currency of Spain is the euro."),
         ("currency of spain", "The currency of Spain is the euro."),
+        # brazil and china currency used-in asks (30 Nov
+        # 2026 cycle, 23:31 run): both used-in asks echoed
+        # beside the other currency classes; each gains
+        # its own.
+        ("what currency is used in brazil", "The currency of Brazil is the Brazilian real."),
+        ("which currency is used in brazil", "The currency of Brazil is the Brazilian real."),
+        ("currency of brazil", "The currency of Brazil is the Brazilian real."),
+        ("what currency is used in china", "The currency of China is the Chinese yuan."),
+        ("which currency is used in china", "The currency of China is the Chinese yuan."),
+        ("currency of china", "The currency of China is the Chinese yuan."),
+        # egypt and thailand currency used-in asks (1 Dec
+        # 2026 cycle): both used-in asks echoed beside
+        # the other currency classes; each gains its own.
+        ("what currency is used in egypt", "The currency of Egypt is the Egyptian pound."),
+        ("which currency is used in egypt", "The currency of Egypt is the Egyptian pound."),
+        ("currency of egypt", "The currency of Egypt is the Egyptian pound."),
+        ("what currency is used in thailand", "The currency of Thailand is the Thai baht."),
+        ("which currency is used in thailand", "The currency of Thailand is the Thai baht."),
+        ("currency of thailand", "The currency of Thailand is the Thai baht."),
+        # mexico and south korea currency used-in asks
+        # (1 Dec 2026 cycle, 01:31 run): both used-in
+        # asks echoed beside the other currency
+        # classes; each gains its own.
+        ("what currency is used in mexico", "The currency of Mexico is the Mexican peso."),
+        ("which currency is used in mexico", "The currency of Mexico is the Mexican peso."),
+        ("currency of mexico", "The currency of Mexico is the Mexican peso."),
+        ("what currency is used in south korea", "The currency of South Korea is the South Korean won."),
+        ("which currency is used in south korea", "The currency of South Korea is the South Korean won."),
+        ("currency of south korea", "The currency of South Korea is the South Korean won."),
         ("currency used in italy", "The currency of Italy is the euro."),
         ("write a short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
         ("short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
@@ -915,6 +1019,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain how to update account details", "Open account settings, edit the detail you want to change, and save. Some changes ask you to confirm by email first."),
         ("help with a failed payment", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
         ("explain subscription cancellation steps", "Open your subscription settings, choose cancel, and confirm. You keep access until the end of the current paid period."),
+        # cancel-subscription direct shapes (1 Dec 2026
+        # cycle, 01:31 run): the direct cancel ask
+        # echoed beside the cancellation-steps class;
+        # the direct shapes join that class.
+        ("i want to cancel my subscription", "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email."),
         ("help find an invoice copy", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
         ("explain delivery time estimates", "Delivery estimates are shown at checkout and in your confirmation message; they depend on your location and the items ordered."),
         ("help with a wrong item received", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
@@ -1059,6 +1168,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # change-address asks echoing beside their classes, so
         # those classes gain the direct shapes.
         ("my payment failed", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
+        # payment-failed what-should shapes (1 Dec 2026
+        # cycle, 01:31 run): the what-should-I-do shape
+        # echoed beside the payment-failed class; the
+        # shapes join that class.
+        ("my payment failed what should i do", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
+        ("what should i do if my payment failed", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
+        ("payment failed what should i do", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
         ("payment failed for my order", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
         ("my payment did not go through", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
         ("i cannot login to my account", "After several failed sign-ins the account locks for safety. Wait a short while, then use the password reset link to regain access."),
@@ -2007,6 +2123,24 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to print the multiplication table of 5", "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i)."),
         ("print the multiplication table of 5", "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i)."),
         ("multiplication table program", "Loop from 1 to 10 and print 5 * i each time: for i in range(1, 11): print(5, 'x', i, '=', 5 * i)."),
+        # multiplication table of 7 (30 Nov 2026 cycle,
+        # 23:31 run): the table-of-7 ask was answered
+        # with the table of 5, so 7 gains its own class.
+        ("write a program to print the multiplication table of 7", "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i)."),
+        ("print the multiplication table of 7", "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i)."),
+        ("multiplication table of 7 program", "Loop from 1 to 10 and print 7 * i each time: for i in range(1, 11): print(7, 'x', i, '=', 7 * i)."),
+        # multiplication table of 9 (1 Dec 2026 cycle):
+        # the table-of-9 ask was answered with the table
+        # of 5, so 9 gains its own class.
+        ("write a program to print the multiplication table of 9", "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i)."),
+        ("print the multiplication table of 9", "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i)."),
+        ("multiplication table of 9 program", "Loop from 1 to 10 and print 9 * i each time: for i in range(1, 11): print(9, 'x', i, '=', 9 * i)."),
+        # multiplication table of 8 (1 Dec 2026 cycle,
+        # 01:31 run): the table-of-8 ask echoed beside
+        # the other table classes, so 8 gains its own.
+        ("write a program to print the multiplication table of 8", "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i)."),
+        ("print the multiplication table of 8", "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i)."),
+        ("multiplication table of 8 program", "Loop from 1 to 10 and print 8 * i each time: for i in range(1, 11): print(8, 'x', i, '=', 8 * i)."),
         # Leap-year, inheritance, try-except and gcd
         # asks (29 Nov 2026 cycle, 01:16 run): the leap
         # year check was answered as a palindrome check,
@@ -2022,6 +2156,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain try except in python", "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing."),
         ("what is try except in python", "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing."),
         ("explain try and except", "Try and except handle errors in Python: code in the try block runs first, and if it raises an error, the matching except block runs instead of crashing."),
+        # exception concept (30 Nov 2026 cycle, 23:31
+        # run): the exception explain echoed beside the
+        # try-except class; exception gains its own.
+        ("explain what an exception is in python", "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it."),
+        ("what is an exception in python", "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it."),
+        ("explain exceptions in python", "An exception is an error raised while a program runs, such as dividing by zero; Python stops the current code and looks for a matching except block to handle it."),
         ("write a program to find the gcd of two numbers", "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero."),
         ("find gcd of two numbers", "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero."),
         ("gcd program", "Use the Euclidean algorithm: while b: a, b = b, a % b; the final a is the gcd. Test with equal numbers and with zero."),
@@ -4384,6 +4524,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build an agent to organise my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
         ("agent to organise my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
         ("organise my files agent", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
+        # file organiser that-shapes (30 Nov 2026 cycle,
+        # 23:31 run): "plan an agent that organises my
+        # files" was answered as the photo organiser, so
+        # the that-shapes join the file class.
+        ("plan an agent that organises my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
+        ("agent that organises my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
+        ("create an agent that organises my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
         # Demo-probe repair (29 Nov 2026 cycle, 20:46 run):
         # sorting the downloads folder echoed beside the
         # organise-files class, so the downloads shapes join
