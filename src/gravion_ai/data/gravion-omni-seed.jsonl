@@ -1096,6 +1096,14 @@
 {"completion": "The capital of France is Paris.", "prompt": "please capital of france"}
 {"completion": "The capital of France is Paris.", "prompt": "gravion omni capital of france"}
 {"completion": "The capital of France is Paris.", "prompt": "help me capital of france"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "what is the capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "please what is the capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "gravion omni what is the capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "help me what is the capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "please capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "gravion omni capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "help me capital of australia"}
 {"completion": "The capital of France is Paris.", "prompt": "what is france's capital"}
 {"completion": "The capital of France is Paris.", "prompt": "please what is france's capital"}
 {"completion": "The capital of France is Paris.", "prompt": "gravion omni what is france's capital"}
@@ -1444,14 +1452,6 @@
 {"completion": "Stay motivated by setting one clear small goal, tracking daily progress, rewarding finished steps, and restarting gently after a missed day.", "prompt": "please stay motivated"}
 {"completion": "Stay motivated by setting one clear small goal, tracking daily progress, rewarding finished steps, and restarting gently after a missed day.", "prompt": "gravion omni stay motivated"}
 {"completion": "Stay motivated by setting one clear small goal, tracking daily progress, rewarding finished steps, and restarting gently after a missed day.", "prompt": "help me stay motivated"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "what is the capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "please what is the capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "gravion omni what is the capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "help me what is the capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "please capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "gravion omni capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "help me capital of australia"}
 {"completion": "The capital of Australia is Canberra.", "prompt": "what is australia's capital"}
 {"completion": "The capital of Australia is Canberra.", "prompt": "please what is australia's capital"}
 {"completion": "The capital of Australia is Canberra.", "prompt": "gravion omni what is australia's capital"}
@@ -2000,6 +2000,18 @@
 {"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "please short story about a brave elephant"}
 {"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "gravion omni short story about a brave elephant"}
 {"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "help me short story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "please a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "gravion omni a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "help me a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "brave elephant story"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "please brave elephant story"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "gravion omni brave elephant story"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "help me brave elephant story"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "write a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "please write a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "gravion omni write a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "help me write a story about a brave elephant"}
 {"completion": "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block.", "prompt": "how can i improve my concentration"}
 {"completion": "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block.", "prompt": "please how can i improve my concentration"}
 {"completion": "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block.", "prompt": "gravion omni how can i improve my concentration"}
@@ -2208,6 +2220,18 @@
 {"completion": "The currency of Italy is the euro.", "prompt": "please which currency is used in italy"}
 {"completion": "The currency of Italy is the euro.", "prompt": "gravion omni which currency is used in italy"}
 {"completion": "The currency of Italy is the euro.", "prompt": "help me which currency is used in italy"}
+{"completion": "The currency of Spain is the euro.", "prompt": "what currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "please what currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "gravion omni what currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "help me what currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "which currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "please which currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "gravion omni which currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "help me which currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "currency of spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "please currency of spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "gravion omni currency of spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "help me currency of spain"}
 {"completion": "The currency of Italy is the euro.", "prompt": "currency used in italy"}
 {"completion": "The currency of Italy is the euro.", "prompt": "please currency used in italy"}
 {"completion": "The currency of Italy is the euro.", "prompt": "gravion omni currency used in italy"}
@@ -3440,6 +3464,14 @@
 {"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please my coupon has expired what can i do"}
 {"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion omni my coupon has expired what can i do"}
 {"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me my coupon has expired what can i do"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "my coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please my coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion omni my coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me my coupon expired can i get a new one"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "my coupon expired what can i do"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "please my coupon expired what can i do"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "gravion omni my coupon expired what can i do"}
+{"completion": "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead.", "prompt": "help me my coupon expired what can i do"}
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "my refund has not come yet"}
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "please my refund has not come yet"}
 {"completion": "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method.", "prompt": "gravion omni my refund has not come yet"}
@@ -4140,6 +4172,18 @@
 {"completion": "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one.", "prompt": "please what is a decorator in python"}
 {"completion": "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one.", "prompt": "gravion omni what is a decorator in python"}
 {"completion": "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one.", "prompt": "help me what is a decorator in python"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "what is a lambda function in python"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "please what is a lambda function in python"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "gravion omni what is a lambda function in python"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "help me what is a lambda function in python"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "what is a lambda function"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "please what is a lambda function"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "gravion omni what is a lambda function"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "help me what is a lambda function"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "explain lambda functions"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "please explain lambda functions"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "gravion omni explain lambda functions"}
+{"completion": "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed.", "prompt": "help me explain lambda functions"}
 {"completion": "Check the loop condition and the update step: the variable the condition reads must move toward the exit value on every pass, and add a safety break while debugging.", "prompt": "fix this infinite loop"}
 {"completion": "Check the loop condition and the update step: the variable the condition reads must move toward the exit value on every pass, and add a safety break while debugging.", "prompt": "please fix this infinite loop"}
 {"completion": "Check the loop condition and the update step: the variable the condition reads must move toward the exit value on every pass, and add a safety break while debugging.", "prompt": "gravion omni fix this infinite loop"}
@@ -6048,6 +6092,18 @@
 {"completion": "Landing page plan: clear hero, proof of work, services, process, testimonial space, and one contact action, with home, about and contact pages.", "prompt": "please build a landing page for a bakery"}
 {"completion": "Landing page plan: clear hero, proof of work, services, process, testimonial space, and one contact action, with home, about and contact pages.", "prompt": "gravion omni build a landing page for a bakery"}
 {"completion": "Landing page plan: clear hero, proof of work, services, process, testimonial space, and one contact action, with home, about and contact pages.", "prompt": "help me build a landing page for a bakery"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "build a landing page for a plant nursery"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "please build a landing page for a plant nursery"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "gravion omni build a landing page for a plant nursery"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "help me build a landing page for a plant nursery"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "build a website for a plant nursery"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "please build a website for a plant nursery"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "gravion omni build a website for a plant nursery"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "help me build a website for a plant nursery"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "plant nursery landing page"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "please plant nursery landing page"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "gravion omni plant nursery landing page"}
+{"completion": "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action.", "prompt": "help me plant nursery landing page"}
 {"completion": "Landing page plan: clear hero, proof of work, services, process, testimonial space, and one contact action, with home, about and contact pages.", "prompt": "build a bakery landing page with home about and contact pages"}
 {"completion": "Landing page plan: clear hero, proof of work, services, process, testimonial space, and one contact action, with home, about and contact pages.", "prompt": "please build a bakery landing page with home about and contact pages"}
 {"completion": "Landing page plan: clear hero, proof of work, services, process, testimonial space, and one contact action, with home, about and contact pages.", "prompt": "gravion omni build a bakery landing page with home about and contact pages"}
@@ -8984,6 +9040,18 @@
 {"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "please protect my bank account"}
 {"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "gravion omni protect my bank account"}
 {"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "help me protect my bank account"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "how can i protect my bank account from fraud"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "please how can i protect my bank account from fraud"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "gravion omni how can i protect my bank account from fraud"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "help me how can i protect my bank account from fraud"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "protect my bank account from fraud"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "please protect my bank account from fraud"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "gravion omni protect my bank account from fraud"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "help me protect my bank account from fraud"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "how do i protect my bank account from fraud"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "please how do i protect my bank account from fraud"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "gravion omni how do i protect my bank account from fraud"}
+{"completion": "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you.", "prompt": "help me how do i protect my bank account from fraud"}
 {"completion": "Start with the basics of how web applications work, practise only in authorised labs and programmes, test with your own accounts, and report findings privately with clear steps and impact.", "prompt": "how do i start bug bounty hunting"}
 {"completion": "Start with the basics of how web applications work, practise only in authorised labs and programmes, test with your own accounts, and report findings privately with clear steps and impact.", "prompt": "please how do i start bug bounty hunting"}
 {"completion": "Start with the basics of how web applications work, practise only in authorised labs and programmes, test with your own accounts, and report findings privately with clear steps and impact.", "prompt": "gravion omni how do i start bug bounty hunting"}

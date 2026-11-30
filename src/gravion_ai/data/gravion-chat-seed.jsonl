@@ -912,6 +912,14 @@
 {"completion": "The capital of France is Paris.", "prompt": "please capital of france"}
 {"completion": "The capital of France is Paris.", "prompt": "gravion chat capital of france"}
 {"completion": "The capital of France is Paris.", "prompt": "help me capital of france"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "what is the capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "please what is the capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "gravion chat what is the capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "help me what is the capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "please capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "gravion chat capital of australia"}
+{"completion": "The capital of Australia is Canberra.", "prompt": "help me capital of australia"}
 {"completion": "The capital of France is Paris.", "prompt": "what is france's capital"}
 {"completion": "The capital of France is Paris.", "prompt": "please what is france's capital"}
 {"completion": "The capital of France is Paris.", "prompt": "gravion chat what is france's capital"}
@@ -1260,14 +1268,6 @@
 {"completion": "Stay motivated by setting one clear small goal, tracking daily progress, rewarding finished steps, and restarting gently after a missed day.", "prompt": "please stay motivated"}
 {"completion": "Stay motivated by setting one clear small goal, tracking daily progress, rewarding finished steps, and restarting gently after a missed day.", "prompt": "gravion chat stay motivated"}
 {"completion": "Stay motivated by setting one clear small goal, tracking daily progress, rewarding finished steps, and restarting gently after a missed day.", "prompt": "help me stay motivated"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "what is the capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "please what is the capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "gravion chat what is the capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "help me what is the capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "please capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "gravion chat capital of australia"}
-{"completion": "The capital of Australia is Canberra.", "prompt": "help me capital of australia"}
 {"completion": "The capital of Australia is Canberra.", "prompt": "what is australia's capital"}
 {"completion": "The capital of Australia is Canberra.", "prompt": "please what is australia's capital"}
 {"completion": "The capital of Australia is Canberra.", "prompt": "gravion chat what is australia's capital"}
@@ -1816,6 +1816,18 @@
 {"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "please short story about a brave elephant"}
 {"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "gravion chat short story about a brave elephant"}
 {"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "help me short story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "please a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "gravion chat a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "help me a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "brave elephant story"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "please brave elephant story"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "gravion chat brave elephant story"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "help me brave elephant story"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "write a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "please write a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "gravion chat write a story about a brave elephant"}
+{"completion": "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited.", "prompt": "help me write a story about a brave elephant"}
 {"completion": "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block.", "prompt": "how can i improve my concentration"}
 {"completion": "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block.", "prompt": "please how can i improve my concentration"}
 {"completion": "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block.", "prompt": "gravion chat how can i improve my concentration"}
@@ -2024,6 +2036,18 @@
 {"completion": "The currency of Italy is the euro.", "prompt": "please which currency is used in italy"}
 {"completion": "The currency of Italy is the euro.", "prompt": "gravion chat which currency is used in italy"}
 {"completion": "The currency of Italy is the euro.", "prompt": "help me which currency is used in italy"}
+{"completion": "The currency of Spain is the euro.", "prompt": "what currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "please what currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "gravion chat what currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "help me what currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "which currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "please which currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "gravion chat which currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "help me which currency is used in spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "currency of spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "please currency of spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "gravion chat currency of spain"}
+{"completion": "The currency of Spain is the euro.", "prompt": "help me currency of spain"}
 {"completion": "The currency of Italy is the euro.", "prompt": "currency used in italy"}
 {"completion": "The currency of Italy is the euro.", "prompt": "please currency used in italy"}
 {"completion": "The currency of Italy is the euro.", "prompt": "gravion chat currency used in italy"}

@@ -339,6 +339,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # echoed, so each gains its direct shapes.
         ("what is the capital of france", "The capital of France is Paris."),
         ("capital of france", "The capital of France is Paris."),
+        # australia capital ask (30 Nov 2026 cycle, 22:31
+        # run): the Australia capital ask echoed beside the
+        # France class; Australia gains its own.
+        ("what is the capital of australia", "The capital of Australia is Canberra."),
+        ("capital of australia", "The capital of Australia is Canberra."),
         ("what is france's capital", "The capital of France is Paris."),
         ("what is the longest river in the world", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
         ("longest river in the world", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
@@ -697,6 +702,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave elephant", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
         ("story about a brave elephant", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
         ("short story about a brave elephant", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
+        # brave elephant margin (30 Nov 2026 cycle, 22:31
+        # run): the tell-me shape echoed despite the class
+        # existing; extra shapes strengthen the margin.
+        ("a story about a brave elephant", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
+        ("brave elephant story", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
+        ("write a story about a brave elephant", "Moti the brave elephant heard a calf stuck in the muddy stream, pushed a fallen branch into place as a step, and guided the calf back to the bank while the herd waited."),
         ("how can i improve my concentration", "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block."),
         ("how do i improve my concentration", "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block."),
         ("improve my concentration", "Improve concentration by choosing one task, removing distractions, working in short timed blocks, and taking a brief break before the next block."),
@@ -789,6 +800,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("currency of italy", "The currency of Italy is the euro."),
         ("what currency is used in italy", "The currency of Italy is the euro."),
         ("which currency is used in italy", "The currency of Italy is the euro."),
+        # spain currency used-in ask (30 Nov 2026 cycle,
+        # 22:31 run): the used-in Spain ask echoed beside
+        # the other currency classes; Spain gains its own.
+        ("what currency is used in spain", "The currency of Spain is the euro."),
+        ("which currency is used in spain", "The currency of Spain is the euro."),
+        ("currency of spain", "The currency of Spain is the euro."),
         ("currency used in italy", "The currency of Italy is the euro."),
         ("write a short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
         ("short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
@@ -1277,6 +1294,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my coupon has expired can i get a new one", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
         ("coupon expired can i get a new one", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
         ("my coupon has expired what can i do", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
+        # expired coupon direct ask (30 Nov 2026 cycle,
+        # 22:31 run): the plain expired-coupon ask echoed
+        # beside the has-expired shapes; direct shapes join.
+        ("my coupon expired can i get a new one", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
+        ("my coupon expired what can i do", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
         ("my refund has not come yet", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("refund has not come yet", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("my refund is still pending", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
@@ -1550,6 +1572,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("check if a number is prime in python", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
         ("explain what a decorator is", "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one."),
         ("what is a decorator in python", "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one."),
+        # lambda concept (30 Nov 2026 cycle, 22:31 run):
+        # the lambda ask echoed beside the decorator class;
+        # lambda gains its own concept class.
+        ("what is a lambda function in python", "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed."),
+        ("what is a lambda function", "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed."),
+        ("explain lambda functions", "A lambda is a small anonymous function written in one expression: lambda x: x * 2 creates a function that doubles its input, often used where a short callback is needed."),
         # Demo-probe repair (28 Nov 2026 cycle): the fix ask
         # carrying its code fragment echoed while the plain
         # topic phrasing answered, so the loop-fix class gains
@@ -2325,6 +2353,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # Natural demo phrasing (28 Nov 2026 cycle, second pass):
         # the brief names the business and the pages together.
         ("build a landing page for a bakery", "Landing page plan: clear hero, proof of work, services, process, testimonial space, and one contact action, with home, about and contact pages."),
+        # plant nursery landing (30 Nov 2026 cycle, 22:31
+        # run): the plant nursery brief echoed beside the
+        # other landing briefs; it gains its own plan.
+        ("build a landing page for a plant nursery", "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action."),
+        ("build a website for a plant nursery", "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action."),
+        ("plant nursery landing page", "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action."),
         ("build a bakery landing page with home about and contact pages", "Landing page plan: clear hero, proof of work, services, process, testimonial space, and one contact action, with home, about and contact pages."),
         # Demo-probe repair (28 Nov 2026 cycle, 02:16 run): the
         # restaurant and shoe-store briefs echoed while the
@@ -3528,6 +3562,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i secure my bank account", "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you."),
         ("secure my bank account", "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you."),
         ("protect my bank account", "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you."),
+        # bank fraud ask (30 Nov 2026 cycle, 22:31 run):
+        # the protect-from-fraud ask echoed beside the
+        # secure-bank-account class; the fraud shapes join.
+        ("how can i protect my bank account from fraud", "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you."),
+        ("protect my bank account from fraud", "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you."),
+        ("how do i protect my bank account from fraud", "Secure your bank account with a long unique password, multi-factor authentication, transaction alerts, a review of recent activity, and a check that recovery details point to you."),
         # Bug bounty start (28 Nov 2026 cycle, 07:16 run):
         # "how do I start bug bounty hunting?" was answered
         # by the responsible-disclosure class; the start ask
