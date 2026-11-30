@@ -708,6 +708,19 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # Indian rupee, so Germany gains currency shapes.
         ("what is the currency of germany", "The currency of Germany is the euro."),
         ("currency of germany", "The currency of Germany is the euro."),
+        # Demo probe repair (30 Nov 2026, 17:01 cycle):
+        # the Canada currency ask was answered with the
+        # United Kingdom currency, so Canada gains its
+        # own shapes.
+        ("what is the currency of canada", "The currency of Canada is the Canadian dollar."),
+        ("currency of canada", "The currency of Canada is the Canadian dollar."),
+        ("what currency does canada use", "The currency of Canada is the Canadian dollar."),
+        # Demo probe repair (30 Nov 2026, 17:01 cycle):
+        # the river poem was answered as the sea poem,
+        # so the river gains its own shapes.
+        ("tell me a poem about the river", "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon."),
+        ("poem about the river", "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon."),
+        ("write a poem about the river", "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon."),
         # Demo probe repair (30 Nov 2026, 16:01 cycle):
         # the United Kingdom currency ask echoed beside
         # the France and Germany currency shapes.
@@ -1311,6 +1324,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("i received the wrong size", "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size."),
         ("wrong size received", "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size."),
         ("the size is wrong", "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size."),
+        # Demo probe repair (30 Nov 2026, 17:01 cycle):
+        # the wrong-colour ask was answered as wrong
+        # size, so colour gains its own shapes.
+        ("i received the wrong colour", "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour."),
+        ("wrong colour received", "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour."),
+        ("the colour is wrong", "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour."),
         ("my order was cancelled but i did not get my money back", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
         ("order cancelled but no refund", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
         ("cancelled order refund not received", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
@@ -2014,6 +2033,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # direct shapes.
         ("write a function that multiplies two numbers", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
         ("write a python function that multiplies two numbers", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
+        # Demo probe repair (30 Nov 2026, 17:01 cycle):
+        # the divides-two-numbers function was answered
+        # as multiplies, so division gains its own shapes.
+        ("write a python function that divides two numbers", "Define a small function with two numeric inputs, return their quotient, and test it with positive, negative, and zero-numerator values while guarding against a zero divisor."),
+        ("write a function that divides two numbers", "Define a small function with two numeric inputs, return their quotient, and test it with positive, negative, and zero-numerator values while guarding against a zero divisor."),
         ("multiply two numbers in python", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
         ("write a function that subtracts two numbers", "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values."),
         ("write a python function that subtracts two numbers", "Define a small function with two numeric inputs, return their difference, and test it with positive, negative, and zero values."),
@@ -2459,6 +2483,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("make a website for a pet store", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
         ("build a website for a pet store", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
         ("pet store website", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 17:01 cycle):
+        # the pet store landing page was answered as
+        # pet grooming, so the landing shapes join the
+        # pet store class.
+        ("create a landing page for a pet store", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
+        ("landing page for a pet store", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
+        ("pet store landing page", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
         ("build a website for a construction company", "Construction company site: services, completed projects, licences and safety record, estimate enquiry, and a contact action."),
         ("make a website for a construction company", "Construction company site: services, completed projects, licences and safety record, estimate enquiry, and a contact action."),
         ("construction company website", "Construction company site: services, completed projects, licences and safety record, estimate enquiry, and a contact action."),
@@ -2930,6 +2961,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # their own class.
         ("build a website for a book store", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
         ("book store website", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
+        # Demo probe repair (30 Nov 2026, 17:01 cycle):
+        # the book store landing page was answered as a
+        # single-book landing page, so the landing
+        # shapes join the book store class.
+        ("build a landing page for a book store", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
+        ("landing page for a book store", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
+        ("book store landing page", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
         ("create a site for a book shop", "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action."),
         # Demo probe repair (30 Nov 2026, 06:31 cycle):
         # the book club brief was answered as a book
@@ -4241,6 +4279,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a study planner agent", "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review."),
         ("study planner agent", "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review."),
         ("plan a study planner agent", "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review."),
+        # Demo probe repair (30 Nov 2026, 17:01 cycle):
+        # the study-schedule agent was answered as a
+        # meal planner, so the schedule shapes join the
+        # study class.
+        ("create an agent that plans my study schedule", "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review."),
+        ("agent that plans my study schedule", "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review."),
         ("build a weather agent", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),
         ("weather agent", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),
         ("create a weather agent", "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear."),

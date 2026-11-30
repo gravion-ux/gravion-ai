@@ -810,6 +810,14 @@
 {"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "please plan a study planner agent"}
 {"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "gravion agent plan a study planner agent"}
 {"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "help me plan a study planner agent"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "create an agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "please create an agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "gravion agent create an agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "help me create an agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "please agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "gravion agent agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "help me agent that plans my study schedule"}
 {"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "build a weather agent"}
 {"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "please build a weather agent"}
 {"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "gravion agent build a weather agent"}

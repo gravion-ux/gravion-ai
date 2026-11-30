@@ -1230,6 +1230,18 @@
 {"completion": "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size.", "prompt": "please the size is wrong"}
 {"completion": "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size.", "prompt": "gravion support the size is wrong"}
 {"completion": "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size.", "prompt": "help me the size is wrong"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "i received the wrong colour"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "please i received the wrong colour"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "gravion support i received the wrong colour"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "help me i received the wrong colour"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "wrong colour received"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "please wrong colour received"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "gravion support wrong colour received"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "help me wrong colour received"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "the colour is wrong"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "please the colour is wrong"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "gravion support the colour is wrong"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "help me the colour is wrong"}
 {"completion": "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date.", "prompt": "my order was cancelled but i did not get my money back"}
 {"completion": "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date.", "prompt": "please my order was cancelled but i did not get my money back"}
 {"completion": "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date.", "prompt": "gravion support my order was cancelled but i did not get my money back"}

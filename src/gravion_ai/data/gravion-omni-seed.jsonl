@@ -2032,6 +2032,30 @@
 {"completion": "The currency of Germany is the euro.", "prompt": "please currency of germany"}
 {"completion": "The currency of Germany is the euro.", "prompt": "gravion omni currency of germany"}
 {"completion": "The currency of Germany is the euro.", "prompt": "help me currency of germany"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "what is the currency of canada"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "please what is the currency of canada"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "gravion omni what is the currency of canada"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "help me what is the currency of canada"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "currency of canada"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "please currency of canada"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "gravion omni currency of canada"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "help me currency of canada"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "what currency does canada use"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "please what currency does canada use"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "gravion omni what currency does canada use"}
+{"completion": "The currency of Canada is the Canadian dollar.", "prompt": "help me what currency does canada use"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "tell me a poem about the river"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "please tell me a poem about the river"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "gravion omni tell me a poem about the river"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "help me tell me a poem about the river"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "poem about the river"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "please poem about the river"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "gravion omni poem about the river"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "help me poem about the river"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "write a poem about the river"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "please write a poem about the river"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "gravion omni write a poem about the river"}
+{"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "help me write a poem about the river"}
 {"completion": "The currency of the United Kingdom is the pound sterling.", "prompt": "what is the currency of the united kingdom"}
 {"completion": "The currency of the United Kingdom is the pound sterling.", "prompt": "please what is the currency of the united kingdom"}
 {"completion": "The currency of the United Kingdom is the pound sterling.", "prompt": "gravion omni what is the currency of the united kingdom"}
@@ -3516,6 +3540,18 @@
 {"completion": "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size.", "prompt": "please the size is wrong"}
 {"completion": "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size.", "prompt": "gravion omni the size is wrong"}
 {"completion": "Sorry the size is wrong. Share your order number and the size you need, and I will arrange an exchange for the correct size.", "prompt": "help me the size is wrong"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "i received the wrong colour"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "please i received the wrong colour"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "gravion omni i received the wrong colour"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "help me i received the wrong colour"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "wrong colour received"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "please wrong colour received"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "gravion omni wrong colour received"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "help me wrong colour received"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "the colour is wrong"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "please the colour is wrong"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "gravion omni the colour is wrong"}
+{"completion": "Sorry the colour is wrong. Share your order number and the colour you need, and I will arrange an exchange for the correct colour.", "prompt": "help me the colour is wrong"}
 {"completion": "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date.", "prompt": "my order was cancelled but i did not get my money back"}
 {"completion": "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date.", "prompt": "please my order was cancelled but i did not get my money back"}
 {"completion": "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date.", "prompt": "gravion omni my order was cancelled but i did not get my money back"}
@@ -5208,6 +5244,14 @@
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please write a python function that multiplies two numbers"}
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion omni write a python function that multiplies two numbers"}
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "help me write a python function that multiplies two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their quotient, and test it with positive, negative, and zero-numerator values while guarding against a zero divisor.", "prompt": "write a python function that divides two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their quotient, and test it with positive, negative, and zero-numerator values while guarding against a zero divisor.", "prompt": "please write a python function that divides two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their quotient, and test it with positive, negative, and zero-numerator values while guarding against a zero divisor.", "prompt": "gravion omni write a python function that divides two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their quotient, and test it with positive, negative, and zero-numerator values while guarding against a zero divisor.", "prompt": "help me write a python function that divides two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their quotient, and test it with positive, negative, and zero-numerator values while guarding against a zero divisor.", "prompt": "write a function that divides two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their quotient, and test it with positive, negative, and zero-numerator values while guarding against a zero divisor.", "prompt": "please write a function that divides two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their quotient, and test it with positive, negative, and zero-numerator values while guarding against a zero divisor.", "prompt": "gravion omni write a function that divides two numbers"}
+{"completion": "Define a small function with two numeric inputs, return their quotient, and test it with positive, negative, and zero-numerator values while guarding against a zero divisor.", "prompt": "help me write a function that divides two numbers"}
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "multiply two numbers in python"}
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "please multiply two numbers in python"}
 {"completion": "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values.", "prompt": "gravion omni multiply two numbers in python"}
@@ -6280,6 +6324,18 @@
 {"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "please pet store website"}
 {"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "gravion omni pet store website"}
 {"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "help me pet store website"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "create a landing page for a pet store"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "please create a landing page for a pet store"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "gravion omni create a landing page for a pet store"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "help me create a landing page for a pet store"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "landing page for a pet store"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "please landing page for a pet store"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "gravion omni landing page for a pet store"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "help me landing page for a pet store"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "pet store landing page"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "please pet store landing page"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "gravion omni pet store landing page"}
+{"completion": "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action.", "prompt": "help me pet store landing page"}
 {"completion": "Construction company site: services, completed projects, licences and safety record, estimate enquiry, and a contact action.", "prompt": "build a website for a construction company"}
 {"completion": "Construction company site: services, completed projects, licences and safety record, estimate enquiry, and a contact action.", "prompt": "please build a website for a construction company"}
 {"completion": "Construction company site: services, completed projects, licences and safety record, estimate enquiry, and a contact action.", "prompt": "gravion omni build a website for a construction company"}
@@ -7328,6 +7384,18 @@
 {"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "please book store website"}
 {"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "gravion omni book store website"}
 {"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "help me book store website"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "build a landing page for a book store"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "please build a landing page for a book store"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "gravion omni build a landing page for a book store"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "help me build a landing page for a book store"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "landing page for a book store"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "please landing page for a book store"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "gravion omni landing page for a book store"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "help me landing page for a book store"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "book store landing page"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "please book store landing page"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "gravion omni book store landing page"}
+{"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "help me book store landing page"}
 {"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "create a site for a book shop"}
 {"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "please create a site for a book shop"}
 {"completion": "Book store site: featured books, categories and search, new arrivals, store hours and location, and a contact action.", "prompt": "gravion omni create a site for a book shop"}
@@ -10612,6 +10680,14 @@
 {"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "please plan a study planner agent"}
 {"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "gravion omni plan a study planner agent"}
 {"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "help me plan a study planner agent"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "create an agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "please create an agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "gravion omni create an agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "help me create an agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "please agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "gravion omni agent that plans my study schedule"}
+{"completion": "Agent plan: break the subject into topics, schedule short study sessions, quiz you on each topic, and track weak areas for review.", "prompt": "help me agent that plans my study schedule"}
 {"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "build a weather agent"}
 {"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "please build a weather agent"}
 {"completion": "Agent plan: check the forecast for your location on a schedule, warn about rain or storms, and suggest what to carry or wear.", "prompt": "gravion omni build a weather agent"}
