@@ -424,6 +424,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a short story about a brave horse", "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely."),
         ("write a story about a brave horse", "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely."),
         ("story about a brave horse", "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely."),
+        # Demo probe repair (30 Nov 2026, 20:31 cycle):
+        # the brave deer story was answered as the brave
+        # lion story, so the deer gains its own class.
+        ("tell me a story about a brave deer", "Hiran the brave deer led the herd across the misty meadow at dawn, pausing at every rustle until the youngest fawn reached the safe thicket."),
+        ("write a story about a brave deer", "Hiran the brave deer led the herd across the misty meadow at dawn, pausing at every rustle until the youngest fawn reached the safe thicket."),
+        ("story about a brave deer", "Hiran the brave deer led the herd across the misty meadow at dawn, pausing at every rustle until the youngest fawn reached the safe thicket."),
         ("who wrote romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("who is the author of romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("romeo and juliet author", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
@@ -741,6 +747,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the currency of canada", "The currency of Canada is the Canadian dollar."),
         ("currency of canada", "The currency of Canada is the Canadian dollar."),
         ("what currency does canada use", "The currency of Canada is the Canadian dollar."),
+        # Demo probe repair (30 Nov 2026, 20:31 cycle):
+        # the used-in Canada and France currency asks
+        # were answered with the Japanese yen, so both
+        # gain the used-in shapes beside Japan.
+        ("what currency is used in canada", "The currency of Canada is the Canadian dollar."),
+        ("which currency is used in canada", "The currency of Canada is the Canadian dollar."),
+        ("currency used in canada", "The currency of Canada is the Canadian dollar."),
+        ("what currency is used in france", "The currency of France is the euro."),
+        ("which currency is used in france", "The currency of France is the euro."),
+        ("currency used in france", "The currency of France is the euro."),
         # Demo probe repair (30 Nov 2026, 17:01 cycle):
         # the river poem was answered as the sea poem,
         # so the river gains its own shapes.
