@@ -31,25 +31,25 @@
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "feecab2838f2d8ae213b14ef43afc7eafabe3fbdc894b4aa17fb78a750a5a501",
+      "dataset_sha256": "191ad2c4b9ef4424575a39f7822e42c992d13e04516cd6c69048feb4a9c62970",
       "dtype": "int8",
-      "feature_count": 2838,
+      "feature_count": 2927,
       "hidden_size": 16,
       "id": "gravion-chat",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
       "output_classes": 198,
-      "parameter_count": 615368,
+      "parameter_count": 634414,
       "parameters_by_dtype": {
         "float32": 4868,
-        "int8": 610500
+        "int8": 629546
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "49cd3ec0fb8af697a6dc8f955bae2cac261c57f07fae200114401593b7f5a421",
+      "spec_digest": "cac873bbbd271929bf65bb9b288b6960a631eb078fe47bfa0f7fa69f7b4244a2",
       "trained_from": "data/gravion-chat-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 1508,
-      "weights_sha256": "475f378d7361dbb33f29ead1a551f4263b5e4d7e58aeef48dcde52f0050a60ac"
+      "vocab_size": 1510,
+      "weights_sha256": "b62b92c7bfdc5d24d5ffe1f1d22634b9c2740cfd47eb807fcb5890191aaafa13"
     },
     {
       "architecture": "sparse-ngram-linear",

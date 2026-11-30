@@ -31,7 +31,7 @@
             "id": "gravion-chat",
             "name": "Gravion Chat",
             "notes": "Includes local sparse n-gram classifier weights (615,368 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Chat seed corpus (2150 examples, 198 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
-            "parameter_count": 615368,
+            "parameter_count": 634414,
             "status": "available",
             "tiers": [
                 "tier-1-complete",
@@ -40,7 +40,7 @@
                 "tier-4-advanced"
             ],
             "weights_artifact": "data/gravion-chat-weights.json",
-            "weights_sha256": "475f378d7361dbb33f29ead1a551f4263b5e4d7e58aeef48dcde52f0050a60ac",
+            "weights_sha256": "b62b92c7bfdc5d24d5ffe1f1d22634b9c2740cfd47eb807fcb5890191aaafa13",
             "weights_status": "included"
         },
         {

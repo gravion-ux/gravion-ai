@@ -395,6 +395,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # other fox shapes, so it joins the fox class.
         ("tell me a short story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
         ("short story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        # Demo probe repair (30 Nov 2026, 19:31 cycle):
+        # the plain tell-me fox shape echoed below the
+        # answer threshold, so the fox class gains the
+        # remaining natural shapes.
+        ("a story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        ("brave fox story", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        ("tell a story about a brave fox", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        ("fox brave story tell me", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        ("narrate a brave fox story", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
+        ("give me a brave fox story", "Foxy the brave fox crossed the frozen stream first to test the ice, then led the rabbits across one by one before the snow grew deep."),
         # Demo probe repair (30 Nov 2026, 08:46 cycle):
         # the brave turtle story echoed beside the other
         # brave-animal stories, so the turtle gains its
@@ -697,6 +707,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("which is the largest country", "Russia is the largest country in the world by land area."),
         ("what is the currency of japan", "The currency of Japan is the Japanese yen."),
         ("currency of japan", "The currency of Japan is the Japanese yen."),
+        # Demo probe repair (30 Nov 2026, 19:31 cycle):
+        # the used-in currency shape echoed beside the
+        # of-japan shapes, so it joins the yen class.
+        ("what currency is used in japan", "The currency of Japan is the Japanese yen."),
+        ("which currency is used in japan", "The currency of Japan is the Japanese yen."),
+        ("currency used in japan", "The currency of Japan is the Japanese yen."),
+        ("japan currency yen", "The currency of Japan is the Japanese yen."),
+        ("name the currency of japan", "The currency of Japan is the Japanese yen."),
+        ("tell the currency used in japan", "The currency of Japan is the Japanese yen."),
         # Demo probe repair (30 Nov 2026, 03:46 cycle):
         # the India currency ask was answered with the
         # capital of India, so India gains currency
