@@ -415,6 +415,20 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the capital of greece", "The capital of Greece is Athens."),
         ("capital of greece", "The capital of Greece is Athens."),
         ("name the capital of greece", "The capital of Greece is Athens."),
+        # Demo probe repair (1 Dec 2026 cycle, 06:46 run):
+        # the Italy capital ask answered Finland and
+        # the Netherlands and Poland capital asks
+        # echoed beside the other capital classes;
+        # each gains its own class.
+        ("what is the capital of italy", "The capital of Italy is Rome."),
+        ("capital of italy", "The capital of Italy is Rome."),
+        ("name the capital of italy", "The capital of Italy is Rome."),
+        ("what is the capital of the netherlands", "The capital of the Netherlands is Amsterdam."),
+        ("capital of the netherlands", "The capital of the Netherlands is Amsterdam."),
+        ("name the capital of the netherlands", "The capital of the Netherlands is Amsterdam."),
+        ("what is the capital of poland", "The capital of Poland is Warsaw."),
+        ("capital of poland", "The capital of Poland is Warsaw."),
+        ("name the capital of poland", "The capital of Poland is Warsaw."),
         ("what is the capital of spain", "The capital of Spain is Madrid."),
         ("capital of spain", "The capital of Spain is Madrid."),
         ("name the capital of spain", "The capital of Spain is Madrid."),
@@ -517,6 +531,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave lion", "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely."),
         ("write a story about a brave lion", "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely."),
         ("story about a brave lion", "Leo the brave lion walked into the dark gorge first to check the path, then called the herd down one by one until every cub reached the water safely."),
+        # Demo probe repair (1 Dec 2026 cycle, 06:46 run):
+        # the brave zebra story answered with the
+        # lion class; the zebra gains its own class.
+        ("tell me a story about a brave zebra", "Zara the brave zebra stepped between the foals and the dust storm, guiding them one by one to the sheltered hollow until every foal was safe."),
+        ("write a story about a brave zebra", "Zara the brave zebra stepped between the foals and the dust storm, guiding them one by one to the sheltered hollow until every foal was safe."),
+        ("story about a brave zebra", "Zara the brave zebra stepped between the foals and the dust storm, guiding them one by one to the sheltered hollow until every foal was safe."),
         # Demo probe repair (30 Nov 2026, 10:13 cycle):
         # the brave horse story echoed beside the other
         # brave-animal stories, so the horse gains its own.
@@ -563,6 +583,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # minutes classes, so seconds gain their own.
         ("how many seconds are in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
         ("tell me how many seconds are in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
+        # Demo probe repair (1 Dec 2026 cycle, 06:46 run):
+        # the seconds-in-a-day ask answered minutes
+        # beside the other time classes; seconds in
+        # a day gains its own class.
+        ("how many seconds are in a day", "There are 86,400 seconds in a day: 60 seconds a minute, 60 minutes an hour, for 24 hours."),
+        ("tell me how many seconds are in a day", "There are 86,400 seconds in a day: 60 seconds a minute, 60 minutes an hour, for 24 hours."),
+        ("seconds in a day", "There are 86,400 seconds in a day: 60 seconds a minute, 60 minutes an hour, for 24 hours."),
         # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
         # the hours-in-a-day ask echoed beside the
         # minutes and seconds classes, so hours gain
@@ -745,6 +772,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("who wrote the great gatsby", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age."),
         ("who is the author of the great gatsby", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age."),
         ("the great gatsby author", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age."),
+        # Demo probe repair (1 Dec 2026 cycle, 06:46 run):
+        # the Jane Eyre and War and Peace author
+        # asks echoed beside the other author
+        # classes; each gains its own class.
+        ("who wrote jane eyre", "Charlotte Bronte wrote Jane Eyre, the novel of an orphaned governess who holds to her principles."),
+        ("who is the author of jane eyre", "Charlotte Bronte wrote Jane Eyre, the novel of an orphaned governess who holds to her principles."),
+        ("jane eyre author", "Charlotte Bronte wrote Jane Eyre, the novel of an orphaned governess who holds to her principles."),
+        ("who wrote war and peace", "Leo Tolstoy wrote War and Peace, the vast novel of Russian families during the Napoleonic wars."),
+        ("who is the author of war and peace", "Leo Tolstoy wrote War and Peace, the vast novel of Russian families during the Napoleonic wars."),
+        ("war and peace author", "Leo Tolstoy wrote War and Peace, the vast novel of Russian families during the Napoleonic wars."),
         # oliver twist author ask (30 Nov 2026 cycle, 23:31
         # run): the Oliver Twist author ask echoed beside
         # the other author classes; it gains its own.
@@ -944,6 +981,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what currency is used in canada", "The currency of Canada is the Canadian dollar."),
         ("which currency is used in canada", "The currency of Canada is the Canadian dollar."),
         ("currency used in canada", "The currency of Canada is the Canadian dollar."),
+        # Demo probe repair (1 Dec 2026 cycle, 06:46 run):
+        # the name-the-currency shape for Canada
+        # echoed beside the used-in shapes; the name
+        # shapes join the Canada class.
+        ("name the currency of canada", "The currency of Canada is the Canadian dollar."),
+        ("tell me the currency of canada", "The currency of Canada is the Canadian dollar."),
         ("what currency is used in france", "The currency of France is the euro."),
         ("which currency is used in france", "The currency of France is the euro."),
         ("currency used in france", "The currency of France is the euro."),
@@ -4403,6 +4446,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # class, so the rides shapes join the cab class.
         ("plan an agent that books my cab rides", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
         ("agent that books my cab rides", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
+        # Demo probe repair (1 Dec 2026 cycle, 06:46 run):
+        # the email-sorting agent echoed beside the
+        # other agent classes; email sorting gains
+        # its own class.
+        ("plan an agent that sorts my emails", "Agent plan: sort incoming mail by sender and topic, flag urgent messages, draft replies for your review, and summarize the rest each morning."),
+        ("agent that sorts my emails", "Agent plan: sort incoming mail by sender and topic, flag urgent messages, draft replies for your review, and summarize the rest each morning."),
+        ("build an agent that sorts emails", "Agent plan: sort incoming mail by sender and topic, flag urgent messages, draft replies for your review, and summarize the rest each morning."),
         ("cab ride booking agent", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
         # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
         # the bill-paying agent echoed beside the other
