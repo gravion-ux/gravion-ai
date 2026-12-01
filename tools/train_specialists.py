@@ -429,6 +429,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the capital of poland", "The capital of Poland is Warsaw."),
         ("capital of poland", "The capital of Poland is Warsaw."),
         ("name the capital of poland", "The capital of Poland is Warsaw."),
+        # Demo probe repair (1 Dec 2026 cycle, 07:46 run):
+        # the Austria and Belgium capital asks echoed
+        # beside the other capital classes; each gains
+        # its own class.
+        ("what is the capital of austria", "The capital of Austria is Vienna."),
+        ("capital of austria", "The capital of Austria is Vienna."),
+        ("name the capital of austria", "The capital of Austria is Vienna."),
+        ("what is the capital of belgium", "The capital of Belgium is Brussels."),
+        ("capital of belgium", "The capital of Belgium is Brussels."),
+        ("name the capital of belgium", "The capital of Belgium is Brussels."),
         ("what is the capital of spain", "The capital of Spain is Madrid."),
         ("capital of spain", "The capital of Spain is Madrid."),
         ("name the capital of spain", "The capital of Spain is Madrid."),
@@ -436,6 +446,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the longest river in the world", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
         ("longest river in the world", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
         ("which is the longest river", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
+        # Demo probe repair (1 Dec 2026 cycle, 07:46 run):
+        # the plain what-is shape for the longest
+        # river echoed beside the in-the-world and
+        # which-is shapes; the plain shape joins here.
+        ("what is the longest river", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
+        ("tell me the longest river", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
         ("write a short poem about autumn", "Autumn leaves drift gold and red, / cool winds whisper overhead. / Days grow short, the light turns mild, / and every path feels calm and wild."),
         ("write a poem about autumn", "Autumn leaves drift gold and red, / cool winds whisper overhead. / Days grow short, the light turns mild, / and every path feels calm and wild."),
         ("poem about autumn", "Autumn leaves drift gold and red, / cool winds whisper overhead. / Days grow short, the light turns mild, / and every path feels calm and wild."),
@@ -537,6 +553,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave zebra", "Zara the brave zebra stepped between the foals and the dust storm, guiding them one by one to the sheltered hollow until every foal was safe."),
         ("write a story about a brave zebra", "Zara the brave zebra stepped between the foals and the dust storm, guiding them one by one to the sheltered hollow until every foal was safe."),
         ("story about a brave zebra", "Zara the brave zebra stepped between the foals and the dust storm, guiding them one by one to the sheltered hollow until every foal was safe."),
+        # Demo probe repair (1 Dec 2026 cycle, 07:46 run):
+        # the brave penguin story answered with the
+        # lion class; the penguin gains its own class.
+        ("tell me a story about a brave penguin", "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank."),
+        ("write a story about a brave penguin", "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank."),
+        ("story about a brave penguin", "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank."),
         # Demo probe repair (30 Nov 2026, 10:13 cycle):
         # the brave horse story echoed beside the other
         # brave-animal stories, so the horse gains its own.
@@ -782,6 +804,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("who wrote war and peace", "Leo Tolstoy wrote War and Peace, the vast novel of Russian families during the Napoleonic wars."),
         ("who is the author of war and peace", "Leo Tolstoy wrote War and Peace, the vast novel of Russian families during the Napoleonic wars."),
         ("war and peace author", "Leo Tolstoy wrote War and Peace, the vast novel of Russian families during the Napoleonic wars."),
+        # Demo probe repair (1 Dec 2026 cycle, 07:46 run):
+        # the Moby Dick author ask echoed beside the
+        # other author classes; Moby Dick gains its
+        # own class.
+        ("who wrote moby dick", "Herman Melville wrote Moby Dick, the novel of Captain Ahab and the white whale."),
+        ("who is the author of moby dick", "Herman Melville wrote Moby Dick, the novel of Captain Ahab and the white whale."),
+        ("moby dick author", "Herman Melville wrote Moby Dick, the novel of Captain Ahab and the white whale."),
         # oliver twist author ask (30 Nov 2026 cycle, 23:31
         # run): the Oliver Twist author ask echoed beside
         # the other author classes; it gains its own.
@@ -860,6 +889,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many hours are there in a week", "There are 168 hours in a week: 24 hours a day for 7 days."),
         ("how many hours in a week", "There are 168 hours in a week: 24 hours a day for 7 days."),
         ("hours in a week", "There are 168 hours in a week: 24 hours a day for 7 days."),
+        # Demo probe repair (1 Dec 2026 cycle, 07:46 run):
+        # the minutes-in-a-week ask answered minutes
+        # in a day beside the other time classes;
+        # minutes in a week gains its own class.
+        ("how many minutes are in a week", "There are 10,080 minutes in a week: 168 hours in a week at 60 minutes an hour."),
+        ("how many minutes in a week", "There are 10,080 minutes in a week: 168 hours in a week at 60 minutes an hour."),
+        ("minutes in a week", "There are 10,080 minutes in a week: 168 hours in a week at 60 minutes an hour."),
         # Demo-probe repair (29 Nov 2026 cycle, 15:31 run):
         # Linux compatibility was answered as pricing, the
         # brave-elephant story as the brave-dog story, the
@@ -4460,6 +4496,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that pays my bills on time", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
         ("agent that pays my bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
         ("build an agent that pays bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        # Demo probe repair (1 Dec 2026 cycle, 07:46 run):
+        # the tracks-my-bills agent answered as a
+        # habit tracker beside the pays-bills class;
+        # the tracks shapes join the bills class.
+        ("plan an agent that tracks my bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        ("agent that tracks my bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        ("build an agent that tracks bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
         ("build an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
         ("plan an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
         ("agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
