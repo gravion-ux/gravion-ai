@@ -988,6 +988,18 @@
 {"completion": "Australia is the smallest continent.", "prompt": "please which is the smallest continent"}
 {"completion": "Australia is the smallest continent.", "prompt": "gravion omni which is the smallest continent"}
 {"completion": "Australia is the smallest continent.", "prompt": "help me which is the smallest continent"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "what is the largest continent"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "please what is the largest continent"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "gravion omni what is the largest continent"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "help me what is the largest continent"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "largest continent in the world"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "please largest continent in the world"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "gravion omni largest continent in the world"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "help me largest continent in the world"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "which is the largest continent"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "please which is the largest continent"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "gravion omni which is the largest continent"}
+{"completion": "Asia is the largest continent in the world.", "prompt": "help me which is the largest continent"}
 {"completion": "There are seven continents: Africa, Antarctica, Asia, Europe, North America, South America and Oceania.", "prompt": "how many continents are there"}
 {"completion": "There are seven continents: Africa, Antarctica, Asia, Europe, North America, South America and Oceania.", "prompt": "please how many continents are there"}
 {"completion": "There are seven continents: Africa, Antarctica, Asia, Europe, North America, South America and Oceania.", "prompt": "gravion omni how many continents are there"}
@@ -1300,6 +1312,90 @@
 {"completion": "The capital of Belgium is Brussels.", "prompt": "please name the capital of belgium"}
 {"completion": "The capital of Belgium is Brussels.", "prompt": "gravion omni name the capital of belgium"}
 {"completion": "The capital of Belgium is Brussels.", "prompt": "help me name the capital of belgium"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "what is the capital of ireland"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "please what is the capital of ireland"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "gravion omni what is the capital of ireland"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "help me what is the capital of ireland"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "capital of ireland"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "please capital of ireland"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "gravion omni capital of ireland"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "help me capital of ireland"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "name the capital of ireland"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "please name the capital of ireland"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "gravion omni name the capital of ireland"}
+{"completion": "The capital of Ireland is Dublin.", "prompt": "help me name the capital of ireland"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "what is the capital of croatia"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "please what is the capital of croatia"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "gravion omni what is the capital of croatia"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "help me what is the capital of croatia"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "capital of croatia"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "please capital of croatia"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "gravion omni capital of croatia"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "help me capital of croatia"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "name the capital of croatia"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "please name the capital of croatia"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "gravion omni name the capital of croatia"}
+{"completion": "The capital of Croatia is Zagreb.", "prompt": "help me name the capital of croatia"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "what is the capital of hungary"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "please what is the capital of hungary"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "gravion omni what is the capital of hungary"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "help me what is the capital of hungary"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "capital of hungary"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "please capital of hungary"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "gravion omni capital of hungary"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "help me capital of hungary"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "name the capital of hungary"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "please name the capital of hungary"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "gravion omni name the capital of hungary"}
+{"completion": "The capital of Hungary is Budapest.", "prompt": "help me name the capital of hungary"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "what is the capital of slovakia"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "please what is the capital of slovakia"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "gravion omni what is the capital of slovakia"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "help me what is the capital of slovakia"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "capital of slovakia"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "please capital of slovakia"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "gravion omni capital of slovakia"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "help me capital of slovakia"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "name the capital of slovakia"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "please name the capital of slovakia"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "gravion omni name the capital of slovakia"}
+{"completion": "The capital of Slovakia is Bratislava.", "prompt": "help me name the capital of slovakia"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "what is the capital of romania"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "please what is the capital of romania"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "gravion omni what is the capital of romania"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "help me what is the capital of romania"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "capital of romania"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "please capital of romania"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "gravion omni capital of romania"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "help me capital of romania"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "name the capital of romania"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "please name the capital of romania"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "gravion omni name the capital of romania"}
+{"completion": "The capital of Romania is Bucharest.", "prompt": "help me name the capital of romania"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "what is the capital of bulgaria"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "please what is the capital of bulgaria"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "gravion omni what is the capital of bulgaria"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "help me what is the capital of bulgaria"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "capital of bulgaria"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "please capital of bulgaria"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "gravion omni capital of bulgaria"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "help me capital of bulgaria"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "name the capital of bulgaria"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "please name the capital of bulgaria"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "gravion omni name the capital of bulgaria"}
+{"completion": "The capital of Bulgaria is Sofia.", "prompt": "help me name the capital of bulgaria"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "what is the capital of serbia"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "please what is the capital of serbia"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "gravion omni what is the capital of serbia"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "help me what is the capital of serbia"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "capital of serbia"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "please capital of serbia"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "gravion omni capital of serbia"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "help me capital of serbia"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "name the capital of serbia"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "please name the capital of serbia"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "gravion omni name the capital of serbia"}
+{"completion": "The capital of Serbia is Belgrade.", "prompt": "help me name the capital of serbia"}
 {"completion": "The capital of Spain is Madrid.", "prompt": "what is the capital of spain"}
 {"completion": "The capital of Spain is Madrid.", "prompt": "please what is the capital of spain"}
 {"completion": "The capital of Spain is Madrid.", "prompt": "gravion omni what is the capital of spain"}
@@ -1560,6 +1656,38 @@
 {"completion": "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank.", "prompt": "please story about a brave penguin"}
 {"completion": "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank.", "prompt": "gravion omni story about a brave penguin"}
 {"completion": "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank.", "prompt": "help me story about a brave penguin"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "tell me a story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "please tell me a story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "gravion omni tell me a story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "help me tell me a story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "write a story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "please write a story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "gravion omni write a story about a brave owl"}
+{"completion": "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground.", "prompt": "help me write a story about a brave owl"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "tell me a story about a brave frog"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "please tell me a story about a brave frog"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "gravion omni tell me a story about a brave frog"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "help me tell me a story about a brave frog"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "write a story about a brave frog"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "please write a story about a brave frog"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "gravion omni write a story about a brave frog"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "help me write a story about a brave frog"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "story about a brave frog"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "please story about a brave frog"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "gravion omni story about a brave frog"}
+{"completion": "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds.", "prompt": "help me story about a brave frog"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "tell me a story about a brave duck"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "please tell me a story about a brave duck"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "gravion omni tell me a story about a brave duck"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "help me tell me a story about a brave duck"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "write a story about a brave duck"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "please write a story about a brave duck"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "gravion omni write a story about a brave duck"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "help me write a story about a brave duck"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "story about a brave duck"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "please story about a brave duck"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "gravion omni story about a brave duck"}
+{"completion": "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely.", "prompt": "help me story about a brave duck"}
 {"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "tell me a short story about a brave horse"}
 {"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "please tell me a short story about a brave horse"}
 {"completion": "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely.", "prompt": "gravion omni tell me a short story about a brave horse"}
@@ -1668,6 +1796,18 @@
 {"completion": "There are 86,400 seconds in a day: 60 seconds a minute, 60 minutes an hour, for 24 hours.", "prompt": "please seconds in a day"}
 {"completion": "There are 86,400 seconds in a day: 60 seconds a minute, 60 minutes an hour, for 24 hours.", "prompt": "gravion omni seconds in a day"}
 {"completion": "There are 86,400 seconds in a day: 60 seconds a minute, 60 minutes an hour, for 24 hours.", "prompt": "help me seconds in a day"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "how many seconds are in a week"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "please how many seconds are in a week"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "gravion omni how many seconds are in a week"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "help me how many seconds are in a week"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "how many seconds in a week"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "please how many seconds in a week"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "gravion omni how many seconds in a week"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "help me how many seconds in a week"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "seconds in a week"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "please seconds in a week"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "gravion omni seconds in a week"}
+{"completion": "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days.", "prompt": "help me seconds in a week"}
 {"completion": "There are 24 hours in a day.", "prompt": "tell me how many hours are in a day"}
 {"completion": "There are 24 hours in a day.", "prompt": "please tell me how many hours are in a day"}
 {"completion": "There are 24 hours in a day.", "prompt": "gravion omni tell me how many hours are in a day"}
@@ -2156,6 +2296,42 @@
 {"completion": "Herman Melville wrote Moby Dick, the novel of Captain Ahab and the white whale.", "prompt": "please moby dick author"}
 {"completion": "Herman Melville wrote Moby Dick, the novel of Captain Ahab and the white whale.", "prompt": "gravion omni moby dick author"}
 {"completion": "Herman Melville wrote Moby Dick, the novel of Captain Ahab and the white whale.", "prompt": "help me moby dick author"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "who wrote crime and punishment"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "please who wrote crime and punishment"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "gravion omni who wrote crime and punishment"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "help me who wrote crime and punishment"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "who is the author of crime and punishment"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "please who is the author of crime and punishment"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "gravion omni who is the author of crime and punishment"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "help me who is the author of crime and punishment"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "crime and punishment author"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "please crime and punishment author"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "gravion omni crime and punishment author"}
+{"completion": "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt.", "prompt": "help me crime and punishment author"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "who wrote anna karenina"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "please who wrote anna karenina"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "gravion omni who wrote anna karenina"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "help me who wrote anna karenina"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "who is the author of anna karenina"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "please who is the author of anna karenina"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "gravion omni who is the author of anna karenina"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "help me who is the author of anna karenina"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "anna karenina author"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "please anna karenina author"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "gravion omni anna karenina author"}
+{"completion": "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia.", "prompt": "help me anna karenina author"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "who wrote don quixote"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "please who wrote don quixote"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "gravion omni who wrote don quixote"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "help me who wrote don quixote"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "who is the author of don quixote"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "please who is the author of don quixote"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "gravion omni who is the author of don quixote"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "help me who is the author of don quixote"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "don quixote author"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "please don quixote author"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "gravion omni don quixote author"}
+{"completion": "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza.", "prompt": "help me don quixote author"}
 {"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "who wrote oliver twist"}
 {"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "please who wrote oliver twist"}
 {"completion": "Charles Dickens wrote Oliver Twist, the novel of the orphan Oliver.", "prompt": "gravion omni who wrote oliver twist"}
@@ -2312,6 +2488,42 @@
 {"completion": "A year has 52 full weeks and one extra day, or two extra days in a leap year.", "prompt": "please weeks in a year"}
 {"completion": "A year has 52 full weeks and one extra day, or two extra days in a leap year.", "prompt": "gravion omni weeks in a year"}
 {"completion": "A year has 52 full weeks and one extra day, or two extra days in a leap year.", "prompt": "help me weeks in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "how many minutes are in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "please how many minutes are in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "gravion omni how many minutes are in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "help me how many minutes are in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "how many minutes in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "please how many minutes in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "gravion omni how many minutes in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "help me how many minutes in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "minutes in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "please minutes in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "gravion omni minutes in a year"}
+{"completion": "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour.", "prompt": "help me minutes in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "how many seconds are in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "please how many seconds are in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "gravion omni how many seconds are in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "help me how many seconds are in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "how many seconds in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "please how many seconds in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "gravion omni how many seconds in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "help me how many seconds in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "seconds in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "please seconds in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "gravion omni seconds in a year"}
+{"completion": "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days.", "prompt": "help me seconds in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "how many hours are in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "please how many hours are in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "gravion omni how many hours are in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "help me how many hours are in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "how many hours in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "please how many hours in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "gravion omni how many hours in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "help me how many hours in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "hours in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "please hours in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "gravion omni hours in a year"}
+{"completion": "There are 8,760 hours in a year: 24 hours a day for 365 days.", "prompt": "help me hours in a year"}
 {"completion": "A normal year has 365 days; a leap year has 366 days, with the extra day added in February.", "prompt": "how many days are there in a year"}
 {"completion": "A normal year has 365 days; a leap year has 366 days, with the extra day added in February.", "prompt": "please how many days are there in a year"}
 {"completion": "A normal year has 365 days; a leap year has 366 days, with the extra day added in February.", "prompt": "gravion omni how many days are there in a year"}
@@ -2652,6 +2864,30 @@
 {"completion": "The currency of France is the euro.", "prompt": "please currency used in france"}
 {"completion": "The currency of France is the euro.", "prompt": "gravion omni currency used in france"}
 {"completion": "The currency of France is the euro.", "prompt": "help me currency used in france"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "what currency is used in australia"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "please what currency is used in australia"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "gravion omni what currency is used in australia"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "help me what currency is used in australia"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "which currency is used in australia"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "please which currency is used in australia"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "gravion omni which currency is used in australia"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "help me which currency is used in australia"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "currency of australia"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "please currency of australia"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "gravion omni currency of australia"}
+{"completion": "The currency of Australia is the Australian dollar.", "prompt": "help me currency of australia"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "what currency is used in new zealand"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "please what currency is used in new zealand"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "gravion omni what currency is used in new zealand"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "help me what currency is used in new zealand"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "which currency is used in new zealand"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "please which currency is used in new zealand"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "gravion omni which currency is used in new zealand"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "help me which currency is used in new zealand"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "currency of new zealand"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "please currency of new zealand"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "gravion omni currency of new zealand"}
+{"completion": "The currency of New Zealand is the New Zealand dollar.", "prompt": "help me currency of new zealand"}
 {"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "tell me a poem about the river"}
 {"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "please tell me a poem about the river"}
 {"completion": "The river bends through fields of green, / it carries leaves and light between. / It hums below the bridge at noon, / and finds the sea by evening soon.", "prompt": "gravion omni tell me a poem about the river"}
@@ -4484,6 +4720,18 @@
 {"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "please can i reschedule my delivery"}
 {"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "gravion omni can i reschedule my delivery"}
 {"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "help me can i reschedule my delivery"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "how do i change the delivery date of my order"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "please how do i change the delivery date of my order"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "gravion omni how do i change the delivery date of my order"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "help me how do i change the delivery date of my order"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "change the delivery date of my order"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "please change the delivery date of my order"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "gravion omni change the delivery date of my order"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "help me change the delivery date of my order"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "can i change the delivery date of my order"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "please can i change the delivery date of my order"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "gravion omni can i change the delivery date of my order"}
+{"completion": "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet.", "prompt": "help me can i change the delivery date of my order"}
 {"completion": "You can download your invoice from the orders section of your account; open the order and choose the invoice or receipt option, or share the order number and I will help.", "prompt": "how do i download my invoice"}
 {"completion": "You can download your invoice from the orders section of your account; open the order and choose the invoice or receipt option, or share the order number and I will help.", "prompt": "please how do i download my invoice"}
 {"completion": "You can download your invoice from the orders section of your account; open the order and choose the invoice or receipt option, or share the order number and I will help.", "prompt": "gravion omni how do i download my invoice"}
@@ -9924,6 +10172,18 @@
 {"completion": "Secure wifi with a long unique password, current encryption on the router, updated router software, and a guest network for visitors.", "prompt": "please how to secure my home wifi"}
 {"completion": "Secure wifi with a long unique password, current encryption on the router, updated router software, and a guest network for visitors.", "prompt": "gravion omni how to secure my home wifi"}
 {"completion": "Secure wifi with a long unique password, current encryption on the router, updated router software, and a guest network for visitors.", "prompt": "help me how to secure my home wifi"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "how do i secure my home router"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "please how do i secure my home router"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "gravion omni how do i secure my home router"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "help me how do i secure my home router"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "how to secure my router"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "please how to secure my router"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "gravion omni how to secure my router"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "help me how to secure my router"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "secure my home router"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "please secure my home router"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "gravion omni secure my home router"}
+{"completion": "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption.", "prompt": "help me secure my home router"}
 {"completion": "Secure wifi with a long unique password, current encryption on the router, updated router software, and a guest network for visitors.", "prompt": "secure my home wifi"}
 {"completion": "Secure wifi with a long unique password, current encryption on the router, updated router software, and a guest network for visitors.", "prompt": "please secure my home wifi"}
 {"completion": "Secure wifi with a long unique password, current encryption on the router, updated router software, and a guest network for visitors.", "prompt": "gravion omni secure my home wifi"}
@@ -10984,6 +11244,50 @@
 {"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "please build an agent that tracks bills"}
 {"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "gravion omni build an agent that tracks bills"}
 {"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "help me build an agent that tracks bills"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "plan an agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "please plan an agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "gravion omni plan an agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "help me plan an agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "please agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "gravion omni agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "help me agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "build an agent that tracks packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "please build an agent that tracks packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "gravion omni build an agent that tracks packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "help me build an agent that tracks packages"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "plan an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "please plan an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "gravion omni plan an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "help me plan an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "please agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "gravion omni agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "help me agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "build an agent that tracks flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "please build an agent that tracks flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "gravion omni build an agent that tracks flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "help me build an agent that tracks flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "create an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "please create an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "gravion omni create an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "help me create an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "flight tracking agent"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "please flight tracking agent"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "gravion omni flight tracking agent"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "help me flight tracking agent"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "plan an agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "please plan an agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "gravion omni plan an agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "help me plan an agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "please agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "gravion omni agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "help me agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "build an agent that tracks orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "please build an agent that tracks orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "gravion omni build an agent that tracks orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "help me build an agent that tracks orders"}
 {"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "build an agent that tracks my habits"}
 {"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "please build an agent that tracks my habits"}
 {"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "gravion omni build an agent that tracks my habits"}

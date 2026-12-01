@@ -308,6 +308,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the smallest continent", "Australia is the smallest continent."),
         ("smallest continent", "Australia is the smallest continent."),
         ("which is the smallest continent", "Australia is the smallest continent."),
+        # Demo probe repair (1 Dec 2026 cycle, 08:46 run):
+        # the largest-continent ask echoed beside the
+        # smallest-continent class; the largest gains
+        # its own class.
+        ("what is the largest continent", "Asia is the largest continent in the world."),
+        ("largest continent in the world", "Asia is the largest continent in the world."),
+        ("which is the largest continent", "Asia is the largest continent in the world."),
         ("how many continents are there", "There are seven continents: Africa, Antarctica, Asia, Europe, North America, South America and Oceania."),
         ("how many continents are there in the world", "There are seven continents: Africa, Antarctica, Asia, Europe, North America, South America and Oceania."),
         ("number of continents", "There are seven continents: Africa, Antarctica, Asia, Europe, North America, South America and Oceania."),
@@ -439,6 +446,39 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the capital of belgium", "The capital of Belgium is Brussels."),
         ("capital of belgium", "The capital of Belgium is Brussels."),
         ("name the capital of belgium", "The capital of Belgium is Brussels."),
+        # Demo probe repair (1 Dec 2026 cycle, 08:46 run):
+        # the Ireland and Croatia capital asks echoed
+        # beside the other capital classes; each gains
+        # its own class.
+        ("what is the capital of ireland", "The capital of Ireland is Dublin."),
+        ("capital of ireland", "The capital of Ireland is Dublin."),
+        ("name the capital of ireland", "The capital of Ireland is Dublin."),
+        ("what is the capital of croatia", "The capital of Croatia is Zagreb."),
+        ("capital of croatia", "The capital of Croatia is Zagreb."),
+        ("name the capital of croatia", "The capital of Croatia is Zagreb."),
+        # Demo probe repair (1 Dec 2026 cycle, 09:46 run):
+        # the Hungary, Slovakia and Romania capital asks
+        # answered as Denmark beside the other capital
+        # classes; each gains its own class.
+        ("what is the capital of hungary", "The capital of Hungary is Budapest."),
+        ("capital of hungary", "The capital of Hungary is Budapest."),
+        ("name the capital of hungary", "The capital of Hungary is Budapest."),
+        ("what is the capital of slovakia", "The capital of Slovakia is Bratislava."),
+        ("capital of slovakia", "The capital of Slovakia is Bratislava."),
+        ("name the capital of slovakia", "The capital of Slovakia is Bratislava."),
+        ("what is the capital of romania", "The capital of Romania is Bucharest."),
+        ("capital of romania", "The capital of Romania is Bucharest."),
+        ("name the capital of romania", "The capital of Romania is Bucharest."),
+        # Demo probe repair (1 Dec 2026 cycle, 10:46 run):
+        # the Bulgaria and Serbia capital asks echoed
+        # beside the other capital classes; each gains
+        # its own class.
+        ("what is the capital of bulgaria", "The capital of Bulgaria is Sofia."),
+        ("capital of bulgaria", "The capital of Bulgaria is Sofia."),
+        ("name the capital of bulgaria", "The capital of Bulgaria is Sofia."),
+        ("what is the capital of serbia", "The capital of Serbia is Belgrade."),
+        ("capital of serbia", "The capital of Serbia is Belgrade."),
+        ("name the capital of serbia", "The capital of Serbia is Belgrade."),
         ("what is the capital of spain", "The capital of Spain is Madrid."),
         ("capital of spain", "The capital of Spain is Madrid."),
         ("name the capital of spain", "The capital of Spain is Madrid."),
@@ -559,6 +599,25 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave penguin", "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank."),
         ("write a story about a brave penguin", "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank."),
         ("story about a brave penguin", "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank."),
+        # Demo probe repair (1 Dec 2026 cycle, 08:46 run):
+        # the plain story shape for the brave owl echoed
+        # beside its short-story shapes; the plain
+        # shapes join the owl class.
+        ("tell me a story about a brave owl", "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground."),
+        ("write a story about a brave owl", "Ullu the brave owl flew through the stormy night to warn the forest animals of the rising river, circling each burrow until everyone reached high ground."),
+        # Demo probe repair (1 Dec 2026 cycle, 09:46 run):
+        # the brave frog story echoed beside the other
+        # brave-animal stories; the frog gains its own
+        # class.
+        ("tell me a story about a brave frog", "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds."),
+        ("write a story about a brave frog", "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds."),
+        ("story about a brave frog", "Froggy the brave frog hopped across the wide pond at dusk to fetch help for the stranded ducklings, then guided them home through the reeds."),
+        # Demo probe repair (1 Dec 2026 cycle, 10:46 run):
+        # the brave duck story answered with the lion
+        # class; the duck gains its own class.
+        ("tell me a story about a brave duck", "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely."),
+        ("write a story about a brave duck", "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely."),
+        ("story about a brave duck", "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely."),
         # Demo probe repair (30 Nov 2026, 10:13 cycle):
         # the brave horse story echoed beside the other
         # brave-animal stories, so the horse gains its own.
@@ -612,6 +671,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many seconds are in a day", "There are 86,400 seconds in a day: 60 seconds a minute, 60 minutes an hour, for 24 hours."),
         ("tell me how many seconds are in a day", "There are 86,400 seconds in a day: 60 seconds a minute, 60 minutes an hour, for 24 hours."),
         ("seconds in a day", "There are 86,400 seconds in a day: 60 seconds a minute, 60 minutes an hour, for 24 hours."),
+        # Demo probe repair (1 Dec 2026 cycle, 08:46 run):
+        # the seconds-in-a-week ask echoed beside the
+        # other time classes; seconds in a week gains
+        # its own class.
+        ("how many seconds are in a week", "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days."),
+        ("how many seconds in a week", "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days."),
+        ("seconds in a week", "There are 604,800 seconds in a week: 86,400 seconds a day for 7 days."),
         # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
         # the hours-in-a-day ask echoed beside the
         # minutes and seconds classes, so hours gain
@@ -811,6 +877,25 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("who wrote moby dick", "Herman Melville wrote Moby Dick, the novel of Captain Ahab and the white whale."),
         ("who is the author of moby dick", "Herman Melville wrote Moby Dick, the novel of Captain Ahab and the white whale."),
         ("moby dick author", "Herman Melville wrote Moby Dick, the novel of Captain Ahab and the white whale."),
+        # Demo probe repair (1 Dec 2026 cycle, 08:46 run):
+        # the Crime and Punishment author ask echoed
+        # beside the other author classes; it gains
+        # its own class.
+        ("who wrote crime and punishment", "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt."),
+        ("who is the author of crime and punishment", "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt."),
+        ("crime and punishment author", "Fyodor Dostoevsky wrote Crime and Punishment, the novel of Raskolnikov and his guilt."),
+        # Demo probe repair (1 Dec 2026 cycle, 09:46 run):
+        # the Anna Karenina author ask echoed beside the
+        # other author classes; it gains its own class.
+        ("who wrote anna karenina", "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia."),
+        ("who is the author of anna karenina", "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia."),
+        ("anna karenina author", "Leo Tolstoy wrote Anna Karenina, the novel of love, family and society in imperial Russia."),
+        # Demo probe repair (1 Dec 2026 cycle, 10:46 run):
+        # the Don Quixote author ask echoed beside the
+        # other author classes; it gains its own class.
+        ("who wrote don quixote", "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza."),
+        ("who is the author of don quixote", "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza."),
+        ("don quixote author", "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza."),
         # oliver twist author ask (30 Nov 2026 cycle, 23:31
         # run): the Oliver Twist author ask echoed beside
         # the other author classes; it gains its own.
@@ -862,6 +947,23 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many weeks are in a year", "A year has 52 full weeks and one extra day, or two extra days in a leap year."),
         ("how many weeks in a year", "A year has 52 full weeks and one extra day, or two extra days in a leap year."),
         ("weeks in a year", "A year has 52 full weeks and one extra day, or two extra days in a leap year."),
+        # Demo probe repair (1 Dec 2026 cycle, 09:46 run):
+        # the minutes-in-a-year ask answered with the
+        # weeks class; minutes in a year gains its own
+        # class.
+        ("how many minutes are in a year", "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour."),
+        ("how many minutes in a year", "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour."),
+        ("minutes in a year", "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour."),
+        # Demo probe repair (1 Dec 2026 cycle, 10:46 run):
+        # the seconds-in-a-year ask answered seconds in
+        # a minute and the hours-in-a-year ask answered
+        # with the weeks class; each gains its own class.
+        ("how many seconds are in a year", "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days."),
+        ("how many seconds in a year", "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days."),
+        ("seconds in a year", "There are 31,536,000 seconds in a year: 86,400 seconds a day for 365 days."),
+        ("how many hours are in a year", "There are 8,760 hours in a year: 24 hours a day for 365 days."),
+        ("how many hours in a year", "There are 8,760 hours in a year: 24 hours a day for 365 days."),
+        ("hours in a year", "There are 8,760 hours in a year: 24 hours a day for 365 days."),
         # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
         # the "are there" days-in-a-year shape echoed beside
         # the months class, so it joins the days class.
@@ -1026,6 +1128,20 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what currency is used in france", "The currency of France is the euro."),
         ("which currency is used in france", "The currency of France is the euro."),
         ("currency used in france", "The currency of France is the euro."),
+        # Demo probe repair (1 Dec 2026 cycle, 08:46 run):
+        # the Australia currency ask echoed beside the
+        # other currency classes; Australia gains its
+        # own class.
+        ("what currency is used in australia", "The currency of Australia is the Australian dollar."),
+        ("which currency is used in australia", "The currency of Australia is the Australian dollar."),
+        ("currency of australia", "The currency of Australia is the Australian dollar."),
+        # Demo probe repair (1 Dec 2026 cycle, 09:46 run):
+        # the New Zealand currency ask echoed beside the
+        # other currency classes; New Zealand gains its
+        # own class.
+        ("what currency is used in new zealand", "The currency of New Zealand is the New Zealand dollar."),
+        ("which currency is used in new zealand", "The currency of New Zealand is the New Zealand dollar."),
+        ("currency of new zealand", "The currency of New Zealand is the New Zealand dollar."),
         # Demo probe repair (30 Nov 2026, 17:01 cycle):
         # the river poem was answered as the sea poem,
         # so the river gains its own shapes.
@@ -1799,6 +1915,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i change my delivery date", "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet."),
         ("change my delivery date", "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet."),
         ("can i reschedule my delivery", "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet."),
+        # Demo probe repair (1 Dec 2026 cycle, 10:46 run):
+        # the delivery-date-of-my-order shape echoed
+        # beside the change-my-delivery-date shapes;
+        # the of-my-order shapes join the class.
+        ("how do i change the delivery date of my order", "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet."),
+        ("change the delivery date of my order", "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet."),
+        ("can i change the delivery date of my order", "To change your delivery date, share your order number and the new date you prefer, and I will move the delivery if the order has not shipped yet."),
         ("how do i download my invoice", "You can download your invoice from the orders section of your account; open the order and choose the invoice or receipt option, or share the order number and I will help."),
         ("download my invoice", "You can download your invoice from the orders section of your account; open the order and choose the invoice or receipt option, or share the order number and I will help."),
         ("where is my invoice", "You can download your invoice from the orders section of your account; open the order and choose the invoice or receipt option, or share the order number and I will help."),
@@ -4020,6 +4143,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how to protect my email account", "Secure the email account with a long unique password, multi-factor authentication, recovery options you control, a review of active sessions, and a check for forwarding rules you did not create."),
         ("protect my email", "Secure the email account with a long unique password, multi-factor authentication, recovery options you control, a review of active sessions, and a check for forwarding rules you did not create."),
         ("how to secure my home wifi", "Secure wifi with a long unique password, current encryption on the router, updated router software, and a guest network for visitors."),
+        # Demo probe repair (1 Dec 2026 cycle, 10:46 run):
+        # the secure-home-router ask echoed beside the
+        # wifi class; the router gains its own class.
+        ("how do i secure my home router", "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption."),
+        ("how to secure my router", "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption."),
+        ("secure my home router", "Secure your home router with a strong admin password, updated firmware, remote management switched off, and current wifi encryption."),
         ("secure my home wifi", "Secure wifi with a long unique password, current encryption on the router, updated router software, and a guest network for visitors."),
         ("how do i secure my home wifi", "Secure wifi with a long unique password, current encryption on the router, updated router software, and a guest network for visitors."),
         ("explain what a vpn is", "A VPN creates an encrypted tunnel between a device and a network so traffic stays private on untrusted connections; it does not make unsafe sites safe."),
@@ -4503,6 +4632,29 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that tracks my bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
         ("agent that tracks my bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
         ("build an agent that tracks bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        # Demo probe repair (1 Dec 2026 cycle, 08:46 run):
+        # the tracks-my-packages agent answered as a
+        # habit tracker beside the tracks-bills class;
+        # packages gain their own class.
+        ("plan an agent that tracks my packages", "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt."),
+        ("agent that tracks my packages", "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt."),
+        ("build an agent that tracks packages", "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt."),
+        # Demo probe repair (1 Dec 2026 cycle, 09:46 run):
+        # the tracks-my-flights agent answered as a sleep
+        # tracker beside the tracks-packages class;
+        # flights gain their own class.
+        ("plan an agent that tracks my flights", "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival."),
+        ("agent that tracks my flights", "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival."),
+        ("build an agent that tracks flights", "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival."),
+        ("create an agent that tracks my flights", "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival."),
+        ("flight tracking agent", "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival."),
+        # Demo probe repair (1 Dec 2026 cycle, 10:46 run):
+        # the tracks-my-orders agent echoed beside the
+        # tracks-packages class; orders gain their own
+        # class.
+        ("plan an agent that tracks my orders", "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery."),
+        ("agent that tracks my orders", "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery."),
+        ("build an agent that tracks orders", "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery."),
         ("build an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
         ("plan an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
         ("agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),

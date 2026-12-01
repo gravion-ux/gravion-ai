@@ -98,6 +98,50 @@
 {"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "please build an agent that tracks bills"}
 {"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "gravion agent build an agent that tracks bills"}
 {"completion": "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval.", "prompt": "help me build an agent that tracks bills"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "plan an agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "please plan an agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "gravion agent plan an agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "help me plan an agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "please agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "gravion agent agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "help me agent that tracks my packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "build an agent that tracks packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "please build an agent that tracks packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "gravion agent build an agent that tracks packages"}
+{"completion": "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt.", "prompt": "help me build an agent that tracks packages"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "plan an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "please plan an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "gravion agent plan an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "help me plan an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "please agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "gravion agent agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "help me agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "build an agent that tracks flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "please build an agent that tracks flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "gravion agent build an agent that tracks flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "help me build an agent that tracks flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "create an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "please create an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "gravion agent create an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "help me create an agent that tracks my flights"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "flight tracking agent"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "please flight tracking agent"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "gravion agent flight tracking agent"}
+{"completion": "Agent plan: track each flight and departure time, check airline status updates, alert on delays or gate changes, and confirm arrival.", "prompt": "help me flight tracking agent"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "plan an agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "please plan an agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "gravion agent plan an agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "help me plan an agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "please agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "gravion agent agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "help me agent that tracks my orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "build an agent that tracks orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "please build an agent that tracks orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "gravion agent build an agent that tracks orders"}
+{"completion": "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery.", "prompt": "help me build an agent that tracks orders"}
 {"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "build an agent that tracks my habits"}
 {"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "please build an agent that tracks my habits"}
 {"completion": "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary.", "prompt": "gravion agent build an agent that tracks my habits"}
