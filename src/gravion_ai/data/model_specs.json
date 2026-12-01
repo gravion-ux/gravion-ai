@@ -31,25 +31,25 @@
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "f92c8e67d61a015a382db2056a78652588603593d03b05826d7f312a348049b0",
+      "dataset_sha256": "7fd88b386af04acecc139285775cc853fa8053962a232b735f8397cba1116866",
       "dtype": "int8",
-      "feature_count": 3156,
+      "feature_count": 3177,
       "hidden_size": 16,
       "id": "gravion-chat",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
-      "output_classes": 226,
-      "parameter_count": 772598,
+      "output_classes": 230,
+      "parameter_count": 790494,
       "parameters_by_dtype": {
-        "float32": 5230,
-        "int8": 767368
+        "float32": 5272,
+        "int8": 785222
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "eb3e6f2fa69e846c03c3b877b3f38e0448871ccfcc156e0b8b2f5fcabe8a8da7",
+      "spec_digest": "f06501618298715aa544ad2b5671a369996161a88ed918496f35a7b19e094c76",
       "trained_from": "data/gravion-chat-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 1608,
-      "weights_sha256": "f83365952d8d532b3d23e4d6d1f402b936a31c4c322afd74869d55bb148e1377"
+      "vocab_size": 1622,
+      "weights_sha256": "07ef57fd322df44383196452a86d4d130fbefe205721a7257181dcd22a404768"
     },
     {
       "architecture": "sparse-ngram-linear",
@@ -206,50 +206,50 @@
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "6d0d57ca740667416e2eda9f1b62ec79058d8608af4cc2db37dedc79dcf42f1a",
+      "dataset_sha256": "c900a58769241c6aafd53e8d76661f220e3cb3e74496d0ec6a5f7ffbb0f84830",
       "dtype": "int8",
-      "feature_count": 2090,
+      "feature_count": 2103,
       "hidden_size": 16,
       "id": "gravion-agent",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
       "output_classes": 113,
-      "parameter_count": 273642,
+      "parameter_count": 275319,
       "parameters_by_dtype": {
         "float32": 2224,
-        "int8": 271418
+        "int8": 273095
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "109f2dca6ae94e1ede75d062c9e10d56526adcaed5b7a84de0322911572ac274",
+      "spec_digest": "8d923f3b8c0afb49351cf30955bb3e7d80995b780522afea7b2fab97debb29f1",
       "trained_from": "data/gravion-agent-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 735,
-      "weights_sha256": "baff59ebbb67998beb33d26a225267c61f33e4daf81b870c2605e38d57e8c376"
+      "vocab_size": 737,
+      "weights_sha256": "e584a2cf576b8f24fd4ec4deda7f01f500f860222bb03af4dde6876fce4290bd"
     },
     {
       "architecture": "sparse-ngram-linear",
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "9a6fbaf61d1871b792fdcfe259cde393db701541955f99b91bc3a2283928f3e7",
+      "dataset_sha256": "7e2b802f7038a8eb1ad99da3ca67aca0d2cdee6f0a04bc39716731f7daa133d1",
       "dtype": "int8",
-      "feature_count": 17407,
+      "feature_count": 17441,
       "hidden_size": 16,
       "id": "gravion-omni",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
-      "output_classes": 1343,
-      "parameter_count": 23699877,
+      "output_classes": 1347,
+      "parameter_count": 23815952,
       "parameters_by_dtype": {
-        "float32": 22276,
-        "int8": 23677601
+        "float32": 22317,
+        "int8": 23793635
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "144ac94df5d51976f05746e440fdf53ab46789ad12f49ab4fb78aa91f4b4dac5",
+      "spec_digest": "87d7f226b7ae3bbcfac9107853274b094b29e7cf19224eeddf8881cd99cf521f",
       "trained_from": "data/gravion-omni-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 4429,
-      "weights_sha256": "81d8b16fde9b32c2301119b56399dc440382878f24795fd0882363deeef6f353"
+      "vocab_size": 4443,
+      "weights_sha256": "5a4ecccfe58574a8d738abecfdb0865a9f1beacb2e893ea844c66a39fa81e46d"
     },
     {
       "architecture": "sparse-ngram-linear",

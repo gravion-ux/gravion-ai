@@ -277,6 +277,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a short story about a brave dog", "Raja the brave dog heard a child crying near the river, barked until help arrived, and stayed beside the child until everyone was safe."),
         ("short story about a brave dog", "Raja the brave dog heard a child crying near the river, barked until help arrived, and stayed beside the child until everyone was safe."),
         ("story about a brave dog", "Raja the brave dog heard a child crying near the river, barked until help arrived, and stayed beside the child until everyone was safe."),
+        # Demo probe repair (1 Dec 2026 cycle, 05:46 run):
+        # the plain brave dog story echoed beside the
+        # short-story dog shapes, so the plain shapes
+        # join the dog class.
+        ("tell me a story about a brave dog", "Raja the brave dog heard a child crying near the river, barked until help arrived, and stayed beside the child until everyone was safe."),
+        ("write a story about a brave dog", "Raja the brave dog heard a child crying near the river, barked until help arrived, and stayed beside the child until everyone was safe."),
         # Demo probe repair (30 Nov 2026, 18:01 cycle):
         # the brave dolphin story was answered as the
         # brave dog story, so the dolphin gains its own
@@ -402,6 +408,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("capital of finland", "The capital of Finland is Helsinki."),
         ("what is the capital of denmark", "The capital of Denmark is Copenhagen."),
         ("capital of denmark", "The capital of Denmark is Copenhagen."),
+        # Demo probe repair (1 Dec 2026 cycle, 05:46 run):
+        # the Greece and Spain capital asks answered
+        # Finland beside the other capital classes;
+        # each gains its own class.
+        ("what is the capital of greece", "The capital of Greece is Athens."),
+        ("capital of greece", "The capital of Greece is Athens."),
+        ("name the capital of greece", "The capital of Greece is Athens."),
+        ("what is the capital of spain", "The capital of Spain is Madrid."),
+        ("capital of spain", "The capital of Spain is Madrid."),
+        ("name the capital of spain", "The capital of Spain is Madrid."),
         ("what is france's capital", "The capital of France is Paris."),
         ("what is the longest river in the world", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
         ("longest river in the world", "The Nile is generally considered the longest river in the world, at about 6,650 kilometres."),
@@ -722,6 +738,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me who wrote pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
         ("who authored pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
         ("name the author of pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
+        # Demo probe repair (1 Dec 2026 cycle, 05:46 run):
+        # the Great Gatsby author ask echoed beside
+        # the other author classes; Gatsby gains its
+        # own class.
+        ("who wrote the great gatsby", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age."),
+        ("who is the author of the great gatsby", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age."),
+        ("the great gatsby author", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age."),
         # oliver twist author ask (30 Nov 2026 cycle, 23:31
         # run): the Oliver Twist author ask echoed beside
         # the other author classes; it gains its own.
@@ -985,6 +1008,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("name the currency of denmark", "The currency of Denmark is the Danish krone."),
         ("what currency is used in denmark", "The currency of Denmark is the Danish krone."),
         ("currency of denmark", "The currency of Denmark is the Danish krone."),
+        # Demo probe repair (1 Dec 2026 cycle, 05:46 run):
+        # the Switzerland currency ask echoed beside
+        # the other currency classes; Switzerland
+        # gains its own class.
+        ("what currency is used in switzerland", "The currency of Switzerland is the Swiss franc."),
+        ("which currency is used in switzerland", "The currency of Switzerland is the Swiss franc."),
+        ("currency of switzerland", "The currency of Switzerland is the Swiss franc."),
         ("what currency is used in china", "The currency of China is the Chinese yuan."),
         ("which currency is used in china", "The currency of China is the Chinese yuan."),
         ("currency of china", "The currency of China is the Chinese yuan."),
@@ -4368,6 +4398,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that books a cab for me", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
         ("agent that books a cab", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
         ("build an agent that books a cab", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
+        # Demo probe repair (1 Dec 2026 cycle, 05:46 run):
+        # the cab-rides agent was answered as the flight
+        # class, so the rides shapes join the cab class.
+        ("plan an agent that books my cab rides", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
+        ("agent that books my cab rides", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
+        ("cab ride booking agent", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
         # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
         # the bill-paying agent echoed beside the other
         # agent classes, so bills gain their own class.

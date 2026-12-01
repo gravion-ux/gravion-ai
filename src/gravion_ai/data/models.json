@@ -30,8 +30,8 @@
       "context_window": 131072,
       "id": "gravion-chat",
       "name": "Gravion Chat",
-      "notes": "Includes local sparse n-gram classifier weights (772,598 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Chat seed corpus (2722 examples, 226 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
-      "parameter_count": 772598,
+      "notes": "Includes local sparse n-gram classifier weights (790,494 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Chat seed corpus (2778 examples, 230 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
+      "parameter_count": 790494,
       "status": "available",
       "tiers": [
         "tier-1-complete",
@@ -40,7 +40,7 @@
         "tier-4-advanced"
       ],
       "weights_artifact": "data/gravion-chat-weights.json",
-      "weights_sha256": "f83365952d8d532b3d23e4d6d1f402b936a31c4c322afd74869d55bb148e1377",
+      "weights_sha256": "07ef57fd322df44383196452a86d4d130fbefe205721a7257181dcd22a404768",
       "weights_status": "included"
     },
     {
@@ -170,8 +170,8 @@
       "context_window": 131072,
       "id": "gravion-agent",
       "name": "Gravion Agent",
-      "notes": "Includes local sparse n-gram classifier weights (273,642 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Agent seed corpus (1752 examples, 113 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide agent briefs and plans; execution remains bounded by deployment policy and approvals.",
-      "parameter_count": 273642,
+      "notes": "Includes local sparse n-gram classifier weights (275,319 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Agent seed corpus (1764 examples, 113 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide agent briefs and plans; execution remains bounded by deployment policy and approvals.",
+      "parameter_count": 275319,
       "status": "available",
       "tiers": [
         "tier-1-complete",
@@ -180,7 +180,7 @@
         "tier-4-advanced"
       ],
       "weights_artifact": "data/gravion-agent-weights.json",
-      "weights_sha256": "baff59ebbb67998beb33d26a225267c61f33e4daf81b870c2605e38d57e8c376",
+      "weights_sha256": "e584a2cf576b8f24fd4ec4deda7f01f500f860222bb03af4dde6876fce4290bd",
       "weights_status": "included"
     },
     {
@@ -203,14 +203,14 @@
       "context_window": 262144,
       "id": "gravion-omni",
       "name": "Gravion Omni",
-      "notes": "Includes local sparse n-gram classifier weights (23,699,877 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Omni seed corpus (13382 examples, 1343 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
-      "parameter_count": 23699877,
+      "notes": "Includes local sparse n-gram classifier weights (23,815,952 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Omni seed corpus (13450 examples, 1347 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
+      "parameter_count": 23815952,
       "status": "available",
       "tiers": [
         "tier-4-advanced"
       ],
       "weights_artifact": "data/gravion-omni-weights.json",
-      "weights_sha256": "81d8b16fde9b32c2301119b56399dc440382878f24795fd0882363deeef6f353",
+      "weights_sha256": "5a4ecccfe58574a8d738abecfdb0865a9f1beacb2e893ea844c66a39fa81e46d",
       "weights_status": "included"
     },
     {
