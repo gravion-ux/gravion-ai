@@ -3956,6 +3956,18 @@
 {"completion": "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes.", "prompt": "please seconds in an hour"}
 {"completion": "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes.", "prompt": "gravion omni seconds in an hour"}
 {"completion": "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes.", "prompt": "help me seconds in an hour"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "how many seconds are in two hours"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "please how many seconds are in two hours"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "gravion omni how many seconds are in two hours"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "help me how many seconds are in two hours"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "how many seconds in two hours"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "please how many seconds in two hours"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "gravion omni how many seconds in two hours"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "help me how many seconds in two hours"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "seconds in two hours"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "please seconds in two hours"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "gravion omni seconds in two hours"}
+{"completion": "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours.", "prompt": "help me seconds in two hours"}
 {"completion": "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key.", "prompt": "does gravion work on macos"}
 {"completion": "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key.", "prompt": "please does gravion work on macos"}
 {"completion": "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key.", "prompt": "gravion omni does gravion work on macos"}
@@ -6404,6 +6416,18 @@
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please program to check even number"}
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion omni program to check even number"}
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "help me program to check even number"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "write a python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please write a python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion omni write a python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "help me write a python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion omni python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "help me python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "write a function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please write a function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion omni write a function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "help me write a function to check if a number is even"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "write a function to find factorial"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "please write a function to find factorial"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "gravion omni write a function to find factorial"}
@@ -13108,6 +13132,14 @@
 {"completion": "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks.", "prompt": "please plant watering reminder agent"}
 {"completion": "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks.", "prompt": "gravion omni plant watering reminder agent"}
 {"completion": "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks.", "prompt": "help me plant watering reminder agent"}
+{"completion": "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks.", "prompt": "create an agent that reminds me to water the plants"}
+{"completion": "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks.", "prompt": "please create an agent that reminds me to water the plants"}
+{"completion": "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks.", "prompt": "gravion omni create an agent that reminds me to water the plants"}
+{"completion": "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks.", "prompt": "help me create an agent that reminds me to water the plants"}
+{"completion": "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks.", "prompt": "agent that reminds me to water the plants"}
+{"completion": "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks.", "prompt": "please agent that reminds me to water the plants"}
+{"completion": "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks.", "prompt": "gravion omni agent that reminds me to water the plants"}
+{"completion": "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks.", "prompt": "help me agent that reminds me to water the plants"}
 {"completion": "Agent plan: watch fares for your route and dates, record price changes, alert you when the fare drops below your target, and summarise the best options.", "prompt": "track the price of a flight to delhi"}
 {"completion": "Agent plan: watch fares for your route and dates, record price changes, alert you when the fare drops below your target, and summarise the best options.", "prompt": "please track the price of a flight to delhi"}
 {"completion": "Agent plan: watch fares for your route and dates, record price changes, alert you when the fare drops below your target, and summarise the best options.", "prompt": "gravion omni track the price of a flight to delhi"}

@@ -606,6 +606,18 @@
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please program to check even number"}
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion code program to check even number"}
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "help me program to check even number"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "write a python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please write a python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion code write a python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "help me write a python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion code python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "help me python function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "write a function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please write a function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion code write a function to check if a number is even"}
+{"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "help me write a function to check if a number is even"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "write a function to find factorial"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "please write a function to find factorial"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "gravion code write a function to find factorial"}
