@@ -1,15 +1,15 @@
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "write a function that adds two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "please write a function that adds two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "gravion code write a function that adds two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "help me write a function that adds two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "write a python function that adds two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "please write a python function that adds two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "gravion code write a python function that adds two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "help me write a python function that adds two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "python function that adds two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "please python function that adds two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "gravion code python function that adds two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "help me python function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "write a function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "please write a function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "gravion code write a function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "help me write a function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "write a python function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "please write a python function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "gravion code write a python function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "help me write a python function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "python function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "please python function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "gravion code python function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "help me python function that adds two numbers"}
 {"completion": "A variable is a named place that stores a value so code can read or update it later.", "prompt": "explain a variable in simple terms"}
 {"completion": "A variable is a named place that stores a value so code can read or update it later.", "prompt": "please explain a variable in simple terms"}
 {"completion": "A variable is a named place that stores a value so code can read or update it later.", "prompt": "gravion code explain a variable in simple terms"}
@@ -502,18 +502,18 @@
 {"completion": "A class is a blueprint for objects: it groups related data and the methods that act on it, and each object made from it keeps its own state.", "prompt": "please what is a class in programming"}
 {"completion": "A class is a blueprint for objects: it groups related data and the methods that act on it, and each object made from it keeps its own state.", "prompt": "gravion code what is a class in programming"}
 {"completion": "A class is a blueprint for objects: it groups related data and the methods that act on it, and each object made from it keeps its own state.", "prompt": "help me what is a class in programming"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "write a program to add two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "please write a program to add two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "gravion code write a program to add two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "help me write a program to add two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "add two numbers in python"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "please add two numbers in python"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "gravion code add two numbers in python"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "help me add two numbers in python"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "write code to add two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "please write code to add two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "gravion code write code to add two numbers"}
-{"completion": "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values.", "prompt": "help me write code to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "write a program to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "please write a program to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "gravion code write a program to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "help me write a program to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "add two numbers in python"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "please add two numbers in python"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "gravion code add two numbers in python"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "help me add two numbers in python"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "write code to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "please write code to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "gravion code write code to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "help me write code to add two numbers"}
 {"completion": "Build the sequence from the first two values, each next value the sum of the previous two; test the first value, the second, and a longer run.", "prompt": "write a fibonacci program"}
 {"completion": "Build the sequence from the first two values, each next value the sum of the previous two; test the first value, the second, and a longer run.", "prompt": "please write a fibonacci program"}
 {"completion": "Build the sequence from the first two values, each next value the sum of the previous two; test the first value, the second, and a longer run.", "prompt": "gravion code write a fibonacci program"}
@@ -618,6 +618,18 @@
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "please factorial function in python"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "gravion code factorial function in python"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "help me factorial function in python"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "write a python function that calculates factorial"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "please write a python function that calculates factorial"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "gravion code write a python function that calculates factorial"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "help me write a python function that calculates factorial"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "write a python function to calculate factorial"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "please write a python function to calculate factorial"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "gravion code write a python function to calculate factorial"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "help me write a python function to calculate factorial"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "python function that calculates factorial"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "please python function that calculates factorial"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "gravion code python function that calculates factorial"}
+{"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "help me python function that calculates factorial"}
 {"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "write a function to check odd number"}
 {"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "please write a function to check odd number"}
 {"completion": "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number.", "prompt": "gravion code write a function to check odd number"}
@@ -730,6 +742,14 @@
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "please function that reverses a string"}
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "gravion code function that reverses a string"}
 {"completion": "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs.", "prompt": "help me function that reverses a string"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "python function to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "please python function to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "gravion code python function to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "help me python function to add two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "please function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "gravion code function that adds two numbers"}
+{"completion": "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values.", "prompt": "help me function that adds two numbers"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "what is object oriented programming"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "please what is object oriented programming"}
 {"completion": "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces.", "prompt": "gravion code what is object oriented programming"}

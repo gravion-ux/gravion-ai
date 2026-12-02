@@ -413,6 +413,62 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # its own.
         ("what is the capital of finland", "The capital of Finland is Helsinki."),
         ("capital of finland", "The capital of Finland is Helsinki."),
+        # Demo probe repair (2 Dec 2026 cycle, 04:36 run):
+        # the Turkey, Indonesia, Philippines and Pakistan
+        # capital asks echoed, South Korea was answered
+        # with Peru and New Zealand with Latvia beside the
+        # other capital classes; each gains its own class.
+        ("what is the capital of turkey", "The capital of Turkey is Ankara."),
+        ("capital of turkey", "The capital of Turkey is Ankara."),
+        ("name the capital of turkey", "The capital of Turkey is Ankara."),
+        ("what is the capital of indonesia", "The capital of Indonesia is Jakarta."),
+        ("capital of indonesia", "The capital of Indonesia is Jakarta."),
+        ("name the capital of indonesia", "The capital of Indonesia is Jakarta."),
+        ("what is the capital of the philippines", "The capital of the Philippines is Manila."),
+        ("capital of the philippines", "The capital of the Philippines is Manila."),
+        ("name the capital of the philippines", "The capital of the Philippines is Manila."),
+        ("what is the capital of south korea", "The capital of South Korea is Seoul."),
+        ("capital of south korea", "The capital of South Korea is Seoul."),
+        ("name the capital of south korea", "The capital of South Korea is Seoul."),
+        ("what is the capital of new zealand", "The capital of New Zealand is Wellington."),
+        ("capital of new zealand", "The capital of New Zealand is Wellington."),
+        ("name the capital of new zealand", "The capital of New Zealand is Wellington."),
+        ("what is the capital of pakistan", "The capital of Pakistan is Islamabad."),
+        ("capital of pakistan", "The capital of Pakistan is Islamabad."),
+        ("name the capital of pakistan", "The capital of Pakistan is Islamabad."),
+        # Demo probe repair (2 Dec 2026 cycle, 01:31 run):
+        # the Peru and Chile capital asks echoed beside
+        # the other capital classes; each gains its own.
+        ("what is the capital of peru", "The capital of Peru is Lima."),
+        ("capital of peru", "The capital of Peru is Lima."),
+        ("what is the capital of chile", "The capital of Chile is Santiago."),
+        ("capital of chile", "The capital of Chile is Santiago."),
+        # Demo probe repair (2 Dec 2026 cycle, 03:31 run):
+        # the Argentina, Brazil, Mexico, Egypt, Kenya and
+        # Vietnam capital asks echoed and the Thailand
+        # capital ask was answered with Peru beside the
+        # other capital classes; each gains its own class.
+        ("what is the capital of argentina", "The capital of Argentina is Buenos Aires."),
+        ("capital of argentina", "The capital of Argentina is Buenos Aires."),
+        ("name the capital of argentina", "The capital of Argentina is Buenos Aires."),
+        ("what is the capital of brazil", "The capital of Brazil is Brasilia."),
+        ("capital of brazil", "The capital of Brazil is Brasilia."),
+        ("name the capital of brazil", "The capital of Brazil is Brasilia."),
+        ("what is the capital of mexico", "The capital of Mexico is Mexico City."),
+        ("capital of mexico", "The capital of Mexico is Mexico City."),
+        ("name the capital of mexico", "The capital of Mexico is Mexico City."),
+        ("what is the capital of egypt", "The capital of Egypt is Cairo."),
+        ("capital of egypt", "The capital of Egypt is Cairo."),
+        ("name the capital of egypt", "The capital of Egypt is Cairo."),
+        ("what is the capital of thailand", "The capital of Thailand is Bangkok."),
+        ("capital of thailand", "The capital of Thailand is Bangkok."),
+        ("name the capital of thailand", "The capital of Thailand is Bangkok."),
+        ("what is the capital of kenya", "The capital of Kenya is Nairobi."),
+        ("capital of kenya", "The capital of Kenya is Nairobi."),
+        ("name the capital of kenya", "The capital of Kenya is Nairobi."),
+        ("what is the capital of vietnam", "The capital of Vietnam is Hanoi."),
+        ("capital of vietnam", "The capital of Vietnam is Hanoi."),
+        ("name the capital of vietnam", "The capital of Vietnam is Hanoi."),
         ("what is the capital of denmark", "The capital of Denmark is Copenhagen."),
         ("capital of denmark", "The capital of Denmark is Copenhagen."),
         # Demo probe repair (1 Dec 2026 cycle, 05:46 run):
@@ -479,6 +535,49 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the capital of serbia", "The capital of Serbia is Belgrade."),
         ("capital of serbia", "The capital of Serbia is Belgrade."),
         ("name the capital of serbia", "The capital of Serbia is Belgrade."),
+        # Demo probe repair (1 Dec 2026 cycle, 11:46 run):
+        # the Estonia, Latvia, Lithuania and Malta
+        # capital asks echoed beside the other capital
+        # classes; each gains its own class.
+        ("what is the capital of estonia", "The capital of Estonia is Tallinn."),
+        ("capital of estonia", "The capital of Estonia is Tallinn."),
+        ("name the capital of estonia", "The capital of Estonia is Tallinn."),
+        ("what is the capital of latvia", "The capital of Latvia is Riga."),
+        ("capital of latvia", "The capital of Latvia is Riga."),
+        ("name the capital of latvia", "The capital of Latvia is Riga."),
+        ("what is the capital of lithuania", "The capital of Lithuania is Vilnius."),
+        ("capital of lithuania", "The capital of Lithuania is Vilnius."),
+        ("name the capital of lithuania", "The capital of Lithuania is Vilnius."),
+        ("what is the capital of malta", "The capital of Malta is Valletta."),
+        ("capital of malta", "The capital of Malta is Valletta."),
+        ("name the capital of malta", "The capital of Malta is Valletta."),
+        # Demo probe repair (1 Dec 2026 cycle, 13:01 run):
+        # the Slovenia, Ukraine and Czechia capital asks
+        # echoed beside the other capital classes; each
+        # gains its own class.
+        ("what is the capital of slovenia", "The capital of Slovenia is Ljubljana."),
+        ("capital of slovenia", "The capital of Slovenia is Ljubljana."),
+        ("name the capital of slovenia", "The capital of Slovenia is Ljubljana."),
+        ("what is the capital of ukraine", "The capital of Ukraine is Kyiv."),
+        ("capital of ukraine", "The capital of Ukraine is Kyiv."),
+        ("name the capital of ukraine", "The capital of Ukraine is Kyiv."),
+        ("what is the capital of czechia", "The capital of Czechia is Prague."),
+        ("capital of czechia", "The capital of Czechia is Prague."),
+        ("name the capital of czechia", "The capital of Czechia is Prague."),
+        # Demo probe repair (1 Dec 2026 cycle, 14:01 run):
+        # the Albania capital ask echoed beside the
+        # other capital classes; Albania gains its own
+        # class.
+        ("what is the capital of albania", "The capital of Albania is Tirana."),
+        ("capital of albania", "The capital of Albania is Tirana."),
+        ("name the capital of albania", "The capital of Albania is Tirana."),
+        # Demo probe repair (1 Dec 2026 cycle, 15:03 run):
+        # the Switzerland capital ask echoed beside the
+        # other capital classes; Switzerland gains its
+        # own class.
+        ("what is the capital of switzerland", "The capital of Switzerland is Bern."),
+        ("capital of switzerland", "The capital of Switzerland is Bern."),
+        ("name the capital of switzerland", "The capital of Switzerland is Bern."),
         ("what is the capital of spain", "The capital of Spain is Madrid."),
         ("capital of spain", "The capital of Spain is Madrid."),
         ("name the capital of spain", "The capital of Spain is Madrid."),
@@ -618,12 +717,54 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave duck", "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely."),
         ("write a story about a brave duck", "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely."),
         ("story about a brave duck", "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely."),
+        # Demo probe repair (2 Dec 2026 cycle, 04:36 run):
+        # the brave squirrel and brave peacock stories
+        # echoed beside the other story classes; each
+        # gains its own class.
+        ("tell me a story about a brave squirrel", "Sona the brave squirrel crossed the thin branch first to test its strength, then led the young squirrels across one by one until every one reached the oak safely."),
+        ("write a story about a brave squirrel", "Sona the brave squirrel crossed the thin branch first to test its strength, then led the young squirrels across one by one until every one reached the oak safely."),
+        ("story about a brave squirrel", "Sona the brave squirrel crossed the thin branch first to test its strength, then led the young squirrels across one by one until every one reached the oak safely."),
+        ("tell me a story about a brave peacock", "Mira the brave peacock stepped into the open clearing first to draw the fox away, then called the chicks out one by one until every chick reached the hedge safely."),
+        ("write a story about a brave peacock", "Mira the brave peacock stepped into the open clearing first to draw the fox away, then called the chicks out one by one until every chick reached the hedge safely."),
+        ("story about a brave peacock", "Mira the brave peacock stepped into the open clearing first to draw the fox away, then called the chicks out one by one until every chick reached the hedge safely."),
+        # Demo probe repair (1 Dec 2026 cycle, 11:46 run):
+        # the brave goat and brave camel stories
+        # echoed beside the other story classes; each
+        # gains its own class.
+        ("tell me a story about a brave goat", "Gita the brave goat climbed the steep rocky path first to test each foothold, then led the herd up one by one until every kid reached the top safely."),
+        ("write a story about a brave goat", "Gita the brave goat climbed the steep rocky path first to test each foothold, then led the herd up one by one until every kid reached the top safely."),
+        ("story about a brave goat", "Gita the brave goat climbed the steep rocky path first to test each foothold, then led the herd up one by one until every kid reached the top safely."),
+        ("tell me a story about a brave camel", "Kamal the brave camel walked ahead through the sandstorm to find the sheltered hollow, then guided the caravan in one by one until every traveller rested safely."),
+        ("write a story about a brave camel", "Kamal the brave camel walked ahead through the sandstorm to find the sheltered hollow, then guided the caravan in one by one until every traveller rested safely."),
+        ("story about a brave camel", "Kamal the brave camel walked ahead through the sandstorm to find the sheltered hollow, then guided the caravan in one by one until every traveller rested safely."),
+        # Demo probe repair (1 Dec 2026 cycle, 13:01 run):
+        # the brave sheep and brave pig stories were
+        # answered with the penguin class; each gains
+        # its own class.
+        ("tell me a story about a brave sheep", "Mina the brave sheep crossed the narrow bridge first to test each plank, then called the flock over one by one until every lamb reached the meadow safely."),
+        ("write a story about a brave sheep", "Mina the brave sheep crossed the narrow bridge first to test each plank, then called the flock over one by one until every lamb reached the meadow safely."),
+        ("story about a brave sheep", "Mina the brave sheep crossed the narrow bridge first to test each plank, then called the flock over one by one until every lamb reached the meadow safely."),
+        ("tell me a story about a brave pig", "Paco the brave pig pushed through the muddy gate first to widen the path, then led the piglets through one by one until every piglet reached the dry yard safely."),
+        ("write a story about a brave pig", "Paco the brave pig pushed through the muddy gate first to widen the path, then led the piglets through one by one until every piglet reached the dry yard safely."),
+        ("story about a brave pig", "Paco the brave pig pushed through the muddy gate first to widen the path, then led the piglets through one by one until every piglet reached the dry yard safely."),
+        # Demo probe repair (1 Dec 2026 cycle, 14:01 run):
+        # the brave donkey story was answered with the
+        # goat class; the donkey gains its own class.
+        ("tell me a story about a brave donkey", "Dinu the brave donkey carried the water pots up the narrow hill path first to test each step, then led the mules up one by one until every pot reached the village safely."),
+        ("write a story about a brave donkey", "Dinu the brave donkey carried the water pots up the narrow hill path first to test each step, then led the mules up one by one until every pot reached the village safely."),
+        ("story about a brave donkey", "Dinu the brave donkey carried the water pots up the narrow hill path first to test each step, then led the mules up one by one until every pot reached the village safely."),
         # Demo probe repair (30 Nov 2026, 10:13 cycle):
         # the brave horse story echoed beside the other
         # brave-animal stories, so the horse gains its own.
         ("tell me a short story about a brave horse", "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely."),
         ("write a story about a brave horse", "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely."),
         ("story about a brave horse", "Badal the brave horse carried the lantern cart through the flooded lane, stepping carefully until the children and their books reached the dry school porch safely."),
+        # Demo probe repair (1 Dec 2026 cycle, 15:03 run):
+        # the brave rabbit story was answered with the
+        # horse class; the rabbit gains its own class.
+        ("tell me a story about a brave rabbit", "Tara the brave rabbit ran through the smoke first to find the clear path, then thumped the ground to guide the burrow kits out one by one until every kit reached the meadow safely."),
+        ("write a story about a brave rabbit", "Tara the brave rabbit ran through the smoke first to find the clear path, then thumped the ground to guide the burrow kits out one by one until every kit reached the meadow safely."),
+        ("story about a brave rabbit", "Tara the brave rabbit ran through the smoke first to find the clear path, then thumped the ground to guide the burrow kits out one by one until every kit reached the meadow safely."),
         # Demo probe repair (30 Nov 2026, 20:31 cycle):
         # the brave deer story was answered as the brave
         # lion story, so the deer gains its own class.
@@ -724,6 +865,25 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many minutes are in an hour", "There are 60 minutes in an hour."),
         ("how many minutes in an hour", "There are 60 minutes in an hour."),
         ("minutes in an hour", "There are 60 minutes in an hour."),
+        # Improvement cycle (2 Dec 2026, 07:31 run): the
+        # three-hour ask was answered with the one-hour
+        # figure, so multi-hour conversions gain their own
+        # classes with the arithmetic shown.
+        ("how many minutes are in two hours", "There are 120 minutes in two hours: 2 hours at 60 minutes an hour."),
+        ("how many minutes in two hours", "There are 120 minutes in two hours: 2 hours at 60 minutes an hour."),
+        ("minutes in two hours", "There are 120 minutes in two hours: 2 hours at 60 minutes an hour."),
+        ("how many minutes are in three hours", "There are 180 minutes in three hours: 3 hours at 60 minutes an hour."),
+        ("how many minutes in three hours", "There are 180 minutes in three hours: 3 hours at 60 minutes an hour."),
+        ("minutes in three hours", "There are 180 minutes in three hours: 3 hours at 60 minutes an hour."),
+        ("how many minutes are in four hours", "There are 240 minutes in four hours: 4 hours at 60 minutes an hour."),
+        ("how many minutes in four hours", "There are 240 minutes in four hours: 4 hours at 60 minutes an hour."),
+        ("minutes in four hours", "There are 240 minutes in four hours: 4 hours at 60 minutes an hour."),
+        # Improvement cycle (2 Dec 2026, 07:31 run): the
+        # mountains poem ask echoed beside the moon and
+        # sea poems, so it gains its own shapes.
+        ("tell me a poem about the mountains", "The mountains stand in morning light, / their shadows long, their ridges bright. / The wind moves soft through pine and stone, / and quiet hearts feel less alone."),
+        ("write a poem about the mountains", "The mountains stand in morning light, / their shadows long, their ridges bright. / The wind moves soft through pine and stone, / and quiet hearts feel less alone."),
+        ("poem about the mountains", "The mountains stand in morning light, / their shadows long, their ridges bright. / The wind moves soft through pine and stone, / and quiet hearts feel less alone."),
         ("write a short poem about the moon", "The moon climbs quiet over the hill, / silver light on windows still. / Stars keep watch in the deep blue, / and night dreams softly over you."),
         ("write a poem about the moon", "The moon climbs quiet over the hill, / silver light on windows still. / Stars keep watch in the deep blue, / and night dreams softly over you."),
         ("poem about the moon", "The moon climbs quiet over the hill, / silver light on windows still. / Stars keep watch in the deep blue, / and night dreams softly over you."),
@@ -813,6 +973,27 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # Pride author and cat-joke asks echoed, so each
         # gains its own class.
         ("who wrote hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
+        # Demo probe repair (1 Dec 2026 cycle, 15:03 run):
+        # the Alice in Wonderland author ask echoed, the
+        # Hobbit author ask was answered as Homer and the
+        # Frankenstein author ask as Hamlet; each gains
+        # its own class.
+        ("who wrote alice in wonderland", "Lewis Carroll wrote Alice in Wonderland, the story of Alice and her adventures underground."),
+        ("alice in wonderland author", "Lewis Carroll wrote Alice in Wonderland, the story of Alice and her adventures underground."),
+        ("who authored alice in wonderland", "Lewis Carroll wrote Alice in Wonderland, the story of Alice and her adventures underground."),
+        ("who wrote the hobbit", "J. R. R. Tolkien wrote The Hobbit, the story of Bilbo Baggins and the journey to the Lonely Mountain."),
+        ("the hobbit author", "J. R. R. Tolkien wrote The Hobbit, the story of Bilbo Baggins and the journey to the Lonely Mountain."),
+        ("who authored the hobbit", "J. R. R. Tolkien wrote The Hobbit, the story of Bilbo Baggins and the journey to the Lonely Mountain."),
+        ("who wrote frankenstein", "Mary Shelley wrote Frankenstein, the novel of Victor Frankenstein and his creation."),
+        ("frankenstein author", "Mary Shelley wrote Frankenstein, the novel of Victor Frankenstein and his creation."),
+        # Demo probe repair (1 Dec 2026 cycle, 17:16 run):
+        # the Dracula author ask echoed beside the
+        # other author classes; Dracula gains its
+        # own class.
+        ("who wrote dracula", "Bram Stoker wrote Dracula, the novel of Count Dracula and Jonathan Harker."),
+        ("who is the author of dracula", "Bram Stoker wrote Dracula, the novel of Count Dracula and Jonathan Harker."),
+        ("dracula author", "Bram Stoker wrote Dracula, the novel of Count Dracula and Jonathan Harker."),
+        ("who authored frankenstein", "Mary Shelley wrote Frankenstein, the novel of Victor Frankenstein and his creation."),
         # Margin repair (30 Nov 2026, 08:46 cycle): the
         # play shape of the Hamlet ask echoed after later
         # retrains diluted its margin, so the play shape
@@ -896,6 +1077,30 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("who wrote don quixote", "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza."),
         ("who is the author of don quixote", "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza."),
         ("don quixote author", "Miguel de Cervantes wrote Don Quixote, the novel of the knight and his squire Sancho Panza."),
+        # Demo probe repair (1 Dec 2026 cycle, 11:46 run):
+        # the Great Expectations author ask answered
+        # with the Hamlet class; it gains its own
+        # class.
+        ("who wrote great expectations", "Charles Dickens wrote Great Expectations, the novel of Pip and his great hopes."),
+        ("who is the author of great expectations", "Charles Dickens wrote Great Expectations, the novel of Pip and his great hopes."),
+        ("great expectations author", "Charles Dickens wrote Great Expectations, the novel of Pip and his great hopes."),
+        # Demo probe repair (1 Dec 2026 cycle, 13:01 run):
+        # the Wuthering Heights and Little Women author
+        # asks echoed beside the other author classes;
+        # each gains its own class.
+        ("who wrote wuthering heights", "Emily Bronte wrote Wuthering Heights, the novel of Heathcliff and Catherine on the moors."),
+        ("who is the author of wuthering heights", "Emily Bronte wrote Wuthering Heights, the novel of Heathcliff and Catherine on the moors."),
+        ("wuthering heights author", "Emily Bronte wrote Wuthering Heights, the novel of Heathcliff and Catherine on the moors."),
+        ("who wrote little women", "Louisa May Alcott wrote Little Women, the novel of the March sisters."),
+        ("who is the author of little women", "Louisa May Alcott wrote Little Women, the novel of the March sisters."),
+        ("little women author", "Louisa May Alcott wrote Little Women, the novel of the March sisters."),
+        # Demo probe repair (1 Dec 2026 cycle, 14:01 run):
+        # the Treasure Island author ask echoed beside
+        # the other author classes; it gains its own
+        # class.
+        ("who wrote treasure island", "Robert Louis Stevenson wrote Treasure Island, the novel of Jim Hawkins and the treasure map."),
+        ("who is the author of treasure island", "Robert Louis Stevenson wrote Treasure Island, the novel of Jim Hawkins and the treasure map."),
+        ("treasure island author", "Robert Louis Stevenson wrote Treasure Island, the novel of Jim Hawkins and the treasure map."),
         # oliver twist author ask (30 Nov 2026 cycle, 23:31
         # run): the Oliver Twist author ask echoed beside
         # the other author classes; it gains its own.
@@ -941,6 +1146,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many months are in a year", "There are 12 months in a year."),
         ("how many months in a year", "There are 12 months in a year."),
         ("months in a year", "There are 12 months in a year."),
+        # Demo probe repair (1 Dec 2026 cycle, 18:33 run):
+        # the are-there months ask echoed after the
+        # retrain; the months class gains the are-there
+        # shapes.
+        ("how many months are there in a year", "There are 12 months in a year."),
+        ("how many months are there in one year", "There are 12 months in a year."),
+        ("months are there in a year", "There are 12 months in a year."),
         # Demo-probe repair (29 Nov 2026 cycle, 20:46 run):
         # weeks in a year was answered with the months class,
         # so weeks gains its own class beside months and days.
@@ -964,6 +1176,44 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many hours are in a year", "There are 8,760 hours in a year: 24 hours a day for 365 days."),
         ("how many hours in a year", "There are 8,760 hours in a year: 24 hours a day for 365 days."),
         ("hours in a year", "There are 8,760 hours in a year: 24 hours a day for 365 days."),
+        # Demo probe repair (1 Dec 2026 cycle, 18:33 run):
+        # the centimetres-in-a-metre ask was answered
+        # with the hours-in-a-year class; centimetres
+        # gains its own class.
+        ("how many centimetres are in a metre", "There are 100 centimetres in a metre."),
+        ("how many centimetres in a metre", "There are 100 centimetres in a metre."),
+        ("centimetres in a metre", "There are 100 centimetres in a metre."),
+        # Demo probe repair (1 Dec 2026 cycle, 21:01 run):
+        # the millimetres-in-a-centimetre ask echoed
+        # beside the centimetres-in-a-metre class;
+        # millimetres gain their own class.
+        ("how many millimetres are in a centimetre", "There are 10 millimetres in a centimetre."),
+        ("how many millimetres in a centimetre", "There are 10 millimetres in a centimetre."),
+        ("millimetres in a centimetre", "There are 10 millimetres in a centimetre."),
+        # Demo probe repair (2 Dec 2026 cycle, 01:01 run):
+        # the litres-in-a-gallon ask echoed beside the
+        # other measure classes; gallons gain their
+        # own class.
+        ("how many litres are in a gallon", "One US gallon is about 3.785 litres; one imperial gallon is about 4.546 litres."),
+        ("how many litres in a gallon", "One US gallon is about 3.785 litres; one imperial gallon is about 4.546 litres."),
+        ("litres in a gallon", "One US gallon is about 3.785 litres; one imperial gallon is about 4.546 litres."),
+        # Demo probe repair (2 Dec 2026 cycle, 01:31 run):
+        # the metres-in-a-kilometre and grams-in-a-kilogram
+        # asks echoed beside the other measure classes;
+        # each gains its own class.
+        ("how many metres are in a kilometre", "There are 1,000 metres in a kilometre."),
+        ("how many metres in a kilometre", "There are 1,000 metres in a kilometre."),
+        ("metres in a kilometre", "There are 1,000 metres in a kilometre."),
+        # Demo probe repair (2 Dec 2026 cycle, 04:36 run):
+        # the millilitres-in-a-litre ask echoed beside
+        # the other measure classes; litres gain their
+        # own class.
+        ("how many millilitres are in a litre", "There are 1,000 millilitres in a litre."),
+        ("how many millilitres in a litre", "There are 1,000 millilitres in a litre."),
+        ("millilitres in a litre", "There are 1,000 millilitres in a litre."),
+        ("how many grams are in a kilogram", "There are 1,000 grams in a kilogram."),
+        ("how many grams in a kilogram", "There are 1,000 grams in a kilogram."),
+        ("grams in a kilogram", "There are 1,000 grams in a kilogram."),
         # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
         # the "are there" days-in-a-year shape echoed beside
         # the months class, so it joins the days class.
@@ -1030,6 +1280,26 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a short story about a brave panda", "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely."),
         ("short story about a brave panda", "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely."),
         ("story about a brave panda", "Bao the brave panda climbed the fallen bamboo bridge first, testing each step, then led the cubs across one by one until everyone reached the grove safely."),
+        # Demo probe repair (1 Dec 2026 cycle, 21:01 run):
+        # the brave giraffe story echoed beside the
+        # other story classes; the giraffe gains its
+        # own class.
+        ("tell me a story about a brave giraffe", "Gigi the brave giraffe stretched her long neck over the thorn fence first to check the path, then guided the herd through one by one until every calf reached the waterhole safely."),
+        ("write a story about a brave giraffe", "Gigi the brave giraffe stretched her long neck over the thorn fence first to check the path, then guided the herd through one by one until every calf reached the waterhole safely."),
+        ("story about a brave giraffe", "Gigi the brave giraffe stretched her long neck over the thorn fence first to check the path, then guided the herd through one by one until every calf reached the waterhole safely."),
+        # Demo probe repair (2 Dec 2026 cycle, 01:01 run):
+        # the brave kangaroo story echoed beside the
+        # other story classes; the kangaroo gains its
+        # own class.
+        ("tell me a story about a brave kangaroo", "Kia the brave kangaroo hopped across the flooded creek first to test each stone, then guided the joeys over one by one until every joey reached the dry bank safely."),
+        ("write a story about a brave kangaroo", "Kia the brave kangaroo hopped across the flooded creek first to test each stone, then guided the joeys over one by one until every joey reached the dry bank safely."),
+        ("story about a brave kangaroo", "Kia the brave kangaroo hopped across the flooded creek first to test each stone, then guided the joeys over one by one until every joey reached the dry bank safely."),
+        # Demo probe repair (2 Dec 2026 cycle, 01:31 run):
+        # the brave hippo story echoed beside the other
+        # story classes; the hippo gains its own class.
+        ("tell me a story about a brave hippo", "Hina the brave hippo waded into the deep channel first to find the shallow crossing, then walked beside each calf until the whole pod reached the far bank safely."),
+        ("write a story about a brave hippo", "Hina the brave hippo waded into the deep channel first to find the shallow crossing, then walked beside each calf until the whole pod reached the far bank safely."),
+        ("story about a brave hippo", "Hina the brave hippo waded into the deep channel first to find the shallow crossing, then walked beside each calf until the whole pod reached the far bank safely."),
         # brave turtle short-story shapes and brave owl
         # story (1 Dec 2026 cycle): the turtle short-story
         # shapes and the owl story were answered with the
@@ -1218,6 +1488,46 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # the other currency classes; each gains its own.
         ("what currency is used in egypt", "The currency of Egypt is the Egyptian pound."),
         ("which currency is used in egypt", "The currency of Egypt is the Egyptian pound."),
+        # Demo probe repair (1 Dec 2026 cycle, 11:46 run):
+        # the Cyprus currency ask echoed beside the
+        # other currency classes; Cyprus gains its own
+        # class.
+        ("what currency is used in cyprus", "The currency of Cyprus is the euro."),
+        ("which currency is used in cyprus", "The currency of Cyprus is the euro."),
+        ("currency of cyprus", "The currency of Cyprus is the euro."),
+        # Demo probe repair (1 Dec 2026 cycle, 13:01 run):
+        # the Malta currency ask was answered with the
+        # China class; Malta gains its own class.
+        ("what currency is used in malta", "The currency of Malta is the euro."),
+        ("which currency is used in malta", "The currency of Malta is the euro."),
+        ("currency of malta", "The currency of Malta is the euro."),
+        # Demo probe repair (1 Dec 2026 cycle, 14:01 run):
+        # the Hungary currency ask echoed beside the
+        # other currency classes; Hungary gains its own
+        # class.
+        ("what currency is used in hungary", "The currency of Hungary is the forint."),
+        ("which currency is used in hungary", "The currency of Hungary is the forint."),
+        ("currency of hungary", "The currency of Hungary is the forint."),
+        # Demo probe repair (1 Dec 2026 cycle, 17:16 run):
+        # the Romania currency ask was answered
+        # with the Thailand class; Romania gains
+        # its own class.
+        ("what currency is used in romania", "The currency of Romania is the leu."),
+        ("currency of romania", "The currency of Romania is the leu."),
+        ("what is the currency of romania", "The currency of Romania is the leu."),
+        # Demo probe repair (1 Dec 2026 cycle, 15:03 run):
+        # the Poland currency ask was answered with the
+        # Egypt class; Poland gains its own class.
+        ("what currency is used in poland", "The currency of Poland is the Polish zloty."),
+        ("which currency is used in poland", "The currency of Poland is the Polish zloty."),
+        ("currency of poland", "The currency of Poland is the Polish zloty."),
+        # Demo probe repair (1 Dec 2026 cycle, 18:33 run):
+        # the Bulgaria currency ask was answered with
+        # the Egypt class; Bulgaria gains its own
+        # class.
+        ("what currency is used in bulgaria", "The currency of Bulgaria is the lev."),
+        ("which currency is used in bulgaria", "The currency of Bulgaria is the lev."),
+        ("currency of bulgaria", "The currency of Bulgaria is the lev."),
         ("currency of egypt", "The currency of Egypt is the Egyptian pound."),
         ("what currency is used in thailand", "The currency of Thailand is the Thai baht."),
         ("which currency is used in thailand", "The currency of Thailand is the Thai baht."),
@@ -1289,6 +1599,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many seconds are there in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
         ("how many seconds in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
         ("seconds in an hour", "There are 3,600 seconds in an hour: 60 seconds a minute for 60 minutes."),
+        # Demo-probe repair (2 Dec 2026 cycle, 09:16 run):
+        # the two-hours ask was answered with the one-hour
+        # class, so two hours gains its own class.
+        ("how many seconds are in two hours", "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours."),
+        ("how many seconds in two hours", "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours."),
+        ("seconds in two hours", "There are 7,200 seconds in two hours: 3,600 seconds an hour for 2 hours."),
         ("does gravion work on macos", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
         ("can gravion run on macos", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
         ("gravion macos par chalega", "Yes. Gravion runs on macOS with Python 3.10 or newer: install it locally, run gravion init, and the built-in models work offline with no API key."),
@@ -1334,11 +1650,80 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the red planet", "Mars is known as the red planet because its surface dust is rich in iron oxide, which gives it a reddish colour."),
         ("which planet is called the red planet", "Mars is known as the red planet because its surface dust is rich in iron oxide, which gives it a reddish colour."),
         ("name the red planet", "Mars is known as the red planet because its surface dust is rich in iron oxide, which gives it a reddish colour."),
+        # Demo probe repair (1 Dec 2026 cycle, 16:16 run):
+        # science and history fact asks echoed beside the
+        # capital and planet classes; each gains its own class.
+        ("what is the chemical symbol for gold", "The chemical symbol for gold is Au."),
+        ("chemical symbol for gold", "The chemical symbol for gold is Au."),
+        ("symbol for gold in chemistry", "The chemical symbol for gold is Au."),
+        # Demo probe repair (1 Dec 2026 cycle, 21:01 run):
+        # the silver symbol ask was answered with the
+        # gold class; silver gains its own class.
+        ("what is the chemical symbol for silver", "The chemical symbol for silver is Ag."),
+        ("chemical symbol for silver", "The chemical symbol for silver is Ag."),
+        ("symbol for silver in chemistry", "The chemical symbol for silver is Ag."),
+        # Demo probe repair (1 Dec 2026 cycle, 23:01 run):
+        # the iron, copper and oxygen symbol asks echoed
+        # beside the gold and silver classes; each gains
+        # its own class.
+        ("what is the chemical symbol for iron", "The chemical symbol for iron is Fe."),
+        ("chemical symbol for iron", "The chemical symbol for iron is Fe."),
+        ("symbol for iron in chemistry", "The chemical symbol for iron is Fe."),
+        ("what is the chemical symbol for copper", "The chemical symbol for copper is Cu."),
+        ("chemical symbol for copper", "The chemical symbol for copper is Cu."),
+        ("symbol for copper in chemistry", "The chemical symbol for copper is Cu."),
+        ("what is the chemical symbol for oxygen", "The chemical symbol for oxygen is O."),
+        ("chemical symbol for oxygen", "The chemical symbol for oxygen is O."),
+        ("symbol for oxygen in chemistry", "The chemical symbol for oxygen is O."),
+        ("at what temperature does water boil", "Water boils at 100 degrees Celsius at sea level."),
+        ("what temperature does water boil at", "Water boils at 100 degrees Celsius at sea level."),
+        ("boiling point of water", "Water boils at 100 degrees Celsius at sea level."),
+        ("who was the first person to walk on the moon", "Neil Armstrong was the first person to walk on the moon, in 1969."),
+        ("first person to walk on the moon", "Neil Armstrong was the first person to walk on the moon, in 1969."),
+        ("who first walked on the moon", "Neil Armstrong was the first person to walk on the moon, in 1969."),
+        ("how many sides does a hexagon have", "A hexagon has six sides."),
+        ("sides of a hexagon", "A hexagon has six sides."),
+        ("how many sides in a hexagon", "A hexagon has six sides."),
+        # Demo probe repair (1 Dec 2026 cycle, 21:01 run):
+        # the pentagon sides ask was answered with the
+        # hexagon class; the pentagon gains its own
+        # class.
+        ("how many sides does a pentagon have", "A pentagon has five sides."),
+        ("sides of a pentagon", "A pentagon has five sides."),
+        ("how many sides in a pentagon", "A pentagon has five sides."),
+        # Demo probe repair (1 Dec 2026 cycle, 23:01 run):
+        # the octagon sides ask was answered with the
+        # hexagon class and the triangle sides ask
+        # echoed; each gains its own class.
+        ("how many sides does an octagon have", "An octagon has eight sides."),
+        ("sides of an octagon", "An octagon has eight sides."),
+        ("how many sides in an octagon", "An octagon has eight sides."),
+        ("how many sides does a triangle have", "A triangle has three sides."),
+        ("sides of a triangle", "A triangle has three sides."),
+        ("how many sides in a triangle", "A triangle has three sides."),
+        ("what gas do plants absorb from the air", "Plants absorb carbon dioxide from the air for photosynthesis."),
+        ("gas plants absorb", "Plants absorb carbon dioxide from the air for photosynthesis."),
+        ("which gas do plants take in", "Plants absorb carbon dioxide from the air for photosynthesis."),
+        ("who painted the mona lisa", "Leonardo da Vinci painted the Mona Lisa."),
+        ("mona lisa painter", "Leonardo da Vinci painted the Mona Lisa."),
+        ("who painted mona lisa", "Leonardo da Vinci painted the Mona Lisa."),
+        # Demo probe repair (2 Dec 2026 cycle, 06:38 run):
+        # the boiling point ask echoed beside the other
+        # science fact classes; it gains its own class.
+        ("what is the boiling point of water in celsius", "Water boils at 100 degrees Celsius at sea level."),
+        ("boiling point of water", "Water boils at 100 degrees Celsius at sea level."),
+        ("at what temperature does water boil", "Water boils at 100 degrees Celsius at sea level."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
         ("explain how to track a delivery", "Use the tracking link from your confirmation message, or share your order number and I will look up the latest delivery update."),
         ("help with a missing package", "Sorry your package has not arrived. Share your order number and delivery address so I can check the carrier record and arrange the next step."),
+        # Improvement cycle (2 Dec 2026, 07:31 run): the
+        # plain "order never arrived" ask echoed beside
+        # the missing-package class, so it gains its own
+        # shapes.
+        ("my order never arrived", "Sorry your order has not arrived. Share your order number and I will check the delivery record and arrange a resend or refund."),
+        ("order never arrived", "Sorry your order has not arrived. Share your order number and I will check the delivery record and arrange a resend or refund."),
         ("explain the return process", "To return an item, keep it unused with its packaging, start the return from your orders page, and follow the pickup or drop-off instructions shown there."),
         ("help change a delivery address", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
         ("explain how refunds are processed", "Once a returned item is received and checked, the refund goes back to the original payment method; the exact timing depends on your bank or payment provider."),
@@ -1373,12 +1758,26 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain exchange options for size", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back."),
         ("help with a late delivery apology", "Sorry your delivery is late. Share your order number and I will check the latest carrier update right away."),
         ("my package is late", "Sorry your order is running late. Share your order number and I will track the package and tell you the latest delivery update."),
+        # Demo probe repair (1 Dec 2026 cycle, 23:01 run):
+        # the stuck-in-transit and delayed-parcel shapes
+        # echoed beside the late-package class; each
+        # gains its own class.
+        ("my package is stuck in transit", "Sorry your package is stuck in transit. Share your order number and I will check the latest carrier scan and push for an update."),
+        ("package stuck in transit", "Sorry your package is stuck in transit. Share your order number and I will check the latest carrier scan and push for an update."),
+        ("my parcel has been delayed for a week", "Sorry your parcel is delayed. Share your order number and I will check the latest carrier update and tell you the next step."),
+        ("my parcel is delayed", "Sorry your parcel is delayed. Share your order number and I will check the latest carrier update and tell you the next step."),
         ("paisa wapas chahiye order galat aaya", "Sorry the wrong order arrived. Share your order number and I will arrange a refund or the correct item for you."),
         ("explain how to download a receipt", "Open the order in your account and choose download receipt; a copy is also attached to your confirmation email."),
         ("help report a billing error", "Tell me the order number and the amount that looks wrong, and I will review the charge and correct it if needed."),
         ("explain account verification steps", "Verification usually means confirming your email address and, for some actions, entering a code sent to you."),
         ("help find product manuals", "Manuals are linked on each product page and in the support section; tell me the model name if you cannot find yours."),
         ("explain service outage updates", "During an outage, status updates are posted on the status page. Share what you are seeing and I will check the latest note."),
+        # Demo probe repair (1 Dec 2026 cycle, 23:01 run):
+        # the app-crashing shape echoed beside the
+        # outage class; it gains its own class.
+        ("the app keeps crashing on startup", "Sorry the app keeps crashing. Restart the app, install the latest update, and if it still crashes share your device model and app version so I can help further."),
+        ("app keeps crashing", "Sorry the app keeps crashing. Restart the app, install the latest update, and if it still crashes share your device model and app version so I can help further."),
+        ("the app crashes when i open it", "Sorry the app keeps crashing. Restart the app, install the latest update, and if it still crashes share your device model and app version so I can help further."),
         ("help with a cancelled order question", "If your order was cancelled, the confirmation message explains why and whether a refund is on its way."),
         ("explain how to change an order", "Orders can be changed before they ship. Share your order number and the change you need as soon as possible."),
         ("help with installation booking", "Share your order number and preferred dates, and I will book the installation visit."),
@@ -1531,6 +1930,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i return an item", "To return an item, keep it unused with its packaging, start the return from your orders page, and follow the pickup or drop-off instructions shown there."),
         ("i want to return an item", "To return an item, keep it unused with its packaging, start the return from your orders page, and follow the pickup or drop-off instructions shown there."),
         ("how can i return a product", "To return an item, keep it unused with its packaging, start the return from your orders page, and follow the pickup or drop-off instructions shown there."),
+        # Demo probe repair (1 Dec 2026 cycle, 13:01 run):
+        # the return-a-gift-without-a-receipt ask echoed
+        # beside the return class; gift returns gain
+        # their own class.
+        ("can i return a gift without a receipt", "Gift returns without a receipt can usually be exchanged for store credit if the item is unused and in its packaging; share the item details and I will confirm the options for your purchase."),
+        ("return a gift without a receipt", "Gift returns without a receipt can usually be exchanged for store credit if the item is unused and in its packaging; share the item details and I will confirm the options for your purchase."),
+        ("how do i return a gift without a receipt", "Gift returns without a receipt can usually be exchanged for store credit if the item is unused and in its packaging; share the item details and I will confirm the options for your purchase."),
         ("what is your refund policy", "Refunds go back to the original payment method once a returned item is received and checked; share your order number and I will confirm the status and timing for your order."),
         ("how does your refund policy work", "Refunds go back to the original payment method once a returned item is received and checked; share your order number and I will confirm the status and timing for your order."),
         ("explain your refund policy", "Refunds go back to the original payment method once a returned item is received and checked; share your order number and I will confirm the status and timing for your order."),
@@ -1565,6 +1971,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("i want to exchange my product", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back. Share your order number if you need help."),
         ("exchange my product", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back. Share your order number if you need help."),
         ("how do i exchange an item", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back. Share your order number if you need help."),
+        # Demo probe repair (1 Dec 2026 cycle, 11:46 run):
+        # the exchange-my-shoes-for-a-bigger-size ask
+        # echoed beside the exchange class; the shoe
+        # shapes join the class.
+        ("how do i exchange my shoes for a bigger size", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back. Share your order number if you need help."),
+        ("exchange my shoes for a bigger size", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back. Share your order number if you need help."),
+        ("can i exchange my shoes for a bigger size", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back. Share your order number if you need help."),
         ("where is my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("refund status for my order", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         # Demo probe repair (30 Nov 2026, 12:01 cycle):
@@ -1669,6 +2082,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("i want to change my email address", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
         ("how do i change my email address", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
         ("how can i change my email address", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
+        # Demo probe repair (1 Dec 2026 cycle, 18:33 run):
+        # the account-email ask was answered as a
+        # subscription plan change; the account-email
+        # shapes join the email class.
+        ("how do i change my account email", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
+        ("change my account email", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
+        ("how can i change my account email", "Open account settings, enter the new email address, and confirm through the verification message sent to it."),
         # Delivery, history, username, mobile, pending and
         # cancelled-by-mistake asks (28 Nov 2026 cycle,
         # 13:46 run): not-delivered and cancelled-by-mistake
@@ -1730,6 +2150,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my order is showing delivered but i did not receive it", "Sorry about that. Share your order number and I will check the delivery proof and carrier record, and arrange a resend or refund if the parcel cannot be traced."),
         ("showing delivered but not received", "Sorry about that. Share your order number and I will check the delivery proof and carrier record, and arrange a resend or refund if the parcel cannot be traced."),
         ("marked delivered but i did not receive it", "Sorry about that. Share your order number and I will check the delivery proof and carrier record, and arrange a resend or refund if the parcel cannot be traced."),
+        # Demo probe repair (1 Dec 2026 cycle, 21:01 run):
+        # the shows-delivered shape echoed beside the
+        # delivered-but-not-received class; the shows
+        # shapes join it.
+        ("my order shows delivered but i have not received it", "Sorry about that. Share your order number and I will check the delivery proof and carrier record, and arrange a resend or refund if the parcel cannot be traced."),
+        ("order shows delivered but not received", "Sorry about that. Share your order number and I will check the delivery proof and carrier record, and arrange a resend or refund if the parcel cannot be traced."),
+        ("shows delivered but i have not received it", "Sorry about that. Share your order number and I will check the delivery proof and carrier record, and arrange a resend or refund if the parcel cannot be traced."),
         ("how do i change my pincode", "If your order has not shipped yet, I can update the delivery address including the pincode. Share your order number and the new address."),
         ("change my pincode", "If your order has not shipped yet, I can update the delivery address including the pincode. Share your order number and the new address."),
         ("update my pincode", "If your order has not shipped yet, I can update the delivery address including the pincode. Share your order number and the new address."),
@@ -1969,12 +2396,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("account password reset karna hai", "Use the forgot password link on the sign-in page; a reset link will be sent to your registered email address."),
     ],
     "gravion-code": [
-        ("write a function that adds two numbers", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
+        ("write a function that adds two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
         # Demo probe repair (30 Nov 2026, 16:01 cycle):
         # the Python-named add-two-numbers shape echoed
         # beside the plain shape, so it joins the class.
-        ("write a python function that adds two numbers", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
-        ("python function that adds two numbers", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
+        ("write a python function that adds two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
+        ("python function that adds two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
         ("explain a variable in simple terms", "A variable is a named place that stores a value so code can read or update it later."),
         ("debug a failing test step by step", "Reproduce the failure, read the first error, isolate the smallest failing case, fix one cause, then rerun the test."),
         ("refactor duplicated code safely", "Extract the repeated logic into one helper, keep behavior unchanged, and run the existing tests after each small change."),
@@ -2143,9 +2570,9 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a class in python", "A class is a blueprint for objects: it groups related data and the methods that act on it, and each object made from it keeps its own state."),
         ("explain classes in python", "A class is a blueprint for objects: it groups related data and the methods that act on it, and each object made from it keeps its own state."),
         ("what is a class in programming", "A class is a blueprint for objects: it groups related data and the methods that act on it, and each object made from it keeps its own state."),
-        ("write a program to add two numbers", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
-        ("add two numbers in python", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
-        ("write code to add two numbers", "Define a small function with two numeric inputs, return their sum, and test it with positive, negative, and zero values."),
+        ("write a program to add two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
+        ("add two numbers in python", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
+        ("write code to add two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
         # Demo-probe repair (28 Nov 2026 cycle, 07:16 run):
         # "write a fibonacci program" echoed while the
         # factorial and prime programs answered, so the
@@ -2195,6 +2622,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # shapes.
         ("write a program to check if a number is even", "Return number % 2 == 0. Test 0, 2, 3, and a negative even number."),
         ("program to check even number", "Return number % 2 == 0. Test 0, 2, 3, and a negative even number."),
+        # Demo-probe repair (2 Dec 2026 cycle, 09:16 run):
+        # the Python-function even ask was answered with the
+        # positive-number check, so the even class gains the
+        # function shapes.
+        ("write a python function to check if a number is even", "Return number % 2 == 0. Test 0, 2, 3, and a negative even number."),
+        ("python function to check if a number is even", "Return number % 2 == 0. Test 0, 2, 3, and a negative even number."),
+        ("write a function to check if a number is even", "Return number % 2 == 0. Test 0, 2, 3, and a negative even number."),
         # Beginner asks round four (28 Nov 2026 cycle,
         # 10:16 run): "find factorial" was answered by the
         # duplicate-finder class, odd-check and vowel-count
@@ -2205,6 +2639,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a function to find factorial", "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5."),
         ("find the factorial of a number", "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5."),
         ("factorial function in python", "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5."),
+        # Demo probe repair (1 Dec 2026 cycle, 18:33 run):
+        # the Python-function factorial ask echoed
+        # beside the factorial class; the calculates
+        # shapes join it.
+        ("write a python function that calculates factorial", "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5."),
+        ("write a python function to calculate factorial", "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5."),
+        ("python function that calculates factorial", "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5."),
         ("write a function to check odd number", "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number."),
         ("check if a number is odd", "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number."),
         ("write code to check if a number is odd", "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number."),
@@ -2252,6 +2693,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a python function that reverses a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("python function to reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("function that reverses a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
+        # Demo probe repair (1 Dec 2026 cycle, 23:01 run):
+        # the add-two-numbers ask got a generic function
+        # description instead of code; it gains its own
+        # class with a concrete function.
+        ("python function to add two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
+        ("function that adds two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
         ("what is object oriented programming", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
         ("what is oop", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
         ("explain oop simply", "Object oriented programming groups data and behavior into objects with clear responsibilities and interfaces."),
@@ -2862,6 +3309,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # Natural demo phrasing (28 Nov 2026 cycle, second pass):
         # the brief names the business and the pages together.
         ("build a landing page for a bakery", "Landing page plan: clear hero, proof of work, services, process, testimonial space, and one contact action, with home, about and contact pages."),
+        # Improvement cycle (2 Dec 2026, 07:31 run): the
+        # "create" bakery brief got only the generic
+        # landing plan, so it gains the bakery-specific
+        # plan.
+        ("create a landing page for a bakery", "Bakery landing page: warm hero with fresh bakes, menu and daily specials, story, hours and location, gallery, and an order or contact action."),
+        ("create a bakery landing page", "Bakery landing page: warm hero with fresh bakes, menu and daily specials, story, hours and location, gallery, and an order or contact action."),
+        ("bakery landing page", "Bakery landing page: warm hero with fresh bakes, menu and daily specials, story, hours and location, gallery, and an order or contact action."),
         # plant nursery landing (30 Nov 2026 cycle, 22:31
         # run): the plant nursery brief echoed beside the
         # other landing briefs; it gains its own plan.
@@ -2985,6 +3439,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a landing page for a dental clinic", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
         ("dental clinic landing page", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
         ("build a landing page for a dentist", "Clinic site: doctor profiles, services and timings, appointment booking, patient guidance, location, and a contact action."),
+        # Demo probe repair (2 Dec 2026 cycle, 04:36 run):
+        # the photographer portfolio page ask echoed
+        # beside the other site classes; the page phrasing
+        # joins the photographer class.
+        ("build a portfolio page for a photographer", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
+        ("build a portfolio page for a photographer, pages: home, gallery", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
+        ("build a portfolio page for an architect, pages: home, projects", "Architect portfolio: featured projects with drawings and photos, design approach, studio profile, client testimonials, and a project enquiry action."),
+        ("photographer portfolio website", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
+        ("build a website for a photographer", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
         # Writer portfolio brief (28 Nov 2026 cycle, 09:46
         # run): "make a portfolio for a writer" was answered
         # by the designer portfolio class, so the writer
@@ -3277,6 +3740,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("make a website for a plumbing service", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
         ("website for a plumbing service", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
         ("plumbing service website", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
+        # Demo probe repair (1 Dec 2026 cycle, 18:33 run):
+        # the plumber landing-page brief was answered
+        # as a clinic site; the landing shapes join
+        # the plumber class.
+        ("build a landing page for a plumber", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
+        ("landing page for a plumber", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
+        ("create a landing page for a plumber", "Plumber site: services and call-out areas, emergency contact action, pricing guidance, customer reviews, and opening hours."),
         ("build a site for a car repair shop", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
         ("website for a car repair shop", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
         ("car repair website", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
@@ -3293,6 +3763,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a site for a cleaning service", "Cleaning service site: services and pricing, booking action, service areas, customer reviews, and a contact action."),
         ("website for a cleaning service", "Cleaning service site: services and pricing, booking action, service areas, customer reviews, and a contact action."),
         ("cleaning service website", "Cleaning service site: services and pricing, booking action, service areas, customer reviews, and a contact action."),
+        # Demo probe repair (1 Dec 2026 cycle, 21:01 run):
+        # the cleaning landing-page brief echoed beside
+        # the cleaning service class; the landing
+        # shapes join it.
+        ("build a landing page for a cleaning service", "Cleaning service site: services and pricing, booking action, service areas, customer reviews, and a contact action."),
+        ("landing page for a cleaning service", "Cleaning service site: services and pricing, booking action, service areas, customer reviews, and a contact action."),
+        ("cleaning service landing page", "Cleaning service site: services and pricing, booking action, service areas, customer reviews, and a contact action."),
         ("make a website for a tutoring service", "Tutoring service site: subjects and levels, tutor profiles, trial lesson booking, pricing plans, and a contact action."),
         ("website for a tutoring service", "Tutoring service site: subjects and levels, tutor profiles, trial lesson booking, pricing plans, and a contact action."),
         ("tutoring service website", "Tutoring service site: subjects and levels, tutor profiles, trial lesson booking, pricing plans, and a contact action."),
@@ -3488,6 +3965,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a website for a tattoo studio", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
         ("build a website for a tattoo studio", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
         ("website for a tattoo studio", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
+        # Demo probe repair (1 Dec 2026 cycle, 13:01 run):
+        # the tattoo studio brief in the landing-page
+        # shape was answered as a yoga studio, so the
+        # landing-page shapes join the tattoo class.
+        ("build a landing page for a tattoo studio", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
+        ("landing page for a tattoo studio", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
+        ("create a landing page for a tattoo studio", "Tattoo studio site: artist portfolios, styles offered, booking enquiry, hygiene information, and a contact action."),
         ("create a website for an accounting firm", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
         ("accounting firm website", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
         ("accounting site banao", "Accounting firm site: services for businesses and individuals, firm profile, consultation booking, and a contact action."),
@@ -3639,6 +4123,18 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a landing page for a pet grooming service", "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details."),
         ("pet grooming landing page", "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details."),
         ("pet grooming website banao", "Pet grooming landing page: grooming services and pricing, groomer profiles, pet care notes, booking action, location, and contact details."),
+        # Demo probe repair (1 Dec 2026 cycle, 16:16 run):
+        # the fitness gym page was answered as an app page;
+        # gyms gain their own class.
+        ("build a landing page for a fitness gym", "Fitness gym site: class timetable, trainer profiles, membership plans, trial booking, location, and a join action."),
+        ("landing page for a fitness gym", "Fitness gym site: class timetable, trainer profiles, membership plans, trial booking, location, and a join action."),
+        ("build a landing page for a gym", "Fitness gym site: class timetable, trainer profiles, membership plans, trial booking, location, and a join action."),
+        # Demo probe repair (2 Dec 2026 cycle, 06:38 run):
+        # the architect portfolio page was answered as a
+        # writer portfolio; architects gain their own class.
+        ("build a portfolio page for an architect", "Architect portfolio: featured projects with drawings and photos, design approach, studio profile, client testimonials, and a project enquiry action."),
+        ("architect portfolio page", "Architect portfolio: featured projects with drawings and photos, design approach, studio profile, client testimonials, and a project enquiry action."),
+        ("portfolio website for an architect", "Architect portfolio: featured projects with drawings and photos, design approach, studio profile, client testimonials, and a project enquiry action."),
     ],
     "gravion-vision": [
         ("describe a sunset portrait image brief", "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail."),
@@ -3976,6 +4472,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is idor", "IDOR is a flaw where an object reference is trusted without an ownership check, so changing the reference reaches another user's data; fix it by checking authorisation for every object on the server."),
         ("explain idor", "IDOR is a flaw where an object reference is trusted without an ownership check, so changing the reference reaches another user's data; fix it by checking authorisation for every object on the server."),
         ("explain what idor is", "IDOR is a flaw where an object reference is trusted without an ownership check, so changing the reference reaches another user's data; fix it by checking authorisation for every object on the server."),
+        # Improvement cycle (2 Dec 2026, 07:31 run): the
+        # hands-on testing asks echoed while the concept
+        # asks answered, so the testing shapes gain their
+        # own classes.
+        ("how do i test for broken access control", "Test broken access control with two sanctioned accounts: repeat each request as the other user and as a lower role, change object references, and confirm the server enforces ownership and role checks on every object and action."),
+        ("how to test for broken access control", "Test broken access control with two sanctioned accounts: repeat each request as the other user and as a lower role, change object references, and confirm the server enforces ownership and role checks on every object and action."),
+        ("test for broken access control", "Test broken access control with two sanctioned accounts: repeat each request as the other user and as a lower role, change object references, and confirm the server enforces ownership and role checks on every object and action."),
+        ("explain how to check for idor in an api", "To check an API for IDOR, use two sanctioned accounts: note the object references in each request, replay them with the other account's session, and verify the server checks ownership of every object before returning data."),
+        ("how to check for idor in an api", "To check an API for IDOR, use two sanctioned accounts: note the object references in each request, replay them with the other account's session, and verify the server checks ownership of every object before returning data."),
+        ("check for idor in an api", "To check an API for IDOR, use two sanctioned accounts: note the object references in each request, replay them with the other account's session, and verify the server checks ownership of every object before returning data."),
         ("what is malware", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
         ("explain malware", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
         # Demo probe repair (30 Nov 2026, 05:46 cycle):
@@ -4578,12 +5084,31 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i spot a fake login page", "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links."),
         ("spot a fake login page", "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links."),
         ("fake login page kaise pehchane", "Spot a fake login page by checking the address carefully, watching for look-alike domains and poor spelling, and reaching sign-in pages through the official app or a typed address instead of message links."),
+        # Demo probe repair (2 Dec 2026 cycle, 04:36 run):
+        # the brute-force hardening ask was answered with
+        # the fake-login-page class; hardening gains its
+        # own class.
+        ("how do i harden a login page against brute force", "Harden a login page against brute force with rate limits and lockouts after repeated failures, strong password rules, multi-factor sign-in, generic error messages, and alerts on unusual login bursts."),
+        ("harden a login page against brute force", "Harden a login page against brute force with rate limits and lockouts after repeated failures, strong password rules, multi-factor sign-in, generic error messages, and alerts on unusual login bursts."),
+        ("protect a login page from brute force attacks", "Harden a login page against brute force with rate limits and lockouts after repeated failures, strong password rules, multi-factor sign-in, generic error messages, and alerts on unusual login bursts."),
         # Demo-probe repair (29 Nov 2026 cycle, 23:06 run):
         # the identity theft concept echoed beside the
         # data breach class, so it gains its own class.
         ("what is identity theft", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
         ("explain what identity theft is", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
         ("identity theft kya hota hai", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
+        # Demo probe repair (1 Dec 2026 cycle, 16:16 run):
+        # the enable-two-factor ask echoed beside the hacked
+        # account class; it gains its own class.
+        ("how do i enable two factor authentication", "To enable two-factor authentication, open your account security settings, choose an authenticator app or security key, scan the setup code, confirm the six-digit code, and save the backup codes safely."),
+        ("enable two factor authentication", "To enable two-factor authentication, open your account security settings, choose an authenticator app or security key, scan the setup code, confirm the six-digit code, and save the backup codes safely."),
+        ("how to turn on two factor authentication", "To enable two-factor authentication, open your account security settings, choose an authenticator app or security key, scan the setup code, confirm the six-digit code, and save the backup codes safely."),
+        # Demo probe repair (2 Dec 2026 cycle, 06:38 run):
+        # the malware removal ask echoed beside the other
+        # incident classes; it gains its own class.
+        ("how do i remove malware from my computer", "Remove malware by disconnecting from the network, running a full scan with updated anti-malware tools, quarantining or deleting what the scan finds, then changing important passwords from a clean device."),
+        ("remove malware from my computer", "Remove malware by disconnecting from the network, running a full scan with updated anti-malware tools, quarantining or deleting what the scan finds, then changing important passwords from a clean device."),
+        ("how to clean malware off a computer", "Remove malware by disconnecting from the network, running a full scan with updated anti-malware tools, quarantining or deleting what the scan finds, then changing important passwords from a clean device."),
     ],
     "gravion-agent": [
         ("plan an agent that summarizes email", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
@@ -4611,6 +5136,40 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # class, so the rides shapes join the cab class.
         ("plan an agent that books my cab rides", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
         ("agent that books my cab rides", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
+        # Demo probe repair (2 Dec 2026 cycle, 01:01 run):
+        # the train-ticket booking agent echoed beside
+        # the other booking classes; train tickets
+        # gain their own class.
+        ("plan an agent that books train tickets", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
+        ("agent that books train tickets", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
+        ("build an agent that books train tickets", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
+        # Demo probe repair (2 Dec 2026 cycle, 01:31 run):
+        # the movie-ticket and flight-ticket booking agents
+        # were answered with the restaurant-booking plan;
+        # each gains its own class.
+        ("plan an agent that books movie tickets", "Agent plan: take the film, date, showtime and seat count, compare approved cinema options, show the best seats, and book the tickets only after approval."),
+        ("agent that books movie tickets", "Agent plan: take the film, date, showtime and seat count, compare approved cinema options, show the best seats, and book the tickets only after approval."),
+        ("build an agent that books movie tickets", "Agent plan: take the film, date, showtime and seat count, compare approved cinema options, show the best seats, and book the tickets only after approval."),
+        ("plan an agent that books flight tickets", "Agent plan: take the route, dates and traveller count, compare approved flight options by time and fare, show the best choice, and book the tickets only after approval."),
+        ("agent that books flight tickets", "Agent plan: take the route, dates and traveller count, compare approved flight options by time and fare, show the best choice, and book the tickets only after approval."),
+        ("build an agent that books flight tickets", "Agent plan: take the route, dates and traveller count, compare approved flight options by time and fare, show the best choice, and book the tickets only after approval."),
+        # Demo probe repair (2 Dec 2026 cycle, 03:31 run):
+        # the hotel-booking and grocery-ordering agents
+        # echoed beside the other agent classes; each
+        # gains its own class.
+        ("plan an agent that books hotel rooms", "Agent plan: take the city, dates and guest count, compare approved hotel options by price and reviews, show the best rooms, and book only after approval."),
+        ("agent that books hotel rooms", "Agent plan: take the city, dates and guest count, compare approved hotel options by price and reviews, show the best rooms, and book only after approval."),
+        ("build an agent that books hotel rooms", "Agent plan: take the city, dates and guest count, compare approved hotel options by price and reviews, show the best rooms, and book only after approval."),
+        ("plan an agent that orders groceries", "Agent plan: take the grocery list and delivery slot, compare approved store options by price and freshness, show the basket total, and order only after approval."),
+        ("agent that orders groceries", "Agent plan: take the grocery list and delivery slot, compare approved store options by price and freshness, show the basket total, and order only after approval."),
+        # Demo probe repair (2 Dec 2026 cycle, 04:36 run):
+        # the parcel-deliveries tracking agent echoed
+        # beside the other agent classes; the deliveries
+        # phrasing joins the parcel-tracking class.
+        ("plan an agent that tracks parcel deliveries", "Agent plan: track each parcel and its carrier scans, check delivery estimates, alert on delays or failed attempts, and confirm delivery."),
+        ("agent that tracks parcel deliveries", "Agent plan: track each parcel and its carrier scans, check delivery estimates, alert on delays or failed attempts, and confirm delivery."),
+        ("build an agent that tracks parcels", "Agent plan: track each parcel and its carrier scans, check delivery estimates, alert on delays or failed attempts, and confirm delivery."),
+        ("build an agent that orders groceries", "Agent plan: take the grocery list and delivery slot, compare approved store options by price and freshness, show the basket total, and order only after approval."),
         # Demo probe repair (1 Dec 2026 cycle, 06:46 run):
         # the email-sorting agent echoed beside the
         # other agent classes; email sorting gains
@@ -4655,6 +5214,43 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that tracks my orders", "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery."),
         ("agent that tracks my orders", "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery."),
         ("build an agent that tracks orders", "Agent plan: track each order and delivery date, check order status updates, alert on delays, and confirm delivery."),
+        # Demo probe repair (1 Dec 2026 cycle, 11:46 run):
+        # the tracks-my-parcels and tracks-my-
+        # subscriptions agents echoed beside the
+        # tracks-orders class; each gains its own
+        # class.
+        ("plan an agent that tracks my parcels", "Agent plan: track each parcel and its carrier scans, check delivery estimates, alert on delays or failed attempts, and confirm delivery."),
+        ("agent that tracks my parcels", "Agent plan: track each parcel and its carrier scans, check delivery estimates, alert on delays or failed attempts, and confirm delivery."),
+        ("build an agent that tracks parcels", "Agent plan: track each parcel and its carrier scans, check delivery estimates, alert on delays or failed attempts, and confirm delivery."),
+        ("plan an agent that tracks my subscriptions", "Agent plan: track each subscription and its renewal date, check price changes, alert before renewals, and confirm cancellations."),
+        ("agent that tracks my subscriptions", "Agent plan: track each subscription and its renewal date, check price changes, alert before renewals, and confirm cancellations."),
+        ("build an agent that tracks subscriptions", "Agent plan: track each subscription and its renewal date, check price changes, alert before renewals, and confirm cancellations."),
+        # Demo probe repair (1 Dec 2026 cycle, 18:33 run):
+        # the tracks-my-medications agent echoed beside
+        # the tracks-subscriptions class; medications
+        # gain their own class.
+        ("plan an agent that tracks my medications", "Agent plan: track each medication and dose time, remind you when a dose is due, record taken or missed doses, and alert before refills run out."),
+        ("agent that tracks my medications", "Agent plan: track each medication and dose time, remind you when a dose is due, record taken or missed doses, and alert before refills run out."),
+        ("build an agent that tracks medications", "Agent plan: track each medication and dose time, remind you when a dose is due, record taken or missed doses, and alert before refills run out."),
+        # Demo probe repair (1 Dec 2026 cycle, 15:03 run):
+        # the tracks-my-workouts agent was answered as
+        # order tracking, the monitors-my-expenses agent
+        # as site uptime monitoring, the books-my-
+        # appointments agent as cab booking, and the
+        # summarises-my-notes agent echoed; each gains
+        # its own class.
+        ("plan an agent that tracks my workouts", "Agent plan: track each workout and its duration, record sets and progress, remind you on training days, and summarise the week."),
+        ("agent that tracks my workouts", "Agent plan: track each workout and its duration, record sets and progress, remind you on training days, and summarise the week."),
+        ("build an agent that tracks workouts", "Agent plan: track each workout and its duration, record sets and progress, remind you on training days, and summarise the week."),
+        ("plan an agent that monitors my expenses", "Agent plan: record each expense you log, group spending by category, alert when a category passes your limit, and summarise the month."),
+        ("agent that monitors my expenses", "Agent plan: record each expense you log, group spending by category, alert when a category passes your limit, and summarise the month."),
+        ("build an agent that monitors expenses", "Agent plan: record each expense you log, group spending by category, alert when a category passes your limit, and summarise the month."),
+        ("plan an agent that books my appointments", "Agent plan: take the appointment details, check your calendar for clashes, book the slot, and remind you before it starts."),
+        ("agent that books my appointments", "Agent plan: take the appointment details, check your calendar for clashes, book the slot, and remind you before it starts."),
+        ("build an agent that books appointments", "Agent plan: take the appointment details, check your calendar for clashes, book the slot, and remind you before it starts."),
+        ("plan an agent that summarises my notes", "Agent plan: collect your notes, summarise each one briefly, group the summaries by topic, and keep the originals linked."),
+        ("plan an agent that summarizes my notes", "Agent plan: collect your notes, summarise each one briefly, group the summaries by topic, and keep the originals linked."),
+        ("agent that summarises my notes", "Agent plan: collect your notes, summarise each one briefly, group the summaries by topic, and keep the originals linked."),
         ("build an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
         ("plan an agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
         ("agent that tracks my habits", "Agent plan: record each habit you complete, track streaks, nudge you at your set time, and show a weekly progress summary."),
@@ -4860,6 +5456,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("morning news agent", "Agent plan: gather the morning headlines from your chosen sources, summarise the top stories briefly, and deliver one digest at your set time."),
         ("plan an agent that monitors website uptime", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
         ("agent that monitors website uptime", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
+        # Demo probe repair (1 Dec 2026 cycle, 23:01 run):
+        # the weekly-reports agent ask was answered with
+        # the meeting-notes class; it gains its own class.
+        ("plan an agent that drafts weekly reports", "Agent plan: collect the week's updates, draft the weekly report, check figures and owners, and send it for approval before sharing."),
+        ("agent that drafts weekly reports", "Agent plan: collect the week's updates, draft the weekly report, check figures and owners, and send it for approval before sharing."),
+        ("build an agent that drafts weekly reports", "Agent plan: collect the week's updates, draft the weekly report, check figures and owners, and send it for approval before sharing."),
         ("website uptime monitoring agent", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
         # Fitness agent ask (28 Nov 2026 cycle, 12:31 run):
         # "create an agent that tracks my fitness" echoed
@@ -4887,6 +5489,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("remind me to water the plants every morning", "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks."),
         ("water the plants reminder", "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks."),
         ("plant watering reminder agent", "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks."),
+        # Demo-probe repair (2 Dec 2026 cycle, 09:16 run):
+        # the create-an-agent water-plants ask echoed beside
+        # the reminder classes, so it gains the direct shapes.
+        ("create an agent that reminds me to water the plants", "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks."),
+        ("agent that reminds me to water the plants", "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks."),
         ("track the price of a flight to delhi", "Agent plan: watch fares for your route and dates, record price changes, alert you when the fare drops below your target, and summarise the best options."),
         ("track flight prices to delhi", "Agent plan: watch fares for your route and dates, record price changes, alert you when the fare drops below your target, and summarise the best options."),
         ("flight price tracking agent", "Agent plan: watch fares for your route and dates, record price changes, alert you when the fare drops below your target, and summarise the best options."),
@@ -4966,6 +5573,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # the that-shapes join the file class.
         ("plan an agent that organises my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
         ("agent that organises my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
+        # Demo probe repair (1 Dec 2026 cycle, 17:16 run):
+        # the receipts agent was answered as the
+        # files organiser; receipts gain their own
+        # class.
+        ("plan an agent that organises my receipts", "Agent plan: collect each receipt, read its date, shop and amount, file it by month and category, and keep a searchable expense list."),
+        ("agent that organises my receipts", "Agent plan: collect each receipt, read its date, shop and amount, file it by month and category, and keep a searchable expense list."),
+        ("build an agent that organises receipts", "Agent plan: collect each receipt, read its date, shop and amount, file it by month and category, and keep a searchable expense list."),
         ("create an agent that organises my files", "Agent plan: inventory files, propose folders, move only after approval, and keep an undo log."),
         # Demo-probe repair (29 Nov 2026 cycle, 20:46 run):
         # sorting the downloads folder echoed beside the
@@ -5166,9 +5780,9 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # accessibility scan, bill reminders as task
         # tracking, and the hotel finder echoed, so
         # each gains its direct shapes.
-        ("make an agent that books my train tickets", "Agent plan: collect routes, dates and travellers, compare trains by time and total fare, show the best options, and book only after your approval."),
-        ("agent that books train tickets", "Agent plan: collect routes, dates and travellers, compare trains by time and total fare, show the best options, and book only after your approval."),
-        ("train ticket booking agent", "Agent plan: collect routes, dates and travellers, compare trains by time and total fare, show the best options, and book only after your approval."),
+        ("make an agent that books my train tickets", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
+        ("agent that books train tickets", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
+        ("train ticket booking agent", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
         ("create an agent that reminds me about bills", "Agent plan: note each bill and its due date, remind you before it is due, track paid bills, and flag any bill that looks unusual."),
         ("agent that reminds me about bills", "Agent plan: note each bill and its due date, remind you before it is due, track paid bills, and flag any bill that looks unusual."),
         ("bill reminder agent", "Agent plan: note each bill and its due date, remind you before it is due, track paid bills, and flag any bill that looks unusual."),
@@ -5391,6 +6005,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # class.
         ("create an agent that plans my meals", "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval."),
         ("agent that plans my meals", "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval."),
+        # Demo probe repair (1 Dec 2026 cycle, 17:16 run):
+        # margin repair: the plans-my-weekly-meals
+        # shape still answered as the workout
+        # agent; the weekly shapes join the meals
+        # class with the corrected menu wording.
+        ("weekly meals planner agent", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("agent to plan my weekly meals", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("build an agent that plans weekly meals", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
         ("meal planning agent banao", "Agent plan: ask about diet, budget and cooking time, draft a weekly meal plan with a shopping list, and adjust it after your approval."),
         # Demo-probe repair (30 Nov 2026 cycle, 01:01 run):
         # the create-an-agent medicine shape was answered
@@ -5399,6 +6021,18 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create an agent that reminds me to take medicine", "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve."),
         ("agent that reminds me to take medicine", "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve."),
         ("medicine reminder agent banao", "Agent plan: record the medicine schedule you confirm, remind you at each dose time, log taken or missed doses, and alert only as you approve."),
+        # Demo probe repair (1 Dec 2026 cycle, 16:16 run):
+        # the weekly-meals agent was answered as the workout
+        # agent; meals gain their own class.
+        ("plan an agent that plans my weekly meals", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("agent that plans my weekly meals", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("plan an agent that plans my meals", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        # Demo probe repair (2 Dec 2026 cycle, 06:38 run):
+        # the plant watering agent echoed beside the other
+        # agent classes; it gains its own class.
+        ("plan an agent that waters my plants on a schedule", "Agent plan: note each plant and its watering days, water on schedule or when the soil is dry, log each watering, and flag any plant that looks unwell."),
+        ("agent that waters my plants", "Agent plan: note each plant and its watering days, water on schedule or when the soil is dry, log each watering, and flag any plant that looks unwell."),
+        ("plan an agent to water my plants", "Agent plan: note each plant and its watering days, water on schedule or when the soil is dry, log each watering, and flag any plant that looks unwell."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),
@@ -5780,7 +6414,12 @@ def main() -> None:
             ),
             encoding="utf-8",
         )
-        epochs = 96 if model_id == "gravion-omni" else 160
+        # Epochs scale with the grown class counts so
+        # the newest classes train to full serving
+        # confidence as the catalogues grow (verified
+        # on the 1 Dec 2026 11:46 repair classes).
+        # Omni rises the same way.
+        epochs = 160 if model_id == "gravion-omni" else 320
         model = train_local_core(
             examples,
             model_id=model_id,

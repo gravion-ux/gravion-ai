@@ -286,7 +286,7 @@ def test_catalog_total_parameters_sums_the_bundled_registry():
 
 def test_catalog_models_at_least_filters_by_parameter_count():
     catalog = ModelCatalog.load()
-    large = {e.id for e in catalog.models_at_least(1_000_000)}
+    large = {e.id for e in catalog.models_at_least(2_000_000)}
     assert large == {"gravion-core", "gravion-omni"}
     assert catalog.models_at_least(10_000_000_000) == []
 
@@ -301,7 +301,7 @@ def test_cli_models_list_shows_parameters_architecture_and_dtype(capsys):
 
 
 def test_cli_models_list_min_parameters_filter(capsys):
-    assert main(["models", "list", "--min-parameters", "1000000"]) == 0
+    assert main(["models", "list", "--min-parameters", "2000000"]) == 0
     out = capsys.readouterr().out
     assert "gravion-core" in out
     assert "gravion-omni" in out
