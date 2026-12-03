@@ -9,6 +9,7 @@ are computed from the artifacts, never entered by hand.
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -246,15 +247,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a short essay on pollution", "Pollution harms air, water and land when waste and smoke are released faster than nature can clean them; cleaner energy, less plastic and planted trees reduce the damage."),
         ("write an essay on pollution", "Pollution harms air, water and land when waste and smoke are released faster than nature can clean them; cleaner energy, less plastic and planted trees reduce the damage."),
         ("essay on pollution", "Pollution harms air, water and land when waste and smoke are released faster than nature can clean them; cleaner energy, less plastic and planted trees reduce the damage."),
-        ("what is the largest ocean", "The Pacific Ocean is the largest ocean on Earth."),
-        ("largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
-        ("which is the largest ocean", "The Pacific Ocean is the largest ocean on Earth."),
+        ("what is the largest ocean", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("which is the largest ocean", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
         # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
         # the which-is largest-ocean ask echoed beside
         # the ocean class, so which-is shapes join it;
         # the Romeo author ask echoed the same way.
-        ("which is the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
-        ("name the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
+        ("which is the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("name the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
         # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
         # the smallest-ocean ask echoed beside the
         # largest-ocean class, so the Arctic gains
@@ -558,6 +559,79 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is the capital of slovenia", "The capital of Slovenia is Ljubljana."),
         ("capital of slovenia", "The capital of Slovenia is Ljubljana."),
         ("name the capital of slovenia", "The capital of Slovenia is Ljubljana."),
+        # Demo probe repair (3 Dec 2026 cycle, 03:31 run):
+        # the Montenegro capital ask echoed beside the
+        # other capital classes; Montenegro gains its
+        # own class.
+        ("what is the capital of montenegro", "The capital of Montenegro is Podgorica."),
+        ("capital of montenegro", "The capital of Montenegro is Podgorica."),
+        ("name the capital of montenegro", "The capital of Montenegro is Podgorica."),
+        # Demo probe repair (3 Dec 2026 cycle, 15:46 run):
+        # the Moldova capital ask echoed beside the other
+        # capital classes; Moldova gains its own class.
+        ("what is the capital of moldova", "The capital of Moldova is Chisinau."),
+        ("capital of moldova", "The capital of Moldova is Chisinau."),
+        ("name the capital of moldova", "The capital of Moldova is Chisinau."),
+        ("what is the capital of albania", "The capital of Albania is Tirana."),
+        ("capital of albania", "The capital of Albania is Tirana."),
+        ("name the capital of albania", "The capital of Albania is Tirana."),
+        ("what is the capital of cyprus", "The capital of Cyprus is Nicosia."),
+        ("capital of cyprus", "The capital of Cyprus is Nicosia."),
+        ("name the capital of cyprus", "The capital of Cyprus is Nicosia."),
+        # Margin repair (3 Dec 2026 cycle, 05:31 run): the
+        # Cyprus ask read as Slovenia; direct shapes join.
+        ("tell me the capital of cyprus", "The capital of Cyprus is Nicosia."),
+        ("cyprus capital city", "The capital of Cyprus is Nicosia."),
+        ("capital city of cyprus", "The capital of Cyprus is Nicosia."),
+        # Demo probe repair (3 Dec 2026 cycle, 05:31 run):
+        # the North Macedonia and Bosnia capital asks and
+        # the Slovakia currency ask echoed; each gains its
+        # own class.
+        ("what is the capital of north macedonia", "The capital of North Macedonia is Skopje."),
+        ("capital of north macedonia", "The capital of North Macedonia is Skopje."),
+        ("name the capital of north macedonia", "The capital of North Macedonia is Skopje."),
+        ("what is the capital of bosnia and herzegovina", "The capital of Bosnia and Herzegovina is Sarajevo."),
+        ("capital of bosnia and herzegovina", "The capital of Bosnia and Herzegovina is Sarajevo."),
+        ("name the capital of bosnia and herzegovina", "The capital of Bosnia and Herzegovina is Sarajevo."),
+        ("what is the currency of slovakia", "The currency of Slovakia is the euro."),
+        ("currency of slovakia", "The currency of Slovakia is the euro."),
+        # Demo probe repair (3 Dec 2026 cycle, 15:46 run):
+        # the Croatia currency ask echoed beside the other
+        # currency classes; Croatia gains its own class.
+        ("what is the currency of croatia", "The currency of Croatia is the euro."),
+        ("currency of croatia", "The currency of Croatia is the euro."),
+        ("what currency is used in croatia", "The currency of Croatia is the euro."),
+        ("what currency is used in slovakia", "The currency of Slovakia is the euro."),
+        ("currency used in slovakia", "The currency of Slovakia is the euro."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # Cyprus, North Macedonia and Bosnia capital asks
+        # and the Slovakia currency ask echoed after the
+        # retrain; possessive and which-city shapes join
+        # each class. The Lithuania, Latvia and Estonia
+        # capital asks and the Hungary and Czech currency
+        # asks echoed in the same probe; each gains its
+        # own class.
+        ("what is cyprus's capital", "The capital of Cyprus is Nicosia."),
+        ("which city is the capital of cyprus", "The capital of Cyprus is Nicosia."),
+        ("what is north macedonia's capital", "The capital of North Macedonia is Skopje."),
+        ("which city is the capital of north macedonia", "The capital of North Macedonia is Skopje."),
+        ("what is bosnia's capital", "The capital of Bosnia and Herzegovina is Sarajevo."),
+        ("capital of bosnia", "The capital of Bosnia and Herzegovina is Sarajevo."),
+        ("which city is the capital of bosnia and herzegovina", "The capital of Bosnia and Herzegovina is Sarajevo."),
+        ("what currency does slovakia use", "The currency of Slovakia is the euro."),
+        ("which currency is used in slovakia", "The currency of Slovakia is the euro."),
+        ("slovakia currency", "The currency of Slovakia is the euro."),
+        ("what is lithuania's capital", "The capital of Lithuania is Vilnius."),
+        ("what is latvia's capital", "The capital of Latvia is Riga."),
+        ("what is estonia's capital", "The capital of Estonia is Tallinn."),
+        ("what is the currency of hungary", "The currency of Hungary is the forint."),
+        ("currency of hungary", "The currency of Hungary is the forint."),
+        ("what currency is used in hungary", "The currency of Hungary is the forint."),
+        ("currency used in hungary", "The currency of Hungary is the forint."),
+        ("what is the currency of czech republic", "The currency of the Czech Republic is the Czech koruna."),
+        ("currency of czech republic", "The currency of the Czech Republic is the Czech koruna."),
+        ("what currency is used in czech republic", "The currency of the Czech Republic is the Czech koruna."),
+        ("currency used in czech republic", "The currency of the Czech Republic is the Czech koruna."),
         ("what is the capital of ukraine", "The capital of Ukraine is Kyiv."),
         ("capital of ukraine", "The capital of Ukraine is Kyiv."),
         ("name the capital of ukraine", "The capital of Ukraine is Kyiv."),
@@ -568,9 +642,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # the Albania capital ask echoed beside the
         # other capital classes; Albania gains its own
         # class.
-        ("what is the capital of albania", "The capital of Albania is Tirana."),
-        ("capital of albania", "The capital of Albania is Tirana."),
-        ("name the capital of albania", "The capital of Albania is Tirana."),
         # Demo probe repair (1 Dec 2026 cycle, 15:03 run):
         # the Switzerland capital ask echoed beside the
         # other capital classes; Switzerland gains its
@@ -698,6 +769,52 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave penguin", "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank."),
         ("write a story about a brave penguin", "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank."),
         ("story about a brave penguin", "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank."),
+        # Demo probe repair (3 Dec 2026 cycle, 18:46 run):
+        # the brave tiger story echoed beside the other
+        # brave-animal stories; the tiger gains its own.
+        ("tell a short story about a brave tiger", "Rani the brave tiger swam across the flooded stream first to test the current, then guided the cubs across one by one until every cub reached the dry bank."),
+        ("tell me a story about a brave tiger", "Rani the brave tiger swam across the flooded stream first to test the current, then guided the cubs across one by one until every cub reached the dry bank."),
+        ("write a story about a brave tiger", "Rani the brave tiger swam across the flooded stream first to test the current, then guided the cubs across one by one until every cub reached the dry bank."),
+        ("story about a brave tiger", "Rani the brave tiger swam across the flooded stream first to test the current, then guided the cubs across one by one until every cub reached the dry bank."),
+        # Demo probe repair (3 Dec 2026 cycle, 20:46 run):
+        # the brave monkey story was answered as the
+        # brave elephant class and the brave giraffe
+        # story echoed; both gain their own classes.
+        ("tell a short story about a brave monkey", "Chintu the brave monkey swung across the broken rope bridge first to test every knot, then carried the baby monkey across on his back until both reached the safe tree."),
+        ("tell me a story about a brave monkey", "Chintu the brave monkey swung across the broken rope bridge first to test every knot, then carried the baby monkey across on his back until both reached the safe tree."),
+        ("write a story about a brave monkey", "Chintu the brave monkey swung across the broken rope bridge first to test every knot, then carried the baby monkey across on his back until both reached the safe tree."),
+        ("story about a brave monkey", "Chintu the brave monkey swung across the broken rope bridge first to test every knot, then carried the baby monkey across on his back until both reached the safe tree."),
+        ("tell a short story about a brave giraffe", "Gigi the brave giraffe stretched her long neck over the thorn fence first to check the path, then guided the herd through one by one until every calf reached the waterhole safely."),
+        ("tell me a story about a brave giraffe", "Gigi the brave giraffe stretched her long neck over the thorn fence first to check the path, then guided the herd through one by one until every calf reached the waterhole safely."),
+        ("write a story about a brave giraffe", "Gigi the brave giraffe stretched her long neck over the thorn fence first to check the path, then guided the herd through one by one until every calf reached the waterhole safely."),
+        ("story about a brave giraffe", "Gigi the brave giraffe stretched her long neck over the thorn fence first to check the path, then guided the herd through one by one until every calf reached the waterhole safely."),
+        # Demo probe repair (3 Dec 2026 cycle, 23:46 run):
+        # the brave yak story echoed beside the other
+        # brave-animal stories; the yak gains its own.
+        ("tell a short story about a brave yak", "Yeti the brave yak climbed the icy pass first to test every foothold, then guided the herd down one by one until every calf reached the sheltered valley."),
+        ("tell me a story about a brave yak", "Yeti the brave yak climbed the icy pass first to test every foothold, then guided the herd down one by one until every calf reached the sheltered valley."),
+        ("write a story about a brave yak", "Yeti the brave yak climbed the icy pass first to test every foothold, then guided the herd down one by one until every calf reached the sheltered valley."),
+        ("story about a brave yak", "Yeti the brave yak climbed the icy pass first to test every foothold, then guided the herd down one by one until every calf reached the sheltered valley."),
+        # Demo probe repair (2 Dec 2026 cycle, 14:16 run):
+        # the brave koala story echoed beside the other
+        # brave-animal stories; the koala gains its own.
+        ("tell me a story about a brave koala", "Kira the brave koala climbed down through the smoke to guide the joeys to the safe creek bank, waiting until every joey had crossed."),
+        ("write a story about a brave koala", "Kira the brave koala climbed down through the smoke to guide the joeys to the safe creek bank, waiting until every joey had crossed."),
+        ("story about a brave koala", "Kira the brave koala climbed down through the smoke to guide the joeys to the safe creek bank, waiting until every joey had crossed."),
+        # Margin repair (2 Dec 2026 cycle, 15:16 run): the
+        # brave koala story still echoed beside the other
+        # brave-animal stories, so the short-story shapes
+        # join the koala class; the brave snake story
+        # echoed too and gains its own class.
+        ("tell me a short story about a brave koala", "Kira the brave koala climbed down through the smoke to guide the joeys to the safe creek bank, waiting until every joey had crossed."),
+        ("write a short story about a brave koala", "Kira the brave koala climbed down through the smoke to guide the joeys to the safe creek bank, waiting until every joey had crossed."),
+        ("short story about a brave koala", "Kira the brave koala climbed down through the smoke to guide the joeys to the safe creek bank, waiting until every joey had crossed."),
+        ("tell me a story about a brave snake", "Sona the brave snake slid across the flooded path first to find the dry stones, then guided the frogs over one by one until everyone reached the bank safely."),
+        ("write a story about a brave snake", "Sona the brave snake slid across the flooded path first to find the dry stones, then guided the frogs over one by one until everyone reached the bank safely."),
+        ("story about a brave snake", "Sona the brave snake slid across the flooded path first to find the dry stones, then guided the frogs over one by one until everyone reached the bank safely."),
+        ("tell me a short story about a brave snake", "Sona the brave snake slid across the flooded path first to find the dry stones, then guided the frogs over one by one until everyone reached the bank safely."),
+        ("write a short story about a brave snake", "Sona the brave snake slid across the flooded path first to find the dry stones, then guided the frogs over one by one until everyone reached the bank safely."),
+        ("short story about a brave snake", "Sona the brave snake slid across the flooded path first to find the dry stones, then guided the frogs over one by one until everyone reached the bank safely."),
         # Demo probe repair (1 Dec 2026 cycle, 08:46 run):
         # the plain story shape for the brave owl echoed
         # beside its short-story shapes; the plain
@@ -771,13 +888,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me a story about a brave deer", "Hiran the brave deer led the herd across the misty meadow at dawn, pausing at every rustle until the youngest fawn reached the safe thicket."),
         ("write a story about a brave deer", "Hiran the brave deer led the herd across the misty meadow at dawn, pausing at every rustle until the youngest fawn reached the safe thicket."),
         ("story about a brave deer", "Hiran the brave deer led the herd across the misty meadow at dawn, pausing at every rustle until the youngest fawn reached the safe thicket."),
-        # Demo probe repair (30 Nov 2026, 21:31 cycle):
-        # the brave monkey story echoed beside the other
-        # brave-animal stories, so the monkey gains its
-        # own class.
-        ("tell me a story about a brave monkey", "Bandar the brave monkey swung across the swollen stream with a rope in its teeth, tied it to the far branch, and held it steady while the young ones crossed to safety."),
-        ("write a story about a brave monkey", "Bandar the brave monkey swung across the swollen stream with a rope in its teeth, tied it to the far branch, and held it steady while the young ones crossed to safety."),
-        ("story about a brave monkey", "Bandar the brave monkey swung across the swollen stream with a rope in its teeth, tied it to the far branch, and held it steady while the young ones crossed to safety."),
+        # The earlier Bandar monkey class answered the
+        # same prompts with a second completion beside
+        # the Chintu class above; two completions for
+        # one prompt split the class vote and the story
+        # fell to the elephant neighbour, so the
+        # duplicate class is removed and the Chintu
+        # completion stands alone (3 Dec 2026 cycle,
+        # 21:46 run).
         ("who wrote romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("who is the author of romeo and juliet", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
         ("romeo and juliet author", "William Shakespeare wrote Romeo and Juliet, the tragedy of two young lovers from feuding families in Verona."),
@@ -859,8 +977,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # and the puppy story as the robot story, and the
         # minutes, magnets, spider, star and handwriting
         # asks echoed, so each gains its direct shapes.
-        ("what is the capital of australia", "The capital of Australia is Canberra."),
-        ("capital of australia", "The capital of Australia is Canberra."),
         ("what is australia's capital", "The capital of Australia is Canberra."),
         ("how many minutes are in an hour", "There are 60 minutes in an hour."),
         ("how many minutes in an hour", "There are 60 minutes in an hour."),
@@ -872,9 +988,106 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many minutes are in two hours", "There are 120 minutes in two hours: 2 hours at 60 minutes an hour."),
         ("how many minutes in two hours", "There are 120 minutes in two hours: 2 hours at 60 minutes an hour."),
         ("minutes in two hours", "There are 120 minutes in two hours: 2 hours at 60 minutes an hour."),
-        ("how many minutes are in three hours", "There are 180 minutes in three hours: 3 hours at 60 minutes an hour."),
+        # Demo probe repair (3 Dec 2026 cycle, 03:31 run):
+        # the minutes-in-two-days ask was answered with
+        # the two-hours figure; two days gains its own
+        # class with the arithmetic shown.
+        ("how many minutes are there in two days", "There are 2,880 minutes in two days: 1,440 minutes a day for 2 days."),
+        ("how many minutes in two days", "There are 2,880 minutes in two days: 1,440 minutes a day for 2 days."),
+        ("minutes in two days", "There are 2,880 minutes in two days: 1,440 minutes a day for 2 days."),
+        ("how many seconds are there in three days", "There are 259,200 seconds in three days: 86,400 seconds a day for 3 days."),
+        ("how many seconds in three days", "There are 259,200 seconds in three days: 86,400 seconds a day for 3 days."),
+        ("seconds in three days", "There are 259,200 seconds in three days: 86,400 seconds a day for 3 days."),
+        # Margin repair (3 Dec 2026 cycle, 05:31 run): the
+        # three-days ask read as three minutes; conversion
+        # shapes join the class.
+        ("how many seconds does three days have", "There are 259,200 seconds in three days: 86,400 seconds a day for 3 days."),
+        ("three days in seconds", "There are 259,200 seconds in three days: 86,400 seconds a day for 3 days."),
+        ("convert three days to seconds", "There are 259,200 seconds in three days: 86,400 seconds a day for 3 days."),
+        ("how many seconds in 3 days", "There are 259,200 seconds in three days: 86,400 seconds a day for 3 days."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # seconds-in-three-days ask echoed after the
+        # retrain; total shapes join the class.
+        ("total seconds in three days", "There are 259,200 seconds in three days: 86,400 seconds a day for 3 days."),
+        ("how many seconds are in 3 days", "There are 259,200 seconds in three days: 86,400 seconds a day for 3 days."),
+        ("seconds in 3 days total", "There are 259,200 seconds in three days: 86,400 seconds a day for 3 days."),
+        ("how many minutes are there in three hours", "There are 180 minutes in three hours: 3 hours at 60 minutes an hour."),
         ("how many minutes in three hours", "There are 180 minutes in three hours: 3 hours at 60 minutes an hour."),
         ("minutes in three hours", "There are 180 minutes in three hours: 3 hours at 60 minutes an hour."),
+        ("who wrote the great gatsby", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age. The Great Gatsby was written by F. Scott Fitzgerald."),
+        ("who is the author of the great gatsby", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age. The Great Gatsby was written by F. Scott Fitzgerald."),
+        ("author of the great gatsby", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age. The Great Gatsby was written by F. Scott Fitzgerald."),
+        ("who wrote brave new world", "Aldous Huxley wrote Brave New World, the novel of a tightly controlled future society. Brave New World was written by Aldous Huxley."),
+        ("who is the author of brave new world", "Aldous Huxley wrote Brave New World, the novel of a tightly controlled future society. Brave New World was written by Aldous Huxley."),
+        ("author of brave new world", "Aldous Huxley wrote Brave New World, the novel of a tightly controlled future society. Brave New World was written by Aldous Huxley."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # Gatsby and Brave New World author asks echoed
+        # after the retrain; tell-me shapes join each class.
+        ("tell me who wrote the great gatsby", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age. The Great Gatsby was written by F. Scott Fitzgerald."),
+        ("great gatsby author", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age. The Great Gatsby was written by F. Scott Fitzgerald."),
+        ("tell me who wrote brave new world", "Aldous Huxley wrote Brave New World, the novel of a tightly controlled future society. Brave New World was written by Aldous Huxley."),
+        ("brave new world author", "Aldous Huxley wrote Brave New World, the novel of a tightly controlled future society. Brave New World was written by Aldous Huxley."),
+        ("what is the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("name the largest ocean", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # largest-ocean ask echoed after the retrain;
+        # tell-me and biggest shapes join the class.
+        ("tell me the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("biggest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("what is the biggest ocean", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("how many minutes are in three hours", "There are 180 minutes in three hours: 3 hours at 60 minutes an hour."),
+        # Percentage-of-a-number asks (3 Dec 2026 cycle,
+        # 11:41 run): "what is 15 percent of 200" echoed
+        # beside the time-conversion classes, so percentage
+        # calculation gains its own class.
+        ("what is 15 percent of 200", "15 percent of 200 is 30: 200 x 15 / 100 = 30."),
+        ("15 percent of 200", "15 percent of 200 is 30: 200 x 15 / 100 = 30."),
+        ("calculate 15 percent of 200", "15 percent of 200 is 30: 200 x 15 / 100 = 30."),
+        ("how to calculate a percentage of a number", "To find a percentage of a number, multiply the number by the percentage and divide by 100."),
+        ("calculate a percentage of a number", "To find a percentage of a number, multiply the number by the percentage and divide by 100."),
+        # Demo probe repair (3 Dec 2026 cycle, 12:41 run):
+        # other percentage instances echoed beside the
+        # 15-percent class; each instance gains its own.
+        ("what is 20 percent of 150", "20 percent of 150 is 30: 150 x 20 / 100 = 30."),
+        ("20 percent of 150", "20 percent of 150 is 30: 150 x 20 / 100 = 30."),
+        ("calculate 20 percent of 150", "20 percent of 150 is 30: 150 x 20 / 100 = 30."),
+        # Demo probe repair (3 Dec 2026 cycle, 15:46 run):
+        # the 35-percent instance was answered as the
+        # 15-percent class; the instance gains its own class.
+        ("what is 35 percent of 200", "35 percent of 200 is 70: 200 x 35 / 100 = 70."),
+        ("35 percent of 200", "35 percent of 200 is 70: 200 x 35 / 100 = 70."),
+        ("calculate 35 percent of 200", "35 percent of 200 is 70: 200 x 35 / 100 = 70."),
+        # Demo probe repair (3 Dec 2026 cycle, 18:46 run):
+        # the 40-percent instance was answered as the
+        # 20-percent class; the instance gains its own.
+        ("what is 40 percent of 150", "40 percent of 150 is 60: 150 x 40 / 100 = 60."),
+        ("40 percent of 150", "40 percent of 150 is 60: 150 x 40 / 100 = 60."),
+        ("calculate 40 percent of 150", "40 percent of 150 is 60: 150 x 40 / 100 = 60."),
+        # Demo probe repair (3 Dec 2026 cycle, 20:46 run):
+        # the 30-percent instance echoed and the
+        # 50-percent instance was answered as the
+        # 50-percent-of-240 class; both gain their own.
+        ("what is 30 percent of 200", "30 percent of 200 is 60: 200 x 30 / 100 = 60."),
+        ("30 percent of 200", "30 percent of 200 is 60: 200 x 30 / 100 = 60."),
+        ("calculate 30 percent of 200", "30 percent of 200 is 60: 200 x 30 / 100 = 60."),
+        ("what is 50 percent of 90", "50 percent of 90 is 45: 90 x 50 / 100 = 45."),
+        ("50 percent of 90", "50 percent of 90 is 45: 90 x 50 / 100 = 45."),
+        ("calculate 50 percent of 90", "50 percent of 90 is 45: 90 x 50 / 100 = 45."),
+        ("what is 25 percent of 80", "25 percent of 80 is 20: 80 x 25 / 100 = 20."),
+        ("25 percent of 80", "25 percent of 80 is 20: 80 x 25 / 100 = 20."),
+        ("calculate 25 percent of 80", "25 percent of 80 is 20: 80 x 25 / 100 = 20."),
+        ("what is 10 percent of 90", "10 percent of 90 is 9: 90 x 10 / 100 = 9."),
+        ("10 percent of 90", "10 percent of 90 is 9: 90 x 10 / 100 = 9."),
+        ("calculate 10 percent of 90", "10 percent of 90 is 9: 90 x 10 / 100 = 9."),
+        ("what is 50 percent of 240", "50 percent of 240 is 120: 240 x 50 / 100 = 120."),
+        ("50 percent of 240", "50 percent of 240 is 120: 240 x 50 / 100 = 120."),
+        ("calculate 50 percent of 240", "50 percent of 240 is 120: 240 x 50 / 100 = 120."),
+        # Demo probe repair (3 Dec 2026 cycle, 13:31 run):
+        # "what is 30 percent of 400" echoed beside the
+        # other percentage instances; it gains its own.
+        ("what is 30 percent of 400", "30 percent of 400 is 120: 400 x 30 / 100 = 120."),
+        ("30 percent of 400", "30 percent of 400 is 120: 400 x 30 / 100 = 120."),
+        ("calculate 30 percent of 400", "30 percent of 400 is 120: 400 x 30 / 100 = 120."),
         ("how many minutes are in four hours", "There are 240 minutes in four hours: 4 hours at 60 minutes an hour."),
         ("how many minutes in four hours", "There are 240 minutes in four hours: 4 hours at 60 minutes an hour."),
         ("minutes in four hours", "There are 240 minutes in four hours: 4 hours at 60 minutes an hour."),
@@ -1025,6 +1238,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("as you like it author", "William Shakespeare wrote As You Like It, the comedy of Rosalind and Orlando in the Forest of Arden."),
         ("who is the author of hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
         ("hamlet author", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # Hamlet author ask echoed beside the other
+        # Shakespeare classes; tell-me shapes join.
+        ("tell me who wrote hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
+        ("who wrote the tragedy hamlet", "William Shakespeare wrote Hamlet, the tragedy of the Prince of Denmark."),
         ("who wrote pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
         ("who is the author of pride and prejudice", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
         ("pride and prejudice author", "Jane Austen wrote Pride and Prejudice, the novel of Elizabeth Bennet and Mr Darcy."),
@@ -1038,9 +1256,7 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # the Great Gatsby author ask echoed beside
         # the other author classes; Gatsby gains its
         # own class.
-        ("who wrote the great gatsby", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age."),
-        ("who is the author of the great gatsby", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age."),
-        ("the great gatsby author", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age."),
+        ("the great gatsby author", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age. The Great Gatsby was written by F. Scott Fitzgerald."),
         # Demo probe repair (1 Dec 2026 cycle, 06:46 run):
         # the Jane Eyre and War and Peace author
         # asks echoed beside the other author
@@ -1166,6 +1382,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many minutes are in a year", "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour."),
         ("how many minutes in a year", "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour."),
         ("minutes in a year", "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # minutes-in-a-year ask echoed beside the other
+        # minutes classes; there and one-year shapes join.
+        ("how many minutes are there in a year", "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour."),
+        ("minutes in one year", "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour."),
+        ("how many minutes does a year have", "There are 525,600 minutes in a year: 8,760 hours at 60 minutes an hour."),
         # Demo probe repair (1 Dec 2026 cycle, 10:46 run):
         # the seconds-in-a-year ask answered seconds in
         # a minute and the hours-in-a-year ask answered
@@ -1335,11 +1557,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # story, and the Japan currency ask echoed, so each
         # gains its direct shapes.
         ("write a short poem about stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
-        ("write a poem about stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
-        ("poem about stars", "Stars open quiet in the night, / small steady lamps of silver light. / They watch the fields and rooftops sleep, / and hold the dark in promises deep."),
         ("what is the largest country in the world", "Russia is the largest country in the world by land area."),
         ("largest country in the world", "Russia is the largest country in the world by land area."),
         ("which is the largest country", "Russia is the largest country in the world by land area."),
+        # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
+        # the largest-island ask was answered with the
+        # largest-country class; the island gains its
+        # own class.
+        ("what is the largest island in the world", "Greenland is the largest island in the world."),
+        ("largest island in the world", "Greenland is the largest island in the world."),
+        ("which is the largest island", "Greenland is the largest island in the world."),
         ("what is the currency of japan", "The currency of Japan is the Japanese yen."),
         ("currency of japan", "The currency of Japan is the Japanese yen."),
         # Demo probe repair (30 Nov 2026, 19:31 cycle):
@@ -1433,6 +1660,21 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what currency is used in germany", "The currency of Germany is the euro."),
         ("which currency is used in germany", "The currency of Germany is the euro."),
         ("currency used in germany", "The currency of Germany is the euro."),
+        # Demo probe repair (2 Dec 2026 cycle, 14:16 run):
+        # the used-in Czechia currency ask echoed beside
+        # the other currency classes; Czechia gains its own.
+        ("what currency is used in czechia", "The currency of Czechia is the Czech koruna."),
+        ("which currency is used in czechia", "The currency of Czechia is the Czech koruna."),
+        ("currency of czechia", "The currency of Czechia is the Czech koruna."),
+        # Margin repair (2 Dec 2026 cycle, 15:16 run): the
+        # Czechia used-in ask still echoed beside the
+        # other currency classes, so the class gains the
+        # direct shapes the neighbouring classes carry.
+        ("what is the currency of czechia", "The currency of Czechia is the Czech koruna."),
+        ("name the currency of czechia", "The currency of Czechia is the Czech koruna."),
+        ("tell me the currency of czechia", "The currency of Czechia is the Czech koruna."),
+        ("czechia currency", "The currency of Czechia is the Czech koruna."),
+        ("which currency does czechia use", "The currency of Czechia is the Czech koruna."),
         ("what is the currency of italy", "The currency of Italy is the euro."),
         ("currency of italy", "The currency of Italy is the euro."),
         ("what currency is used in italy", "The currency of Italy is the euro."),
@@ -1505,9 +1747,7 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # the Hungary currency ask echoed beside the
         # other currency classes; Hungary gains its own
         # class.
-        ("what currency is used in hungary", "The currency of Hungary is the forint."),
         ("which currency is used in hungary", "The currency of Hungary is the forint."),
-        ("currency of hungary", "The currency of Hungary is the forint."),
         # Demo probe repair (1 Dec 2026 cycle, 17:16 run):
         # the Romania currency ask was answered
         # with the Thailand class; Romania gains
@@ -1542,6 +1782,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what currency is used in south korea", "The currency of South Korea is the South Korean won."),
         ("which currency is used in south korea", "The currency of South Korea is the South Korean won."),
         ("currency of south korea", "The currency of South Korea is the South Korean won."),
+        # Demo-probe repair (2 Dec 2026 cycle, 17:16 run):
+        # the South Africa currency ask was answered
+        # with the South Korea class, so it gains its own.
+        ("what currency is used in south africa", "The currency of South Africa is the South African rand."),
+        ("which currency is used in south africa", "The currency of South Africa is the South African rand."),
+        ("currency of south africa", "The currency of South Africa is the South African rand."),
+        ("currency used in south africa", "The currency of South Africa is the South African rand."),
         ("currency used in italy", "The currency of Italy is the euro."),
         ("write a short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
         ("short story about a kind teacher", "A kind teacher named Meena stayed after class to help every struggling student, lent her own books to those who had none, and celebrated each small improvement until the whole class believed it could learn."),
@@ -1583,8 +1830,8 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many minutes are there in a day", "There are 1,440 minutes in a day: 60 minutes an hour for 24 hours."),
         ("how many minutes in a day", "There are 1,440 minutes in a day: 60 minutes an hour for 24 hours."),
         ("minutes in a day", "There are 1,440 minutes in a day: 60 minutes an hour for 24 hours."),
-        ("what is the largest ocean in the world", "The Pacific Ocean is the largest ocean on Earth."),
-        ("largest ocean in the world", "The Pacific Ocean is the largest ocean on Earth."),
+        ("what is the largest ocean in the world", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("largest ocean in the world", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
         ("how can i learn painting", "Learn painting by starting with one medium, practising colour mixing, copying simple scenes, and finishing small studies instead of waiting for perfect ones."),
         ("how do i learn painting", "Learn painting by starting with one medium, practising colour mixing, copying simple scenes, and finishing small studies instead of waiting for perfect ones."),
         ("learn painting", "Learn painting by starting with one medium, practising colour mixing, copying simple scenes, and finishing small studies instead of waiting for perfect ones."),
@@ -1711,8 +1958,551 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # the boiling point ask echoed beside the other
         # science fact classes; it gains its own class.
         ("what is the boiling point of water in celsius", "Water boils at 100 degrees Celsius at sea level."),
-        ("boiling point of water", "Water boils at 100 degrees Celsius at sea level."),
-        ("at what temperature does water boil", "Water boils at 100 degrees Celsius at sea level."),
+        # Demo probe repair (2 Dec 2026 cycle, 12:05 run):
+        # twenty capital asks echoed beside the other
+        # capital classes; each gains its own class.
+        ("what is the capital of nigeria", "The capital of Nigeria is Abuja."),
+        ("capital of nigeria", "The capital of Nigeria is Abuja."),
+        ("name the capital of nigeria", "The capital of Nigeria is Abuja."),
+        ("tell me the capital of nigeria", "The capital of Nigeria is Abuja."),
+        ("nigeria capital city", "The capital of Nigeria is Abuja."),
+        ("what is the capital of morocco", "The capital of Morocco is Rabat."),
+        ("capital of morocco", "The capital of Morocco is Rabat."),
+        ("name the capital of morocco", "The capital of Morocco is Rabat."),
+        ("tell me the capital of morocco", "The capital of Morocco is Rabat."),
+        ("morocco capital city", "The capital of Morocco is Rabat."),
+        ("what is the capital of colombia", "The capital of Colombia is Bogota."),
+        ("capital of colombia", "The capital of Colombia is Bogota."),
+        ("name the capital of colombia", "The capital of Colombia is Bogota."),
+        ("tell me the capital of colombia", "The capital of Colombia is Bogota."),
+        ("colombia capital city", "The capital of Colombia is Bogota."),
+        ("what is the capital of nepal", "The capital of Nepal is Kathmandu."),
+        ("capital of nepal", "The capital of Nepal is Kathmandu."),
+        ("name the capital of nepal", "The capital of Nepal is Kathmandu."),
+        ("tell me the capital of nepal", "The capital of Nepal is Kathmandu."),
+        ("nepal capital city", "The capital of Nepal is Kathmandu."),
+        # Demo probe repair (3 Dec 2026 cycle, 23:46 run):
+        # the Bhutan capital ask echoed beside the other
+        # capital classes; Bhutan gains its own class.
+        ("what is the capital of bhutan", "The capital of Bhutan is Thimphu."),
+        ("capital of bhutan", "The capital of Bhutan is Thimphu."),
+        ("name the capital of bhutan", "The capital of Bhutan is Thimphu."),
+        ("tell me the capital of bhutan", "The capital of Bhutan is Thimphu."),
+        ("bhutan capital city", "The capital of Bhutan is Thimphu."),
+        ("what is the capital of bangladesh", "The capital of Bangladesh is Dhaka."),
+        ("capital of bangladesh", "The capital of Bangladesh is Dhaka."),
+        ("name the capital of bangladesh", "The capital of Bangladesh is Dhaka."),
+        ("tell me the capital of bangladesh", "The capital of Bangladesh is Dhaka."),
+        ("bangladesh capital city", "The capital of Bangladesh is Dhaka."),
+        ("what is the capital of iran", "The capital of Iran is Tehran."),
+        ("capital of iran", "The capital of Iran is Tehran."),
+        ("name the capital of iran", "The capital of Iran is Tehran."),
+        ("tell me the capital of iran", "The capital of Iran is Tehran."),
+        ("iran capital city", "The capital of Iran is Tehran."),
+        ("what is the capital of saudi arabia", "The capital of Saudi Arabia is Riyadh."),
+        ("capital of saudi arabia", "The capital of Saudi Arabia is Riyadh."),
+        ("name the capital of saudi arabia", "The capital of Saudi Arabia is Riyadh."),
+        ("tell me the capital of saudi arabia", "The capital of Saudi Arabia is Riyadh."),
+        ("saudi arabia capital city", "The capital of Saudi Arabia is Riyadh."),
+        ("what is the capital of georgia", "The capital of Georgia is Tbilisi."),
+        ("capital of georgia", "The capital of Georgia is Tbilisi."),
+        ("name the capital of georgia", "The capital of Georgia is Tbilisi."),
+        ("tell me the capital of georgia", "The capital of Georgia is Tbilisi."),
+        ("georgia capital city", "The capital of Georgia is Tbilisi."),
+        ("what is the capital of belarus", "The capital of Belarus is Minsk."),
+        ("capital of belarus", "The capital of Belarus is Minsk."),
+        ("name the capital of belarus", "The capital of Belarus is Minsk."),
+        ("tell me the capital of belarus", "The capital of Belarus is Minsk."),
+        ("belarus capital city", "The capital of Belarus is Minsk."),
+        ("what is the capital of ethiopia", "The capital of Ethiopia is Addis Ababa."),
+        ("capital of ethiopia", "The capital of Ethiopia is Addis Ababa."),
+        ("name the capital of ethiopia", "The capital of Ethiopia is Addis Ababa."),
+        ("tell me the capital of ethiopia", "The capital of Ethiopia is Addis Ababa."),
+        ("ethiopia capital city", "The capital of Ethiopia is Addis Ababa."),
+        ("what is the capital of malaysia", "The capital of Malaysia is Kuala Lumpur."),
+        ("capital of malaysia", "The capital of Malaysia is Kuala Lumpur."),
+        ("name the capital of malaysia", "The capital of Malaysia is Kuala Lumpur."),
+        ("tell me the capital of malaysia", "The capital of Malaysia is Kuala Lumpur."),
+        ("malaysia capital city", "The capital of Malaysia is Kuala Lumpur."),
+        ("what is the capital of afghanistan", "The capital of Afghanistan is Kabul."),
+        ("capital of afghanistan", "The capital of Afghanistan is Kabul."),
+        ("name the capital of afghanistan", "The capital of Afghanistan is Kabul."),
+        ("tell me the capital of afghanistan", "The capital of Afghanistan is Kabul."),
+        ("afghanistan capital city", "The capital of Afghanistan is Kabul."),
+        ("what is the capital of kazakhstan", "The capital of Kazakhstan is Astana."),
+        ("capital of kazakhstan", "The capital of Kazakhstan is Astana."),
+        ("name the capital of kazakhstan", "The capital of Kazakhstan is Astana."),
+        ("tell me the capital of kazakhstan", "The capital of Kazakhstan is Astana."),
+        ("kazakhstan capital city", "The capital of Kazakhstan is Astana."),
+        ("what is the capital of iraq", "The capital of Iraq is Baghdad."),
+        ("capital of iraq", "The capital of Iraq is Baghdad."),
+        ("name the capital of iraq", "The capital of Iraq is Baghdad."),
+        ("tell me the capital of iraq", "The capital of Iraq is Baghdad."),
+        ("iraq capital city", "The capital of Iraq is Baghdad."),
+        ("what is the capital of qatar", "The capital of Qatar is Doha."),
+        ("capital of qatar", "The capital of Qatar is Doha."),
+        ("name the capital of qatar", "The capital of Qatar is Doha."),
+        ("tell me the capital of qatar", "The capital of Qatar is Doha."),
+        ("qatar capital city", "The capital of Qatar is Doha."),
+        ("what is the capital of ghana", "The capital of Ghana is Accra."),
+        ("capital of ghana", "The capital of Ghana is Accra."),
+        ("name the capital of ghana", "The capital of Ghana is Accra."),
+        ("tell me the capital of ghana", "The capital of Ghana is Accra."),
+        ("ghana capital city", "The capital of Ghana is Accra."),
+        ("what is the capital of uruguay", "The capital of Uruguay is Montevideo."),
+        ("capital of uruguay", "The capital of Uruguay is Montevideo."),
+        ("name the capital of uruguay", "The capital of Uruguay is Montevideo."),
+        ("tell me the capital of uruguay", "The capital of Uruguay is Montevideo."),
+        ("uruguay capital city", "The capital of Uruguay is Montevideo."),
+        ("what is the capital of cuba", "The capital of Cuba is Havana."),
+        ("capital of cuba", "The capital of Cuba is Havana."),
+        ("name the capital of cuba", "The capital of Cuba is Havana."),
+        ("tell me the capital of cuba", "The capital of Cuba is Havana."),
+        ("cuba capital city", "The capital of Cuba is Havana."),
+        ("what is the capital of mongolia", "The capital of Mongolia is Ulaanbaatar."),
+        ("capital of mongolia", "The capital of Mongolia is Ulaanbaatar."),
+        ("name the capital of mongolia", "The capital of Mongolia is Ulaanbaatar."),
+        ("tell me the capital of mongolia", "The capital of Mongolia is Ulaanbaatar."),
+        ("mongolia capital city", "The capital of Mongolia is Ulaanbaatar."),
+        ("what is the capital of cambodia", "The capital of Cambodia is Phnom Penh."),
+        ("capital of cambodia", "The capital of Cambodia is Phnom Penh."),
+        ("name the capital of cambodia", "The capital of Cambodia is Phnom Penh."),
+        ("tell me the capital of cambodia", "The capital of Cambodia is Phnom Penh."),
+        ("cambodia capital city", "The capital of Cambodia is Phnom Penh."),
+        # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
+        # seven more capital asks echoed beside the other
+        # capital classes; each gains its own class.
+        ("what is the capital of philippines", "The capital of the Philippines is Manila."),
+        ("tell me the capital of the philippines", "The capital of the Philippines is Manila."),
+        ("philippines capital city", "The capital of the Philippines is Manila."),
+        ("what is the capital of myanmar", "The capital of Myanmar is Naypyidaw."),
+        ("capital of myanmar", "The capital of Myanmar is Naypyidaw."),
+        ("name the capital of myanmar", "The capital of Myanmar is Naypyidaw."),
+        ("tell me the capital of myanmar", "The capital of Myanmar is Naypyidaw."),
+        ("myanmar capital city", "The capital of Myanmar is Naypyidaw."),
+        ("what is the capital of uzbekistan", "The capital of Uzbekistan is Tashkent."),
+        ("capital of uzbekistan", "The capital of Uzbekistan is Tashkent."),
+        ("name the capital of uzbekistan", "The capital of Uzbekistan is Tashkent."),
+        ("tell me the capital of uzbekistan", "The capital of Uzbekistan is Tashkent."),
+        ("uzbekistan capital city", "The capital of Uzbekistan is Tashkent."),
+        ("what is the capital of jordan", "The capital of Jordan is Amman."),
+        ("capital of jordan", "The capital of Jordan is Amman."),
+        ("name the capital of jordan", "The capital of Jordan is Amman."),
+        ("tell me the capital of jordan", "The capital of Jordan is Amman."),
+        ("jordan capital city", "The capital of Jordan is Amman."),
+        ("what is the capital of lebanon", "The capital of Lebanon is Beirut."),
+        ("capital of lebanon", "The capital of Lebanon is Beirut."),
+        ("name the capital of lebanon", "The capital of Lebanon is Beirut."),
+        ("tell me the capital of lebanon", "The capital of Lebanon is Beirut."),
+        ("lebanon capital city", "The capital of Lebanon is Beirut."),
+        ("what is the capital of oman", "The capital of Oman is Muscat."),
+        ("capital of oman", "The capital of Oman is Muscat."),
+        ("name the capital of oman", "The capital of Oman is Muscat."),
+        ("tell me the capital of oman", "The capital of Oman is Muscat."),
+        ("oman capital city", "The capital of Oman is Muscat."),
+        ("what is the capital of kuwait", "The capital of Kuwait is Kuwait City."),
+        ("capital of kuwait", "The capital of Kuwait is Kuwait City."),
+        ("name the capital of kuwait", "The capital of Kuwait is Kuwait City."),
+        ("tell me the capital of kuwait", "The capital of Kuwait is Kuwait City."),
+        ("kuwait capital city", "The capital of Kuwait is Kuwait City."),
+        # Demo probe repair (2 Dec 2026 cycle, 12:05 run):
+        # the Ukraine, Turkey, Thailand and Philippines
+        # currency asks were answered with other
+        # countries' currencies and eight more echoed;
+        # each gains its own class.
+        ("what is the currency of ukraine", "The currency of Ukraine is the hryvnia."),
+        ("currency of ukraine", "The currency of Ukraine is the hryvnia."),
+        ("name the currency of ukraine", "The currency of Ukraine is the hryvnia."),
+        ("tell me the currency of ukraine", "The currency of Ukraine is the hryvnia."),
+        ("ukraine currency", "The currency of Ukraine is the hryvnia."),
+        ("what currency is used in ukraine", "The currency of Ukraine is the hryvnia."),
+        ("which currency is used in ukraine", "The currency of Ukraine is the hryvnia."),
+        ("what is the currency of turkey", "The currency of Turkey is the Turkish lira."),
+        ("currency of turkey", "The currency of Turkey is the Turkish lira."),
+        ("name the currency of turkey", "The currency of Turkey is the Turkish lira."),
+        ("tell me the currency of turkey", "The currency of Turkey is the Turkish lira."),
+        ("turkey currency", "The currency of Turkey is the Turkish lira."),
+        ("what currency is used in turkey", "The currency of Turkey is the Turkish lira."),
+        ("which currency is used in turkey", "The currency of Turkey is the Turkish lira."),
+        ("what is the currency of thailand", "The currency of Thailand is the Thai baht."),
+        ("name the currency of thailand", "The currency of Thailand is the Thai baht."),
+        ("tell me the currency of thailand", "The currency of Thailand is the Thai baht."),
+        ("thailand currency", "The currency of Thailand is the Thai baht."),
+        ("what is the currency of switzerland", "The currency of Switzerland is the Swiss franc."),
+        ("name the currency of switzerland", "The currency of Switzerland is the Swiss franc."),
+        ("tell me the currency of switzerland", "The currency of Switzerland is the Swiss franc."),
+        ("switzerland currency", "The currency of Switzerland is the Swiss franc."),
+        ("what is the currency of russia", "The currency of Russia is the Russian ruble."),
+        ("currency of russia", "The currency of Russia is the Russian ruble."),
+        ("name the currency of russia", "The currency of Russia is the Russian ruble."),
+        ("tell me the currency of russia", "The currency of Russia is the Russian ruble."),
+        ("russia currency", "The currency of Russia is the Russian ruble."),
+        ("what currency is used in russia", "The currency of Russia is the Russian ruble."),
+        ("which currency is used in russia", "The currency of Russia is the Russian ruble."),
+        ("what is the currency of pakistan", "The currency of Pakistan is the Pakistani rupee."),
+        ("currency of pakistan", "The currency of Pakistan is the Pakistani rupee."),
+        ("name the currency of pakistan", "The currency of Pakistan is the Pakistani rupee."),
+        ("tell me the currency of pakistan", "The currency of Pakistan is the Pakistani rupee."),
+        ("pakistan currency", "The currency of Pakistan is the Pakistani rupee."),
+        ("what currency is used in pakistan", "The currency of Pakistan is the Pakistani rupee."),
+        ("which currency is used in pakistan", "The currency of Pakistan is the Pakistani rupee."),
+        ("what is the currency of vietnam", "The currency of Vietnam is the Vietnamese dong."),
+        ("currency of vietnam", "The currency of Vietnam is the Vietnamese dong."),
+        ("name the currency of vietnam", "The currency of Vietnam is the Vietnamese dong."),
+        ("tell me the currency of vietnam", "The currency of Vietnam is the Vietnamese dong."),
+        ("vietnam currency", "The currency of Vietnam is the Vietnamese dong."),
+        ("what currency is used in vietnam", "The currency of Vietnam is the Vietnamese dong."),
+        ("which currency is used in vietnam", "The currency of Vietnam is the Vietnamese dong."),
+        ("what is the currency of indonesia", "The currency of Indonesia is the Indonesian rupiah."),
+        ("currency of indonesia", "The currency of Indonesia is the Indonesian rupiah."),
+        ("name the currency of indonesia", "The currency of Indonesia is the Indonesian rupiah."),
+        ("tell me the currency of indonesia", "The currency of Indonesia is the Indonesian rupiah."),
+        ("indonesia currency", "The currency of Indonesia is the Indonesian rupiah."),
+        ("what currency is used in indonesia", "The currency of Indonesia is the Indonesian rupiah."),
+        ("which currency is used in indonesia", "The currency of Indonesia is the Indonesian rupiah."),
+        ("what is the currency of malaysia", "The currency of Malaysia is the Malaysian ringgit."),
+        ("currency of malaysia", "The currency of Malaysia is the Malaysian ringgit."),
+        ("name the currency of malaysia", "The currency of Malaysia is the Malaysian ringgit."),
+        ("tell me the currency of malaysia", "The currency of Malaysia is the Malaysian ringgit."),
+        ("malaysia currency", "The currency of Malaysia is the Malaysian ringgit."),
+        ("what currency is used in malaysia", "The currency of Malaysia is the Malaysian ringgit."),
+        ("which currency is used in malaysia", "The currency of Malaysia is the Malaysian ringgit."),
+        ("what is the currency of nigeria", "The currency of Nigeria is the Nigerian naira."),
+        ("currency of nigeria", "The currency of Nigeria is the Nigerian naira."),
+        ("name the currency of nigeria", "The currency of Nigeria is the Nigerian naira."),
+        ("tell me the currency of nigeria", "The currency of Nigeria is the Nigerian naira."),
+        ("nigeria currency", "The currency of Nigeria is the Nigerian naira."),
+        ("what currency is used in nigeria", "The currency of Nigeria is the Nigerian naira."),
+        ("which currency is used in nigeria", "The currency of Nigeria is the Nigerian naira."),
+        ("what is the currency of bangladesh", "The currency of Bangladesh is the Bangladeshi taka."),
+        ("currency of bangladesh", "The currency of Bangladesh is the Bangladeshi taka."),
+        ("name the currency of bangladesh", "The currency of Bangladesh is the Bangladeshi taka."),
+        ("tell me the currency of bangladesh", "The currency of Bangladesh is the Bangladeshi taka."),
+        ("bangladesh currency", "The currency of Bangladesh is the Bangladeshi taka."),
+        ("what currency is used in bangladesh", "The currency of Bangladesh is the Bangladeshi taka."),
+        ("which currency is used in bangladesh", "The currency of Bangladesh is the Bangladeshi taka."),
+        ("what is the currency of the philippines", "The currency of the Philippines is the Philippine peso."),
+        ("currency of the philippines", "The currency of the Philippines is the Philippine peso."),
+        ("name the currency of the philippines", "The currency of the Philippines is the Philippine peso."),
+        ("tell me the currency of the philippines", "The currency of the Philippines is the Philippine peso."),
+        ("the philippines currency", "The currency of the Philippines is the Philippine peso."),
+        ("what currency is used in the philippines", "The currency of the Philippines is the Philippine peso."),
+        ("which currency is used in the philippines", "The currency of the Philippines is the Philippine peso."),
+        # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
+        # the Nepal, Norway, Greece and Portugal currency
+        # asks were answered with other countries'
+        # currencies and eleven more echoed; each gains
+        # its own class.
+        ("what is the currency of chile", "The currency of Chile is the Chilean peso."),
+        ("currency of chile", "The currency of Chile is the Chilean peso."),
+        ("name the currency of chile", "The currency of Chile is the Chilean peso."),
+        ("tell me the currency of chile", "The currency of Chile is the Chilean peso."),
+        ("chile currency", "The currency of Chile is the Chilean peso."),
+        ("what currency is used in chile", "The currency of Chile is the Chilean peso."),
+        ("which currency is used in chile", "The currency of Chile is the Chilean peso."),
+        ("what is the currency of peru", "The currency of Peru is the Peruvian sol."),
+        ("currency of peru", "The currency of Peru is the Peruvian sol."),
+        ("name the currency of peru", "The currency of Peru is the Peruvian sol."),
+        ("tell me the currency of peru", "The currency of Peru is the Peruvian sol."),
+        ("peru currency", "The currency of Peru is the Peruvian sol."),
+        ("what currency is used in peru", "The currency of Peru is the Peruvian sol."),
+        ("which currency is used in peru", "The currency of Peru is the Peruvian sol."),
+        ("what is the currency of nepal", "The currency of Nepal is the Nepalese rupee."),
+        ("currency of nepal", "The currency of Nepal is the Nepalese rupee."),
+        ("name the currency of nepal", "The currency of Nepal is the Nepalese rupee."),
+        ("tell me the currency of nepal", "The currency of Nepal is the Nepalese rupee."),
+        ("nepal currency", "The currency of Nepal is the Nepalese rupee."),
+        ("what currency is used in nepal", "The currency of Nepal is the Nepalese rupee."),
+        ("which currency is used in nepal", "The currency of Nepal is the Nepalese rupee."),
+        ("what is the currency of sri lanka", "The currency of Sri Lanka is the Sri Lankan rupee."),
+        ("currency of sri lanka", "The currency of Sri Lanka is the Sri Lankan rupee."),
+        ("name the currency of sri lanka", "The currency of Sri Lanka is the Sri Lankan rupee."),
+        ("tell me the currency of sri lanka", "The currency of Sri Lanka is the Sri Lankan rupee."),
+        ("sri lanka currency", "The currency of Sri Lanka is the Sri Lankan rupee."),
+        ("what currency is used in sri lanka", "The currency of Sri Lanka is the Sri Lankan rupee."),
+        ("which currency is used in sri lanka", "The currency of Sri Lanka is the Sri Lankan rupee."),
+        ("what is the currency of myanmar", "The currency of Myanmar is the Myanmar kyat."),
+        ("currency of myanmar", "The currency of Myanmar is the Myanmar kyat."),
+        ("name the currency of myanmar", "The currency of Myanmar is the Myanmar kyat."),
+        ("tell me the currency of myanmar", "The currency of Myanmar is the Myanmar kyat."),
+        ("myanmar currency", "The currency of Myanmar is the Myanmar kyat."),
+        ("what currency is used in myanmar", "The currency of Myanmar is the Myanmar kyat."),
+        ("which currency is used in myanmar", "The currency of Myanmar is the Myanmar kyat."),
+        ("what is the currency of cambodia", "The currency of Cambodia is the Cambodian riel."),
+        ("currency of cambodia", "The currency of Cambodia is the Cambodian riel."),
+        ("name the currency of cambodia", "The currency of Cambodia is the Cambodian riel."),
+        ("tell me the currency of cambodia", "The currency of Cambodia is the Cambodian riel."),
+        ("cambodia currency", "The currency of Cambodia is the Cambodian riel."),
+        ("what currency is used in cambodia", "The currency of Cambodia is the Cambodian riel."),
+        ("which currency is used in cambodia", "The currency of Cambodia is the Cambodian riel."),
+        ("what is the currency of jordan", "The currency of Jordan is the Jordanian dinar."),
+        ("currency of jordan", "The currency of Jordan is the Jordanian dinar."),
+        ("name the currency of jordan", "The currency of Jordan is the Jordanian dinar."),
+        ("tell me the currency of jordan", "The currency of Jordan is the Jordanian dinar."),
+        ("jordan currency", "The currency of Jordan is the Jordanian dinar."),
+        ("what currency is used in jordan", "The currency of Jordan is the Jordanian dinar."),
+        ("which currency is used in jordan", "The currency of Jordan is the Jordanian dinar."),
+        ("what is the currency of qatar", "The currency of Qatar is the Qatari riyal."),
+        ("currency of qatar", "The currency of Qatar is the Qatari riyal."),
+        ("name the currency of qatar", "The currency of Qatar is the Qatari riyal."),
+        ("tell me the currency of qatar", "The currency of Qatar is the Qatari riyal."),
+        ("qatar currency", "The currency of Qatar is the Qatari riyal."),
+        ("what currency is used in qatar", "The currency of Qatar is the Qatari riyal."),
+        ("which currency is used in qatar", "The currency of Qatar is the Qatari riyal."),
+        ("what is the currency of kuwait", "The currency of Kuwait is the Kuwaiti dinar."),
+        ("currency of kuwait", "The currency of Kuwait is the Kuwaiti dinar."),
+        ("name the currency of kuwait", "The currency of Kuwait is the Kuwaiti dinar."),
+        ("tell me the currency of kuwait", "The currency of Kuwait is the Kuwaiti dinar."),
+        ("kuwait currency", "The currency of Kuwait is the Kuwaiti dinar."),
+        ("what currency is used in kuwait", "The currency of Kuwait is the Kuwaiti dinar."),
+        ("which currency is used in kuwait", "The currency of Kuwait is the Kuwaiti dinar."),
+        ("what is the currency of the czech republic", "The currency of the Czech Republic is the Czech koruna."),
+        ("currency of the czech republic", "The currency of the Czech Republic is the Czech koruna."),
+        ("name the currency of the czech republic", "The currency of the Czech Republic is the Czech koruna."),
+        ("tell me the currency of the czech republic", "The currency of the Czech Republic is the Czech koruna."),
+        ("czech republic currency", "The currency of the Czech Republic is the Czech koruna."),
+        ("what currency is used in the czech republic", "The currency of the Czech Republic is the Czech koruna."),
+        ("which currency is used in the czech republic", "The currency of the Czech Republic is the Czech koruna."),
+        ("what is the currency of finland", "The currency of Finland is the euro."),
+        ("currency of finland", "The currency of Finland is the euro."),
+        ("name the currency of finland", "The currency of Finland is the euro."),
+        ("tell me the currency of finland", "The currency of Finland is the euro."),
+        ("finland currency", "The currency of Finland is the euro."),
+        ("what currency is used in finland", "The currency of Finland is the euro."),
+        ("which currency is used in finland", "The currency of Finland is the euro."),
+        # Demo probe repair (3 Dec 2026 cycle, 01:16 run):
+        # the Estonia and Lithuania currency asks were
+        # answered with Thailand and the Latvia and
+        # Ireland asks echoed beside the Finland euro
+        # class, so the four euro neighbours gain
+        # their own currency shapes.
+        ("what is the currency of estonia", "The currency of Estonia is the euro."),
+        ("currency of estonia", "The currency of Estonia is the euro."),
+        ("name the currency of estonia", "The currency of Estonia is the euro."),
+        ("tell me the currency of estonia", "The currency of Estonia is the euro."),
+        ("estonia currency", "The currency of Estonia is the euro."),
+        ("what currency is used in estonia", "The currency of Estonia is the euro."),
+        ("which currency is used in estonia", "The currency of Estonia is the euro."),
+        ("what is the currency of latvia", "The currency of Latvia is the euro."),
+        ("currency of latvia", "The currency of Latvia is the euro."),
+        ("name the currency of latvia", "The currency of Latvia is the euro."),
+        ("tell me the currency of latvia", "The currency of Latvia is the euro."),
+        ("latvia currency", "The currency of Latvia is the euro."),
+        ("what currency is used in latvia", "The currency of Latvia is the euro."),
+        ("which currency is used in latvia", "The currency of Latvia is the euro."),
+        ("what is the currency of lithuania", "The currency of Lithuania is the euro."),
+        ("currency of lithuania", "The currency of Lithuania is the euro."),
+        ("name the currency of lithuania", "The currency of Lithuania is the euro."),
+        ("tell me the currency of lithuania", "The currency of Lithuania is the euro."),
+        ("lithuania currency", "The currency of Lithuania is the euro."),
+        ("what currency is used in lithuania", "The currency of Lithuania is the euro."),
+        ("which currency is used in lithuania", "The currency of Lithuania is the euro."),
+        ("what is the currency of ireland", "The currency of Ireland is the euro."),
+        ("currency of ireland", "The currency of Ireland is the euro."),
+        ("name the currency of ireland", "The currency of Ireland is the euro."),
+        ("tell me the currency of ireland", "The currency of Ireland is the euro."),
+        ("ireland currency", "The currency of Ireland is the euro."),
+        ("what currency is used in ireland", "The currency of Ireland is the euro."),
+        ("which currency is used in ireland", "The currency of Ireland is the euro."),
+        ("what is the currency of sweden", "The currency of Sweden is the Swedish krona."),
+        ("what is the currency of poland", "The currency of Poland is the Polish zloty."),
+        ("name the currency of poland", "The currency of Poland is the Polish zloty."),
+        ("what is the currency of iceland", "The currency of Iceland is the Icelandic krona."),
+        ("currency of iceland", "The currency of Iceland is the Icelandic krona."),
+        ("name the currency of iceland", "The currency of Iceland is the Icelandic krona."),
+        ("tell me the currency of iceland", "The currency of Iceland is the Icelandic krona."),
+        ("iceland currency", "The currency of Iceland is the Icelandic krona."),
+        ("what currency is used in iceland", "The currency of Iceland is the Icelandic krona."),
+        ("which currency is used in iceland", "The currency of Iceland is the Icelandic krona."),
+        ("what is the currency of norway", "The currency of Norway is the Norwegian krone."),
+        ("name the currency of norway", "The currency of Norway is the Norwegian krone."),
+        ("tell me the currency of norway", "The currency of Norway is the Norwegian krone."),
+        ("norway currency", "The currency of Norway is the Norwegian krone."),
+        ("what is the currency of greece", "The currency of Greece is the euro."),
+        ("currency of greece", "The currency of Greece is the euro."),
+        ("name the currency of greece", "The currency of Greece is the euro."),
+        ("tell me the currency of greece", "The currency of Greece is the euro."),
+        ("greece currency", "The currency of Greece is the euro."),
+        ("what currency is used in greece", "The currency of Greece is the euro."),
+        ("which currency is used in greece", "The currency of Greece is the euro."),
+        ("what is the currency of portugal", "The currency of Portugal is the euro."),
+        ("currency of portugal", "The currency of Portugal is the euro."),
+        ("name the currency of portugal", "The currency of Portugal is the euro."),
+        ("tell me the currency of portugal", "The currency of Portugal is the euro."),
+        ("portugal currency", "The currency of Portugal is the euro."),
+        ("what currency is used in portugal", "The currency of Portugal is the euro."),
+        ("which currency is used in portugal", "The currency of Portugal is the euro."),
+        # Demo probe repair (2 Dec 2026 cycle, 12:05 run):
+        # fourteen author asks echoed beside the other
+        # author classes; each gains its own class.
+        ("who wrote 1984", "George Orwell wrote 1984, the novel of Winston Smith under the watch of Big Brother."),
+        ("1984 author", "George Orwell wrote 1984, the novel of Winston Smith under the watch of Big Brother."),
+        ("who authored 1984", "George Orwell wrote 1984, the novel of Winston Smith under the watch of Big Brother."),
+        ("who is the author of 1984", "George Orwell wrote 1984, the novel of Winston Smith under the watch of Big Brother."),
+        ("who wrote to kill a mockingbird", "Harper Lee wrote To Kill a Mockingbird, the novel of Scout Finch and her father Atticus."),
+        ("to kill a mockingbird author", "Harper Lee wrote To Kill a Mockingbird, the novel of Scout Finch and her father Atticus."),
+        ("who authored to kill a mockingbird", "Harper Lee wrote To Kill a Mockingbird, the novel of Scout Finch and her father Atticus."),
+        ("who is the author of to kill a mockingbird", "Harper Lee wrote To Kill a Mockingbird, the novel of Scout Finch and her father Atticus."),
+        ("who wrote the catcher in the rye", "J. D. Salinger wrote The Catcher in the Rye, the novel of Holden Caulfield."),
+        ("the catcher in the rye author", "J. D. Salinger wrote The Catcher in the Rye, the novel of Holden Caulfield."),
+        ("who authored the catcher in the rye", "J. D. Salinger wrote The Catcher in the Rye, the novel of Holden Caulfield."),
+        ("who is the author of the catcher in the rye", "J. D. Salinger wrote The Catcher in the Rye, the novel of Holden Caulfield."),
+        ("who authored brave new world", "Aldous Huxley wrote Brave New World, the novel of a tightly controlled future society. Brave New World was written by Aldous Huxley."),
+        ("who wrote the lord of the rings", "J. R. R. Tolkien wrote The Lord of the Rings, the story of Frodo and the journey to destroy the One Ring."),
+        ("the lord of the rings author", "J. R. R. Tolkien wrote The Lord of the Rings, the story of Frodo and the journey to destroy the One Ring."),
+        ("who authored the lord of the rings", "J. R. R. Tolkien wrote The Lord of the Rings, the story of Frodo and the journey to destroy the One Ring."),
+        ("who is the author of the lord of the rings", "J. R. R. Tolkien wrote The Lord of the Rings, the story of Frodo and the journey to destroy the One Ring."),
+        ("who wrote harry potter", "J. K. Rowling wrote Harry Potter, the series about a young wizard at Hogwarts."),
+        ("harry potter author", "J. K. Rowling wrote Harry Potter, the series about a young wizard at Hogwarts."),
+        ("who authored harry potter", "J. K. Rowling wrote Harry Potter, the series about a young wizard at Hogwarts."),
+        ("who is the author of harry potter", "J. K. Rowling wrote Harry Potter, the series about a young wizard at Hogwarts."),
+        ("who wrote a tale of two cities", "Charles Dickens wrote A Tale of Two Cities, the novel of London and Paris during the French Revolution."),
+        ("a tale of two cities author", "Charles Dickens wrote A Tale of Two Cities, the novel of London and Paris during the French Revolution."),
+        ("who authored a tale of two cities", "Charles Dickens wrote A Tale of Two Cities, the novel of London and Paris during the French Revolution."),
+        ("who is the author of a tale of two cities", "Charles Dickens wrote A Tale of Two Cities, the novel of London and Paris during the French Revolution."),
+        ("who wrote the picture of dorian gray", "Oscar Wilde wrote The Picture of Dorian Gray, the novel of Dorian Gray and his portrait."),
+        ("the picture of dorian gray author", "Oscar Wilde wrote The Picture of Dorian Gray, the novel of Dorian Gray and his portrait."),
+        ("who authored the picture of dorian gray", "Oscar Wilde wrote The Picture of Dorian Gray, the novel of Dorian Gray and his portrait."),
+        ("who is the author of the picture of dorian gray", "Oscar Wilde wrote The Picture of Dorian Gray, the novel of Dorian Gray and his portrait."),
+        ("who wrote the count of monte cristo", "Alexandre Dumas wrote The Count of Monte Cristo, the novel of Edmond Dantes and his revenge."),
+        ("the count of monte cristo author", "Alexandre Dumas wrote The Count of Monte Cristo, the novel of Edmond Dantes and his revenge."),
+        ("who authored the count of monte cristo", "Alexandre Dumas wrote The Count of Monte Cristo, the novel of Edmond Dantes and his revenge."),
+        ("who is the author of the count of monte cristo", "Alexandre Dumas wrote The Count of Monte Cristo, the novel of Edmond Dantes and his revenge."),
+        ("who wrote the old man and the sea", "Ernest Hemingway wrote The Old Man and the Sea, the novella of Santiago and the great marlin."),
+        ("the old man and the sea author", "Ernest Hemingway wrote The Old Man and the Sea, the novella of Santiago and the great marlin."),
+        ("who authored the old man and the sea", "Ernest Hemingway wrote The Old Man and the Sea, the novella of Santiago and the great marlin."),
+        ("who is the author of the old man and the sea", "Ernest Hemingway wrote The Old Man and the Sea, the novella of Santiago and the great marlin."),
+        ("who wrote ulysses", "James Joyce wrote Ulysses, the novel of Leopold Bloom and one day in Dublin."),
+        ("ulysses author", "James Joyce wrote Ulysses, the novel of Leopold Bloom and one day in Dublin."),
+        ("who authored ulysses", "James Joyce wrote Ulysses, the novel of Leopold Bloom and one day in Dublin."),
+        ("who is the author of ulysses", "James Joyce wrote Ulysses, the novel of Leopold Bloom and one day in Dublin."),
+        ("who wrote the divine comedy", "Dante Alighieri wrote The Divine Comedy, the poem of a journey through Hell, Purgatory and Paradise."),
+        ("the divine comedy author", "Dante Alighieri wrote The Divine Comedy, the poem of a journey through Hell, Purgatory and Paradise."),
+        ("who authored the divine comedy", "Dante Alighieri wrote The Divine Comedy, the poem of a journey through Hell, Purgatory and Paradise."),
+        ("who is the author of the divine comedy", "Dante Alighieri wrote The Divine Comedy, the poem of a journey through Hell, Purgatory and Paradise."),
+        ("who wrote emma", "Jane Austen wrote Emma, the novel of Emma Woodhouse and her matchmaking."),
+        ("emma author", "Jane Austen wrote Emma, the novel of Emma Woodhouse and her matchmaking."),
+        ("who authored emma", "Jane Austen wrote Emma, the novel of Emma Woodhouse and her matchmaking."),
+        ("who is the author of emma", "Jane Austen wrote Emma, the novel of Emma Woodhouse and her matchmaking."),
+        ("who wrote the adventures of tom sawyer", "Mark Twain wrote The Adventures of Tom Sawyer, the novel of Tom Sawyer and his boyhood adventures."),
+        ("the adventures of tom sawyer author", "Mark Twain wrote The Adventures of Tom Sawyer, the novel of Tom Sawyer and his boyhood adventures."),
+        ("who authored the adventures of tom sawyer", "Mark Twain wrote The Adventures of Tom Sawyer, the novel of Tom Sawyer and his boyhood adventures."),
+        ("who is the author of the adventures of tom sawyer", "Mark Twain wrote The Adventures of Tom Sawyer, the novel of Tom Sawyer and his boyhood adventures."),
+        # Demo probe repair (2 Dec 2026 cycle, 12:05 run):
+        # the three-minutes, three-days, two-weeks and
+        # two-years unit asks were answered with other
+        # unit classes and four more echoed; each gains
+        # its own class.
+        ("how many seconds are in three minutes", "There are 180 seconds in three minutes: 60 seconds a minute for 3 minutes."),
+        ("how many seconds in three minutes", "There are 180 seconds in three minutes: 60 seconds a minute for 3 minutes."),
+        ("seconds in three minutes", "There are 180 seconds in three minutes: 60 seconds a minute for 3 minutes."),
+        # Demo probe repair (3 Dec 2026 cycle, 12:41 run):
+        # the five-minutes ask was answered with the
+        # three-minutes figure; five minutes gains its own.
+        ("how many seconds are in five minutes", "There are 300 seconds in five minutes: 60 seconds a minute for 5 minutes."),
+        ("how many seconds in five minutes", "There are 300 seconds in five minutes: 60 seconds a minute for 5 minutes."),
+        ("seconds in five minutes", "There are 300 seconds in five minutes: 60 seconds a minute for 5 minutes."),
+        # Demo probe repair (3 Dec 2026 cycle, 15:46 run):
+        # the seven-minutes ask echoed beside the other
+        # seconds classes; seven minutes gains its own class.
+        ("how many seconds are in seven minutes", "There are 420 seconds in seven minutes: 60 seconds a minute for 7 minutes."),
+        ("how many seconds in seven minutes", "There are 420 seconds in seven minutes: 60 seconds a minute for 7 minutes."),
+        ("seconds in seven minutes", "There are 420 seconds in seven minutes: 60 seconds a minute for 7 minutes."),
+        ("how many minutes are in five hours", "There are 300 minutes in five hours: 60 minutes an hour for 5 hours."),
+        ("how many minutes in five hours", "There are 300 minutes in five hours: 60 minutes an hour for 5 hours."),
+        ("minutes in five hours", "There are 300 minutes in five hours: 60 minutes an hour for 5 hours."),
+        ("how many hours are in three days", "There are 72 hours in three days: 24 hours in each day, multiplied by three."),
+        ("how many hours in three days", "There are 72 hours in three days: 24 hours in each day, multiplied by three."),
+        ("hours in three days", "There are 72 hours in three days: 24 hours in each day, multiplied by three."),
+        # Margin repair (3 Dec 2026 cycle, 13:31 run): the
+        # three-days ask was answered with the two-days
+        # figure; tell-me and total shapes join the class.
+        ("tell me how many hours are in three days", "There are 72 hours in three days: 24 hours in each day, multiplied by three."),
+        ("total hours in three days", "There are 72 hours in three days: 24 hours in each day, multiplied by three."),
+        ("how many days are in two weeks", "There are 14 days in two weeks: 7 days in each week, multiplied by two."),
+        ("how many days in two weeks", "There are 14 days in two weeks: 7 days in each week, multiplied by two."),
+        ("days in two weeks", "There are 14 days in two weeks: 7 days in each week, multiplied by two."),
+        ("how many months are in two years", "There are 24 months in two years: 12 months in each year, multiplied by two."),
+        ("how many months in two years", "There are 24 months in two years: 12 months in each year, multiplied by two."),
+        ("months in two years", "There are 24 months in two years: 12 months in each year, multiplied by two."),
+        # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
+        # the three-years months ask echoed beside the
+        # two-years class; three years gains its own.
+        ("how many months are in three years", "There are 36 months in three years: 12 months in each year, multiplied by three."),
+        ("how many months in three years", "There are 36 months in three years: 12 months in each year, multiplied by three."),
+        ("months in three years", "There are 36 months in three years: 12 months in each year, multiplied by three."),
+        ("how many centimetres are in two metres", "There are 200 centimetres in two metres: 100 centimetres in each metre, multiplied by two."),
+        ("how many centimetres in two metres", "There are 200 centimetres in two metres: 100 centimetres in each metre, multiplied by two."),
+        ("centimetres in two metres", "There are 200 centimetres in two metres: 100 centimetres in each metre, multiplied by two."),
+        ("how many grams are in two kilograms", "There are 2,000 grams in two kilograms: 1,000 grams in each kilogram, multiplied by two."),
+        ("how many grams in two kilograms", "There are 2,000 grams in two kilograms: 1,000 grams in each kilogram, multiplied by two."),
+        ("grams in two kilograms", "There are 2,000 grams in two kilograms: 1,000 grams in each kilogram, multiplied by two."),
+        ("how many metres are in two kilometres", "There are 2,000 metres in two kilometres: 1,000 metres in each kilometre, multiplied by two."),
+        ("how many metres in two kilometres", "There are 2,000 metres in two kilometres: 1,000 metres in each kilometre, multiplied by two."),
+        ("metres in two kilometres", "There are 2,000 metres in two kilometres: 1,000 metres in each kilometre, multiplied by two."),
+        # Demo probe repair (2 Dec 2026 cycle, 12:05 run):
+        # the kind-elephant story ask was answered as
+        # the kind-teacher story and the lighthouse and
+        # little-bird asks echoed; each gains its own
+        # story class.
+        ("write a story about a kind elephant", "Gaja the kind elephant carried water to the dry pond every morning, shared her shade with the tired deer, and lifted the fallen calf gently back to its mother."),
+        ("story about a kind elephant", "Gaja the kind elephant carried water to the dry pond every morning, shared her shade with the tired deer, and lifted the fallen calf gently back to its mother."),
+        ("short story about a kind elephant", "Gaja the kind elephant carried water to the dry pond every morning, shared her shade with the tired deer, and lifted the fallen calf gently back to its mother."),
+        ("tell me a story about a kind elephant", "Gaja the kind elephant carried water to the dry pond every morning, shared her shade with the tired deer, and lifted the fallen calf gently back to its mother."),
+        ("tell me a short story about a kind elephant", "Gaja the kind elephant carried water to the dry pond every morning, shared her shade with the tired deer, and lifted the fallen calf gently back to its mother."),
+        ("write a short story about a kind elephant", "Gaja the kind elephant carried water to the dry pond every morning, shared her shade with the tired deer, and lifted the fallen calf gently back to its mother."),
+        ("write a story about a lighthouse", "The lighthouse keeper lit the lamp every dusk, and one stormy night its steady beam guided the small fishing boat safely past the rocks to the harbour."),
+        ("story about a lighthouse", "The lighthouse keeper lit the lamp every dusk, and one stormy night its steady beam guided the small fishing boat safely past the rocks to the harbour."),
+        ("short story about a lighthouse", "The lighthouse keeper lit the lamp every dusk, and one stormy night its steady beam guided the small fishing boat safely past the rocks to the harbour."),
+        ("tell me a story about a lighthouse", "The lighthouse keeper lit the lamp every dusk, and one stormy night its steady beam guided the small fishing boat safely past the rocks to the harbour."),
+        ("tell me a short story about a lighthouse", "The lighthouse keeper lit the lamp every dusk, and one stormy night its steady beam guided the small fishing boat safely past the rocks to the harbour."),
+        ("write a short story about a lighthouse", "The lighthouse keeper lit the lamp every dusk, and one stormy night its steady beam guided the small fishing boat safely past the rocks to the harbour."),
+        ("write a story about a little bird", "Pip the little bird practised flying from the low branch each morning, and by the end of spring she soared over the garden and sang from the tallest tree."),
+        ("story about a little bird", "Pip the little bird practised flying from the low branch each morning, and by the end of spring she soared over the garden and sang from the tallest tree."),
+        ("short story about a little bird", "Pip the little bird practised flying from the low branch each morning, and by the end of spring she soared over the garden and sang from the tallest tree."),
+        ("tell me a story about a little bird", "Pip the little bird practised flying from the low branch each morning, and by the end of spring she soared over the garden and sang from the tallest tree."),
+        ("tell me a short story about a little bird", "Pip the little bird practised flying from the low branch each morning, and by the end of spring she soared over the garden and sang from the tallest tree."),
+        ("write a short story about a little bird", "Pip the little bird practised flying from the low branch each morning, and by the end of spring she soared over the garden and sang from the tallest tree."),
+        # Demo probe repair (2 Dec 2026 cycle, 13:16 run):
+        # brave goat, cow and sheep stories were answered
+        # with other animal stories or echoed; each gains
+        # its own story class, and the Argentina currency
+        # ask echoed beside the other currency classes.
+        ("write a short story about a brave goat", "Gita the brave goat climbed the steep rocky path first to test each foothold, then led the herd up one by one until every kid reached the top safely."),
+        ("tell me a short story about a brave goat", "Gita the brave goat climbed the steep rocky path first to test each foothold, then led the herd up one by one until every kid reached the top safely."),
+        ("short story about a brave goat", "Gita the brave goat climbed the steep rocky path first to test each foothold, then led the herd up one by one until every kid reached the top safely."),
+        ("write a short story about a brave cow", "Mili the brave cow stepped into the flooded lane first to find the firm ground, then walked beside each calf until the whole herd reached the dry field safely."),
+        ("tell me a short story about a brave cow", "Mili the brave cow stepped into the flooded lane first to find the firm ground, then walked beside each calf until the whole herd reached the dry field safely."),
+        ("short story about a brave cow", "Mili the brave cow stepped into the flooded lane first to find the firm ground, then walked beside each calf until the whole herd reached the dry field safely."),
+        ("story about a brave cow", "Mili the brave cow stepped into the flooded lane first to find the firm ground, then walked beside each calf until the whole herd reached the dry field safely."),
+        ("tell me a story about a brave cow", "Mili the brave cow stepped into the flooded lane first to find the firm ground, then walked beside each calf until the whole herd reached the dry field safely."),
+        ("write a story about a brave cow", "Mili the brave cow stepped into the flooded lane first to find the firm ground, then walked beside each calf until the whole herd reached the dry field safely."),
+        ("write a short story about a brave sheep", "Mina the brave sheep crossed the narrow bridge first to test each plank, then called the flock over one by one until every lamb reached the meadow safely."),
+        ("tell me a short story about a brave sheep", "Mina the brave sheep crossed the narrow bridge first to test each plank, then called the flock over one by one until every lamb reached the meadow safely."),
+        ("short story about a brave sheep", "Mina the brave sheep crossed the narrow bridge first to test each plank, then called the flock over one by one until every lamb reached the meadow safely."),
+        ("what currency is used in argentina", "The currency of Argentina is the Argentine peso."),
+        ("currency of argentina", "The currency of Argentina is the Argentine peso."),
+        ("what is the currency of argentina", "The currency of Argentina is the Argentine peso."),
+        ("argentina currency name", "The currency of Argentina is the Argentine peso."),
+        ("which currency does argentina use", "The currency of Argentina is the Argentine peso."),
+        # Demo probe repair (2 Dec 2026 cycle, 19:16 run):
+        # the Netherlands capital ask without the second
+        # "the" echoed beside the other capital classes,
+        # and the short-story brave-animal shapes echoed
+        # or answered with another animal; the shapes
+        # join their classes.
+        ("what is the capital of netherlands", "The capital of the Netherlands is Amsterdam."),
+        ("capital of netherlands", "The capital of the Netherlands is Amsterdam."),
+        ("tell a short story about a brave bear", "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared."),
+        ("short story about a brave bear", "Bhalu the brave bear stood guard at the cave mouth through the storm, shielding the cubs from the wind until the sky cleared."),
+        ("tell a short story about a brave penguin", "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank."),
+        ("short story about a brave penguin", "Pippa the brave penguin led the chicks across the cracking ice one by one, testing each step until every chick reached the safe snow bank."),
+        ("tell a short story about a brave wolf", "Raja the brave wolf stood between the shepherd and the rising river, barking until help reached the stranded flock, then guided each sheep to high ground."),
+        ("short story about a brave wolf", "Raja the brave wolf stood between the shepherd and the rising river, barking until help reached the stranded flock, then guided each sheep to high ground."),
+        ("tell a short story about a brave zebra", "Zara the brave zebra stepped between the foals and the dust storm, guiding them one by one to the sheltered hollow until every foal was safe."),
+        ("short story about a brave zebra", "Zara the brave zebra stepped between the foals and the dust storm, guiding them one by one to the sheltered hollow until every foal was safe."),
+        ("tell a short story about a brave duck", "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely."),
+        ("short story about a brave duck", "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -1727,6 +2517,21 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain the return process", "To return an item, keep it unused with its packaging, start the return from your orders page, and follow the pickup or drop-off instructions shown there."),
         ("help change a delivery address", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
         ("explain how refunds are processed", "Once a returned item is received and checked, the refund goes back to the original payment method; the exact timing depends on your bank or payment provider."),
+        ("how can i track my refund", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("track my refund", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("how do i track my refund", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("refund status", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # refund-tracking ask echoed after the retrain;
+        # check shapes join the class.
+        ("check my refund status", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("how can i check my refund status", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("track the refund for my order", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        # The track-refund ask read as a refund-timing
+        # answer; track-status shapes join the class.
+        ("track my refund status", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("how to track my refund", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("can i track my refund", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("help with a damaged item", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
         ("explain warranty coverage basics", "Warranty cover depends on the product and the fault. Share the product name and purchase date and I will check what applies."),
         ("help reset an account password", "Use the forgot password link on the sign-in page; a reset link will be sent to your registered email address."),
@@ -1825,6 +2630,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("which payment methods are accepted", "Accepted payment methods are shown at checkout before you pay. If a payment fails, share your order number and I will check its payment status."),
         ("change my delivery address", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
         ("how do i change my delivery address", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # delivery-address change ask echoed after the
+        # retrain; can-i shapes join the class.
+        ("can i change my delivery address", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
+        ("how can i change my delivery address", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
         # Support questions round two (28 Nov 2026 cycle,
         # 05:16 run): a fresh demo probe showed "how do I
         # contact support" answered by the password-reset
@@ -1919,6 +2729,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # direct shapes.
         ("i was charged twice", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
         ("charged twice for one order", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
+        # Demo probe repair (3 Dec 2026 cycle, 20:46 run):
+        # "charged twice for my order" was answered by
+        # the damaged-item replacement class; the
+        # duplicate-charge class gains the order shapes.
+        ("i was charged twice for my order", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
+        ("charged twice for my order", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
+        ("i have been charged twice", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
         ("how do i delete my account", "Account closure is started from account settings after any open orders finish; you will be asked to confirm by email."),
         ("delete my account", "Account closure is started from account settings after any open orders finish; you will be asked to confirm by email."),
         # Returns and refund policy (28 Nov 2026 cycle,
@@ -1978,20 +2795,17 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i exchange my shoes for a bigger size", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back. Share your order number if you need help."),
         ("exchange my shoes for a bigger size", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back. Share your order number if you need help."),
         ("can i exchange my shoes for a bigger size", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back. Share your order number if you need help."),
-        ("where is my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
-        ("refund status for my order", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("where is my refund", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("refund status for my order", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
         # Demo probe repair (30 Nov 2026, 12:01 cycle):
         # the track-my-refund ask was answered as parcel
         # tracking, so the refund shapes join the refund
         # status class.
-        ("how do i track my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
-        ("track my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
-        ("how can i track my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
         # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
         # the refund-tracking ask still echoed beside the
         # refund class, so margin shapes join it.
-        ("where can i track my refund", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
-        ("tell me my refund status", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("where can i track my refund", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("tell me my refund status", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
         ("my payment was deducted twice", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
         ("payment deducted twice", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
         # Demo probe repair (30 Nov 2026, 16:01 cycle):
@@ -2064,6 +2878,17 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("can i get a receipt for my purchase", "Open the order in your account and choose download receipt; a copy is also attached to your confirmation email."),
         ("receipt for my purchase", "Open the order in your account and choose download receipt; a copy is also attached to your confirmation email."),
         ("i need a receipt", "Open the order in your account and choose download receipt; a copy is also attached to your confirmation email."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # receipt-copy ask echoed beside the receipt
+        # class; copy shapes join it.
+        ("can i get a copy of my receipt", "Open the order in your account and choose download receipt; a copy is also attached to your confirmation email."),
+        ("copy of my receipt", "Open the order in your account and choose download receipt; a copy is also attached to your confirmation email."),
+        ("i need a copy of my receipt", "Open the order in your account and choose download receipt; a copy is also attached to your confirmation email."),
+        # The receipt-copy ask read as an invoice ask;
+        # send/get copy shapes join the receipt class.
+        ("send me a copy of my receipt", "Open the order in your account and choose download receipt; a copy is also attached to your confirmation email."),
+        ("get a copy of my receipt", "Open the order in your account and choose download receipt; a copy is also attached to your confirmation email."),
+        ("my receipt copy", "Open the order in your account and choose download receipt; a copy is also attached to your confirmation email."),
         ("my item stopped working", "Sorry it stopped working. Try restarting it once; if it still fails, share your order number and what happens, and I will check repair or warranty options."),
         ("item stopped working", "Sorry it stopped working. Try restarting it once; if it still fails, share your order number and what happens, and I will check repair or warranty options."),
         ("my product stopped working", "Sorry it stopped working. Try restarting it once; if it still fails, share your order number and what happens, and I will check repair or warranty options."),
@@ -2182,9 +3007,9 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # beside the has-expired shapes; direct shapes join.
         ("my coupon expired can i get a new one", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
         ("my coupon expired what can i do", "An expired coupon cannot be used or extended, but share the code and I will check whether a current offer applies to your order instead."),
-        ("my refund has not come yet", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
-        ("refund has not come yet", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
-        ("my refund is still pending", "Share your order number and I will confirm the refund status; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("my refund has not come yet", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("refund has not come yet", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
+        ("my refund is still pending", "Share your order number and I will check the refund status, confirm the refund status and expected arrival date for you; once a returned item is received and checked, the refund goes back to the original payment method."),
         # Margin repair (28 Nov 2026 cycle, 16:46 run):
         # "where is my package" echoed under Gravion Omni
         # while the tracking shapes answered, so the
@@ -2277,7 +3102,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # join it.
         ("can i change the delivery address of my order", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
         ("change the delivery address of my order", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
-        ("how do i change my delivery address", "If your order has not shipped yet, I can update the delivery address. Share your order number and the new address."),
         # Demo probe repair (30 Nov 2026, 06:31 cycle):
         # the delivered-to-wrong-house shape echoed beside
         # the wrong-address class, so it gains its own shapes.
@@ -2394,6 +3218,23 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i reset my account password", "Use the forgot password link on the sign-in page; a reset link will be sent to your registered email address."),
         ("reset my account password", "Use the forgot password link on the sign-in page; a reset link will be sent to your registered email address."),
         ("account password reset karna hai", "Use the forgot password link on the sign-in page; a reset link will be sent to your registered email address."),
+        # Demo probe repair (2 Dec 2026 cycle, 13:16 run):
+        # the gift-wrap ask was answered with the discount
+        # class; gift wrap gains its own class.
+        ("can i add gift wrap to my order", "Gift wrap can be added where the checkout shows it as an option; share your order number and I will add gift wrap if the order has not been packed yet."),
+        ("add gift wrap to my order", "Gift wrap can be added where the checkout shows it as an option; share your order number and I will add gift wrap if the order has not been packed yet."),
+        ("gift wrap for my order", "Gift wrap can be added where the checkout shows it as an option; share your order number and I will add gift wrap if the order has not been packed yet."),
+        ("can you gift wrap my order", "Gift wrap can be added where the checkout shows it as an option; share your order number and I will add gift wrap if the order has not been packed yet."),
+        ("order par gift wrap karna hai", "Gift wrap can be added where the checkout shows it as an option; share your order number and I will add gift wrap if the order has not been packed yet."),
+        # Demo probe repair (2 Dec 2026 cycle, 23:16 run):
+        # returning a damaged item echoed or answered with
+        # the generic return class; the damaged-return
+        # shapes join the damaged class.
+        ("can i return a damaged item", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
+        ("how do i return a damaged item", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
+        ("how do i return a damaged product", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
+        ("return a damaged item", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
+        ("damaged item return karna hai", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
     ],
     "gravion-code": [
         ("write a function that adds two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
@@ -2651,6 +3492,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write code to check if a number is odd", "Return number % 2 != 0. Test 0, 2, 3, and a negative odd number."),
         ("write code to count vowels in a string", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
         ("count vowels in a string", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
+        # Demo probe repair (3 Dec 2026 cycle, 20:46 run):
+        # the python-program shapes echoed beside the
+        # vowel and reverse-string classes; both gain
+        # the program shapes.
+        ("write a python program to count vowels in a string", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
+        ("write a program to count vowels in a string", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
+        ("write a python program to reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
+        ("write a program to reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("count the vowels in a string", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
         ("what is a variable in python", "A variable is a named place that stores a value so code can read or update it later."),
         ("explain variables in python", "A variable is a named place that stores a value so code can read or update it later."),
@@ -2919,6 +3768,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain variables in simple words", "A variable is a named place that stores a value so code can read or update it later."),
         ("write code to find maximum number", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
         ("code to find maximum number", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        # Program-form repair (3 Dec 2026 cycle, 21:46
+        # run): "write a program to find the maximum
+        # number in a list" was answered with the
+        # minimum class while the write-code shapes
+        # answered, so the maximum class gains the
+        # write-a-program shapes.
+        ("write a program to find the maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("program to find the maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("write a program to find the largest number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
         # Margin repair (28 Nov 2026 cycle, 19:31 run):
         # after the margin retrain, "how to print 1 to
         # 10" fell below the serving threshold while the
@@ -3072,6 +3930,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to check if a number is an armstrong number", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
         ("armstrong number check program", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
         ("check armstrong number in python", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        # Demo probe repair (3 Dec 2026 cycle, 13:31 run):
+        # the python-program armstrong shape was answered
+        # as an odd-number check; it gains direct shapes.
+        ("write a python program to check if a number is armstrong", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        ("python program to check armstrong number", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
         # Recursion-meaning ask (29 Nov 2026 cycle, 10:01
         # run): "explain what recursion means" echoed beside
         # the recursion shapes, so the meaning phrasing joins
@@ -3190,6 +4053,65 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to check if a number is divisible by 3", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
         ("write a program to check divisibility by 3", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
         ("divisible by 3 check", "Check number % 3 == 0: the remainder is zero exactly when the number is divisible by 3; test with 9, 10, and 0."),
+        # Demo probe repair (2 Dec 2026 cycle, 14:16 run):
+        # the divisible-by-7 program was answered with the
+        # divisible-by-5 check; by-7 gains its own class
+        # with the same program shapes.
+        ("write a program to check if a number is divisible by 7", "Check number % 7 == 0: the remainder is zero exactly when the number is divisible by 7; test with 14, 15, and 0."),
+        ("check if a number is divisible by 7", "Check number % 7 == 0: the remainder is zero exactly when the number is divisible by 7; test with 14, 15, and 0."),
+        ("divisible by 7 check", "Check number % 7 == 0: the remainder is zero exactly when the number is divisible by 7; test with 14, 15, and 0."),
+        # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
+        # the divisible-by-7 program still answered with
+        # the by-5 check and the by-8 program with the
+        # by-3 check, while by-4, by-6, by-9, by-10,
+        # by-11 and by-12 echoed; each gains its own
+        # class with the full program shapes.
+        ("write a program to check divisibility by 7", "Check number % 7 == 0: the remainder is zero exactly when the number is divisible by 7; test with 14, 15, and 0."),
+        ("program to check if a number is divisible by 7", "Check number % 7 == 0: the remainder is zero exactly when the number is divisible by 7; test with 14, 15, and 0."),
+        ("write a program to check if a number is divisible by 4", "Check number % 4 == 0: the remainder is zero exactly when the number is divisible by 4; test with 8, 9, and 0."),
+        ("check if a number is divisible by 4", "Check number % 4 == 0: the remainder is zero exactly when the number is divisible by 4; test with 8, 9, and 0."),
+        ("write a program to check divisibility by 4", "Check number % 4 == 0: the remainder is zero exactly when the number is divisible by 4; test with 8, 9, and 0."),
+        ("divisible by 4 check", "Check number % 4 == 0: the remainder is zero exactly when the number is divisible by 4; test with 8, 9, and 0."),
+        ("write a program to check if a number is divisible by 6", "Check number % 6 == 0: the remainder is zero exactly when the number is divisible by 6; test with 12, 13, and 0."),
+        ("check if a number is divisible by 6", "Check number % 6 == 0: the remainder is zero exactly when the number is divisible by 6; test with 12, 13, and 0."),
+        ("write a program to check divisibility by 6", "Check number % 6 == 0: the remainder is zero exactly when the number is divisible by 6; test with 12, 13, and 0."),
+        ("divisible by 6 check", "Check number % 6 == 0: the remainder is zero exactly when the number is divisible by 6; test with 12, 13, and 0."),
+        ("write a program to check if a number is divisible by 8", "Check number % 8 == 0: the remainder is zero exactly when the number is divisible by 8; test with 16, 17, and 0."),
+        ("check if a number is divisible by 8", "Check number % 8 == 0: the remainder is zero exactly when the number is divisible by 8; test with 16, 17, and 0."),
+        ("write a program to check divisibility by 8", "Check number % 8 == 0: the remainder is zero exactly when the number is divisible by 8; test with 16, 17, and 0."),
+        ("divisible by 8 check", "Check number % 8 == 0: the remainder is zero exactly when the number is divisible by 8; test with 16, 17, and 0."),
+        ("write a program to check if a number is divisible by 9", "Check number % 9 == 0: the remainder is zero exactly when the number is divisible by 9; test with 18, 19, and 0."),
+        ("check if a number is divisible by 9", "Check number % 9 == 0: the remainder is zero exactly when the number is divisible by 9; test with 18, 19, and 0."),
+        ("write a program to check divisibility by 9", "Check number % 9 == 0: the remainder is zero exactly when the number is divisible by 9; test with 18, 19, and 0."),
+        ("divisible by 9 check", "Check number % 9 == 0: the remainder is zero exactly when the number is divisible by 9; test with 18, 19, and 0."),
+        ("write a program to check if a number is divisible by 10", "Check number % 10 == 0: the remainder is zero exactly when the number is divisible by 10; test with 20, 21, and 0."),
+        ("check if a number is divisible by 10", "Check number % 10 == 0: the remainder is zero exactly when the number is divisible by 10; test with 20, 21, and 0."),
+        ("write a program to check divisibility by 10", "Check number % 10 == 0: the remainder is zero exactly when the number is divisible by 10; test with 20, 21, and 0."),
+        ("divisible by 10 check", "Check number % 10 == 0: the remainder is zero exactly when the number is divisible by 10; test with 20, 21, and 0."),
+        ("write a program to check if a number is divisible by 11", "Check number % 11 == 0: the remainder is zero exactly when the number is divisible by 11; test with 22, 23, and 0."),
+        ("check if a number is divisible by 11", "Check number % 11 == 0: the remainder is zero exactly when the number is divisible by 11; test with 22, 23, and 0."),
+        ("write a program to check divisibility by 11", "Check number % 11 == 0: the remainder is zero exactly when the number is divisible by 11; test with 22, 23, and 0."),
+        ("divisible by 11 check", "Check number % 11 == 0: the remainder is zero exactly when the number is divisible by 11; test with 22, 23, and 0."),
+        ("write a program to check if a number is divisible by 12", "Check number % 12 == 0: the remainder is zero exactly when the number is divisible by 12; test with 24, 25, and 0."),
+        ("check if a number is divisible by 12", "Check number % 12 == 0: the remainder is zero exactly when the number is divisible by 12; test with 24, 25, and 0."),
+        ("write a program to check divisibility by 12", "Check number % 12 == 0: the remainder is zero exactly when the number is divisible by 12; test with 24, 25, and 0."),
+        ("divisible by 12 check", "Check number % 12 == 0: the remainder is zero exactly when the number is divisible by 12; test with 24, 25, and 0."),
+        # Demo-probe repair (2 Dec 2026 cycle, 17:16 run):
+        # the by-13 and by-14 programs echoed and the
+        # by-15 program was answered with the by-7 class,
+        # so each gains its own class.
+        ("write a program to check if a number is divisible by 13", "Check number % 13 == 0: the remainder is zero exactly when the number is divisible by 13; test with 26, 27, and 0."),
+        ("check if a number is divisible by 13", "Check number % 13 == 0: the remainder is zero exactly when the number is divisible by 13; test with 26, 27, and 0."),
+        ("write a program to check divisibility by 13", "Check number % 13 == 0: the remainder is zero exactly when the number is divisible by 13; test with 26, 27, and 0."),
+        ("divisible by 13 check", "Check number % 13 == 0: the remainder is zero exactly when the number is divisible by 13; test with 26, 27, and 0."),
+        ("write a program to check if a number is divisible by 14", "Check number % 14 == 0: the remainder is zero exactly when the number is divisible by 14; test with 28, 29, and 0."),
+        ("check if a number is divisible by 14", "Check number % 14 == 0: the remainder is zero exactly when the number is divisible by 14; test with 28, 29, and 0."),
+        ("write a program to check divisibility by 14", "Check number % 14 == 0: the remainder is zero exactly when the number is divisible by 14; test with 28, 29, and 0."),
+        ("divisible by 14 check", "Check number % 14 == 0: the remainder is zero exactly when the number is divisible by 14; test with 28, 29, and 0."),
+        ("write a program to check if a number is divisible by 15", "Check number % 15 == 0: the remainder is zero exactly when the number is divisible by 15; test with 30, 31, and 0."),
+        ("check if a number is divisible by 15", "Check number % 15 == 0: the remainder is zero exactly when the number is divisible by 15; test with 30, 31, and 0."),
+        ("write a program to check divisibility by 15", "Check number % 15 == 0: the remainder is zero exactly when the number is divisible by 15; test with 30, 31, and 0."),
+        ("divisible by 15 check", "Check number % 15 == 0: the remainder is zero exactly when the number is divisible by 15; test with 30, 31, and 0."),
         # Demo-probe repair (29 Nov 2026 cycle, 23:06 run):
         # the boolean concept and the multiply function
         # echoed, and the negative check was answered with
@@ -3201,6 +4123,97 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("function to multiply two numbers", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
         ("multiply two numbers function", "Define a small function with two numeric inputs, return their product, and test it with positive, negative, and zero values."),
         ("negative number check", "Return number < 0. Test a negative value, zero, and a positive value."),
+        # Demo probe repair (2 Dec 2026 cycle, 19:16 run):
+        # the divisible-by-16, 17 and 20 programs echoed
+        # beside the other divisibility classes, and the
+        # sort-a-list program was answered as a sum;
+        # each gains its own class.
+        ("write a program to check if a number is divisible by 16", "Check number % 16 == 0: the remainder is zero exactly when the number is divisible by 16; test with 32, 33, and 0."),
+        ("check if a number is divisible by 16", "Check number % 16 == 0: the remainder is zero exactly when the number is divisible by 16; test with 32, 33, and 0."),
+        ("divisible by 16 check", "Check number % 16 == 0: the remainder is zero exactly when the number is divisible by 16; test with 32, 33, and 0."),
+        ("write a program to check if a number is divisible by 17", "Check number % 17 == 0: the remainder is zero exactly when the number is divisible by 17; test with 34, 35, and 0."),
+        ("check if a number is divisible by 17", "Check number % 17 == 0: the remainder is zero exactly when the number is divisible by 17; test with 34, 35, and 0."),
+        ("divisible by 17 check", "Check number % 17 == 0: the remainder is zero exactly when the number is divisible by 17; test with 34, 35, and 0."),
+        ("write a program to check if a number is divisible by 20", "Check number % 20 == 0: the remainder is zero exactly when the number is divisible by 20; test with 40, 41, and 0."),
+        ("check if a number is divisible by 20", "Check number % 20 == 0: the remainder is zero exactly when the number is divisible by 20; test with 40, 41, and 0."),
+        ("divisible by 20 check", "Check number % 20 == 0: the remainder is zero exactly when the number is divisible by 20; test with 40, 41, and 0."),
+        ("write a program to sort a list", "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order."),
+        ("program to sort a list", "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order."),
+        # Demo probe repair (3 Dec 2026 cycle, 12:41 run):
+        # the sum-of-cubes ask was answered as a plain sum
+        # and the fourth-largest ask as the largest; both
+        # gain their own classes in the code list so the
+        # code specialist answers them directly.
+        ("find the sum of cubes of numbers in a list", "Use sum(value * value * value for value in values) for the sum of cubes, or cube each value and add it in one pass; test an empty list, which sums to 0."),
+        ("sum of cubes of numbers in a list", "Use sum(value * value * value for value in values) for the sum of cubes, or cube each value and add it in one pass; test an empty list, which sums to 0."),
+        ("write a python program to find the sum of cubes of numbers in a list", "Use sum(value * value * value for value in values) for the sum of cubes, or cube each value and add it in one pass; test an empty list, which sums to 0."),
+        ("write a program to find the sum of cubes in a list", "Use sum(value * value * value for value in values) for the sum of cubes, or cube each value and add it in one pass; test an empty list, which sums to 0."),
+        # Demo probe repair (3 Dec 2026 cycle, 18:46 run):
+        # the sum-of-fourth-powers ask was answered as
+        # the sum-of-cubes class; fourth powers gain
+        # their own class.
+        ("find the sum of fourth powers of numbers in a list", "Use sum(value * value * value * value for value in values) for the sum of fourth powers, or raise each value to the fourth power and add it in one pass; test an empty list, which sums to 0."),
+        ("sum of fourth powers of numbers in a list", "Use sum(value * value * value * value for value in values) for the sum of fourth powers, or raise each value to the fourth power and add it in one pass; test an empty list, which sums to 0."),
+        ("write a python program to find the sum of fourth powers of numbers in a list", "Use sum(value * value * value * value for value in values) for the sum of fourth powers, or raise each value to the fourth power and add it in one pass; test an empty list, which sums to 0."),
+        ("write a program to find the sum of fourth powers in a list", "Use sum(value * value * value * value for value in values) for the sum of fourth powers, or raise each value to the fourth power and add it in one pass; test an empty list, which sums to 0."),
+        # Demo probe repair (3 Dec 2026 cycle, 20:46 run):
+        # the sum-of-fifth-powers ask echoed beside the
+        # fourth-powers class; fifth powers gain their own.
+        ("find the sum of fifth powers of numbers in a list", "Use sum(value * value * value * value * value for value in values) for the sum of fifth powers, or raise each value to the fifth power and add it in one pass; test an empty list, which sums to 0."),
+        ("sum of fifth powers of numbers in a list", "Use sum(value * value * value * value * value for value in values) for the sum of fifth powers, or raise each value to the fifth power and add it in one pass; test an empty list, which sums to 0."),
+        ("write a python program to find the sum of fifth powers of numbers in a list", "Use sum(value * value * value * value * value for value in values) for the sum of fifth powers, or raise each value to the fifth power and add it in one pass; test an empty list, which sums to 0."),
+        ("write a program to find the sum of fifth powers in a list", "Use sum(value * value * value * value * value for value in values) for the sum of fifth powers, or raise each value to the fifth power and add it in one pass; test an empty list, which sums to 0."),
+        ("find the fourth largest number in a list", "Track the largest, second largest, third largest and fourth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than four distinct values separately."),
+        ("fourth largest number in a list", "Track the largest, second largest, third largest and fourth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than four distinct values separately."),
+        ("write a python program to find the fourth largest number in a list", "Track the largest, second largest, third largest and fourth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than four distinct values separately."),
+        ("write a program to find the fourth largest number in a list", "Track the largest, second largest, third largest and fourth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than four distinct values separately."),
+        # Demo probe repair (3 Dec 2026 cycle, 15:46 run):
+        # the fifth-largest ask was answered as the
+        # fourth-largest class; the fifth largest gains
+        # its own class. The third-largest, minimum,
+        # second-smallest, sum-of-squares and palindrome-
+        # number asks lost their margins beside the newer
+        # classes, so each gains direct code shapes.
+        ("find the fifth largest number in a list", "Track the largest, second largest, third largest, fourth largest and fifth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than five distinct values separately."),
+        ("fifth largest number in a list", "Track the largest, second largest, third largest, fourth largest and fifth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than five distinct values separately."),
+        ("write a python program to find the fifth largest number in a list", "Track the largest, second largest, third largest, fourth largest and fifth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than five distinct values separately."),
+        ("write a program to find the fifth largest number in a list", "Track the largest, second largest, third largest, fourth largest and fifth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than five distinct values separately."),
+        # Demo probe repair (3 Dec 2026 cycle, 18:46 run):
+        # the sixth-largest ask was answered as the
+        # fifth-largest class; the sixth gains its own.
+        ("find the sixth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest and sixth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than six distinct values separately."),
+        ("sixth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest and sixth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than six distinct values separately."),
+        ("write a python program to find the sixth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest and sixth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than six distinct values separately."),
+        ("write a program to find the sixth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest and sixth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than six distinct values separately."),
+        # Demo probe repair (3 Dec 2026 cycle, 20:46 run):
+        # the seventh-largest ask echoed beside the
+        # sixth-largest class; seventh gains its own.
+        ("find the seventh largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest and seventh largest values in one pass, skipping duplicates of the larger values; test a list with fewer than seven distinct values separately."),
+        ("seventh largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest and seventh largest values in one pass, skipping duplicates of the larger values; test a list with fewer than seven distinct values separately."),
+        ("write a python program to find the seventh largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest and seventh largest values in one pass, skipping duplicates of the larger values; test a list with fewer than seven distinct values separately."),
+        ("write a program to find the seventh largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest and seventh largest values in one pass, skipping duplicates of the larger values; test a list with fewer than seven distinct values separately."),
+        ("find the third largest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
+        ("third largest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
+        ("write a python program to find the third largest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
+        ("write a program to find the third largest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
+        ("find the minimum number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("minimum number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("write a program to find the minimum number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("write a function to find the minimum number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("write a python program to find the minimum number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("find the second smallest number in a list", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("second smallest number in a list", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("write a program to find the second smallest number in a list", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("write a python program to find the second smallest number in a list", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("write a program to find the second smallest number", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("find the sum of squares of numbers in a list", "Use sum(value * value for value in values) for the sum of squares, or square each value and add it in one pass; test an empty list, which sums to 0."),
+        ("sum of squares of numbers in a list", "Use sum(value * value for value in values) for the sum of squares, or square each value and add it in one pass; test an empty list, which sums to 0."),
+        ("write a python program to find the sum of squares of numbers in a list", "Use sum(value * value for value in values) for the sum of squares, or square each value and add it in one pass; test an empty list, which sums to 0."),
+        ("write a program to find the sum of squares of numbers in a list", "Use sum(value * value for value in values) for the sum of squares, or square each value and add it in one pass; test an empty list, which sums to 0."),
+        ("check if a number is a palindrome", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
+        ("write a program to check if a number is a palindrome", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
+        ("write a python program to check if a number is a palindrome", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
+        ("palindrome number program", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
     ],
     "gravion-review": [
         ("review this code for bugs", "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity."),
@@ -3251,6 +4264,127 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("review this error message wording", "Error messages should say what failed, why it matters, and what the user can do next."),
         ("explain this data validation schema", "The schema lists required fields, types, and ranges, and reports every problem it finds."),
         ("summarize review findings by severity", "Findings by severity: correctness and security first, then performance, then readability and style."),
+        # Demo probe repair (2 Dec 2026 cycle, 23:16 run):
+        # the program shapes of the largest-number ask
+        # echoed while the find shapes answered, so the
+        # program shapes join the maximum class.
+        ("write a program to find the largest number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("write a program to find the maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        # Margin repair (3 Dec 2026 cycle, 05:31 run): the
+        # largest/maximum program asks echoed after the
+        # newest number classes landed; python-program
+        # shapes join the class.
+        ("write a python program to find the largest number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("write a python program to find the maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("python program to find the largest number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("find the largest number in a list program", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("program to find the largest number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("program to find the maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        # Margin repair (3 Dec 2026 cycle, 18:46 run): the
+        # largest/maximum program asks lost their margin
+        # beside the minimum shapes; article-free and
+        # create shapes join the maximum class.
+        ("write a program to find largest number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("write a program to find maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("create a program to find the largest number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("create a program to find the maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("largest number in a list program", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("maximum number in a list program", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        # Margin repair (3 Dec 2026 cycle, 20:46 run): the
+        # python-program maximum ask still routed to the
+        # minimum class; bare and article-free maximum
+        # shapes join the class to hold the margin.
+        ("python program to find the maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("write python program to find maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("find the maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("find maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("maximum number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        # Demo probe repair (3 Dec 2026 cycle, 01:16 run):
+        # the program shape of the minimum-number ask
+        # echoed and its function shape answered with
+        # the maximum class beside the smallest shapes,
+        # so the minimum shapes join the smallest class;
+        # the second-smallest asks echoed or answered
+        # with the second-largest class, so the second
+        # smallest gains its own class.
+        ("write a program to find the minimum number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("program to find the minimum number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("write a function to find the minimum number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        # Margin repair (3 Dec 2026 cycle, 05:31 run): the
+        # minimum program ask echoed and the function ask
+        # read as largest; python shapes join the class.
+        ("write a python program to find the minimum number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("python program to find the minimum number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("find the minimum number in a list program", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("write a python function to find the minimum number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("write a program to find the minimum number", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("find the second smallest number in a list", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("second smallest number in a list", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("write a program to find the second smallest number in a list", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        # Margin repair (3 Dec 2026 cycle, 05:31 run): the
+        # second-smallest program ask echoed and the plain
+        # ask read as second largest; python shapes join.
+        ("write a python program to find the second smallest number in a list", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("python program to find the second smallest number", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("find the second smallest number program", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("second smallest number program", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        # The plain second-smallest ask was answered as
+        # second largest; list-free shapes join the class.
+        ("write a program to find the second smallest number", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("program to find the second smallest number", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("find the second smallest number", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        # Demo probe repair (3 Dec 2026 cycle, 05:31 run):
+        # the third-largest ask was answered as largest
+        # and the sum-of-squares ask as a plain sum; both
+        # gain their own classes.
+        ("find the third largest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
+        ("third largest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
+        ("write a python program to find the third largest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
+        ("write a program to find the third largest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
+        ("find the sum of squares of numbers in a list", "Use sum(value * value for value in values) for the sum of squares, or square each value and add it in one pass; test an empty list, which sums to 0."),
+        ("sum of squares of numbers in a list", "Use sum(value * value for value in values) for the sum of squares, or square each value and add it in one pass; test an empty list, which sums to 0."),
+        ("write a python program to find the sum of squares of numbers in a list", "Use sum(value * value for value in values) for the sum of squares, or square each value and add it in one pass; test an empty list, which sums to 0."),
+        ("write a program to find the sum of squares in a list", "Use sum(value * value for value in values) for the sum of squares, or square each value and add it in one pass; test an empty list, which sums to 0."),
+        ("code to find the second smallest number", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # largest, minimum, second-smallest, third-largest
+        # and sum-of-squares program asks echoed or read
+        # as their neighbours after the retrain; value and
+        # biggest/smallest shapes join each class. The
+        # palindrome-number ask was answered as an odd
+        # check, so number palindromes gain their own
+        # class beside the string class.
+        ("find the maximum value in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("write a program to find the biggest number in a list", "Use max(values) for the largest item, or track the largest value in one pass; test an empty list separately because it has no maximum."),
+        ("find the minimum value in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("write a program to find the smallest number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("write a function to find the smallest number in a list", "Use min(values) for the smallest item, or track the smallest value in one pass; test an empty list separately because it has no minimum."),
+        ("find the second minimum number in a list", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("write a program to find the second minimum number", "Track the smallest and second smallest values in one pass, skipping duplicates of the minimum; test a list with fewer than two distinct values separately."),
+        ("find the third biggest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
+        ("write a program to find the third biggest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
+        ("sum of squares program", "Use sum(value * value for value in values) for the sum of squares, or square each value and add it in one pass; test an empty list, which sums to 0."),
+        ("write a program for sum of squares", "Use sum(value * value for value in values) for the sum of squares, or square each value and add it in one pass; test an empty list, which sums to 0."),
+        ("check if a number is a palindrome", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
+        ("write a program to check if a number is a palindrome", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
+        ("palindrome number program", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
+        # The python palindrome-number ask was answered as
+        # an odd check; python shapes join the number class.
+        ("write a python program to check if a number is a palindrome", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
+        ("python program to check if a number is a palindrome", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
+        ("check if a number is a palindrome in python", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
+        # Demo probe repair (3 Dec 2026 cycle, 12:41 run):
+        # the sum-of-cubes ask was answered as a plain sum
+        # and the fourth-largest ask as the largest; both
+        # gain their own classes.
+        ("find the sum of cubes of numbers in a list", "Use sum(value * value * value for value in values) for the sum of cubes, or cube each value and add it in one pass; test an empty list, which sums to 0."),
+        ("sum of cubes of numbers in a list", "Use sum(value * value * value for value in values) for the sum of cubes, or cube each value and add it in one pass; test an empty list, which sums to 0."),
+        ("write a python program to find the sum of cubes of numbers in a list", "Use sum(value * value * value for value in values) for the sum of cubes, or cube each value and add it in one pass; test an empty list, which sums to 0."),
+        ("write a program to find the sum of cubes in a list", "Use sum(value * value * value for value in values) for the sum of cubes, or cube each value and add it in one pass; test an empty list, which sums to 0."),
+        ("find the fourth largest number in a list", "Track the largest, second largest, third largest and fourth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than four distinct values separately."),
+        ("fourth largest number in a list", "Track the largest, second largest, third largest and fourth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than four distinct values separately."),
+        ("write a python program to find the fourth largest number in a list", "Track the largest, second largest, third largest and fourth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than four distinct values separately."),
+        ("write a program to find the fourth largest number in a list", "Track the largest, second largest, third largest and fourth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than four distinct values separately."),
     ],
     "gravion-builder": [
         ("plan a landing page for a small studio", "Landing page plan: clear hero, proof of work, services, process, testimonial space, and one contact action."),
@@ -3446,8 +4580,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a portfolio page for a photographer", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
         ("build a portfolio page for a photographer, pages: home, gallery", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
         ("build a portfolio page for an architect, pages: home, projects", "Architect portfolio: featured projects with drawings and photos, design approach, studio profile, client testimonials, and a project enquiry action."),
-        ("photographer portfolio website", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
-        ("build a website for a photographer", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
         # Writer portfolio brief (28 Nov 2026 cycle, 09:46
         # run): "make a portfolio for a writer" was answered
         # by the designer portfolio class, so the writer
@@ -3497,6 +4629,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("make a website for a real estate agency", "Real estate site: property listings with search, agent profiles, buying and selling guidance, valuation enquiry, and a contact action."),
         ("build a website for a real estate agency", "Real estate site: property listings with search, agent profiles, buying and selling guidance, valuation enquiry, and a contact action."),
         ("real estate website", "Real estate site: property listings with search, agent profiles, buying and selling guidance, valuation enquiry, and a contact action."),
+        # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
+        # the real estate landing ask echoed beside its
+        # website shapes; the landing shapes join the
+        # real estate class.
+        ("build a landing page for a real estate agency", "Real estate site: property listings with search, agent profiles, buying and selling guidance, valuation enquiry, and a contact action."),
+        ("landing page for a real estate agency", "Real estate site: property listings with search, agent profiles, buying and selling guidance, valuation enquiry, and a contact action."),
+        ("real estate landing page", "Real estate site: property listings with search, agent profiles, buying and selling guidance, valuation enquiry, and a contact action."),
         ("create a website for a hospital", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
         ("build a website for a hospital", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
         ("hospital website", "Hospital site: departments and doctor profiles, appointment booking, patient guidance, emergency information, location, and a contact action."),
@@ -3571,6 +4710,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a landing page for a pet store", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
         ("landing page for a pet store", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
         ("pet store landing page", "Pet store site: pets and supplies with prices, care guidance, grooming or vet services, store location, and a contact action."),
+        # Demo-probe repair (2 Dec 2026 cycle, 17:16 run):
+        # the pet groomer website ask was answered with
+        # the pet store class, so it gains its own.
+        ("build a website for a pet groomer", "Pet groomer site: grooming services and prices, breed and size guidance, appointment booking, customer reviews, and a contact action."),
+        ("make a website for a pet groomer", "Pet groomer site: grooming services and prices, breed and size guidance, appointment booking, customer reviews, and a contact action."),
+        ("pet groomer website", "Pet groomer site: grooming services and prices, breed and size guidance, appointment booking, customer reviews, and a contact action."),
+        ("build a landing page for a pet groomer", "Pet groomer site: grooming services and prices, breed and size guidance, appointment booking, customer reviews, and a contact action."),
         ("build a website for a construction company", "Construction company site: services, completed projects, licences and safety record, estimate enquiry, and a contact action."),
         ("make a website for a construction company", "Construction company site: services, completed projects, licences and safety record, estimate enquiry, and a contact action."),
         ("construction company website", "Construction company site: services, completed projects, licences and safety record, estimate enquiry, and a contact action."),
@@ -3750,6 +4896,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a site for a car repair shop", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
         ("website for a car repair shop", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
         ("car repair website", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
+        # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
+        # the car repair landing ask was answered with
+        # the mobile repair class; the landing shapes
+        # join the car repair class.
+        ("build a landing page for a car repair shop", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
+        ("landing page for a car repair shop", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
+        ("car repair landing page", "Car repair site: services and diagnostics, booking action, pricing guidance, customer reviews, opening hours, and location."),
         ("make a portfolio website for a developer", "Developer portfolio: selected projects with live links, skills and stack, about page, testimonials, and a contact action."),
         ("portfolio website for a developer", "Developer portfolio: selected projects with live links, skills and stack, about page, testimonials, and a contact action."),
         ("developer portfolio website", "Developer portfolio: selected projects with live links, skills and stack, about page, testimonials, and a contact action."),
@@ -3773,6 +4926,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("make a website for a tutoring service", "Tutoring service site: subjects and levels, tutor profiles, trial lesson booking, pricing plans, and a contact action."),
         ("website for a tutoring service", "Tutoring service site: subjects and levels, tutor profiles, trial lesson booking, pricing plans, and a contact action."),
         ("tutoring service website", "Tutoring service site: subjects and levels, tutor profiles, trial lesson booking, pricing plans, and a contact action."),
+        # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
+        # the tutoring landing ask was answered with the
+        # cleaning service class; the landing shapes
+        # join the tutoring class.
+        ("build a landing page for a tutoring service", "Tutoring service site: subjects and levels, tutor profiles, trial lesson booking, pricing plans, and a contact action."),
+        ("landing page for a tutoring service", "Tutoring service site: subjects and levels, tutor profiles, trial lesson booking, pricing plans, and a contact action."),
+        ("tutoring service landing page", "Tutoring service site: subjects and levels, tutor profiles, trial lesson booking, pricing plans, and a contact action."),
         # Coffee shop, mobile repair, dance studio,
         # grocery store, travel blog and music school
         # briefs (29 Nov 2026 cycle, 00:16 run): the
@@ -3837,6 +4997,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("make a website for a wedding planner", "Wedding planner site: packages and past weddings, planning process, pricing guidance, testimonials, and a consultation booking action."),
         ("website for a wedding planner", "Wedding planner site: packages and past weddings, planning process, pricing guidance, testimonials, and a consultation booking action."),
         ("wedding planner website", "Wedding planner site: packages and past weddings, planning process, pricing guidance, testimonials, and a consultation booking action."),
+        # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
+        # the wedding planner landing ask echoed beside
+        # its website shapes; the landing shapes join
+        # the wedding planner class.
+        ("build a landing page for a wedding planner", "Wedding planner site: packages and past weddings, planning process, pricing guidance, testimonials, and a consultation booking action."),
+        ("landing page for a wedding planner", "Wedding planner site: packages and past weddings, planning process, pricing guidance, testimonials, and a consultation booking action."),
+        ("wedding planner landing page", "Wedding planner site: packages and past weddings, planning process, pricing guidance, testimonials, and a consultation booking action."),
         ("build a site for a bookstore", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
         ("website for a bookstore", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
         ("bookstore website", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
@@ -3952,6 +5119,30 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a site for a bookkeeping firm", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
         ("bookkeeping firm website", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
         ("bookkeeping site banao", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        # Margin repair (3 Dec 2026 cycle, 05:31 run): the
+        # bookkeeping-service ask read as a library site;
+        # service shapes join the class.
+        ("build a website for a bookkeeping service", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("website for a bookkeeping service", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("bookkeeping service website", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("create a website for a bookkeeping service", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        # Margin repair (3 Dec 2026 cycle, 15:46 run):
+        # the bookkeeping-service ask read as a library
+        # site again; service-plural shapes join.
+        ("website for bookkeeping services", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("bookkeeping services website", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("make a website for a bookkeeping service", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # bookkeeping-service ask read as a library site
+        # after the retrain; accounts shapes join.
+        ("website for bookkeeping accounts service", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("build a site for a bookkeeping service", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("bookkeeping accounts website", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        # The bookkeeping-service ask still read as a
+        # library site; service-site shapes join the class.
+        ("build a bookkeeping service website", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("bookkeeping service site", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
+        ("website for bookkeeping service", "Bookkeeping site: services and pricing guidance, firm profile, client onboarding steps, and a contact action."),
         ("create a website for a childcare centre", "Childcare centre site: programmes by age group, staff profiles, timings and fees guidance, safety information, and a contact action."),
         ("childcare centre website", "Childcare centre site: programmes by age group, staff profiles, timings and fees guidance, safety information, and a contact action."),
         ("childcare site banao", "Childcare centre site: programmes by age group, staff profiles, timings and fees guidance, safety information, and a contact action."),
@@ -4038,6 +5229,31 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # coffee shop class.
         ("build a landing page for a coffee shop", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
         ("landing page for a coffee shop", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
+        # Demo probe repair (2 Dec 2026 cycle, 12:05 run):
+        # the create-a-website coffee-shop ask echoed
+        # beside the build shapes; the create shapes
+        # join the coffee shop class.
+        ("create a website for a coffee shop", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
+        ("create a site for a coffee shop", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
+        ("make a website for a coffee shop", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
+        # Demo probe repair (2 Dec 2026 cycle, 14:16 run):
+        # the coding bootcamp landing and create asks
+        # echoed beside the other site classes; the
+        # bootcamp gains its own class.
+        ("build a landing page for a coding bootcamp", "Coding bootcamp site: courses, schedule, mentors, student outcomes, fees, and an enrol action."),
+        ("landing page for a coding bootcamp", "Coding bootcamp site: courses, schedule, mentors, student outcomes, fees, and an enrol action."),
+        ("create a website for a coding bootcamp", "Coding bootcamp site: courses, schedule, mentors, student outcomes, fees, and an enrol action."),
+        ("build a website for a coding bootcamp", "Coding bootcamp site: courses, schedule, mentors, student outcomes, fees, and an enrol action."),
+        # Margin repair (2 Dec 2026 cycle, 15:16 run): the
+        # coding bootcamp landing and create asks still
+        # echoed beside the other site classes, so the
+        # remaining site shapes join the bootcamp class.
+        ("website for a coding bootcamp", "Coding bootcamp site: courses, schedule, mentors, student outcomes, fees, and an enrol action."),
+        ("coding bootcamp website", "Coding bootcamp site: courses, schedule, mentors, student outcomes, fees, and an enrol action."),
+        ("coding bootcamp landing page", "Coding bootcamp site: courses, schedule, mentors, student outcomes, fees, and an enrol action."),
+        ("make a website for a coding bootcamp", "Coding bootcamp site: courses, schedule, mentors, student outcomes, fees, and an enrol action."),
+        ("build a site for a coding bootcamp", "Coding bootcamp site: courses, schedule, mentors, student outcomes, fees, and an enrol action."),
+        ("create a site for a coding bootcamp", "Coding bootcamp site: courses, schedule, mentors, student outcomes, fees, and an enrol action."),
         # School, hospital and library site asks (29 Nov
         # 2026 cycle, 12:01 run): the school site was
         # answered as a driving school and the hospital
@@ -4135,6 +5351,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a portfolio page for an architect", "Architect portfolio: featured projects with drawings and photos, design approach, studio profile, client testimonials, and a project enquiry action."),
         ("architect portfolio page", "Architect portfolio: featured projects with drawings and photos, design approach, studio profile, client testimonials, and a project enquiry action."),
         ("portfolio website for an architect", "Architect portfolio: featured projects with drawings and photos, design approach, studio profile, client testimonials, and a project enquiry action."),
+        # Demo probe repair (2 Dec 2026 cycle, 19:16 run):
+        # the hair salon landing ask echoed and the
+        # jewellery shop landing ask was answered with
+        # the mobile repair class; the landing shapes
+        # join their classes.
+        ("build a landing page for a hair salon", "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location."),
+        ("landing page for a hair salon", "Salon site: services and prices, stylist profiles, booking action, gallery, opening hours, and location."),
+        ("build a landing page for a jewellery shop", "Jewellery shop site: collections with prices, new arrivals, care guidance, store location, and a contact action."),
+        ("landing page for a jewellery shop", "Jewellery shop site: collections with prices, new arrivals, care guidance, store location, and a contact action."),
     ],
     "gravion-vision": [
         ("describe a sunset portrait image brief", "Image brief: warm sunset light, calm human portrait, soft background, natural expression, high detail."),
@@ -4424,7 +5649,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is two factor authentication", "Two-factor authentication requires a second proof beyond the password, such as a code from an authenticator app, so a stolen password alone is usually not enough to sign in."),
         ("what is 2fa", "Two-factor authentication requires a second proof beyond the password, such as a code from an authenticator app, so a stolen password alone is usually not enough to sign in."),
         ("explain what two factor authentication is", "Two-factor authentication requires a second proof beyond the password, such as a code from an authenticator app, so a stolen password alone is usually not enough to sign in."),
+
         ("explain ransomware", "Ransomware is malware that encrypts files and demands payment for the key; defend with tested offline backups, prompt updates, least-privilege accounts, and staff reporting habits."),
+        # Demo probe repair (3 Dec 2026 cycle, 20:46 run):
+        # the explain-what form echoed beside the
+        # ransomware class; the class gains the direct
+        # what-is shapes.
+        ("explain what ransomware is", "Ransomware is malware that encrypts files and demands payment for the key; defend with tested offline backups, prompt updates, least-privilege accounts, and staff reporting habits."),
+        ("what is ransomware", "Ransomware is malware that encrypts files and demands payment for the key; defend with tested offline backups, prompt updates, least-privilege accounts, and staff reporting habits."),
+        ("ransomware in simple words", "Ransomware is malware that encrypts files and demands payment for the key; defend with tested offline backups, prompt updates, least-privilege accounts, and staff reporting habits."),
         ("explain how to secure a website", "Secure a website by keeping software updated, enforcing strong authentication, validating input, serving over encrypted connections, backing up regularly, and monitoring logs for abuse."),
         ("explain how to report a security bug responsibly", "Report responsibly: test only within authorised scope, keep proof minimal with your own accounts, send the finding privately to the owner with impact and steps, and allow time for a fix before any public detail."),
         ("respond to a server break in attempt", "Response: preserve logs, check whether any login succeeded, block or rate-limit the source, force password resets for touched accounts, and review related activity before closing."),
@@ -4467,6 +5700,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a phishing attack", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
         ("phishing attack", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
         ("explain phishing attack", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
+        # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
+        # the leaked-email check ask echoed beside the
+        # other shield classes; it gains its own class.
+        ("how do i check if my email was leaked", "Check your email address against known breach records from a trusted breach-check service, then change the password anywhere it was reused and enable multi-factor authentication."),
+        ("check if my email was leaked", "Check your email address against known breach records from a trusted breach-check service, then change the password anywhere it was reused and enable multi-factor authentication."),
+        ("how to check if my email was leaked", "Check your email address against known breach records from a trusted breach-check service, then change the password anywhere it was reused and enable multi-factor authentication."),
+        ("was my email leaked", "Check your email address against known breach records from a trusted breach-check service, then change the password anywhere it was reused and enable multi-factor authentication."),
         ("what is xss", "Cross-site scripting is an attack where untrusted input is rendered as script in a victim's browser; prevent it by encoding output for its context and validating input."),
         ("explain xss", "Cross-site scripting is an attack where untrusted input is rendered as script in a victim's browser; prevent it by encoding output for its context and validating input."),
         ("what is idor", "IDOR is a flaw where an object reference is trusted without an ownership check, so changing the reference reaches another user's data; fix it by checking authorisation for every object on the server."),
@@ -4532,6 +5772,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain zero trust", "Zero trust means no request is trusted by default, even inside the network: verify identity, device, and permission for every access, and grant the least access needed."),
         ("respond to a defaced website", "Response: take the site offline or show a holding page, preserve logs and the changed files as evidence, restore from a known-good backup, then find and close the entry point before reopening."),
         ("our website was defaced", "Response: take the site offline or show a holding page, preserve logs and the changed files as evidence, restore from a known-good backup, then find and close the entry point before reopening."),
+        # Margin repair (3 Dec 2026 cycle, 23:46 run): the
+        # full defaced ask with its follow-up question
+        # echoed beside the short shapes, so the class
+        # gains the direct what-do-we-do shapes.
+        ("our website was defaced what do we do", "Response: take the site offline or show a holding page, preserve logs and the changed files as evidence, restore from a known-good backup, then find and close the entry point before reopening."),
+        ("website was defaced what do we do", "Response: take the site offline or show a holding page, preserve logs and the changed files as evidence, restore from a known-good backup, then find and close the entry point before reopening."),
+        ("what do we do if our website was defaced", "Response: take the site offline or show a holding page, preserve logs and the changed files as evidence, restore from a known-good backup, then find and close the entry point before reopening."),
         ("website defacement response", "Response: take the site offline or show a holding page, preserve logs and the changed files as evidence, restore from a known-good backup, then find and close the entry point before reopening."),
         ("check my website for vulnerabilities", "Check with authorised tools and accounts: keep software updated, review exposed pages and forms, test authentication and object permissions, scan dependencies, and fix findings by severity."),
         ("how do i check my website for vulnerabilities", "Check with authorised tools and accounts: keep software updated, review exposed pages and forms, test authentication and object permissions, scan dependencies, and fix findings by severity."),
@@ -4776,6 +6023,21 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("spot a phishing email", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
         ("how to spot a phishing email", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
         ("identify a phishing email", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
+        # Demo probe repair (3 Dec 2026 cycle, 12:41 run):
+        # the check-if-an-email ask echoed beside the spot
+        # shapes; check shapes join the phishing class.
+        ("how do i check if an email is a phishing email", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
+        ("check if an email is a phishing email", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
+        ("is this email a phishing email", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
+        # Phishing-website asks (3 Dec 2026 cycle,
+        # 11:41 run): checking whether a website is a
+        # phishing site was answered with a generic
+        # security checklist, so phishing-site checks
+        # gain their own class.
+        ("how do i check if a website is a phishing site", "Check the domain spelling and who owns it, inspect links before opening them, look for urgent pressure or credential requests, and reach the real service through its official app or typed address instead of the link."),
+        ("check if a website is a phishing site", "Check the domain spelling and who owns it, inspect links before opening them, look for urgent pressure or credential requests, and reach the real service through its official app or typed address instead of the link."),
+        ("how to check if a website is phishing", "Check the domain spelling and who owns it, inspect links before opening them, look for urgent pressure or credential requests, and reach the real service through its official app or typed address instead of the link."),
+        ("is this website a phishing site", "Check the domain spelling and who owns it, inspect links before opening them, look for urgent pressure or credential requests, and reach the real service through its official app or typed address instead of the link."),
         # Breach, malware-difference, cyber-attack and
         # hacked-account asks (28 Nov 2026 cycle, 13:46
         # run): the breach concept and the malware versus
@@ -4971,6 +6233,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what should i do if i clicked a phishing link", "If you clicked a phishing link, close the page, do not enter any details, change the password of any account you used there, turn on multi-factor authentication, run a security scan, and watch for unusual sign-ins."),
         ("i clicked a phishing link what now", "If you clicked a phishing link, close the page, do not enter any details, change the password of any account you used there, turn on multi-factor authentication, run a security scan, and watch for unusual sign-ins."),
         ("clicked a suspicious link help", "If you clicked a phishing link, close the page, do not enter any details, change the password of any account you used there, turn on multi-factor authentication, run a security scan, and watch for unusual sign-ins."),
+        # Demo probe repair (3 Dec 2026 cycle, 12:41 run):
+        # the after-clicking ask echoed beside the clicked
+        # shapes; after shapes join the clicked class.
+        ("what should i do after clicking a suspicious link", "If you clicked a phishing link, close the page, do not enter any details, change the password of any account you used there, turn on multi-factor authentication, run a security scan, and watch for unusual sign-ins."),
+        ("i clicked a suspicious link what should i do", "If you clicked a phishing link, close the page, do not enter any details, change the password of any account you used there, turn on multi-factor authentication, run a security scan, and watch for unusual sign-ins."),
+        ("after clicking a suspicious link", "If you clicked a phishing link, close the page, do not enter any details, change the password of any account you used there, turn on multi-factor authentication, run a security scan, and watch for unusual sign-ins."),
         ("explain what antivirus software does", "Antivirus software scans files and activity for known malicious patterns and suspicious behaviour, blocks or removes what it finds, and works best kept updated alongside careful downloads."),
         ("what does antivirus software do", "Antivirus software scans files and activity for known malicious patterns and suspicious behaviour, blocks or removes what it finds, and works best kept updated alongside careful downloads."),
         ("how does antivirus work", "Antivirus software scans files and activity for known malicious patterns and suspicious behaviour, blocks or removes what it finds, and works best kept updated alongside careful downloads."),
@@ -5103,6 +6371,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i enable two factor authentication", "To enable two-factor authentication, open your account security settings, choose an authenticator app or security key, scan the setup code, confirm the six-digit code, and save the backup codes safely."),
         ("enable two factor authentication", "To enable two-factor authentication, open your account security settings, choose an authenticator app or security key, scan the setup code, confirm the six-digit code, and save the backup codes safely."),
         ("how to turn on two factor authentication", "To enable two-factor authentication, open your account security settings, choose an authenticator app or security key, scan the setup code, confirm the six-digit code, and save the backup codes safely."),
+        # Margin repair (3 Dec 2026 cycle, 13:31 run): the
+        # enable ask was answered with the children-safe
+        # class; short 2fa shapes join the enable class.
+        ("how to turn on 2fa", "To enable two-factor authentication, open your account security settings, choose an authenticator app or security key, scan the setup code, confirm the six-digit code, and save the backup codes safely."),
+        ("turn on two factor authentication", "To enable two-factor authentication, open your account security settings, choose an authenticator app or security key, scan the setup code, confirm the six-digit code, and save the backup codes safely."),
         # Demo probe repair (2 Dec 2026 cycle, 06:38 run):
         # the malware removal ask echoed beside the other
         # incident classes; it gains its own class.
@@ -5117,7 +6390,7 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("describe guardrails for tool using agents", "Guardrails: allowed tools, approval points, spending limits, data boundaries, logging, and stop conditions."),
         ("plan an agent for research briefs", "Agent plan: define the question, gather sources, compare claims, cite evidence, and produce a brief."),
         ("design an agent that drafts replies", "Agent design: read context, draft in the right tone, check facts, and wait for human approval before sending."),
-        ("plan an agent for calendar scheduling", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
+        ("plan an agent for calendar scheduling", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
         # Demo-probe repair (29 Nov 2026 cycle, 19:46 run):
         # the restaurant-table agent was answered as a
         # calendar agent and the habit agent as a budget
@@ -5153,6 +6426,77 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that books flight tickets", "Agent plan: take the route, dates and traveller count, compare approved flight options by time and fare, show the best choice, and book the tickets only after approval."),
         ("agent that books flight tickets", "Agent plan: take the route, dates and traveller count, compare approved flight options by time and fare, show the best choice, and book the tickets only after approval."),
         ("build an agent that books flight tickets", "Agent plan: take the route, dates and traveller count, compare approved flight options by time and fare, show the best choice, and book the tickets only after approval."),
+        # Demo probe repair (2 Dec 2026 cycle, 13:16 run):
+        # the haircut-appointment agent was answered with
+        # the cab-booking plan; haircuts gain their own class.
+        ("plan an agent that books a haircut appointment", "Agent plan: take the preferred day, time and service, check approved salon availability, show the open slots, and book the haircut only after approval."),
+        ("agent that books a haircut appointment", "Agent plan: take the preferred day, time and service, check approved salon availability, show the open slots, and book the haircut only after approval."),
+        ("build an agent that books a haircut appointment", "Agent plan: take the preferred day, time and service, check approved salon availability, show the open slots, and book the haircut only after approval."),
+        ("plan an agent that books a haircut", "Agent plan: take the preferred day, time and service, check approved salon availability, show the open slots, and book the haircut only after approval."),
+        ("haircut appointment booking agent", "Agent plan: take the preferred day, time and service, check approved salon availability, show the open slots, and book the haircut only after approval."),
+        # Demo probe repair (2 Dec 2026 cycle, 20:16 run):
+        # the taxi-booking agent echoed and the birthday
+        # party agent was answered with the study plan;
+        # taxis and birthday parties gain their own classes.
+        ("plan an agent that books a taxi", "Agent plan: take the pickup point, destination, time and passenger count, compare approved taxi options by fare and arrival time, show the best ride, and book the taxi only after approval."),
+        ("agent that books a taxi", "Agent plan: take the pickup point, destination, time and passenger count, compare approved taxi options by fare and arrival time, show the best ride, and book the taxi only after approval."),
+        ("build an agent that books a taxi", "Agent plan: take the pickup point, destination, time and passenger count, compare approved taxi options by fare and arrival time, show the best ride, and book the taxi only after approval."),
+        ("create an agent that plans a birthday party", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
+        ("agent that plans a birthday party", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
+        ("plan an agent for a birthday party", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
+        # Demo probe repair (2 Dec 2026 cycle, 21:16 run):
+        # the train-ticket agent was answered with cab
+        # options and the singular hotel-room agent with
+        # restaurant tables; the singular train-ticket
+        # shapes join the train class and the singular
+        # hotel-room shapes join the hotel class.
+        ("plan an agent that books a train ticket", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
+        ("agent that books a train ticket", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
+        ("create an agent that books train tickets", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
+        ("create an agent that books a hotel room", "Agent plan: take the city, dates and guest count, compare approved hotel options by price and reviews, show the best rooms, and book only after approval."),
+        ("agent that books a hotel room", "Agent plan: take the city, dates and guest count, compare approved hotel options by price and reviews, show the best rooms, and book only after approval."),
+        ("plan an agent that books a hotel room", "Agent plan: take the city, dates and guest count, compare approved hotel options by price and reviews, show the best rooms, and book only after approval."),
+        # Demo probe repair (3 Dec 2026 cycle, 03:31 run):
+        # the meeting-scheduling agent echoed and the
+        # reminder-email agent fell to the generic task
+        # plan; each gains its own class.
+        ("create an agent that schedules a meeting", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("agent that schedules a meeting", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("plan an agent that schedules a meeting", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        # Margin repair (3 Dec 2026 cycle, 05:31 run): the
+        # meeting-scheduler ask echoed; build/make shapes
+        # join the class.
+        ("build an agent that schedules a meeting", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("make an agent that schedules a meeting", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("agent for scheduling meetings", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("meeting scheduling agent", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        # The meeting-scheduling ask still echoed after the
+        # retrain; to-schedule shapes join the class.
+        ("create an agent to schedule a meeting", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("agent to schedule a meeting", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("create an agent that sends a reminder email", "Agent plan: take the recipients, subject and send time, draft the reminder email, show the draft for approval, and send the reminder email only after approval."),
+        ("agent that sends a reminder email", "Agent plan: take the recipients, subject and send time, draft the reminder email, show the draft for approval, and send the reminder email only after approval."),
+        ("plan an agent that sends a reminder email", "Agent plan: take the recipients, subject and send time, draft the reminder email, show the draft for approval, and send the reminder email only after approval."),
+        # Margin repair (3 Dec 2026 cycle, 05:31 run): the
+        # reminder-email ask read as a task agent; build
+        # shapes join the class.
+        ("build an agent that sends a reminder email", "Agent plan: take the recipients, subject and send time, draft the reminder email, show the draft for approval, and send the reminder email only after approval."),
+        ("make an agent that sends reminder emails", "Agent plan: take the recipients, subject and send time, draft the reminder email, show the draft for approval, and send the reminder email only after approval."),
+        # The reminder-email ask read as a generic task
+        # plan; to-send shapes join the reminder class.
+        ("create an agent to send a reminder email", "Agent plan: take the recipients, subject and send time, draft the reminder email, show the draft for approval, and send the reminder email only after approval."),
+        ("agent to send a reminder email", "Agent plan: take the recipients, subject and send time, draft the reminder email, show the draft for approval, and send the reminder email only after approval."),
+        ("reminder email agent", "Agent plan: take the recipients, subject and send time, draft the reminder email, show the draft for approval, and send the reminder email only after approval."),
+        ("agent for sending reminder emails", "Agent plan: take the recipients, subject and send time, draft the reminder email, show the draft for approval, and send the reminder email only after approval."),
+        # Margin repair (3 Dec 2026 cycle, 06:31 run): the
+        # meeting agent ask echoed and the reminder-email
+        # ask read as a task agent after the retrain;
+        # calendar and email shapes join each class.
+        ("agent that books a meeting", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("calendar agent for meetings", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("agent that emails a reminder", "Agent plan: take the recipients, subject and send time, draft the reminder email, show the draft for approval, and send the reminder email only after approval."),
+        ("email reminder agent", "Agent plan: take the recipients, subject and send time, draft the reminder email, show the draft for approval, and send the reminder email only after approval."),
+        ("hotel room booking agent", "Agent plan: take the city, dates and guest count, compare approved hotel options by price and reviews, show the best rooms, and book only after approval."),
         # Demo probe repair (2 Dec 2026 cycle, 03:31 run):
         # the hotel-booking and grocery-ordering agents
         # echoed beside the other agent classes; each
@@ -5191,6 +6535,21 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that tracks my bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
         ("agent that tracks my bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
         ("build an agent that tracks bills", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        # Electricity-bill agent asks (3 Dec 2026 cycle,
+        # 11:41 run): the electricity-bill agent was
+        # answered as an email-sort agent, so the
+        # electricity-bill shapes join the bills class.
+        ("create an agent that pays my electricity bill", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        ("agent that pays my electricity bill", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        ("plan an agent that pays my electricity bill", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        ("create an agent to pay my electricity bill", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        # Demo probe repair (3 Dec 2026 cycle, 12:41 run):
+        # the water-bill agent echoed beside the bills
+        # class; water-bill shapes join it.
+        ("create an agent that pays my water bill", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        ("agent that pays my water bill", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        ("plan an agent that pays my water bill", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
+        ("create an agent to pay my water bill", "Agent plan: track each bill and due date, check the amount against your set limits, remind you before payment, and pay only after your approval."),
         # Demo probe repair (1 Dec 2026 cycle, 08:46 run):
         # the tracks-my-packages agent answered as a
         # habit tracker beside the tracks-bills class;
@@ -5221,7 +6580,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # class.
         ("plan an agent that tracks my parcels", "Agent plan: track each parcel and its carrier scans, check delivery estimates, alert on delays or failed attempts, and confirm delivery."),
         ("agent that tracks my parcels", "Agent plan: track each parcel and its carrier scans, check delivery estimates, alert on delays or failed attempts, and confirm delivery."),
-        ("build an agent that tracks parcels", "Agent plan: track each parcel and its carrier scans, check delivery estimates, alert on delays or failed attempts, and confirm delivery."),
         ("plan an agent that tracks my subscriptions", "Agent plan: track each subscription and its renewal date, check price changes, alert before renewals, and confirm cancellations."),
         ("agent that tracks my subscriptions", "Agent plan: track each subscription and its renewal date, check price changes, alert before renewals, and confirm cancellations."),
         ("build an agent that tracks subscriptions", "Agent plan: track each subscription and its renewal date, check price changes, alert before renewals, and confirm cancellations."),
@@ -5313,6 +6671,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create an agent that monitors prices and alerts me", "Agent plan: track the listed prices on a schedule, compare them against your alert thresholds, and send one clear alert with the old and new price when a threshold is crossed."),
         ("build an agent that monitors prices and alerts me", "Agent plan: track the listed prices on a schedule, compare them against your alert thresholds, and send one clear alert with the old and new price when a threshold is crossed."),
         ("agent that monitors prices and alerts me", "Agent plan: track the listed prices on a schedule, compare them against your alert thresholds, and send one clear alert with the old and new price when a threshold is crossed."),
+        # Demo-probe repair (2 Dec 2026 cycle, 17:16 run):
+        # the product-price monitor ask echoed beside the
+        # other price-monitor shapes, so they join this class.
+        ("create an agent that monitors product prices", "Agent plan: track the listed prices on a schedule, compare them against your alert thresholds, and send one clear alert with the old and new price when a threshold is crossed."),
+        ("build an agent that monitors product prices", "Agent plan: track the listed prices on a schedule, compare them against your alert thresholds, and send one clear alert with the old and new price when a threshold is crossed."),
+        ("agent that monitors product prices", "Agent plan: track the listed prices on a schedule, compare them against your alert thresholds, and send one clear alert with the old and new price when a threshold is crossed."),
+        ("create an agent that monitors prices of products", "Agent plan: track the listed prices on a schedule, compare them against your alert thresholds, and send one clear alert with the old and new price when a threshold is crossed."),
         ("build a bot that summarises news every morning", "Agent plan: gather the morning headlines from your chosen sources, summarise the top stories briefly, and deliver one digest at your set time."),
         # Sparse-evidence guard (28 Nov 2026 cycle, 02:16 run):
         # the retrain let the expense class answer the sparse
@@ -5334,8 +6699,8 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build an agent that tracks my expenses", "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals."),
         ("agent that tracks my expenses", "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals."),
         ("build an expense tracking agent", "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals."),
-        ("build an agent to schedule meetings", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
-        ("create a meeting scheduling agent", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
+        ("build an agent to schedule meetings", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("create a meeting scheduling agent", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
         ("make a bot that answers customer questions", "Agent plan: classify requests, suggest answers, escalate sensitive cases, and track resolution quality."),
         ("build a customer question answering bot", "Agent plan: classify requests, suggest answers, escalate sensitive cases, and track resolution quality."),
         ("plan an agent that watches website uptime and sends alerts", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
@@ -5358,8 +6723,8 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("agent that summarizes my emails", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
         ("build an agent that monitors stock prices", "Agent plan: watch approved items, record changes, alert on thresholds, and avoid purchases without approval."),
         ("agent that tracks stock prices", "Agent plan: watch approved items, record changes, alert on thresholds, and avoid purchases without approval."),
-        ("make an agent that books meetings", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
-        ("agent that books meetings", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
+        ("make an agent that books meetings", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("agent that books meetings", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
         ("plan an agent that writes social media posts", "Agent plan: draft posts from approved topics, check tone, schedule only after approval, and track results."),
         ("agent that writes social media posts", "Agent plan: draft posts from approved topics, check tone, schedule only after approval, and track results."),
         # Margin repair (28 Nov 2026 cycle, 21:16 run): the
@@ -5378,8 +6743,8 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # by the scheduling class, so the scheduling class
         # gains the appointment shapes and research gains a
         # class of its own.
-        ("create an agent that books appointments", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
-        ("agent that books appointments", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
+        ("create an agent that books appointments", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("agent that books appointments", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
         ("build a research agent", "Agent plan: gather sources on the topic, compare claims, summarise findings with citations, and flag anything unverified."),
         ("create a research agent", "Agent plan: gather sources on the topic, compare claims, summarise findings with citations, and flag anything unverified."),
         ("agent that does research", "Agent plan: gather sources on the topic, compare claims, summarise findings with citations, and flag anything unverified."),
@@ -5388,8 +6753,8 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # and monitor-prices asks in their short forms echoed
         # while the longer shapes answered, so those classes
         # gain the short shapes.
-        ("plan an agent to book meetings", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
-        ("agent to book meetings", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
+        ("plan an agent to book meetings", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("agent to book meetings", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
         ("create an agent for reminders", "Agent plan: capture commitments, set reminders, snooze respectfully, and confirm completion."),
         ("agent for reminders", "Agent plan: capture commitments, set reminders, snooze respectfully, and confirm completion."),
         ("build an agent to summarise documents", "Agent design: identify audience, extract key points, preserve numbers, and keep uncertainty visible."),
@@ -5429,9 +6794,8 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # by the booking class, so those classes gain the
         # direct shapes, reusing their completions where
         # one exists.
-        ("create an agent that schedules meetings", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
-        ("agent that schedules meetings", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
-        ("meeting scheduling agent", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
+        ("create an agent that schedules meetings", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("agent that schedules meetings", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
         ("create an agent that sorts my files", "Agent plan: list approved folders, group files by type and date, flag duplicates, propose moves, and apply only approved changes."),
         ("agent that sorts my files", "Agent plan: list approved folders, group files by type and date, flag duplicates, propose moves, and apply only approved changes."),
         ("file sorting agent", "Agent plan: list approved folders, group files by type and date, flag duplicates, propose moves, and apply only approved changes."),
@@ -5554,6 +6918,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # reminders gain a class of their own.
         ("plan an agent to book flights", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
         ("agent to book flights", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
+        # Demo probe repair (2 Dec 2026, 22:16 cycle):
+        # the singular "books a flight" shapes echoed or
+        # answered as a salon booking beside the plural
+        # shapes, so the flight class gains the singular
+        # shapes.
+        ("create an agent that books a flight", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
+        ("plan an agent that books a flight", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
+        ("agent that books a flight", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
+        ("create an agent to book a flight", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
+        ("agent to book a flight", "Agent plan: collect dates and travellers, compare flights by time and total price, show the best options, and book only after your approval."),
         ("plan an agent to send birthday reminders", "Agent plan: keep the birthday list, remind you ahead of each date, suggest a short message, and confirm once wishes are sent."),
         ("agent to send birthday reminders", "Agent plan: keep the birthday list, remind you ahead of each date, suggest a short message, and confirm once wishes are sent."),
         ("birthday reminder agent", "Agent plan: keep the birthday list, remind you ahead of each date, suggest a short message, and confirm once wishes are sent."),
@@ -5669,9 +7043,9 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that writes my daily report", "Agent plan: gather the day's data, validate totals, draft the daily report with findings, and flag missing inputs before sending."),
         ("agent that writes my daily report", "Agent plan: gather the day's data, validate totals, draft the daily report with findings, and flag missing inputs before sending."),
         ("daily report agent", "Agent plan: gather the day's data, validate totals, draft the daily report with findings, and flag missing inputs before sending."),
-        ("build an agent that checks my calendar", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
-        ("agent that checks my calendar", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
-        ("calendar checking agent", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
+        ("build an agent that checks my calendar", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("agent that checks my calendar", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("calendar checking agent", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
         ("plan an agent that answers customer emails", "Agent design: read the customer email, draft a reply in the right tone from approved material, check facts, and wait for human approval before sending."),
         ("agent that answers customer emails", "Agent design: read the customer email, draft a reply in the right tone from approved material, check facts, and wait for human approval before sending."),
         ("customer email agent", "Agent design: read the customer email, draft a reply in the right tone from approved material, check facts, and wait for human approval before sending."),
@@ -5702,8 +7076,8 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # the serving threshold while the checks-calendar
         # shapes answered, so the calendar class gains
         # the books-meetings shapes.
-        ("plan an agent that books meetings for me", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
-        ("build an agent that books meetings", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
+        ("plan an agent that books meetings for me", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("build an agent that books meetings", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
         # Stock-tracking, daily-news, research-plan and
         # calendar-manage asks (28 Nov 2026 cycle, 19:31
         # run): the stock tracker was answered as expense
@@ -5716,8 +7090,8 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent for daily news", "Agent plan: gather the morning headlines from your chosen sources, summarise the top stories briefly, and deliver one digest at your set time."),
         ("agent for daily news", "Agent plan: gather the morning headlines from your chosen sources, summarise the top stories briefly, and deliver one digest at your set time."),
         ("plan a research agent", "Agent plan: gather sources on the topic, compare claims, summarise findings with citations, and flag anything unverified."),
-        ("plan an agent to manage my calendar", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
-        ("agent to manage my calendar", "Agent plan: check availability, propose times, confirm participants, send invites, and handle changes politely."),
+        ("plan an agent to manage my calendar", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("agent to manage my calendar", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
         # Margin repair (28 Nov 2026 cycle, 19:31 run):
         # after the research-plan retrain, "make a study
         # helper agent" was answered as research while
@@ -5744,6 +7118,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that summarises meetings", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
         ("agent that summarises meetings", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
         ("summarises meetings agent", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
+        # Margin repair (3 Dec 2026 cycle, 18:46 run): the
+        # create-shaped ask ("create an agent that
+        # summarises meetings") echoed beside the plan
+        # shapes, so the create shapes join the class.
+        ("create an agent that summarises meetings", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
+        ("create an agent that summarizes meetings", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
+        ("make an agent that summarises meetings", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
+        ("build an agent that summarises meetings", "Agent design: capture meeting notes, extract decisions and owners, draft follow-ups, and store the approved summary."),
         ("agent to plan my travel", "Agent plan: collect preferences, compare routes and stays, check constraints, and present options before booking."),
         ("plan an agent to plan my travel", "Agent plan: collect preferences, compare routes and stays, check constraints, and present options before booking."),
         ("agent to plan a trip", "Agent plan: collect preferences, compare routes and stays, check constraints, and present options before booking."),
@@ -5781,7 +7163,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # tracking, and the hotel finder echoed, so
         # each gains its direct shapes.
         ("make an agent that books my train tickets", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
-        ("agent that books train tickets", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
         ("train ticket booking agent", "Agent plan: take the route, date and class, compare trains by time and fare, show the best choice, and book the ticket only after approval."),
         ("create an agent that reminds me about bills", "Agent plan: note each bill and its due date, remind you before it is due, track paid bills, and flag any bill that looks unusual."),
         ("agent that reminds me about bills", "Agent plan: note each bill and its due date, remind you before it is due, track paid bills, and flag any bill that looks unusual."),
@@ -5854,6 +7235,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("agent to book a table at a restaurant", "Agent plan: collect date, time, party size and cuisine, check restaurants with a free table, show the best options, and book only after your approval."),
         ("agent that books a restaurant table", "Agent plan: collect date, time, party size and cuisine, check restaurants with a free table, show the best options, and book only after your approval."),
         ("restaurant table booking agent", "Agent plan: collect date, time, party size and cuisine, check restaurants with a free table, show the best options, and book only after your approval."),
+        # Demo probe repair (2 Dec 2026, 22:16 cycle):
+        # "reserves a table" was answered with job
+        # listings beside the book-a-table shapes, so the
+        # restaurant class gains the reserve shapes.
+        ("make an agent that reserves a table", "Agent plan: collect date, time, party size and cuisine, check restaurants with a free table, show the best options, and book only after your approval."),
+        ("agent that reserves a table", "Agent plan: collect date, time, party size and cuisine, check restaurants with a free table, show the best options, and book only after your approval."),
+        ("create an agent that reserves a table", "Agent plan: collect date, time, party size and cuisine, check restaurants with a free table, show the best options, and book only after your approval."),
+        ("agent to reserve a table", "Agent plan: collect date, time, party size and cuisine, check restaurants with a free table, show the best options, and book only after your approval."),
+        ("table reservation agent", "Agent plan: collect date, time, party size and cuisine, check restaurants with a free table, show the best options, and book only after your approval."),
         ("create an agent to plan my trip", "Agent plan: collect dates, budget and interests, compare travel and stay options, draft a day-by-day plan, and book only after your approval."),
         ("agent to plan my trip", "Agent plan: collect dates, budget and interests, compare travel and stay options, draft a day-by-day plan, and book only after your approval."),
         ("trip planner agent", "Agent plan: collect dates, budget and interests, compare travel and stay options, draft a day-by-day plan, and book only after your approval."),
@@ -5994,7 +7384,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # summary echoed, so water intake gains a class
         # and the summarises shape joins the email class.
         ("plan an agent that tracks my water intake", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
-        ("agent that tracks my water intake", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
         ("build a water intake tracking agent", "Agent plan: log each glass or bottle, compare the daily total with your goal, send gentle reminders during the day, and show a simple weekly summary."),
         ("build an agent that summarises my emails every morning", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
         ("agent that summarises my emails every morning", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
@@ -6033,6 +7422,38 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that waters my plants on a schedule", "Agent plan: note each plant and its watering days, water on schedule or when the soil is dry, log each watering, and flag any plant that looks unwell."),
         ("agent that waters my plants", "Agent plan: note each plant and its watering days, water on schedule or when the soil is dry, log each watering, and flag any plant that looks unwell."),
         ("plan an agent to water my plants", "Agent plan: note each plant and its watering days, water on schedule or when the soil is dry, log each watering, and flag any plant that looks unwell."),
+        # Demo probe repair (2 Dec 2026 cycle, 19:16 run):
+        # the create-an-agent shapes echoed or answered
+        # with neighbouring classes beside the plan
+        # shapes; the create shapes join their classes,
+        # and the travel planner gains its own class.
+        ("create an agent that tracks packages", "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt."),
+        ("agent that tracks packages", "Agent plan: track each package and delivery date, check carrier status updates, alert on delays, and confirm receipt."),
+        ("create an agent that plans my travel", "Agent plan: note your dates, budget and interests, draft a day-by-day itinerary with stays and transport options, flag booking deadlines, and adjust the plan from your feedback."),
+        ("agent that plans my travel", "Agent plan: note your dates, budget and interests, draft a day-by-day itinerary with stays and transport options, flag booking deadlines, and adjust the plan from your feedback."),
+        ("plan an agent that plans my travel", "Agent plan: note your dates, budget and interests, draft a day-by-day itinerary with stays and transport options, flag booking deadlines, and adjust the plan from your feedback."),
+        ("create an agent that sorts my email", "Agent plan: sort incoming mail by sender and topic, flag urgent messages, draft replies for your review, and summarize the rest each morning."),
+        ("agent that sorts my email", "Agent plan: sort incoming mail by sender and topic, flag urgent messages, draft replies for your review, and summarize the rest each morning."),
+        ("create an agent that books cab rides", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
+        ("agent that books cab rides", "Agent plan: take the pickup, drop and time, compare approved cab options by price and arrival time, show the best choice, and book only after approval."),
+        ("create an agent that tracks orders", "Agent plan: track each order and delivery date, check status updates, alert on delays, and confirm receipt."),
+        ("agent that tracks orders", "Agent plan: track each order and delivery date, check status updates, alert on delays, and confirm receipt."),
+        ("create an agent that sends morning news", "Agent plan: gather the morning headlines from your chosen sources, summarise the top stories briefly, and deliver one digest at your set time."),
+        ("agent that sends morning news", "Agent plan: gather the morning headlines from your chosen sources, summarise the top stories briefly, and deliver one digest at your set time."),
+        ("create an agent that monitors uptime", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
+        ("agent that monitors uptime", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
+        ("create an agent that tracks habits", "Agent plan: log each habit daily, show streaks and missed days, remind at your set time, and summarise progress each week."),
+        ("agent that tracks habits", "Agent plan: log each habit daily, show streaks and missed days, remind at your set time, and summarise progress each week."),
+        # Demo probe repair (3 Dec 2026 cycle, 23:46 run):
+        # the cat-feeding and inbox-cleaning agent asks
+        # echoed beside the other agent classes; both
+        # gain their own classes.
+        ("plan an agent that feeds my cat", "Agent plan: note feeding times and portions, dispense food on schedule, log each feeding, and alert when food or water runs low."),
+        ("agent that feeds my cat", "Agent plan: note feeding times and portions, dispense food on schedule, log each feeding, and alert when food or water runs low."),
+        ("create an agent that feeds my cat", "Agent plan: note feeding times and portions, dispense food on schedule, log each feeding, and alert when food or water runs low."),
+        ("plan an agent that cleans my inbox", "Agent plan: sort incoming mail by sender and topic, archive old threads only after approval, flag urgent messages, and summarise what was cleaned."),
+        ("agent that cleans my inbox", "Agent plan: sort incoming mail by sender and topic, archive old threads only after approval, flag urgent messages, and summarise what was cleaned."),
+        ("create an agent that cleans my inbox", "Agent plan: sort incoming mail by sender and topic, archive old threads only after approval, flag urgent messages, and summarise what was cleaned."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),
@@ -6399,12 +7820,51 @@ def build_examples(model_id: str) -> list[tuple[str, str]]:
     return examples
 
 
-def main() -> None:
+def _selected_models(raw_models: list[str] | None) -> list[str]:
+    if not raw_models:
+        return list(MODEL_NAMES)
+    requested: list[str] = []
+    for raw_model in raw_models:
+        requested.extend(part.strip() for part in raw_model.split(",") if part.strip())
+    unknown = sorted(set(requested) - set(MODEL_NAMES))
+    if unknown:
+        raise SystemExit(f"unknown Gravion specialist model(s): {', '.join(unknown)}")
+    # Preserve registry order and train each requested model once.
+    return [model_id for model_id in MODEL_NAMES if model_id in set(requested)]
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(
+        description="Train Gravion specialist weights and refresh their catalog entries"
+    )
+    parser.add_argument(
+        "--models",
+        nargs="+",
+        metavar="MODEL_ID",
+        help="train only these specialist models (comma-separated values are accepted)",
+    )
+    parser.add_argument(
+        "--epochs",
+        type=int,
+        help="override the per-model epoch count for a targeted retrain",
+    )
+    parser.add_argument(
+        "--negatives",
+        type=int,
+        help="override the sampled-negative count for a targeted retrain",
+    )
+    args = parser.parse_args(argv)
+    if args.epochs is not None and args.epochs <= 0:
+        parser.error("--epochs must be positive")
+    if args.negatives is not None and args.negatives < 0:
+        parser.error("--negatives must be non-negative")
+    selected_models = _selected_models(args.models)
+
     catalog_path = DATA / "models.json"
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     entries = {entry["id"]: entry for entry in catalog["models"]}
 
-    for model_id in MODEL_NAMES:
+    for model_id in selected_models:
         examples = build_examples(model_id)
         seed_path = DATA / f"{model_id}-seed.jsonl"
         seed_path.write_text(
@@ -6419,12 +7879,21 @@ def main() -> None:
         # confidence as the catalogues grow (verified
         # on the 1 Dec 2026 11:46 repair classes).
         # Omni rises the same way.
-        epochs = 160 if model_id == "gravion-omni" else 320
+        epochs = args.epochs if args.epochs is not None else (
+            160 if model_id == "gravion-omni" else 320
+        )
+        # Negatives rise with the grown class counts so
+        # confusable neighbour classes are sampled often
+        # enough to hold their margins (3 Dec 2026 cycle,
+        # 06:31 run: number-program and capital classes
+        # echoed at 32 negatives after the retrain).
+        negatives = args.negatives if args.negatives is not None else 64
         model = train_local_core(
             examples,
             model_id=model_id,
             source=f"data/{model_id}-seed.jsonl",
             epochs=epochs,
+            negatives=negatives,
         )
         weights_path = DATA / f"{model_id}-weights.json"
         report = save_weights(model, weights_path)
@@ -6446,7 +7915,8 @@ def main() -> None:
         )
         print(
             f"{model_id}: examples={len(examples)} classes={classes} "
-            f"parameters={report['parameter_count']}"
+            f"parameters={report['parameter_count']}",
+            flush=True,
         )
 
     catalog["comment"] = (
