@@ -153,6 +153,28 @@ def test_parse_route_refuses_underscore_self_routing():
         ("translate this document", "translation"),
         ("search my files for budget", "retrieval"),
         ("analyze this spreadsheet", "data-analysis"),
+        # Regression: listing both singular and plural
+        # retrieval nouns counted one plural word twice
+        # (raw token plus its stem), so "write a shell
+        # script to backup files" tied coder 2-2 and fell
+        # through to chat; the stems alone now carry the
+        # plurals, and a plural search still routes.
+        # SQL and shell requests named no listed language,
+        # and agentic requests built on create, schedule
+        # or set up scored the noun alone ("schedule an
+        # agent" even reached the human-handoff check and
+        # routed to support). The new verbs alone still
+        # cannot hijack another module's request.
+        ("write a shell script to backup files", "coder"),
+        ("write a sql query to find users", "coder"),
+        ("write a bash script to rename files", "coder"),
+        ("search these documents for cats", "retrieval"),
+        ("schedule an agent to send emails daily", "agentic"),
+        ("create an automation for backups", "agentic"),
+        ("set up a workflow for approvals", "agentic"),
+        ("create a logo for the bakery", "image"),
+        ("schedule a meeting with the team", "chat"),
+        ("set the table for dinner", "chat"),
     ],
 )
 def test_parse_route_infers_clear_intent(prompt, expected_module):

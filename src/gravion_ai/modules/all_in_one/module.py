@@ -127,6 +127,18 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "typescript",
                 "rust",
                 "golang",
+                # SQL and the shell languages name the same code
+                # work as the listed languages ("write a sql
+                # query to find users" scored the verb alone and
+                # lost to retrieval's find+query; "write a shell
+                # script" named its language nowhere). A query
+                # written or explained is a code object too;
+                # retrieval still wins when its own passage,
+                # document or file nouns are present.
+                "sql",
+                "shell",
+                "bash",
+                "query",
                 "regex",
                 "bug",
             }
@@ -277,7 +289,16 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status"}),
     ),
     "agentic": (
-        frozenset({"automate", "plan", "orchestrate"}),
+        # Creating, scheduling or setting up the agent or
+        # automation names the same agentic work as planning
+        # it ("create an automation for backups" and "set
+        # up a workflow" scored the noun alone and fell
+        # through to chat, and "schedule an agent to send
+        # emails daily" reached the human-handoff check and
+        # routed to support). A lone create, schedule or
+        # set still scores one point, so "create a logo"
+        # stays image and "schedule a meeting" stays chat.
+        frozenset({"automate", "plan", "orchestrate", "create", "schedule", "set"}),
         frozenset({"agent", "workflow", "automation", "steps"}),
     ),
     # The five text modules below were directive-only: without a
@@ -310,15 +331,22 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
     "retrieval": (
         frozenset({"search", "rank", "retrieve", "find"}),
         # The singular "document" names the same input as
-        # the listed plural ("search for cats in this
-        # document" scored the verb alone and fell through
-        # to chat); the token set holds stems of the
-        # request's words, not of these nouns, so the
-        # singular must be listed itself.
+        # its plural ("search for cats in this document"
+        # scored the verb alone and fell through to chat);
+        # the token set holds stems of the request's words,
+        # not of these nouns, so the singular must be listed
+        # itself. The plurals must not be listed alongside:
+        # the token set holds the raw token and its stem, so
+        # one plural word ("files") matched both forms and
+        # scored two points alone, tying a genuine
+        # verb-plus-noun signal elsewhere ("write a shell
+        # script to backup files" tied coder 2-2 and fell
+        # through to chat). The stems map the plurals onto
+        # these singulars, so they still hit.
         # The files being searched name the same retrieval
         # input ("search my files for budget" scored the
         # verb alone).
-        frozenset({"passage", "passages", "query", "document", "documents", "file", "files"}),
+        frozenset({"passage", "query", "document", "file"}),
     ),
     "data-analysis": (
         frozenset({"analyze", "analyse", "compute", "calculate"}),
