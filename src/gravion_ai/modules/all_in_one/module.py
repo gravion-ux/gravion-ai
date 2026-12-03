@@ -141,6 +141,17 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "query",
                 "regex",
                 "bug",
+                # A class is the code object a refactor acts
+                # on ("refactor this class to use
+                # dataclasses" scored the verb alone).
+                "class",
+                # A loop or method is the code object a
+                # write or refactor acts on the same way
+                # ("write a loop to print numbers",
+                # "refactor this method" each scored the
+                # verb alone).
+                "loop",
+                "method",
             }
         ),
     ),
@@ -254,6 +265,17 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "block",
                 "quarantine",
                 "isolate",
+                # Preventing the named weakness is the same
+                # defensive work ("how to prevent idor"
+                # scored no verb at all).
+                "prevent",
+                # Explaining or avoiding the named threat
+                # is the same defensive work ("explain
+                # what a firewall does" scored no cyber
+                # verb, "how to avoid phishing" scored
+                # the noun alone).
+                "explain",
+                "avoid",
             }
         ),
         frozenset(
@@ -277,6 +299,22 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "threat",
                 "log",
                 "malicious",
+                # Access-control weaknesses and the headers
+                # that guard a site name the same defensive
+                # work ("explain how idor happens", "what
+                # security headers should my site send"
+                # each scored one point at most).
+                "idor",
+                "bola",
+                "security",
+                "headers",
+                # The guard and the home network it
+                # guards name the same defensive work
+                # ("secure my home wifi router" scored
+                # the verb alone).
+                "firewall",
+                "wifi",
+                "router",
             }
         ),
     ),
@@ -285,8 +323,12 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # ("where is my order", "mera order kahan hai"): the
         # where/kahan ask plus a support noun is the signal,
         # and a lone "where" still scores one point.
-        frozenset({"refund", "cancel", "track", "resolve", "where", "kahan"}),
-        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status"}),
+        # Changing the account email is the same
+        # account work as resetting its password
+        # ("how do i change my email address" scored
+        # no support point at all).
+        frozenset({"refund", "cancel", "track", "resolve", "where", "kahan", "change"}),
+        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email"}),
     ),
     "agentic": (
         # Creating, scheduling or setting up the agent or
@@ -298,8 +340,17 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # routed to support). A lone create, schedule or
         # set still scores one point, so "create a logo"
         # stays image and "schedule a meeting" stays chat.
-        frozenset({"automate", "plan", "orchestrate", "create", "schedule", "set"}),
-        frozenset({"agent", "workflow", "automation", "steps"}),
+        # Booking, reminding and tracking a trip are
+        # tasks handed to the agent the same way
+        # planning one is ("book a cab", "remind me
+        # to call", "track flight prices" each scored
+        # no agentic point); the trip nouns still
+        # require one of those verbs, so a lone cab
+        # or flight mention stays chat.
+        frozenset(
+            {"automate", "plan", "orchestrate", "create", "schedule", "set", "book", "remind", "track"}
+        ),
+        frozenset({"agent", "workflow", "automation", "steps", "cab", "flight", "call"}),
     ),
     # The five text modules below were directive-only: without a
     # leading "<module>:" they could never be reached by intent,
@@ -366,6 +417,10 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # container ("analyze this spreadsheet"
                 # scored the verb alone and tied with cyber).
                 "spreadsheet",
+                # A csv file is the dataset in its other
+                # common container ("analyse this sales
+                # csv" scored the verb alone).
+                "csv",
             }
         ),
     ),

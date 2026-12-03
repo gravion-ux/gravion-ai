@@ -175,6 +175,29 @@ def test_parse_route_refuses_underscore_self_routing():
         ("create a logo for the bakery", "image"),
         ("schedule a meeting with the team", "chat"),
         ("set the table for dinner", "chat"),
+        # Regression: a class refactor, defensive idor and
+        # security-header questions, a password-reset ask
+        # and a csv analysis each scored one point at most
+        # and fell through to chat.
+        ("refactor this class to use dataclasses", "coder"),
+        ("explain how idor happens and how to prevent it", "cyber"),
+        ("what security headers should my site send", "cyber"),
+        ("my password reset link expired, how do i get a new one", "support"),
+        ("analyse this sales csv and find the top product", "data-analysis"),
+        ("what is a class in school", "chat"),
+        # Regression: home-network and threat
+        # explanations, a concept explanation and
+        # trip tasks each scored one point at most
+        # and fell through to chat.
+        ("how do i secure my home wifi router", "cyber"),
+        ("explain what a firewall does", "cyber"),
+        ("what is phishing and how to avoid it", "cyber"),
+        ("book a cab to the airport tomorrow", "agentic"),
+        ("remind me to call mom every sunday", "agentic"),
+        ("track flight prices to dubai for me", "agentic"),
+        ("write a loop to print numbers", "coder"),
+        ("refactor this method", "coder"),
+        ("how do i change my email address", "support"),
     ],
 )
 def test_parse_route_infers_clear_intent(prompt, expected_module):
