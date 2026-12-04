@@ -182,6 +182,15 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "api",
                 "endpoint",
                 "test",
+                # A stack trace is the code artefact an
+                # explain or debug acts on ("explain
+                # this stack trace" scored the verb
+                # alone and fell through to chat). A
+                # lone stack or trace still scores one
+                # point, so a general question naming
+                # one stays chat.
+                "stack",
+                "trace",
             }
         ),
     ),
@@ -289,7 +298,13 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # scored the verb alone and fell through to
         # chat); a lone page or store still scores one
         # point, so "write a page" stays chat.
-        frozenset({"website", "webpage", "landing", "homepage", "site", "page", "store"}),
+        # A blog or portfolio is the same build
+        # object under its common names ("build a
+        # blog for my recipes", "make a portfolio"
+        # each scored the verb alone and fell
+        # through to chat); a lone blog or
+        # portfolio still scores one point.
+        frozenset({"website", "webpage", "landing", "homepage", "site", "page", "store", "blog", "portfolio"}),
     ),
     "cyber": (
         # The response verbs and the artefact nouns name the
@@ -343,6 +358,16 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "report",
                 "remove",
                 "enable",
+                # Auditing the guard is the same
+                # defensive work ("audit this server
+                # config" scored the noun alone). A
+                # code object still outscores the
+                # shared verb ("audit this code"
+                # stays coder). Review stays a coder
+                # verb only: as a cyber verb it
+                # paired with the report verb and
+                # hijacked "review the report".
+                "audit",
             }
         ),
         frozenset(
@@ -382,6 +407,15 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "firewall",
                 "wifi",
                 "router",
+                # The rule the guard enforces names
+                # the same defensive work ("review
+                # this firewall rule" scored the
+                # firewall alone and tied with
+                # coder's review verb). A lone rule
+                # still scores one point, so a
+                # general question naming one stays
+                # chat.
+                "rule",
                 # The link or account under suspicion and
                 # the compromise it suffered name the same
                 # defensive work ("is this link
@@ -422,7 +456,10 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # Returning or exchanging the bought item is the
         # same after-sale work as refunding it ("return
         # this item" scored no support point at all).
-        frozenset({"refund", "cancel", "track", "resolve", "where", "kahan", "change", "return", "exchange"}),
+        # Tracing the parcel is the same delivery
+        # work as tracking it ("trace my package"
+        # scored the noun alone).
+        frozenset({"refund", "cancel", "track", "trace", "resolve", "where", "kahan", "change", "return", "exchange"}),
         # The charge, delivery and item state name the
         # same billing and delivery work ("i was charged
         # twice for my order", "my order is late" and "my
@@ -432,7 +469,11 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # and delivery answers). A lone charge, package or
         # item still scores one point, so a general
         # question naming one stays chat.
-        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "address", "package", "item", "late", "damage", "missing", "wrong"}),
+        # A shipment is the delivery under its
+        # other common name ("track my shipment"
+        # scored the verb alone and fell through
+        # to chat).
+        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "item", "late", "damage", "missing", "wrong"}),
     ),
     "agentic": (
         # Creating, scheduling or setting up the agent or
@@ -475,7 +516,14 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # nahi chahiye" still reaches the human
         # handoff and "write a shell script to backup
         # files" stays coder.
-        frozenset({"agent", "workflow", "automation", "steps", "cab", "flight", "call", "bot", "chatbot", "backup"}),
+        # A recurring report is the task an
+        # automation performs the same way a
+        # backup is ("automate my weekly report"
+        # scored the verb alone and fell through
+        # to chat). A lone report still scores
+        # one point, so "write a report" stays
+        # chat.
+        frozenset({"agent", "workflow", "automation", "steps", "cab", "flight", "call", "bot", "chatbot", "backup", "report"}),
     ),
     # The five text modules below were directive-only: without a
     # leading "<module>:" they could never be reached by intent,
@@ -720,6 +768,15 @@ def infer_route(prompt: str) -> str:
         leaders = [name for name, score in scores.items() if score == best]
         if best >= 2 and len(leaders) == 1:
             return leaders[0]
+    # A bare CVE mention names the cyber domain as
+    # surely as a CVE id does ("what does this cve
+    # mean for us" scored the noun alone and fell
+    # through to chat), but only when no coder
+    # signal is present: building tooling around
+    # CVEs is coder work, and a clear intent lead
+    # above still wins first.
+    if "cve" in tokens and not scores.get("coder"):
+        return "cyber"
     # An explicit request for a human routes to support when
     # no module holds a clear intent lead: the support
     # module answers it with its deterministic handoff,

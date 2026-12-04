@@ -2840,6 +2840,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i update my phone number", "You can update your phone number from your account settings; if you cannot sign in, share your order number and I will help verify the change."),
         ("update my phone number", "You can update your phone number from your account settings; if you cannot sign in, share your order number and I will help verify the change."),
         ("change my phone number", "You can update your phone number from your account settings; if you cannot sign in, share your order number and I will help verify the change."),
+        # Demo probe repair (4 Dec 2026 cycle, 09:16 run):
+        # the delivery phone-number ask was answered as a
+        # delivery-date change; delivery contact gains
+        # its own shapes.
+        ("can i change the phone number on my delivery", "Share your order number and the new phone number, and I will update the delivery contact if the order has not shipped yet."),
+        ("change the phone number on my delivery", "Share your order number and the new phone number, and I will update the delivery contact if the order has not shipped yet."),
+        ("update the delivery phone number", "Share your order number and the new phone number, and I will update the delivery contact if the order has not shipped yet."),
+        ("change delivery phone number", "Share your order number and the new phone number, and I will update the delivery contact if the order has not shipped yet."),
         ("my parcel is missing", "Sorry your parcel is missing. Share your order number and I will trace the last delivery scan and open a search with the carrier."),
         ("parcel is missing", "Sorry your parcel is missing. Share your order number and I will trace the last delivery scan and open a search with the carrier."),
         ("my package is missing", "Sorry your parcel is missing. Share your order number and I will trace the last delivery scan and open a search with the carrier."),
@@ -2962,6 +2970,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my parcel has not arrived yet", "Sorry your parcel is late. Share your order number and I will check the latest tracking update and the new delivery estimate."),
         ("my coupon is not working", "Check that the coupon code is typed exactly as shown and still within its validity dates; if it still fails, share the code and your order details and I will check why it was rejected."),
         ("coupon is not working", "Check that the coupon code is typed exactly as shown and still within its validity dates; if it still fails, share the code and your order details and I will check why it was rejected."),
+        # Demo probe repair (4 Dec 2026 cycle, 09:16 run):
+        # the coupon-rejected-at-checkout ask echoed beside
+        # the coupon-not-working class; rejected shapes
+        # join it.
+        ("my coupon was rejected at checkout", "Check that the coupon code is typed exactly as shown and still within its validity dates; if it still fails, share the code and your order details and I will check why it was rejected."),
+        ("coupon rejected at checkout", "Check that the coupon code is typed exactly as shown and still within its validity dates; if it still fails, share the code and your order details and I will check why it was rejected."),
+        ("my coupon code was rejected", "Check that the coupon code is typed exactly as shown and still within its validity dates; if it still fails, share the code and your order details and I will check why it was rejected."),
+        ("coupon was rejected", "Check that the coupon code is typed exactly as shown and still within its validity dates; if it still fails, share the code and your order details and I will check why it was rejected."),
         # Warranty-claim, delivered-not-received, pincode,
         # coupon-apply and refund-pending asks (28 Nov 2026
         # cycle, 16:46 run): the claim and pincode asks
@@ -3498,6 +3514,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # the program shapes.
         ("write a python program to count vowels in a string", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
         ("write a program to count vowels in a string", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
+        # Demo probe repair (4 Dec 2026 cycle, 07:16 run):
+        # the consonant-count ask was answered as the
+        # vowel-count class; consonants gain their own.
+        ("write a python program to count consonants in a string", "Count alphabetic characters whose lowercase form is not in aeiou; test an empty string, all consonants, and mixed case."),
+        ("write a program to count consonants in a string", "Count alphabetic characters whose lowercase form is not in aeiou; test an empty string, all consonants, and mixed case."),
+        ("count consonants in a string", "Count alphabetic characters whose lowercase form is not in aeiou; test an empty string, all consonants, and mixed case."),
+        ("count the consonants in a string", "Count alphabetic characters whose lowercase form is not in aeiou; test an empty string, all consonants, and mixed case."),
         ("write a python program to reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("write a program to reverse a string", "Use a small function: def reverse(text): return text[::-1]. Test it with empty and single-character inputs."),
         ("count the vowels in a string", "Count characters whose lowercase form is in aeiou; test an empty string, all vowels, and mixed case."),
@@ -3523,6 +3546,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("count words in a string", "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces."),
         ("function to count words", "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces."),
         ("count the words in a string", "Split the sentence on whitespace and count the pieces: len(text.split()). Test an empty string and extra spaces."),
+        # Demo probe repair (4 Dec 2026 cycle, 09:16 run):
+        # the count-digits ask echoed beside the other
+        # counting classes; digit counting gains its own.
+        ("write a python program to count digits in a number", "Use len(str(abs(number))) so the sign is ignored and 0 counts as one digit; test 0, a negative number, and a large number."),
+        ("write a program to count digits in a number", "Use len(str(abs(number))) so the sign is ignored and 0 counts as one digit; test 0, a negative number, and a large number."),
+        ("count digits in a number", "Use len(str(abs(number))) so the sign is ignored and 0 counts as one digit; test 0, a negative number, and a large number."),
+        ("count the digits in a number", "Use len(str(abs(number))) so the sign is ignored and 0 counts as one digit; test 0, a negative number, and a large number."),
+        ("write a function to count digits in a number", "Use len(str(abs(number))) so the sign is ignored and 0 counts as one digit; test 0, a negative number, and a large number."),
         ("what is an array", "An array is an ordered collection of items stored under one name, read by position: the first item is at index 0 in most languages."),
         ("explain arrays", "An array is an ordered collection of items stored under one name, read by position: the first item is at index 0 in most languages."),
         ("what is an array in programming", "An array is an ordered collection of items stored under one name, read by position: the first item is at index 0 in most languages."),
@@ -4163,6 +4194,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("sum of fifth powers of numbers in a list", "Use sum(value * value * value * value * value for value in values) for the sum of fifth powers, or raise each value to the fifth power and add it in one pass; test an empty list, which sums to 0."),
         ("write a python program to find the sum of fifth powers of numbers in a list", "Use sum(value * value * value * value * value for value in values) for the sum of fifth powers, or raise each value to the fifth power and add it in one pass; test an empty list, which sums to 0."),
         ("write a program to find the sum of fifth powers in a list", "Use sum(value * value * value * value * value for value in values) for the sum of fifth powers, or raise each value to the fifth power and add it in one pass; test an empty list, which sums to 0."),
+        # Demo probe repair (4 Dec 2026 cycle, 07:16 run):
+        # the sum-of-sixth-powers ask was answered as the
+        # fifth-powers class; sixth powers gain their own.
+        ("find the sum of sixth powers of numbers in a list", "Use sum(value * value * value * value * value * value for value in values) for the sum of sixth powers, or raise each value to the sixth power and add it in one pass; test an empty list, which sums to 0."),
+        ("sum of sixth powers of numbers in a list", "Use sum(value * value * value * value * value * value for value in values) for the sum of sixth powers, or raise each value to the sixth power and add it in one pass; test an empty list, which sums to 0."),
+        ("write a python program to find the sum of sixth powers of numbers in a list", "Use sum(value * value * value * value * value * value for value in values) for the sum of sixth powers, or raise each value to the sixth power and add it in one pass; test an empty list, which sums to 0."),
+        ("write a program to find the sum of sixth powers in a list", "Use sum(value * value * value * value * value * value for value in values) for the sum of sixth powers, or raise each value to the sixth power and add it in one pass; test an empty list, which sums to 0."),
         ("find the fourth largest number in a list", "Track the largest, second largest, third largest and fourth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than four distinct values separately."),
         ("fourth largest number in a list", "Track the largest, second largest, third largest and fourth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than four distinct values separately."),
         ("write a python program to find the fourth largest number in a list", "Track the largest, second largest, third largest and fourth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than four distinct values separately."),
@@ -4192,6 +4230,20 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("seventh largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest and seventh largest values in one pass, skipping duplicates of the larger values; test a list with fewer than seven distinct values separately."),
         ("write a python program to find the seventh largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest and seventh largest values in one pass, skipping duplicates of the larger values; test a list with fewer than seven distinct values separately."),
         ("write a program to find the seventh largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest and seventh largest values in one pass, skipping duplicates of the larger values; test a list with fewer than seven distinct values separately."),
+        # Demo probe repair (4 Dec 2026 cycle, 07:16 run):
+        # the eighth-largest ask echoed beside the
+        # seventh-largest class; eighth gains its own.
+        ("find the eighth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest, seventh largest and eighth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than eight distinct values separately."),
+        ("eighth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest, seventh largest and eighth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than eight distinct values separately."),
+        ("write a python program to find the eighth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest, seventh largest and eighth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than eight distinct values separately."),
+        ("write a program to find the eighth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest, seventh largest and eighth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than eight distinct values separately."),
+        # Demo probe repair (4 Dec 2026 cycle, 09:16 run):
+        # the ninth-largest ask echoed beside the
+        # eighth-largest class; ninth gains its own.
+        ("find the ninth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest, seventh largest, eighth largest and ninth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than nine distinct values separately."),
+        ("ninth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest, seventh largest, eighth largest and ninth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than nine distinct values separately."),
+        ("write a python program to find the ninth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest, seventh largest, eighth largest and ninth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than nine distinct values separately."),
+        ("write a program to find the ninth largest number in a list", "Track the largest, second largest, third largest, fourth largest, fifth largest, sixth largest, seventh largest, eighth largest and ninth largest values in one pass, skipping duplicates of the larger values; test a list with fewer than nine distinct values separately."),
         ("find the third largest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
         ("third largest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
         ("write a python program to find the third largest number in a list", "Track the largest, second largest and third largest values in one pass, skipping duplicates of the larger values; test a list with fewer than three distinct values separately."),
@@ -5700,6 +5752,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a phishing attack", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
         ("phishing attack", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
         ("explain phishing attack", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
+        # Demo probe repair (4 Dec 2026 cycle, 07:16 run):
+        # the explain-what phishing ask echoed beside the
+        # phishing class; the class gains the direct
+        # what-is shapes the ransomware class carries.
+        ("explain what phishing is", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
+        ("phishing in simple words", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
         # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
         # the leaked-email check ask echoed beside the
         # other shield classes; it gains its own class.
@@ -5730,12 +5788,22 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a malware attack", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
         ("malware attack", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
         ("explain malware attack", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
+        # Demo probe repair (4 Dec 2026 cycle, 07:16 run):
+        # the explain-what malware ask echoed beside the
+        # malware class; the class gains the direct
+        # what-is shapes.
+        ("explain what malware is", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
+        ("malware in simple words", "Malware is software made to harm or misuse a system, such as stealing data or encrypting files; defend with prompt updates, least-privilege accounts, tested backups, and caution with unexpected attachments."),
         # Demo probe repair (30 Nov 2026, 09:31 cycle):
         # the adware concept echoed beside spyware and
         # malware, so adware gains its own shapes.
         ("what is adware", "Adware is software that pushes unwanted advertisements and may track browsing to target them; remove it with anti-malware scanning, review installed programs and browser extensions, and keep software updated."),
         ("explain adware", "Adware is software that pushes unwanted advertisements and may track browsing to target them; remove it with anti-malware scanning, review installed programs and browser extensions, and keep software updated."),
         ("adware in simple words", "Adware is software that pushes unwanted advertisements and may track browsing to target them; remove it with anti-malware scanning, review installed programs and browser extensions, and keep software updated."),
+        # Demo probe repair (4 Dec 2026 cycle, 09:16 run):
+        # the explain-what adware ask echoed beside the
+        # adware class; the class gains the direct shape.
+        ("explain what adware is", "Adware is software that pushes unwanted advertisements and may track browsing to target them; remove it with anti-malware scanning, review installed programs and browser extensions, and keep software updated."),
         ("what is a firewall", "A firewall filters network traffic by rules, allowing trusted connections and blocking the rest; keep its rules reviewed, deny by default, and log what it blocks."),
         ("explain firewall", "A firewall filters network traffic by rules, allowing trusted connections and blocking the rest; keep its rules reviewed, deny by default, and log what it blocks."),
         ("what is encryption", "Encryption scrambles readable data with a key so only authorized holders of the key can read it."),
@@ -6013,6 +6081,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a computer virus", "A computer virus is malware that attaches to files or programs and spreads when they run; defend with updates, anti-malware scanning, tested backups, and caution with downloads."),
         ("explain computer virus", "A computer virus is malware that attaches to files or programs and spreads when they run; defend with updates, anti-malware scanning, tested backups, and caution with downloads."),
         ("what is a virus in computers", "A computer virus is malware that attaches to files or programs and spreads when they run; defend with updates, anti-malware scanning, tested backups, and caution with downloads."),
+        # Demo probe repair (4 Dec 2026 cycle, 07:16 run):
+        # the explain-what virus ask echoed beside the
+        # computer-virus class; the class gains the
+        # direct what-is shapes.
+        ("explain what a virus is", "A computer virus is malware that attaches to files or programs and spreads when they run; defend with updates, anti-malware scanning, tested backups, and caution with downloads."),
+        ("what is a virus", "A computer virus is malware that attaches to files or programs and spreads when they run; defend with updates, anti-malware scanning, tested backups, and caution with downloads."),
+        ("explain what a computer virus is", "A computer virus is malware that attaches to files or programs and spreads when they run; defend with updates, anti-malware scanning, tested backups, and caution with downloads."),
         # Demo probe repair (30 Nov 2026, 05:46 cycle):
         # the scam-email ask echoed beside the phishing
         # class, so the scam shapes join it.
@@ -6154,6 +6229,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a trojan virus", "A trojan is malware disguised as useful software; once installed it can steal data or open access for attackers. Defend with trusted download sources, updates, and anti-malware scanning."),
         ("what is a trojan", "A trojan is malware disguised as useful software; once installed it can steal data or open access for attackers. Defend with trusted download sources, updates, and anti-malware scanning."),
         ("explain trojan virus", "A trojan is malware disguised as useful software; once installed it can steal data or open access for attackers. Defend with trusted download sources, updates, and anti-malware scanning."),
+        # Demo probe repair (4 Dec 2026 cycle, 09:16 run):
+        # the explain-what trojan ask echoed beside the
+        # trojan class; the class gains the direct shapes.
+        ("explain what a trojan is", "A trojan is malware disguised as useful software; once installed it can steal data or open access for attackers. Defend with trusted download sources, updates, and anti-malware scanning."),
+        ("explain what a trojan virus is", "A trojan is malware disguised as useful software; once installed it can steal data or open access for attackers. Defend with trusted download sources, updates, and anti-malware scanning."),
+        ("trojan in simple words", "A trojan is malware disguised as useful software; once installed it can steal data or open access for attackers. Defend with trusted download sources, updates, and anti-malware scanning."),
         ("how do i make my phone secure", "Protect your phone with a strong lock screen, prompt system and app updates, multi-factor authentication, careful app permissions, and device-finding turned on."),
         ("make my phone secure", "Protect your phone with a strong lock screen, prompt system and app updates, multi-factor authentication, careful app permissions, and device-finding turned on."),
         ("how can i secure my phone", "Protect your phone with a strong lock screen, prompt system and app updates, multi-factor authentication, careful app permissions, and device-finding turned on."),
@@ -6275,6 +6356,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is spyware", "Spyware is software that secretly watches activity or collects information from a device; defend with prompt updates, anti-malware scanning, careful app permissions, and tested backups."),
         ("spyware kya hota hai", "Spyware is software that secretly watches activity or collects information from a device; defend with prompt updates, anti-malware scanning, careful app permissions, and tested backups."),
         ("explain spyware simply", "Spyware is software that secretly watches activity or collects information from a device; defend with prompt updates, anti-malware scanning, careful app permissions, and tested backups."),
+        # Demo probe repair (4 Dec 2026 cycle, 09:16 run):
+        # the explain-what spyware ask echoed beside the
+        # spyware class; the class gains the direct shapes.
+        ("explain what spyware is", "Spyware is software that secretly watches activity or collects information from a device; defend with prompt updates, anti-malware scanning, careful app permissions, and tested backups."),
+        ("spyware in simple words", "Spyware is software that secretly watches activity or collects information from a device; defend with prompt updates, anti-malware scanning, careful app permissions, and tested backups."),
         # Website-safety margin repair (29 Nov 2026 cycle,
         # 09:01 run): the website-safety ask answered
         # before this cycle's retrain and echoed after it,

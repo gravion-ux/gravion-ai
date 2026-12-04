@@ -523,3 +523,31 @@ def test_website_builder_page_and_store_requests_route_to_website_builder():
     assert infer_route("what is a website") == "chat"
     assert infer_route("generate a logo for the bakery") == "image"
     assert infer_route("set up a workflow for approvals") == "agentic"
+
+
+def test_demo_probe_requests_route_to_their_modules():
+    # Regression (4 Dec 2026 cycle, 13:16 run): a demo
+    # probe found these everyday requests falling
+    # through to chat — a bare CVE mention scored the
+    # noun alone, reviewing a firewall rule tied with
+    # coder's review verb, a stack trace named no code
+    # object, a shipment named no support noun, an
+    # automated report named no agentic object, and a
+    # blog named no website-builder object.
+    assert infer_route("what does this cve mean for us") == "cyber"
+    assert infer_route("review this firewall rule") == "cyber"
+    assert infer_route("audit this server config") == "cyber"
+    assert infer_route("explain this stack trace") == "coder"
+    assert infer_route("track my shipment") == "support"
+    assert infer_route("trace my package") == "support"
+    assert infer_route("automate my weekly report") == "agentic"
+    assert infer_route("build a blog for my recipes") == "website-builder"
+    assert infer_route("make a portfolio") == "website-builder"
+    # The shared verbs and lone nouns still cannot
+    # hijack general requests, and coder work around
+    # CVEs stays coder.
+    assert infer_route("review this function") == "coder"
+    assert infer_route("write a python function that parses cve ids") == "coder"
+    assert infer_route("write a report about history") == "chat"
+    assert infer_route("what is a blog") == "chat"
+    assert infer_route("explain photosynthesis") == "chat"
