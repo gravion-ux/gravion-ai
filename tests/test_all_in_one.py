@@ -628,3 +628,35 @@ def test_probe_exception_delivery_crash_and_recurring_task_route():
     assert infer_route("fix this crash in my code") == "coder"
     assert infer_route("what is an exception") == "chat"
     assert infer_route("what is a task") == "chat"
+
+
+def test_probe_error_botnet_and_support_states_route():
+    # Regression (5 Dec 2026 cycle, 00:01 run): a
+    # demo probe found these everyday requests
+    # falling through to chat — a plain error was
+    # no code object, a botnet and a worm named
+    # no cyber object, and a declined payment, a
+    # forgotten password and a failing coupon
+    # named no support signal. The same probe
+    # found a word listed as both verb and noun
+    # scoring two points alone, so the single
+    # word "code" hijacked the coupon request
+    # to coder.
+    assert infer_route("debug this error") == "coder"
+    assert infer_route("fix this error") == "coder"
+    assert infer_route("what is a botnet") == "cyber"
+    assert infer_route("explain what a worm is") == "cyber"
+    assert infer_route("my payment was declined") == "support"
+    assert infer_route("i forgot my password") == "support"
+    assert infer_route("my coupon code is not working") == "support"
+    # A lone overlapping word still scores one
+    # point, and the lone nouns and shared verbs
+    # still cannot hijack general requests.
+    assert infer_route("code") == "chat"
+    assert infer_route("sketch") == "chat"
+    assert infer_route("what is an error") == "chat"
+    assert infer_route("what is a worm") == "chat"
+    assert infer_route("what is a coupon") == "chat"
+    assert infer_route("i forgot my keys") == "chat"
+    assert infer_route("write code to sort a list") == "coder"
+    assert infer_route("sketch a portrait") == "image"

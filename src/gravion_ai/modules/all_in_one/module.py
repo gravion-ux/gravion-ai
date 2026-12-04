@@ -199,6 +199,14 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # still scores one point, so a general
                 # question naming one stays chat.
                 "exception",
+                # An error is the failure a debug or
+                # fix acts on the same way ("debug
+                # this error" scored the verb alone
+                # and fell through to chat). A lone
+                # error still scores one point, so a
+                # general question naming one stays
+                # chat.
+                "error",
                 # The basic code concepts are the
                 # objects an explain acts on ("explain
                 # what a variable is", "explain what a
@@ -501,6 +509,15 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "adware",
                 "trojan",
                 "virus",
+                # A botnet and a worm name the same
+                # defensive objects ("what is a
+                # botnet" and "explain what a worm
+                # is" each scored at most one point).
+                # A lone worm still scores one point,
+                # so a biology question naming one
+                # stays chat, as with virus.
+                "botnet",
+                "worm",
             }
         ),
     ),
@@ -519,7 +536,10 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # Tracing the parcel is the same delivery
         # work as tracking it ("trace my package"
         # scored the noun alone).
-        frozenset({"refund", "cancel", "track", "trace", "resolve", "where", "kahan", "change", "return", "exchange"}),
+        # Forgetting the password is the same
+        # account work as resetting it ("i forgot
+        # my password" scored the noun alone).
+        frozenset({"refund", "cancel", "track", "trace", "resolve", "where", "kahan", "change", "return", "exchange", "forgot"}),
         # The charge, delivery and item state name the
         # same billing and delivery work ("i was charged
         # twice for my order", "my order is late" and "my
@@ -561,7 +581,13 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # scores one point, and a code object still
         # outscores the shared signal ("fix this
         # crash in my code" stays coder).
-        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "deducted", "delivered", "renewed", "broken", "arrived", "crash"}),
+        # A declined payment and a coupon are the
+        # same billing work ("my payment was
+        # declined" scored the payment noun alone,
+        # and a coupon named with its code is the
+        # discount check below). A lone declined
+        # or coupon still scores one point.
+        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "declined", "coupon", "deducted", "delivered", "renewed", "broken", "arrived", "crash"}),
     ),
     "agentic": (
         # Creating, scheduling or setting up the agent or
@@ -864,7 +890,21 @@ def infer_route(prompt: str) -> str:
     for name, (verbs, nouns) in _INTENT_SIGNALS.items():
         if verbs & negated:
             continue
-        score = len(tokens & verbs) + len(tokens & nouns)
+        # A word listed as both verb and noun
+        # ("code", "sketch", "film", "refund") must
+        # not score two points alone: a lone keyword
+        # hijacked the request ("my coupon code is
+        # not working" routed to coder on the single
+        # word "code"). The overlap bonus therefore
+        # counts only beside another matched word,
+        # so a verb-plus-object request keeps its
+        # lead ("write code to compute the mean"
+        # stays coder) while the lone word scores
+        # one point like any other keyword.
+        matched = tokens & (verbs | nouns)
+        score = len(matched)
+        if score >= 2:
+            score += len(tokens & verbs & nouns)
         if score:
             scores[name] = score
     if scores:
@@ -914,6 +954,7 @@ def infer_route(prompt: str) -> str:
         "spyware",
         "adware",
         "trojan",
+        "botnet",
         "encryption",
         "vpn",
     } and not scores.get("coder"):
@@ -940,6 +981,19 @@ def infer_route(prompt: str) -> str:
     # itself, while securing the router still
     # scores its cyber lead above and wins first.
     if {"reset", "password"} <= tokens and not scores.get("coder"):
+        return "support"
+    # A coupon named with its code or its failed
+    # state is the discount check itself ("my
+    # coupon code is not working" tied the coupon
+    # with the coder code noun and fell through
+    # to chat): the pair names the billing work,
+    # while a lone coupon still scores one point
+    # and a clear coder lead above wins first.
+    if (
+        "coupon" in tokens
+        and tokens & {"code", "working", "expired", "invalid", "apply"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
         return "support"
     # Fixing the home wifi is the same defensive
     # work as securing it ("fix my wifi" tied the

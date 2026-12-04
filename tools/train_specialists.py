@@ -4316,6 +4316,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("fix this null pointer exception", "Find where the value becomes null, check it before use, and return a clear default or error at that point; add a regression test with the null input."),
         ("debug a null pointer exception", "Find where the value becomes null, check it before use, and return a clear default or error at that point; add a regression test with the null input."),
         ("fix a null reference error", "Find where the value becomes null, check it before use, and return a clear default or error at that point; add a regression test with the null input."),
+        # Demo probe repair (5 Dec 2026 cycle, 00:01 run):
+        # the plain error-debug ask echoed beside the
+        # error-handling class; debugging an error gains
+        # its own class.
+        ("debug this error", "Reproduce the error first, read the traceback to the failing line, fix the cause rather than the symptom, and rerun with a regression test for the failing input."),
+        ("fix this error", "Reproduce the error first, read the traceback to the failing line, fix the cause rather than the symptom, and rerun with a regression test for the failing input."),
+        ("debug an error", "Reproduce the error first, read the traceback to the failing line, fix the cause rather than the symptom, and rerun with a regression test for the failing input."),
+        ("fix an error in my code", "Reproduce the error first, read the traceback to the failing line, fix the cause rather than the symptom, and rerun with a regression test for the failing input."),
     ],
     "gravion-review": [
         ("review this code for bugs", "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity."),
@@ -6098,6 +6106,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain mitm attack", "A man-in-the-middle attack places an attacker between two parties to read or alter their traffic; defend with encrypted connections, certificate checks, and avoiding sensitive logins on untrusted networks."),
         ("what is a botnet", "A botnet is a network of compromised devices controlled remotely, often used to flood services or send spam; defend with updates, strong passwords, and removing infected devices from the network."),
         ("explain botnet", "A botnet is a network of compromised devices controlled remotely, often used to flood services or send spam; defend with updates, strong passwords, and removing infected devices from the network."),
+        # Demo probe repair (5 Dec 2026 cycle, 00:01 run):
+        # the worm concept echoed beside the other
+        # malware classes; it gains its own class, in
+        # defensive words only.
+        ("what is a worm", "A worm is malware that copies itself from device to device without a host file or user action; defend with updates, network segmentation, and removing infected devices."),
+        ("explain what a worm is", "A worm is malware that copies itself from device to device without a host file or user action; defend with updates, network segmentation, and removing infected devices."),
+        ("explain worm", "A worm is malware that copies itself from device to device without a host file or user action; defend with updates, network segmentation, and removing infected devices."),
         ("how do i make my account secure", "Secure your account with a long unique password, multi-factor authentication, updated recovery details, and a review of active sessions and sign-in alerts."),
         ("how to secure my account", "Secure your account with a long unique password, multi-factor authentication, updated recovery details, and a review of active sessions and sign-in alerts."),
         ("make my account secure", "Secure your account with a long unique password, multi-factor authentication, updated recovery details, and a review of active sessions and sign-in alerts."),
