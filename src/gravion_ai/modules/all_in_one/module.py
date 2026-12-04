@@ -191,6 +191,14 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # one stays chat.
                 "stack",
                 "trace",
+                # A named exception is the failure a
+                # fix or debug acts on the same way
+                # ("fix this null pointer exception"
+                # scored the verb alone and fell
+                # through to chat). A lone exception
+                # still scores one point, so a general
+                # question naming one stays chat.
+                "exception",
                 # The basic code concepts are the
                 # objects an explain acts on ("explain
                 # what a variable is", "explain what a
@@ -543,7 +551,17 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # to chat). A lone parcel still scores one
         # point, so a general question naming one
         # stays chat.
-        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "deducted", "delivered", "renewed", "broken"}),
+        # The order that never arrived and the app
+        # that keeps crashing name the same
+        # after-sale work ("my order never arrived"
+        # scored the order noun alone, "the app
+        # keeps crashing on login" scored the login
+        # noun alone, and both fell through to
+        # chat). A lone arrived or crash still
+        # scores one point, and a code object still
+        # outscores the shared signal ("fix this
+        # crash in my code" stays coder).
+        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "deducted", "delivered", "renewed", "broken", "arrived", "crash"}),
     ),
     "agentic": (
         # Creating, scheduling or setting up the agent or
@@ -965,6 +983,29 @@ def infer_route(prompt: str) -> str:
             "friday",
             "saturday",
             "sunday",
+        }
+        and not scores.get("coder")
+    ):
+        return "agentic"
+    # A task named with its recurrence is the
+    # standing task the agent is handed ("run
+    # this task every morning" scored no agentic
+    # point and fell through to chat), while a
+    # task named without a recurrence stays a
+    # general request. A clear intent lead above
+    # still wins first, as with the meeting rule.
+    if (
+        "task" in tokens
+        and tokens
+        & {
+            "every",
+            "daily",
+            "weekly",
+            "hourly",
+            "morning",
+            "evening",
+            "night",
+            "tomorrow",
         }
         and not scores.get("coder")
     ):

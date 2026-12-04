@@ -608,3 +608,23 @@ def test_demo_probe_requests_route_to_their_modules():
     assert infer_route("write a report about history") == "chat"
     assert infer_route("what is a blog") == "chat"
     assert infer_route("explain photosynthesis") == "chat"
+
+
+def test_probe_exception_delivery_crash_and_recurring_task_route():
+    # Regression (4 Dec 2026 cycle, 23:01 run): a
+    # demo probe found these everyday requests
+    # falling through to chat — a named exception
+    # was no code object, the order that never
+    # arrived and the crashing app named no support
+    # state, and a recurring task named no agentic
+    # object or recurrence.
+    assert infer_route("fix this null pointer exception") == "coder"
+    assert infer_route("my order never arrived") == "support"
+    assert infer_route("the app keeps crashing on login") == "support"
+    assert infer_route("run this task every morning") == "agentic"
+    # The lone nouns and the shared verbs still
+    # cannot hijack general requests, and a code
+    # object still outscores the crash state.
+    assert infer_route("fix this crash in my code") == "coder"
+    assert infer_route("what is an exception") == "chat"
+    assert infer_route("what is a task") == "chat"

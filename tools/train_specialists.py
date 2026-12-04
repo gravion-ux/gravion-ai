@@ -4308,6 +4308,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a program to check if a number is a palindrome", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
         ("write a python program to check if a number is a palindrome", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
         ("palindrome number program", "Compare the number with its reversed digits: str(number) == str(number)[::-1]. Test 121, 123, a single digit, and a negative number."),
+        # Demo probe repair (4 Dec 2026 cycle, 23:01 run):
+        # the null pointer exception fix echoed beside
+        # the null-handling class; the exception shapes
+        # gain their own class.
+        ("fix a null pointer exception", "Find where the value becomes null, check it before use, and return a clear default or error at that point; add a regression test with the null input."),
+        ("fix this null pointer exception", "Find where the value becomes null, check it before use, and return a clear default or error at that point; add a regression test with the null input."),
+        ("debug a null pointer exception", "Find where the value becomes null, check it before use, and return a clear default or error at that point; add a regression test with the null input."),
+        ("fix a null reference error", "Find where the value becomes null, check it before use, and return a clear default or error at that point; add a regression test with the null input."),
     ],
     "gravion-review": [
         ("review this code for bugs", "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity."),
@@ -7637,6 +7645,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan an agent that cleans my inbox", "Agent plan: sort incoming mail by sender and topic, archive old threads only after approval, flag urgent messages, and summarise what was cleaned."),
         ("agent that cleans my inbox", "Agent plan: sort incoming mail by sender and topic, archive old threads only after approval, flag urgent messages, and summarise what was cleaned."),
         ("create an agent that cleans my inbox", "Agent plan: sort incoming mail by sender and topic, archive old threads only after approval, flag urgent messages, and summarise what was cleaned."),
+        # Demo probe repair (4 Dec 2026 cycle, 23:01 run):
+        # the recurring morning task echoed beside the
+        # other agent classes; it gains its own class.
+        ("run a task every morning", "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails."),
+        ("run this task every morning", "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails."),
+        ("schedule a task every morning", "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails."),
+        ("run a daily task", "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),

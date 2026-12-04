@@ -2446,3 +2446,19 @@
 {"completion": "Agent plan: sort incoming mail by sender and topic, archive old threads only after approval, flag urgent messages, and summarise what was cleaned.", "prompt": "please create an agent that cleans my inbox"}
 {"completion": "Agent plan: sort incoming mail by sender and topic, archive old threads only after approval, flag urgent messages, and summarise what was cleaned.", "prompt": "gravion agent create an agent that cleans my inbox"}
 {"completion": "Agent plan: sort incoming mail by sender and topic, archive old threads only after approval, flag urgent messages, and summarise what was cleaned.", "prompt": "help me create an agent that cleans my inbox"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "run a task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "please run a task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "gravion agent run a task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "help me run a task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "run this task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "please run this task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "gravion agent run this task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "help me run this task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "schedule a task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "please schedule a task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "gravion agent schedule a task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "help me schedule a task every morning"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "run a daily task"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "please run a daily task"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "gravion agent run a daily task"}
+{"completion": "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails.", "prompt": "help me run a daily task"}
