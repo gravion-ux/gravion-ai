@@ -271,11 +271,25 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         frozenset({"video", "clip", "animation", "film", "reel", "gif"}),
     ),
     "website-builder": (
-        frozenset({"build", "make", "create", "design"}),
+        # Generating, developing or setting up the site
+        # is the same build work ("generate a website"
+        # tied with the shared generation verbs and
+        # "develop a website" scored the noun alone, so
+        # both fell through to chat). A lone generate,
+        # develop or set still scores one point, so
+        # "generate a logo" stays image and "set up a
+        # workflow" stays agentic.
+        frozenset({"build", "make", "create", "design", "generate", "develop", "set"}),
         # A bare "site" names the same build object as a
         # website ("build a site for a cafe" scored the
         # verb alone); the build verb is still required.
-        frozenset({"website", "webpage", "landing", "homepage", "site"}),
+        # A page and an online store are the same build
+        # objects the module briefs name ("make a page
+        # for my shop", "create an online store" each
+        # scored the verb alone and fell through to
+        # chat); a lone page or store still scores one
+        # point, so "write a page" stays chat.
+        frozenset({"website", "webpage", "landing", "homepage", "site", "page", "store"}),
     ),
     "cyber": (
         # The response verbs and the artefact nouns name the
@@ -437,10 +451,31 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # no agentic point); the trip nouns still
         # require one of those verbs, so a lone cab
         # or flight mention stays chat.
+        # Building, making, generating or designing
+        # the agent names the same work the agentic
+        # module's own build detection accepts ("build
+        # an agent", "make an automation", "generate a
+        # workflow" each scored the noun alone, and
+        # "build an agent" fell to the human-handoff
+        # check and routed to support). The shared
+        # creation verbs still lose to the media and
+        # website modules' own nouns ("build a
+        # website" stays website-builder, "make a
+        # song" stays music).
         frozenset(
-            {"automate", "plan", "orchestrate", "create", "schedule", "set", "book", "remind", "track"}
+            {"automate", "plan", "orchestrate", "create", "schedule", "set", "book", "remind", "track", "build", "make", "generate", "design"}
         ),
-        frozenset({"agent", "workflow", "automation", "steps", "cab", "flight", "call"}),
+        # A bot or chatbot is the agent object the
+        # agentic module builds under those names
+        # ("create a bot that posts daily" scored the
+        # verb alone), and a backup is the recurring
+        # task an automation performs ("automate
+        # backups" scored the verb alone). A lone bot
+        # or backup still scores one point, so "bot
+        # nahi chahiye" still reaches the human
+        # handoff and "write a shell script to backup
+        # files" stays coder.
+        frozenset({"agent", "workflow", "automation", "steps", "cab", "flight", "call", "bot", "chatbot", "backup"}),
     ),
     # The five text modules below were directive-only: without a
     # leading "<module>:" they could never be reached by intent,

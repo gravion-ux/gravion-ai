@@ -474,3 +474,52 @@ def test_support_billing_and_delivery_requests_route_to_support():
     # a general request.
     assert infer_route("return a value from this function") == "chat"
     assert infer_route("what is the address of the museum") == "chat"
+
+
+def test_agentic_creation_requests_route_to_agentic():
+    # Regression: build/make/generate/design were not
+    # agentic intent signals, so "build an agent" scored
+    # the noun alone, fell to the human-handoff check
+    # and routed to support, and "make an automation"
+    # fell through to chat, losing the agentic module's
+    # own build detection.
+    assert infer_route("build an agent that sorts my inbox") == "agentic"
+    assert infer_route("make an automation that backs up files nightly") == "agentic"
+    assert infer_route("generate a workflow for approvals") == "agentic"
+    assert infer_route("design an agent workflow") == "agentic"
+    assert infer_route("create a bot that posts daily") == "agentic"
+    assert infer_route("build a chatbot for reminders") == "agentic"
+    assert infer_route("automate backups") == "agentic"
+    assert infer_route("schedule backups daily") == "agentic"
+    # The shared creation verbs still cannot hijack the
+    # other modules' own requests, and a lone bot or
+    # backup stays a general request.
+    assert infer_route("build a website for our cafe") == "website-builder"
+    assert infer_route("make a song about rain") == "music"
+    assert infer_route("write a shell script to backup files") == "coder"
+    assert infer_route("what is a bot") == "chat"
+    assert infer_route("bot nahi chahiye") == "support"
+
+
+def test_website_builder_page_and_store_requests_route_to_website_builder():
+    # Regression: generate/develop/set were not
+    # website-builder intent signals and page/store
+    # were not its nouns, so "generate a website" tied
+    # with the shared generation verbs and "make a
+    # page" scored the verb alone; both fell through
+    # to chat, losing the website-builder module's own
+    # brief parsing.
+    assert infer_route("generate a website for a clinic") == "website-builder"
+    assert infer_route("develop a website for a clinic") == "website-builder"
+    assert infer_route("set up a website for my business") == "website-builder"
+    assert infer_route("make a page for my shop") == "website-builder"
+    assert infer_route("create an online store") == "website-builder"
+    assert infer_route("design a portfolio page") == "website-builder"
+    assert infer_route("build a checkout page") == "website-builder"
+    # A lone page or store still cannot hijack a
+    # general request, and the shared verbs keep
+    # their own modules.
+    assert infer_route("write a page about history") == "chat"
+    assert infer_route("what is a website") == "chat"
+    assert infer_route("generate a logo for the bakery") == "image"
+    assert infer_route("set up a workflow for approvals") == "agentic"
