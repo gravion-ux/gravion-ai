@@ -54,6 +54,18 @@
 {"completion": "An index is a lookup structure that helps the database find rows faster, at the cost of storage and write time.", "prompt": "please explain database indexes"}
 {"completion": "An index is a lookup structure that helps the database find rows faster, at the cost of storage and write time.", "prompt": "gravion code explain database indexes"}
 {"completion": "An index is a lookup structure that helps the database find rows faster, at the cost of storage and write time.", "prompt": "help me explain database indexes"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "explain what a database is"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "please explain what a database is"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "gravion code explain what a database is"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "help me explain what a database is"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "what is a database"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "please what is a database"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "gravion code what is a database"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "help me what is a database"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "explain databases simply"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "please explain databases simply"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "gravion code explain databases simply"}
+{"completion": "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely.", "prompt": "help me explain databases simply"}
 {"completion": "Check type, length, range, and allowed characters; reject invalid input with a clear message before using it.", "prompt": "validate user input in code"}
 {"completion": "Check type, length, range, and allowed characters; reject invalid input with a clear message before using it.", "prompt": "please validate user input in code"}
 {"completion": "Check type, length, range, and allowed characters; reject invalid input with a clear message before using it.", "prompt": "gravion code validate user input in code"}

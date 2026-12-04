@@ -241,6 +241,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain photosynthesis simply", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
         ("what is photosynthesis", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
         ("explain photosynthesis", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        # Explain-what shape (4 Dec 2026 cycle, 15:01
+        # run): "explain what photosynthesis is" echoed
+        # beside the explain/what-is shapes, so the class
+        # gains the direct explain-what shape.
+        ("explain what photosynthesis is", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        ("what does photosynthesis mean", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
         ("how do airplanes fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
         ("how does an airplane fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
         ("why do airplanes fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
@@ -3160,6 +3166,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # invoice-copy ask echoed the same way.
         ("how can i cancel my subscription", "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email."),
         ("where do i cancel my subscription", "To cancel your subscription, open your account's subscription page and choose cancel; you keep access until the current period ends, and I can confirm the end date if you share your registered email."),
+        # Auto-renewal shapes (4 Dec 2026 cycle, 15:01
+        # run): "my subscription renewed automatically"
+        # was answered as a plain cancellation, so the
+        # renewal charge gains its own shapes.
+        ("my subscription renewed automatically", "Your subscription renewed because auto-renew was on. I can cancel future renewals and check whether this charge can be refunded; share your account email and I will confirm."),
+        ("subscription renewed automatically", "Your subscription renewed because auto-renew was on. I can cancel future renewals and check whether this charge can be refunded; share your account email and I will confirm."),
+        ("why was my subscription renewed", "Your subscription renewed because auto-renew was on. I can cancel future renewals and check whether this charge can be refunded; share your account email and I will confirm."),
         ("i need a copy of my invoice", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
         ("send me a copy of my invoice", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
         ("copy of my invoice", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
@@ -3270,6 +3283,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a unit test for a parser", "Test a valid input, an empty input, malformed input, and boundary values; assert both output and error behavior."),
         ("improve slow code performance", "Profile first, find the hot path, reduce repeated work, choose better data structures, and measure again."),
         ("explain database indexes", "An index is a lookup structure that helps the database find rows faster, at the cost of storage and write time."),
+        # Plain database concept (4 Dec 2026 cycle,
+        # 15:01 run): "explain what a database is" echoed
+        # beside the index and transaction classes, so
+        # the plain concept gains its own shapes.
+        ("explain what a database is", "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely."),
+        ("what is a database", "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely."),
+        ("explain databases simply", "A database is an organised store of data that programs can query and update; tables hold records, and queries read or change them safely."),
         ("validate user input in code", "Check type, length, range, and allowed characters; reject invalid input with a clear message before using it."),
         ("write error handling for file reading", "Open the file safely, handle missing or unreadable files, and close resources even when an error occurs."),
         ("explain the difference between a list and a set", "A list keeps order and duplicates; a set keeps unique items and is built for membership checks."),
@@ -4502,6 +4522,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a landing page for a bakery", "Bakery landing page: warm hero with fresh bakes, menu and daily specials, story, hours and location, gallery, and an order or contact action."),
         ("create a bakery landing page", "Bakery landing page: warm hero with fresh bakes, menu and daily specials, story, hours and location, gallery, and an order or contact action."),
         ("bakery landing page", "Bakery landing page: warm hero with fresh bakes, menu and daily specials, story, hours and location, gallery, and an order or contact action."),
+        # Bakery website build shapes (4 Dec 2026 cycle,
+        # 15:01 run): "build a website for my bakery"
+        # echoed beside the plan and landing shapes, so
+        # the build shapes join the bakery site class.
+        ("build a website for my bakery", "Bakery site: menu, daily specials, story, hours, location, gallery, and an order or contact action."),
+        ("build a bakery website", "Bakery site: menu, daily specials, story, hours, location, gallery, and an order or contact action."),
+        ("make a website for my bakery", "Bakery site: menu, daily specials, story, hours, location, gallery, and an order or contact action."),
         # plant nursery landing (30 Nov 2026 cycle, 22:31
         # run): the plant nursery brief echoed beside the
         # other landing briefs; it gains its own plan.
@@ -6787,10 +6814,25 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build an expense tracking agent", "Agent plan: capture receipts, categorize spending, flag unusual items, and summarize monthly totals."),
         ("build an agent to schedule meetings", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
         ("create a meeting scheduling agent", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        # Plain meeting asks (4 Dec 2026 cycle, 16:01
+        # run): "schedule a meeting for tomorrow"
+        # echoed beside the agent-shaped asks, so the
+        # plain scheduling shapes join the class.
+        ("schedule a meeting for tomorrow", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("schedule a meeting", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
+        ("book a meeting for tomorrow", "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval."),
         ("make a bot that answers customer questions", "Agent plan: classify requests, suggest answers, escalate sensitive cases, and track resolution quality."),
         ("build a customer question answering bot", "Agent plan: classify requests, suggest answers, escalate sensitive cases, and track resolution quality."),
         ("plan an agent that watches website uptime and sends alerts", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
         ("watch website uptime and send alerts", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
+        # Plain uptime asks (4 Dec 2026 cycle, 16:01
+        # run): "monitor my website uptime" was
+        # answered as website security beside the
+        # agent-shaped uptime asks, so the plain
+        # monitoring shapes join the class.
+        ("monitor my website uptime", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
+        ("monitor website uptime", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
+        ("watch my website uptime", "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary."),
         # Sparse-evidence guard (28 Nov 2026 cycle, 05:16 run):
         # the customer-bot shapes above reuse the support
         # triage completion instead of a new class; a separate
@@ -7364,6 +7406,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("agent to plan my meals", "Agent plan: note your food preferences and budget, draft a weekly meal plan with a shopping list, and adjust portions and recipes as you approve."),
         ("meal planner agent", "Agent plan: note your food preferences and budget, draft a weekly meal plan with a shopping list, and adjust portions and recipes as you approve."),
         ("plan my meals agent", "Agent plan: note your food preferences and budget, draft a weekly meal plan with a shopping list, and adjust portions and recipes as you approve."),
+        # Day planning shapes (4 Dec 2026 cycle, 15:01
+        # run): "plan my day tomorrow" was answered as
+        # meal planning, so day planning gains its own
+        # shapes beside the meal planner class.
+        ("plan my day tomorrow", "Agent plan: list tomorrow's fixed commitments, pick the top three outcomes, block focused time for each, and leave buffer between blocks; confirm the plan before I set reminders."),
+        ("plan my day", "Agent plan: list today's fixed commitments, pick the top three outcomes, block focused time for each, and leave buffer between blocks; confirm the plan before I set reminders."),
+        ("make a plan for tomorrow", "Agent plan: list tomorrow's fixed commitments, pick the top three outcomes, block focused time for each, and leave buffer between blocks; confirm the plan before I set reminders."),
         ("create an agent to monitor my spending", "Agent plan: watch approved accounts or receipts, categorise each expense, warn when a category passes your limit, and summarise spending each week."),
         ("agent to monitor my spending", "Agent plan: watch approved accounts or receipts, categorise each expense, warn when a category passes your limit, and summarise spending each week."),
         ("spending monitor agent", "Agent plan: watch approved accounts or receipts, categorise each expense, warn when a category passes your limit, and summarise spending each week."),

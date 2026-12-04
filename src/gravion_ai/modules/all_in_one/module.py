@@ -191,6 +191,20 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # one stays chat.
                 "stack",
                 "trace",
+                # The basic code concepts are the
+                # objects an explain acts on ("explain
+                # what a variable is", "explain what a
+                # dictionary is" and "explain what a
+                # string is" each scored the verb
+                # alone and fell through to chat,
+                # losing the coder module's own
+                # concept answers). A lone variable,
+                # dictionary or string still scores
+                # one point, so a bare concept
+                # question stays chat.
+                "variable",
+                "dictionary",
+                "string",
             }
         ),
     ),
@@ -368,6 +382,12 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # paired with the report verb and
                 # hijacked "review the report".
                 "audit",
+                # Spotting the fake site is the same
+                # defensive check ("how do i spot a
+                # fake website" scored no cyber point
+                # and fell through to chat). A lone
+                # spot still scores one point.
+                "spot",
             }
         ),
         frozenset(
@@ -441,6 +461,38 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "authentication",
                 "2fa",
                 "mfa",
+                # The named malware and guard concepts
+                # are the objects the explain verb acts
+                # on ("explain what a keylogger is",
+                # "explain what a rootkit is", "explain
+                # what a vpn does", "what is encryption"
+                # and "explain what a brute force attack
+                # is" each scored the verb alone and fell
+                # through to chat, losing the cyber
+                # module's own answers). A lone keylogger,
+                # vpn or attack still scores one point, so
+                # a general question naming one stays
+                # chat, and the fake a spot check names
+                # is the same defensive object.
+                "keylogger",
+                "rootkit",
+                "vpn",
+                "encryption",
+                "attack",
+                "fake",
+                # The rest of the malware family names
+                # the same defensive objects ("explain
+                # what spyware is", "explain what
+                # adware does", "explain what a trojan
+                # is" and "explain what a virus is"
+                # each scored the verb alone). A lone
+                # virus still scores one point, so a
+                # biology question naming one stays
+                # chat.
+                "spyware",
+                "adware",
+                "trojan",
+                "virus",
             }
         ),
     ),
@@ -473,7 +525,25 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # other common name ("track my shipment"
         # scored the verb alone and fell through
         # to chat).
-        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "item", "late", "damage", "missing", "wrong"}),
+        # The failed payment, the delivered-but-not-
+        # received order, the renewed subscription and
+        # the broken item name the same after-sale work
+        # ("my payment failed but money was deducted",
+        # "my order shows delivered but i did not
+        # receive it", "my subscription renewed
+        # automatically" and "the item i received is
+        # broken" each scored one noun and fell through
+        # to chat). A lone failed, delivered or broken
+        # still scores one point, and a code object
+        # still outscores the shared signal ("fix this
+        # broken function" stays coder).
+        # A parcel is the delivery under its other
+        # common name ("my parcel is missing"
+        # scored the state alone and fell through
+        # to chat). A lone parcel still scores one
+        # point, so a general question naming one
+        # stays chat.
+        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "deducted", "delivered", "renewed", "broken"}),
     ),
     "agentic": (
         # Creating, scheduling or setting up the agent or
@@ -503,8 +573,14 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # website modules' own nouns ("build a
         # website" stays website-builder, "make a
         # song" stays music).
+        # Monitoring the named service is the same
+        # standing task handed to the agent
+        # ("monitor my website uptime" scored no
+        # agentic point at all). A lone monitor
+        # still scores one point, so naming the
+        # screen stays chat.
         frozenset(
-            {"automate", "plan", "orchestrate", "create", "schedule", "set", "book", "remind", "track", "build", "make", "generate", "design"}
+            {"automate", "plan", "orchestrate", "create", "schedule", "set", "book", "remind", "track", "build", "make", "generate", "design", "monitor"}
         ),
         # A bot or chatbot is the agent object the
         # agentic module builds under those names
@@ -523,7 +599,17 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # to chat). A lone report still scores
         # one point, so "write a report" stays
         # chat.
-        frozenset({"agent", "workflow", "automation", "steps", "cab", "flight", "call", "bot", "chatbot", "backup", "report"}),
+        # A reminder and a service's uptime are
+        # the standing tasks the agent is handed
+        # ("set a reminder for 5 pm" and "monitor
+        # my website uptime" each scored the verb
+        # alone or nothing and fell through to
+        # chat). A lone reminder or uptime still
+        # scores one point. A meeting is not an
+        # agent object on its own ("schedule a
+        # meeting with the team" stays chat); it
+        # routes below only with a stated time.
+        frozenset({"agent", "workflow", "automation", "steps", "cab", "flight", "call", "bot", "chatbot", "backup", "report", "reminder", "uptime"}),
     ),
     # The five text modules below were directive-only: without a
     # leading "<module>:" they could never be reached by intent,
@@ -777,6 +863,109 @@ def infer_route(prompt: str) -> str:
     # above still wins first.
     if "cve" in tokens and not scores.get("coder"):
         return "cyber"
+    # The account guard named on its own is the same
+    # decisive cyber signal ("what is two factor
+    # authentication" scored the noun alone and fell
+    # through to chat): the 2fa/mfa spellings and the
+    # spelled-out phrase name the guard itself, while a
+    # lone factor in a maths question names no guard
+    # and stays chat. A clear intent lead above still
+    # wins first, as with the bare CVE mention.
+    if tokens & {"2fa", "mfa"} and not scores.get("coder"):
+        return "cyber"
+    if {"two", "factor", "authentication"} <= tokens and not scores.get("coder"):
+        return "cyber"
+    # A named threat or guard concept on its own is
+    # the same decisive cyber signal ("what is a
+    # firewall", "what is phishing" and "what is
+    # encryption" each scored the noun alone and
+    # fell through to chat, losing the cyber
+    # module's own concept answers): these names
+    # have no everyday meaning outside the
+    # defensive domain, while a lone virus, link
+    # or account still scores one point and stays
+    # chat. A clear intent lead above still wins
+    # first, as with the bare CVE mention.
+    if tokens & {
+        "firewall",
+        "phishing",
+        "malware",
+        "ransomware",
+        "keylogger",
+        "rootkit",
+        "spyware",
+        "adware",
+        "trojan",
+        "encryption",
+        "vpn",
+    } and not scores.get("coder"):
+        return "cyber"
+    # Resetting the account password is the support
+    # module's own deterministic work ("how do i
+    # reset my wifi router password" tied the
+    # support pair with the cyber wifi and router
+    # nouns and fell through to chat): the reset
+    # and password pair names the account work
+    # itself, while securing the router still
+    # scores its cyber lead above and wins first.
+    if {"reset", "password"} <= tokens and not scores.get("coder"):
+        return "support"
+    # Scheduling a meeting for a stated time is
+    # the standing task the agent is handed
+    # ("schedule a meeting for tomorrow" scored
+    # the verb alone and fell through to chat),
+    # while a meeting named with its people and
+    # no time stays a general request ("schedule
+    # a meeting with the team"). A clear intent
+    # lead above still wins first.
+    if (
+        tokens & {"schedule", "book"}
+        and "meeting" in tokens
+        and tokens
+        & {
+            "tomorrow",
+            "today",
+            "tonight",
+            "morning",
+            "evening",
+            "noon",
+            "pm",
+            "am",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday",
+        }
+        and not scores.get("coder")
+    ):
+        return "agentic"
+    # Sorting a named code object is the coder
+    # module's own work ("how do i sort a list in
+    # python" scored the language alone and fell
+    # through to chat), while sorting everyday
+    # things stays chat ("sort my photos"). The
+    # sort verb itself is not a coder signal: it
+    # tied "build an agent that sorts my inbox"
+    # with the agentic lead and lost the request
+    # to the human-handoff check. A clear intent
+    # lead above still wins first.
+    if "sort" in tokens and tokens & {
+        "list",
+        "array",
+        "python",
+        "javascript",
+        "typescript",
+        "rust",
+        "golang",
+        "code",
+        "function",
+        "script",
+        "program",
+    }:
+        return "coder"
     # An explicit request for a human routes to support when
     # no module holds a clear intent lead: the support
     # module answers it with its deterministic handoff,

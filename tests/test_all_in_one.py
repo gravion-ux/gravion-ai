@@ -198,6 +198,55 @@ def test_parse_route_refuses_underscore_self_routing():
         ("write a loop to print numbers", "coder"),
         ("refactor this method", "coder"),
         ("how do i change my email address", "support"),
+        # Regression: named malware and guard concepts
+        # scored the explain verb alone, and after-sale
+        # states (failed payment, delivered order,
+        # renewed subscription, broken item) scored one
+        # support noun, so both fell through to chat
+        # and lost their modules' own answers. A lone
+        # noun still cannot hijack a general question,
+        # and a code object still outscores the broken
+        # signal.
+        ("explain what a keylogger is", "cyber"),
+        ("explain what a rootkit is", "cyber"),
+        ("explain what a vpn does", "cyber"),
+        ("explain encryption and how it works", "cyber"),
+        ("explain what a brute force attack is", "cyber"),
+        ("how do i spot a fake website", "cyber"),
+        ("what is two factor authentication", "cyber"),
+        ("what is 2fa", "cyber"),
+        ("my payment failed but money was deducted", "support"),
+        ("my order shows delivered but i did not receive it", "support"),
+        ("my subscription renewed automatically", "support"),
+        ("the item i received is broken", "support"),
+        ("fix this broken function", "coder"),
+        ("what is a factor in mathematics", "chat"),
+        # Regression: bare threat and guard concepts
+        # scored the noun alone, everyday coder,
+        # support and agentic asks scored one point,
+        # and the wifi-router password reset tied
+        # support with cyber, so all fell through to
+        # chat and lost their modules' own answers.
+        # Lone nouns and shared verbs still cannot
+        # hijack a general question.
+        ("what is a firewall", "cyber"),
+        ("what is phishing", "cyber"),
+        ("what is encryption", "cyber"),
+        ("explain what spyware is", "cyber"),
+        ("explain what a trojan is", "cyber"),
+        ("what is a virus", "chat"),
+        ("how do i sort a list in python", "coder"),
+        ("explain what a variable is", "coder"),
+        ("explain what a dictionary is", "coder"),
+        ("what is a variable", "chat"),
+        ("sort my photos", "chat"),
+        ("my parcel is missing", "support"),
+        ("how do i reset my wifi router password", "support"),
+        ("secure my home wifi router", "cyber"),
+        ("schedule a meeting for tomorrow", "agentic"),
+        ("monitor my website uptime", "agentic"),
+        ("set a reminder for 5 pm", "agentic"),
+        ("what time is the meeting", "chat"),
     ],
 )
 def test_parse_route_infers_clear_intent(prompt, expected_module):
