@@ -900,6 +900,19 @@ def infer_route(prompt: str) -> str:
         "vpn",
     } and not scores.get("coder"):
         return "cyber"
+    # A scam named with the message carrying it is
+    # the phishing check itself ("is this email a
+    # scam" scored the scam noun alone and fell
+    # through to chat, losing the cyber module's
+    # own scam answer): a lone scam still scores
+    # one point and stays chat, and a clear intent
+    # lead above still wins first.
+    if (
+        "scam" in tokens
+        and tokens & {"email", "link", "message", "url"}
+        and not scores.get("coder")
+    ):
+        return "cyber"
     # Resetting the account password is the support
     # module's own deterministic work ("how do i
     # reset my wifi router password" tied the
@@ -910,6 +923,20 @@ def infer_route(prompt: str) -> str:
     # scores its cyber lead above and wins first.
     if {"reset", "password"} <= tokens and not scores.get("coder"):
         return "support"
+    # Fixing the home wifi is the same defensive
+    # work as securing it ("fix my wifi" tied the
+    # coder fix verb with the cyber wifi noun and
+    # fell through to chat): the fix verb with the
+    # wifi noun names the network work itself,
+    # while fixing wifi code still scores its
+    # coder lead above and wins first, and the
+    # password reset above stays support.
+    if (
+        "wifi" in tokens
+        and tokens & {"fix", "secure", "protect"}
+        and not tokens & {"code", "function", "bug", "error", "program"}
+    ):
+        return "cyber"
     # Scheduling a meeting for a stated time is
     # the standing task the agent is handed
     # ("schedule a meeting for tomorrow" scored

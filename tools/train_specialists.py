@@ -79,6 +79,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # audience actually uses, plus a plain concept explain.
         ("say hello and introduce yourself", "Hello, I am Gravion. Tell me what you would like to work on and I will help step by step."),
         ("tell what you can do for me", "I can chat, write and review code, build websites, analyse security alerts, draft agent plans, and help with support questions."),
+        # Gravion-named capability ask (4 Dec 2026 cycle,
+        # 19:16 run): "what can gravion do for me" echoed
+        # beside the tell-what-you-can-do shape above, so
+        # the Gravion-named shapes join the capability class.
+        ("what can gravion do for me", "I can chat, write and review code, build websites, analyse security alerts, draft agent plans, and help with support questions."),
+        ("what can gravion do", "I can chat, write and review code, build websites, analyse security alerts, draft agent plans, and help with support questions."),
+        ("what can you do for me", "I can chat, write and review code, build websites, analyse security alerts, draft agent plans, and help with support questions."),
         ("explain recursion simply", "Recursion is when a function calls itself on a smaller piece of the problem until it reaches a base case that stops the calls."),
         ("describe who built gravion", "Gravion is a modular AI platform built by Priyanshu Kumar Thakur, with chat, coder, cyber, website builder and agentic modules over one system."),
         # Plain concept explain (28 Nov 2026 cycle, 04:16 run):
@@ -94,6 +101,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("can you help me write an email", "Yes — tell me who it is for, the purpose, and any points to include, and I will draft a clear email you can review before sending."),
         ("help me write an email", "Yes — tell me who it is for, the purpose, and any points to include, and I will draft a clear email you can review before sending."),
         ("write an email for me", "Yes — tell me who it is for, the purpose, and any points to include, and I will draft a clear email you can review before sending."),
+        # Essay-writing ask (4 Dec 2026 cycle, 20:16
+        # run): "help me write an essay" was answered
+        # as an email draft beside the email shapes
+        # above, so the essay shapes gain a class of
+        # their own; topic essays keep their answers.
+        ("help me write an essay", "Yes — tell me the topic, the length and any points to include, and I will draft a clear essay with an introduction, main points and a conclusion you can review."),
+        ("write an essay for me", "Yes — tell me the topic, the length and any points to include, and I will draft a clear essay with an introduction, main points and a conclusion you can review."),
+        ("can you help me write an essay", "Yes — tell me the topic, the length and any points to include, and I will draft a clear essay with an introduction, main points and a conclusion you can review."),
         # Cover-letter, poem and machine-learning asks
         # (28 Nov 2026 cycle, 19:31 run): "help me write
         # a cover letter" and the machine-learning asks
@@ -1139,6 +1154,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("free tier me kya milta hai", "Development and evaluation are free, with no agreement needed, so you can install Gravion, try the modules and built-in offline models, and evaluate the platform before production use under a commercial agreement."),
         ("can gravion work for a small startup team", "Yes. Gravion is built for startups and small teams: one modular platform gives your team chat, support, coding, website building, cyber security and agentic tools without building each one from scratch."),
         ("gravion for a small startup team", "Yes. Gravion is built for startups and small teams: one modular platform gives your team chat, support, coding, website building, cyber security and agentic tools without building each one from scratch."),
+        # Small-team help ask (4 Dec 2026 cycle, 18:01
+        # run): "can gravion help my small team" echoed
+        # beside the small startup team shapes above, so
+        # the help shapes join the small-team class.
+        ("can gravion help my small team", "Yes. Gravion is built for startups and small teams: one modular platform gives your team chat, support, coding, website building, cyber security and agentic tools without building each one from scratch."),
+        ("can gravion help a small team", "Yes. Gravion is built for startups and small teams: one modular platform gives your team chat, support, coding, website building, cyber security and agentic tools without building each one from scratch."),
+        ("gravion help for my small team", "Yes. Gravion is built for startups and small teams: one modular platform gives your team chat, support, coding, website building, cyber security and agentic tools without building each one from scratch."),
         ("small startup team ke liye gravion", "Yes. Gravion is built for startups and small teams: one modular platform gives your team chat, support, coding, website building, cyber security and agentic tools without building each one from scratch."),
         ("gravion mere business ke liye kaise kaam karega", "Gravion aapke business ko ek hi platform par chat, support, coding, website, cyber security aur agent tools deta hai, taaki aapko har cheez alag se na banani pade. Built-in models offline chalte hain, isliye data aapke paas rehta hai."),
         ("mere business ke liye gravion kaise kaam karega", "Gravion aapke business ko ek hi platform par chat, support, coding, website, cyber security aur agent tools deta hai, taaki aapko har cheez alag se na banani pade. Built-in models offline chalte hain, isliye data aapke paas rehta hai."),
@@ -4676,6 +4698,17 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("create a landing page for a gym", "Gym site: class schedule, membership pricing, trainer profiles, trial signup, location, and contact details."),
         ("landing page for a gym", "Gym site: class schedule, membership pricing, trainer profiles, trial signup, location, and contact details."),
         ("build a website for a gym", "Gym site: class schedule, membership pricing, trainer profiles, trial signup, location, and contact details."),
+        # My-gym and coffee-shop briefs (4 Dec 2026
+        # cycle, 18:01 run): "create a landing page for
+        # my gym" echoed beside the a-gym shapes above
+        # and "build a website for my coffee shop"
+        # echoed beside the cafe shapes below, so the
+        # my-gym shapes join the gym class and coffee
+        # shop gains shapes of its own.
+        ("create a landing page for my gym", "Gym site: class schedule, membership pricing, trainer profiles, trial signup, location, and contact details."),
+        ("landing page for my gym", "Gym site: class schedule, membership pricing, trainer profiles, trial signup, location, and contact details."),
+        ("build a website for my gym", "Gym site: class schedule, membership pricing, trainer profiles, trial signup, location, and contact details."),
+        ("build a website for my coffee shop", "Coffee shop site: menu with prices, story, opening hours, location, customer reviews, and a contact action."),
         ("make a website for a cafe", "Cafe site: menu with prices, daily specials, story, hours and location, gallery, and a contact action."),
         ("build a website for a cafe", "Cafe site: menu with prices, daily specials, story, hours and location, gallery, and a contact action."),
         ("cafe website", "Cafe site: menu with prices, daily specials, story, hours and location, gallery, and a contact action."),
@@ -5594,6 +5627,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
     ],
     "gravion-shield": [
         ("explain strong password habits", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
+        # Password-protection ask (4 Dec 2026 cycle, 19:16
+        # run): "how do i protect my password" echoed beside
+        # the strong-password-habits shape above, so the
+        # protection shapes join the password-habits class.
+        ("how do i protect my password", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
+        ("how to protect my password", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
+        ("protect my password", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
         ("plan a phishing awareness lesson", "Lesson: show sender checks, link inspection, urgency traps, reporting steps, and practice examples."),
         ("describe how to secure a home router", "Change default admin credentials, update firmware, use strong wireless encryption, and disable unused remote access."),
         ("explain multi factor authentication benefits", "Multi-factor authentication adds a second proof, so a stolen password alone is usually not enough to sign in."),
@@ -7266,6 +7306,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("blog writing agent", "Agent plan: draft blog posts from your topics, keep your tone, show each draft for approval, and track published posts."),
         ("plan an agent to watch for price drops", "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target."),
         ("agent to watch for price drops", "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target."),
+        # Plain price-tracking ask (4 Dec 2026 cycle,
+        # 18:01 run): "track prices and alert me when
+        # they drop" echoed beside the agent-shaped
+        # price-drop asks above, so the plain tracking
+        # shapes join the price-drop class.
+        ("track prices and alert me when they drop", "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target."),
+        ("track prices and alert me", "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target."),
+        ("alert me when prices drop", "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target."),
         ("price drop agent", "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target."),
         ("agent that watches prices", "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target."),
         ("agent that watches flight prices", "Agent plan: watch the routes and dates you name, check fares on a schedule, and alert you when a fare drops below your target."),

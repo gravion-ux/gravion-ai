@@ -501,6 +501,14 @@ def test_cyber_incident_requests_route_to_cyber():
     assert infer_route("what should i do after clicking a suspicious link") == "cyber"
     assert infer_route("report this scam") == "cyber"
     assert infer_route("remove malware from my laptop") == "cyber"
+    # A scam named with its message is the phishing
+    # check, and fixing the home wifi is defensive
+    # work; the bare concepts and wifi code stay
+    # with chat and coder.
+    assert infer_route("is this email a scam") == "cyber"
+    assert infer_route("fix my wifi") == "cyber"
+    assert infer_route("what is wifi") == "chat"
+    assert infer_route("fix wifi code") == "coder"
     # A code object still outscores the shared check verb,
     # and a lone check or link stays a general question.
     assert infer_route("check this function for errors") == "coder"

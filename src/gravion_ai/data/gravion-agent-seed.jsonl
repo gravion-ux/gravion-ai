@@ -750,6 +750,18 @@
 {"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "please create a meeting scheduling agent"}
 {"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "gravion agent create a meeting scheduling agent"}
 {"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "help me create a meeting scheduling agent"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "schedule a meeting for tomorrow"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "please schedule a meeting for tomorrow"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "gravion agent schedule a meeting for tomorrow"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "help me schedule a meeting for tomorrow"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "schedule a meeting"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "please schedule a meeting"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "gravion agent schedule a meeting"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "help me schedule a meeting"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "book a meeting for tomorrow"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "please book a meeting for tomorrow"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "gravion agent book a meeting for tomorrow"}
+{"completion": "Agent plan: take the attendees, topic and time window, check availability, propose times, propose the best meeting time, and send the invitation only after approval.", "prompt": "help me book a meeting for tomorrow"}
 {"completion": "Agent plan: classify requests, suggest answers, escalate sensitive cases, and track resolution quality.", "prompt": "make a bot that answers customer questions"}
 {"completion": "Agent plan: classify requests, suggest answers, escalate sensitive cases, and track resolution quality.", "prompt": "please make a bot that answers customer questions"}
 {"completion": "Agent plan: classify requests, suggest answers, escalate sensitive cases, and track resolution quality.", "prompt": "gravion agent make a bot that answers customer questions"}
@@ -766,6 +778,18 @@
 {"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "please watch website uptime and send alerts"}
 {"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "gravion agent watch website uptime and send alerts"}
 {"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "help me watch website uptime and send alerts"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "monitor my website uptime"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "please monitor my website uptime"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "gravion agent monitor my website uptime"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "help me monitor my website uptime"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "monitor website uptime"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "please monitor website uptime"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "gravion agent monitor website uptime"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "help me monitor website uptime"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "watch my website uptime"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "please watch my website uptime"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "gravion agent watch my website uptime"}
+{"completion": "Agent plan: check the site on a schedule, record response times, alert on failures with the failing check, and keep a daily uptime summary.", "prompt": "help me watch my website uptime"}
 {"completion": "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything.", "prompt": "create an agent that summarizes my emails"}
 {"completion": "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything.", "prompt": "please create an agent that summarizes my emails"}
 {"completion": "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything.", "prompt": "gravion agent create an agent that summarizes my emails"}
@@ -1650,6 +1674,18 @@
 {"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "please agent to watch for price drops"}
 {"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "gravion agent agent to watch for price drops"}
 {"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "help me agent to watch for price drops"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "track prices and alert me when they drop"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "please track prices and alert me when they drop"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "gravion agent track prices and alert me when they drop"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "help me track prices and alert me when they drop"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "track prices and alert me"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "please track prices and alert me"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "gravion agent track prices and alert me"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "help me track prices and alert me"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "alert me when prices drop"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "please alert me when prices drop"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "gravion agent alert me when prices drop"}
+{"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "help me alert me when prices drop"}
 {"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "price drop agent"}
 {"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "please price drop agent"}
 {"completion": "Agent plan: watch the products you name, check prices on a schedule, and alert you when a price drops below your target.", "prompt": "gravion agent price drop agent"}
