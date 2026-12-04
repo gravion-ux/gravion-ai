@@ -2470,3 +2470,43 @@
 {"completion": "Reproduce the error first, read the traceback to the failing line, fix the cause rather than the symptom, and rerun with a regression test for the failing input.", "prompt": "please fix an error in my code"}
 {"completion": "Reproduce the error first, read the traceback to the failing line, fix the cause rather than the symptom, and rerun with a regression test for the failing input.", "prompt": "gravion code fix an error in my code"}
 {"completion": "Reproduce the error first, read the traceback to the failing line, fix the cause rather than the symptom, and rerun with a regression test for the failing input.", "prompt": "help me fix an error in my code"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "explain what a deadlock is"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "please explain what a deadlock is"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "gravion code explain what a deadlock is"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "help me explain what a deadlock is"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "what is a deadlock"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "please what is a deadlock"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "gravion code what is a deadlock"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "help me what is a deadlock"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "explain deadlock"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "please explain deadlock"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "gravion code explain deadlock"}
+{"completion": "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts.", "prompt": "help me explain deadlock"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "explain what a thread is"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "please explain what a thread is"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "gravion code explain what a thread is"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "help me explain what a thread is"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "what is a thread in programming"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "please what is a thread in programming"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "gravion code what is a thread in programming"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "help me what is a thread in programming"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "explain threads in programming"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "please explain threads in programming"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "gravion code explain threads in programming"}
+{"completion": "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent.", "prompt": "help me explain threads in programming"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "write a python program to find the sum of digits of a number"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "please write a python program to find the sum of digits of a number"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "gravion code write a python program to find the sum of digits of a number"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "help me write a python program to find the sum of digits of a number"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "find the sum of digits of a number"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "please find the sum of digits of a number"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "gravion code find the sum of digits of a number"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "help me find the sum of digits of a number"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "sum of digits program"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "please sum of digits program"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "gravion code sum of digits program"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "help me sum of digits program"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "write a program to find the sum of digits"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "please write a program to find the sum of digits"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "gravion code write a program to find the sum of digits"}
+{"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "help me write a program to find the sum of digits"}

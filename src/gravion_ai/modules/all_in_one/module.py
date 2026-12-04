@@ -221,6 +221,14 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "variable",
                 "dictionary",
                 "string",
+                # A deadlock or thread is the concurrency
+                # object an explain acts on ("explain what
+                # a deadlock is" and "explain what a thread
+                # is" each scored the verb alone). A lone
+                # thread still scores one point, so a
+                # sewing question naming one stays chat.
+                "deadlock",
+                "thread",
             }
         ),
     ),
@@ -404,6 +412,11 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # and fell through to chat). A lone
                 # spot still scores one point.
                 "spot",
+                # Stopping the named nuisance traffic is
+                # the same defensive work ("how do i stop
+                # spam calls" scored no cyber point). A
+                # lone stop still scores one point.
+                "stop",
             }
         ),
         frozenset(
@@ -518,6 +531,16 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # stays chat, as with virus.
                 "botnet",
                 "worm",
+                # Spam, credential stuffing and a honeypot
+                # name the same defensive objects ("how do
+                # i stop spam calls", "what is credential
+                # stuffing" and "what is a honeypot" each
+                # scored no cyber point). A lone spam or
+                # credential still scores one point.
+                "spam",
+                "credential",
+                "stuffing",
+                "honeypot",
             }
         ),
     ),
@@ -587,7 +610,21 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # and a coupon named with its code is the
         # discount check below). A lone declined
         # or coupon still scores one point.
-        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "declined", "coupon", "deducted", "delivered", "renewed", "broken", "arrived", "crash"}),
+        # A duplicate charge and a parcel stuck in
+        # transit name the same billing and delivery
+        # work ("i was charged twice" scored the
+        # charge alone, and "my parcel is stuck in
+        # transit" scored the parcel alone). A lone
+        # twice, stuck or transit still scores one
+        # point.
+        # A cancelled subscription names the same
+        # billing work ("my subscription was
+        # cancelled by mistake" scored the
+        # subscription noun alone, because the
+        # cancelled spelling stems away from the
+        # cancel verb). A lone cancelled still
+        # scores one point.
+        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "declined", "coupon", "deducted", "delivered", "renewed", "broken", "arrived", "crash", "twice", "stuck", "transit", "cancelled", "canceled"}),
     ),
     "agentic": (
         # Creating, scheduling or setting up the agent or
@@ -955,6 +992,7 @@ def infer_route(prompt: str) -> str:
         "adware",
         "trojan",
         "botnet",
+        "honeypot",
         "encryption",
         "vpn",
     } and not scores.get("coder"):
@@ -981,6 +1019,14 @@ def infer_route(prompt: str) -> str:
     # itself, while securing the router still
     # scores its cyber lead above and wins first.
     if {"reset", "password"} <= tokens and not scores.get("coder"):
+        return "support"
+    # A locked account is the support module's
+    # account-recovery work ("my account is locked"
+    # scored the cyber account noun alone and fell
+    # through to chat): the account and locked pair
+    # names the lockout itself, while a hacked
+    # account still scores its cyber lead above.
+    if {"account", "locked"} <= tokens and not scores.get("coder"):
         return "support"
     # A coupon named with its code or its failed
     # state is the discount check itself ("my
@@ -1060,6 +1106,31 @@ def infer_route(prompt: str) -> str:
             "evening",
             "night",
             "tomorrow",
+        }
+        and not scores.get("coder")
+    ):
+        return "agentic"
+    # A reminder named with its time or recurrence
+    # is the standing task the agent is handed
+    # ("remind me every morning to exercise"
+    # scored the remind verb alone and fell
+    # through to chat), while a reminder named
+    # without a time stays a general request. A
+    # clear intent lead above still wins first,
+    # as with the task rule.
+    if (
+        "remind" in tokens
+        and tokens
+        & {
+            "every",
+            "daily",
+            "weekly",
+            "hourly",
+            "morning",
+            "evening",
+            "night",
+            "tomorrow",
+            "tonight",
         }
         and not scores.get("coder")
     ):

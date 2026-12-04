@@ -2975,6 +2975,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my order was cancelled by mistake", "Sorry about that. Share your order number and I will check whether the cancellation can be reversed; if it cannot, I will explain how to reorder and confirm any refund."),
         ("order cancelled by mistake", "Sorry about that. Share your order number and I will check whether the cancellation can be reversed; if it cannot, I will explain how to reorder and confirm any refund."),
         ("my order got cancelled by mistake", "Sorry about that. Share your order number and I will check whether the cancellation can be reversed; if it cannot, I will explain how to reorder and confirm any refund."),
+        # Demo probe repair (5 Dec 2026 cycle, 02:01 run):
+        # the cancelled-subscription ask scored the
+        # subscription noun alone; it gains its own
+        # class beside the cancelled-order asks.
+        ("my subscription was cancelled by mistake", "Sorry about that. Share your account email and I will check whether the subscription can be restored; if it cannot, I will explain how to resubscribe and confirm any refund."),
+        ("subscription cancelled by mistake", "Sorry about that. Share your account email and I will check whether the subscription can be restored; if it cannot, I will explain how to resubscribe and confirm any refund."),
+        ("my subscription was canceled", "Sorry about that. Share your account email and I will check whether the subscription can be restored; if it cannot, I will explain how to resubscribe and confirm any refund."),
         # Failed-payment deduction ask (28 Nov 2026 cycle,
         # 14:46 run): "payment failed but money deducted"
         # echoed while the pending and duplicate-charge
@@ -4324,6 +4331,21 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("fix this error", "Reproduce the error first, read the traceback to the failing line, fix the cause rather than the symptom, and rerun with a regression test for the failing input."),
         ("debug an error", "Reproduce the error first, read the traceback to the failing line, fix the cause rather than the symptom, and rerun with a regression test for the failing input."),
         ("fix an error in my code", "Reproduce the error first, read the traceback to the failing line, fix the cause rather than the symptom, and rerun with a regression test for the failing input."),
+        # Demo probe repair (5 Dec 2026 cycle, 01:01 run):
+        # the deadlock and thread concepts echoed beside
+        # the other concept classes, and the sum-of-digits
+        # program was answered as a sum of cubes; each
+        # gains its own class.
+        ("explain what a deadlock is", "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts."),
+        ("what is a deadlock", "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts."),
+        ("explain deadlock", "A deadlock is when two or more tasks each wait for a resource the other holds, so none can move; prevent it with a fixed lock order and timeouts."),
+        ("explain what a thread is", "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent."),
+        ("what is a thread in programming", "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent."),
+        ("explain threads in programming", "A thread is a path of execution inside a program; threads share memory, so shared data needs locks or queues to stay consistent."),
+        ("write a python program to find the sum of digits of a number", "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number."),
+        ("find the sum of digits of a number", "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number."),
+        ("sum of digits program", "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number."),
+        ("write a program to find the sum of digits", "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number."),
     ],
     "gravion-review": [
         ("review this code for bugs", "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity."),
@@ -6083,6 +6105,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is credential stuffing", "Credential stuffing tries username and password pairs leaked from other breaches against many sites; defend with unique passwords per site, multi-factor authentication, and breach-password screening."),
         ("credential stuffing attack", "Credential stuffing tries username and password pairs leaked from other breaches against many sites; defend with unique passwords per site, multi-factor authentication, and breach-password screening."),
         ("explain credential stuffing", "Credential stuffing tries username and password pairs leaked from other breaches against many sites; defend with unique passwords per site, multi-factor authentication, and breach-password screening."),
+        # Demo probe repair (5 Dec 2026 cycle, 01:01 run):
+        # the spam-calls ask echoed beside the other
+        # defensive classes; stopping spam calls gains
+        # its own class, in defensive words only.
+        ("how do i stop spam calls", "Block the number, enable your phone or carrier spam filter, silence unknown callers where available, and never share codes or payment details with an unexpected caller."),
+        ("how to stop spam calls", "Block the number, enable your phone or carrier spam filter, silence unknown callers where available, and never share codes or payment details with an unexpected caller."),
+        ("stop spam calls", "Block the number, enable your phone or carrier spam filter, silence unknown callers where available, and never share codes or payment details with an unexpected caller."),
+        ("block spam calls", "Block the number, enable your phone or carrier spam filter, silence unknown callers where available, and never share codes or payment details with an unexpected caller."),
         # Demo probe repair (30 Nov 2026, 13:01 cycle):
         # the dictionary attack concept echoed beside
         # brute force, so it gains its own shapes.
@@ -7042,6 +7072,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # beside the agent classes, so both gain direct
         # shapes.
         ("remind me to water the plants every morning", "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks."),
+        # Demo probe repair (5 Dec 2026 cycle, 02:01 run):
+        # the timed exercise reminder scored the remind
+        # verb alone; it gains its own class beside the
+        # other reminder asks.
+        ("remind me every morning to exercise", "Agent plan: remind you each morning at your set time, log the days you confirm, and adjust the routine as your streak grows."),
+        ("remind me to exercise every morning", "Agent plan: remind you each morning at your set time, log the days you confirm, and adjust the routine as your streak grows."),
+        ("exercise reminder every morning", "Agent plan: remind you each morning at your set time, log the days you confirm, and adjust the routine as your streak grows."),
         ("water the plants reminder", "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks."),
         ("plant watering reminder agent", "Agent plan: note which plants need water, remind you each morning at your set time, track the days you confirm, and adjust the schedule for rainy weeks."),
         # Demo-probe repair (2 Dec 2026 cycle, 09:16 run):
@@ -7510,6 +7547,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("agent to plan my study schedule", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
         ("create an agent to plan my study schedule", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
         ("study schedule agent", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        # Demo probe repair (5 Dec 2026 cycle, 01:01 run):
+        # the plain study-schedule ask echoed beside the
+        # agent-shaped study asks; the plain shapes join
+        # the study schedule class.
+        ("plan a study schedule for me", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        ("plan my study schedule", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        ("make a study schedule for me", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        ("create a study schedule", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
         ("create an agent to organise my photos", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),
         ("agent to organise my photos", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),
         ("agent to organize my photos", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),

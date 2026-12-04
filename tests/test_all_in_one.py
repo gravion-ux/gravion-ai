@@ -660,3 +660,48 @@ def test_probe_error_botnet_and_support_states_route():
     assert infer_route("i forgot my keys") == "chat"
     assert infer_route("write code to sort a list") == "coder"
     assert infer_route("sketch a portrait") == "image"
+
+
+def test_probe_concurrency_spam_and_support_states_route():
+    # Regression (5 Dec 2026 cycle, 01:01 run): a
+    # demo probe found these everyday requests
+    # falling through to chat — deadlock and
+    # thread named no code object, spam calls,
+    # credential stuffing and a honeypot named no
+    # cyber object, and a locked account, a
+    # duplicate charge and a parcel stuck in
+    # transit named no support signal.
+    assert infer_route("explain what a deadlock is") == "coder"
+    assert infer_route("explain what a thread is") == "coder"
+    assert infer_route("how do i stop spam calls") == "cyber"
+    assert infer_route("what is credential stuffing") == "cyber"
+    assert infer_route("what is a honeypot") == "cyber"
+    assert infer_route("my account is locked") == "support"
+    assert infer_route("i was charged twice") == "support"
+    assert infer_route("my parcel is stuck in transit") == "support"
+    # The lone nouns still cannot hijack general
+    # requests, and the neighbouring cyber
+    # account requests keep their cyber lead.
+    assert infer_route("what is a thread") == "chat"
+    assert infer_route("what is spam") == "chat"
+    assert infer_route("what is a parcel") == "chat"
+    assert infer_route("my account was hacked") == "cyber"
+    assert infer_route("secure my email account") == "cyber"
+
+
+def test_probe_cancelled_subscription_and_reminder_route():
+    # Regression (5 Dec 2026 cycle, 02:01 run): a
+    # demo probe found a cancelled subscription
+    # scoring the subscription noun alone (the
+    # cancelled spelling stems away from the
+    # cancel verb) and a timed reminder scoring
+    # the remind verb alone, both falling
+    # through to chat.
+    assert infer_route("my subscription was cancelled by mistake") == "support"
+    assert infer_route("my subscription was canceled") == "support"
+    assert infer_route("remind me every morning to exercise") == "agentic"
+    assert infer_route("remind me tomorrow to call") == "agentic"
+    # The lone state and verb still cannot hijack
+    # general requests.
+    assert infer_route("what does cancelled mean") == "chat"
+    assert infer_route("remind me what a firewall is") == "cyber"

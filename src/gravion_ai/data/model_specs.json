@@ -56,25 +56,25 @@
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "d919a81c9cab22baa011cc201a85a0456f5d4f44197be5ea16677780f8f91b9b",
+      "dataset_sha256": "2e478ae674a8e4179e96c8d49f6a77360ca241beb4bb0466358a1e03897e9c4a",
       "dtype": "int8",
-      "feature_count": 2828,
+      "feature_count": 2862,
       "hidden_size": 16,
       "id": "gravion-code",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
-      "output_classes": 176,
-      "parameter_count": 549235,
+      "output_classes": 179,
+      "parameter_count": 564468,
       "parameters_by_dtype": {
-        "float32": 3443,
-        "int8": 545792
+        "float32": 3514,
+        "int8": 560954
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "afe4c38c18b45497098edb258742097740a77bc7edf7daa00041d215ccfb0d58",
+      "spec_digest": "05f95cecdb54eb6b77482349c47c7a96e3586ec63ce32b2b78797c7153e24cc4",
       "trained_from": "data/gravion-code-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 928,
-      "weights_sha256": "581b898001da03bb2b9cfb1117a745483c68c0990dc26f0cf76dd4a11b75b4f3"
+      "vocab_size": 944,
+      "weights_sha256": "2b643fe51e03cd74ba9506bbbfcad6ebc2405fe87f4d5cb534ad5f4d0399ced6"
     },
     {
       "architecture": "sparse-ngram-linear",
@@ -181,50 +181,50 @@
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "be469ca391269f9e35c6b3cf1a6a9b800cede7f98fdf4a98067c960daabb54fb",
+      "dataset_sha256": "5eda3d29c2e09c66baf62e030d964565790086649988373d448c402d680982f7",
       "dtype": "int8",
-      "feature_count": 3162,
+      "feature_count": 3187,
       "hidden_size": 16,
       "id": "gravion-shield",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
-      "output_classes": 167,
-      "parameter_count": 585577,
+      "output_classes": 168,
+      "parameter_count": 593378,
       "parameters_by_dtype": {
-        "float32": 4259,
-        "int8": 581318
+        "float32": 4282,
+        "int8": 589096
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "8ea8b91ff3decff317209e98d493e03606890434dd088de77e798abd5a9cd44e",
+      "spec_digest": "85aca4a5dc6d2357a19e1ad3a5e37dfaeceeaf487e58d24e34fed4ccd220f8f6",
       "trained_from": "data/gravion-shield-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 1125,
-      "weights_sha256": "2ef3126df7b3332269e4b851e57f4ba3719b1789b56d2df3cc68c8068bf735af"
+      "vocab_size": 1130,
+      "weights_sha256": "792c3ef2d5838c616ab1b4881b71f596139ecbd142a2f2b35f141e95b95380d1"
     },
     {
       "architecture": "sparse-ngram-linear",
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "fd1be85e85d27b99e4a8ebffd38488bd58ac6092dd28c83ee345073a5daf10ec",
+      "dataset_sha256": "34815955107a1a5b2223aa51482793b2993dc460a384cd69d3e4f1012d33e1e9",
       "dtype": "int8",
-      "feature_count": 2495,
+      "feature_count": 2523,
       "hidden_size": 16,
       "id": "gravion-agent",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
-      "output_classes": 144,
-      "parameter_count": 404196,
+      "output_classes": 145,
+      "parameter_count": 411225,
       "parameters_by_dtype": {
-        "float32": 2692,
-        "int8": 401504
+        "float32": 2702,
+        "int8": 408523
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "280557bdff6c79bfc155a780bbe1662143fe0be2b3ebedcf9f57a7d3a092b114",
+      "spec_digest": "4698da6ad8c7bb87785796866629fb9bfae42ed5b0a51bcec13f194150a7605e",
       "trained_from": "data/gravion-agent-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 831,
-      "weights_sha256": "94d12d406cb305e0559e31c72fd4f188f70aa8bf3b7d6cb08f6cdf8e913ee62f"
+      "vocab_size": 834,
+      "weights_sha256": "cf65068a33c7a8c2b89ca8ac5f2952debc23407f07e45cea31a2d81c422c1045"
     },
     {
       "architecture": "sparse-ngram-linear",
@@ -256,25 +256,25 @@
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "87eff9ca5e17588e0f4facb7119f87d51104f3224b51e5443f7ac2a4e36773a5",
+      "dataset_sha256": "d5a99da8257df7b0d1c2d26a559bde77af94f648a47ea5c928c07197f79555b7",
       "dtype": "int8",
-      "feature_count": 2585,
+      "feature_count": 2596,
       "hidden_size": 16,
       "id": "gravion-support",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
-      "output_classes": 115,
-      "parameter_count": 342562,
+      "output_classes": 116,
+      "parameter_count": 346622,
       "parameters_by_dtype": {
-        "float32": 2087,
-        "int8": 340475
+        "float32": 2094,
+        "int8": 344528
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "710b198894f769bbc469abb8200113915f7e0e9f542b6de55d1ea3bda600fbec",
+      "spec_digest": "bee09a3a16d1be7cdbb4bbfbefc171cfbf9a81210dfe7534fe6cc8ed81c174ec",
       "trained_from": "data/gravion-support-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 570,
-      "weights_sha256": "c6882dbc1b5a74c3788ad9239b17e0a00e5184cc513005035242ea2bcf3a67ed"
+      "vocab_size": 572,
+      "weights_sha256": "a425414dafd986aad13a8f9f80f4a63e13c4d79974d9283d05f51043ef5ef9a7"
     },
     {
       "architecture": "sparse-ngram-linear",
