@@ -113,6 +113,24 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # fell through to chat).
                 "optimise",
                 "optimize",
+                # Creating the code object is the same coder
+                # work as writing it ("create a python api
+                # endpoint", "build a rest api in python" and
+                # "generate a regex" each scored the noun
+                # alone and fell through to chat). The verbs
+                # are shared with the media and website
+                # modules, but their nouns still outscore the
+                # lone coder verb there ("create a logo"
+                # stays image, "build a website" stays
+                # website-builder), and adding to supplied
+                # code names the same work ("add input
+                # validation to this function" scored the
+                # noun alone).
+                "create",
+                "build",
+                "generate",
+                "make",
+                "add",
             }
         ),
         frozenset(
@@ -152,6 +170,18 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # verb alone).
                 "loop",
                 "method",
+                # An api or endpoint is the code object a
+                # create or build acts on ("create a python
+                # api endpoint" named its object nowhere),
+                # and a test is the code object a write or
+                # create acts on ("create tests for this
+                # class" scored the class alone). A lone
+                # api, endpoint or test still scores one
+                # point, so a general question naming one
+                # stays chat.
+                "api",
+                "endpoint",
+                "test",
             }
         ),
     ),
@@ -276,6 +306,29 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # the noun alone).
                 "explain",
                 "avoid",
+                # Checking, detecting, responding to and
+                # reporting the named threat are the same
+                # defensive work ("check if this email is
+                # phishing", "detect malware", "respond to
+                # this incident" and "report this scam"
+                # each scored the noun alone and fell
+                # through to chat), removing the threat is
+                # the response work itself ("remove
+                # malware" tied with image on the verb
+                # alone), and enabling the account guard
+                # is the preventive work ("enable two
+                # factor authentication" scored no cyber
+                # point at all). A lone check, report or
+                # enable still scores one point, and a
+                # code object still outscores the shared
+                # check verb ("check this function" stays
+                # coder).
+                "check",
+                "detect",
+                "respond",
+                "report",
+                "remove",
+                "enable",
             }
         ),
         frozenset(
@@ -315,6 +368,31 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "firewall",
                 "wifi",
                 "router",
+                # The link or account under suspicion and
+                # the compromise it suffered name the same
+                # defensive work ("is this link
+                # suspicious", "my account was hacked" and
+                # "what should i do after clicking a
+                # suspicious link" each scored no cyber
+                # point), a scam or breach is the threat
+                # reported, and the authentication guard
+                # is what enabling acts on ("enable 2fa"
+                # scored the verb alone). A lone link,
+                # account or scam still scores one point,
+                # so a general question naming one stays
+                # chat.
+                "link",
+                "url",
+                "account",
+                "scam",
+                "breach",
+                "hack",
+                "leak",
+                "suspicious",
+                "safe",
+                "authentication",
+                "2fa",
+                "mfa",
             }
         ),
     ),
@@ -327,8 +405,20 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # account work as resetting its password
         # ("how do i change my email address" scored
         # no support point at all).
-        frozenset({"refund", "cancel", "track", "resolve", "where", "kahan", "change"}),
-        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email"}),
+        # Returning or exchanging the bought item is the
+        # same after-sale work as refunding it ("return
+        # this item" scored no support point at all).
+        frozenset({"refund", "cancel", "track", "resolve", "where", "kahan", "change", "return", "exchange"}),
+        # The charge, delivery and item state name the
+        # same billing and delivery work ("i was charged
+        # twice for my order", "my order is late" and "my
+        # package arrived damaged" each scored the order
+        # noun alone or nothing and fell through to chat,
+        # losing the support module's own duplicate-charge
+        # and delivery answers). A lone charge, package or
+        # item still scores one point, so a general
+        # question naming one stays chat.
+        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "address", "package", "item", "late", "damage", "missing", "wrong"}),
     ),
     "agentic": (
         # Creating, scheduling or setting up the agent or

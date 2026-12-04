@@ -417,3 +417,60 @@ def test_human_requests_and_order_status_route_to_support():
     # Topic questions and general requests stay with chat.
     assert infer_route("what are your customer service hours?") == "chat"
     assert infer_route("where is the capital of france?") == "chat"
+
+
+def test_coder_creation_requests_route_to_coder():
+    # Regression: creation verbs were not coder intent
+    # signals, so "create a python api endpoint" scored
+    # the noun alone and fell through to chat, losing the
+    # coder module's own guidance.
+    assert infer_route("create a python api endpoint") == "coder"
+    assert infer_route("build a rest api in python") == "coder"
+    assert infer_route("generate a regex to validate emails") == "coder"
+    assert infer_route("add input validation to this function") == "coder"
+    assert infer_route("create tests for this class") == "coder"
+    # The shared creation verbs still cannot hijack the
+    # media and website modules' own requests, and a
+    # negated creation verb routes nowhere.
+    assert infer_route("create a logo for the bakery") == "image"
+    assert infer_route("build a website for our cafe") == "website-builder"
+    assert infer_route("make something nice for me") == "chat"
+    assert infer_route("do not create a python function") == "chat"
+
+
+def test_cyber_incident_requests_route_to_cyber():
+    # Regression: incident-check and account-compromise
+    # requests scored one cyber point at most and fell
+    # through to chat, losing the cyber module's own
+    # phishing, clicked-link and two-factor answers.
+    assert infer_route("check if this email is phishing") == "cyber"
+    assert infer_route("detect malware on this laptop") == "cyber"
+    assert infer_route("respond to this incident") == "cyber"
+    assert infer_route("is this link suspicious") == "cyber"
+    assert infer_route("my account was hacked") == "cyber"
+    assert infer_route("how do i enable two factor authentication") == "cyber"
+    assert infer_route("what should i do after clicking a suspicious link") == "cyber"
+    assert infer_route("report this scam") == "cyber"
+    assert infer_route("remove malware from my laptop") == "cyber"
+    # A code object still outscores the shared check verb,
+    # and a lone check or link stays a general question.
+    assert infer_route("check this function for errors") == "coder"
+    assert infer_route("check the weather") == "chat"
+    assert infer_route("what is a link in a chain") == "chat"
+
+
+def test_support_billing_and_delivery_requests_route_to_support():
+    # Regression: billing and delivery problems scored
+    # the order noun alone or nothing and fell through
+    # to chat, losing the support module's own
+    # duplicate-charge and delivery answers.
+    assert infer_route("i was charged twice for my order") == "support"
+    assert infer_route("my order is late") == "support"
+    assert infer_route("my package arrived damaged") == "support"
+    assert infer_route("return this item") == "support"
+    assert infer_route("change my delivery address") == "support"
+    assert infer_route("where is my package") == "support"
+    # A lone return, address or item still cannot hijack
+    # a general request.
+    assert infer_route("return a value from this function") == "chat"
+    assert infer_route("what is the address of the museum") == "chat"
