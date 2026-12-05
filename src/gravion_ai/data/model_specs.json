@@ -31,25 +31,25 @@
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "35dd31397f6dd5e8699d9a5435e7e9599741c9639d8fa35a4b5004980b9db17f",
+      "dataset_sha256": "35786cab7687075b7683c9ff8286b40823835e56f74ac876d9168a0f19edde30",
       "dtype": "int8",
-      "feature_count": 5502,
+      "feature_count": 5517,
       "hidden_size": 16,
       "id": "gravion-chat",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
       "output_classes": 447,
-      "parameter_count": 2562034,
+      "parameter_count": 2568979,
       "parameters_by_dtype": {
         "float32": 7456,
-        "int8": 2554578
+        "int8": 2561523
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "7729f51de2b27c866a89a9f5493cf74b70c1325806356065f200a6417e0b9933",
+      "spec_digest": "19cc4af6e98238880fc051bb756745d9bdd82b467f0c45e5c108d1f50e5236e5",
       "trained_from": "data/gravion-chat-seed.jsonl",
       "version": "1.0.0",
       "vocab_size": 2184,
-      "weights_sha256": "90e0ef563dc27d670d5b1c11050a3ea5f1b7bfaaff3694095a03070652a3cdcf"
+      "weights_sha256": "1dc9de6732ac6b0f6620449734d81c1c0452788fa8aa882ab0852081f3172a68"
     },
     {
       "architecture": "sparse-ngram-linear",
@@ -181,50 +181,50 @@
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "5eda3d29c2e09c66baf62e030d964565790086649988373d448c402d680982f7",
+      "dataset_sha256": "69652535f63fccac99164661f2a9a8fc399e8d513a8c9fef68052c702aa71bc7",
       "dtype": "int8",
-      "feature_count": 3187,
+      "feature_count": 3188,
       "hidden_size": 16,
       "id": "gravion-shield",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
       "output_classes": 168,
-      "parameter_count": 593378,
+      "parameter_count": 593562,
       "parameters_by_dtype": {
         "float32": 4282,
-        "int8": 589096
+        "int8": 589280
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "85aca4a5dc6d2357a19e1ad3a5e37dfaeceeaf487e58d24e34fed4ccd220f8f6",
+      "spec_digest": "b553fcd6a6c3af39ec203891f371fa1596fcab4abe5639cc6ef450af8a59b295",
       "trained_from": "data/gravion-shield-seed.jsonl",
       "version": "1.0.0",
       "vocab_size": 1130,
-      "weights_sha256": "792c3ef2d5838c616ab1b4881b71f596139ecbd142a2f2b35f141e95b95380d1"
+      "weights_sha256": "4aa8236a39ab8cb654c6400bd112b1929e925f31d53960f118de2f0db4896122"
     },
     {
       "architecture": "sparse-ngram-linear",
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "9194fbe5587afb9ba5cb1ef9d46a955026f67c3e6df9b1cfa51ef9684f021c9e",
+      "dataset_sha256": "4662217a541313aeb62cf4daa5b2b71ca648ca0075c1a11abb87679900328dd2",
       "dtype": "int8",
-      "feature_count": 2649,
+      "feature_count": 2661,
       "hidden_size": 16,
       "id": "gravion-agent",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
       "output_classes": 149,
-      "parameter_count": 442205,
+      "parameter_count": 444185,
       "parameters_by_dtype": {
         "float32": 2736,
-        "int8": 439469
+        "int8": 441449
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "696c93a7a04fc84387f70a55376c6a4ce9752ffaf6ed2e36ef97d49697003b63",
+      "spec_digest": "f2b6635adc12e792903eca9e89bee08f8d59e6638a85d3a9663c279ca77e956e",
       "trained_from": "data/gravion-agent-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 855,
-      "weights_sha256": "39e477ffda00b47db3a98ff460df0ab07dc9129b765a3b5a13a4352e97973166"
+      "vocab_size": 856,
+      "weights_sha256": "fe2a839b380528b50dc3c0180830b3691c6f0ea80915eb9caa8356c3768e50ec"
     },
     {
       "architecture": "sparse-ngram-linear",

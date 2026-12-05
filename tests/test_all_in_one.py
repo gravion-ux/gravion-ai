@@ -765,3 +765,39 @@ def test_probe_jamming_app_and_gathering_plans_route():
     assert infer_route("what is a fundraiser") == "chat"
     assert infer_route("what is a reunion") == "chat"
     assert infer_route("what is an app") == "chat"
+
+
+def test_probe_password_strength_and_invoice_copy_route():
+    # Regression (5 Dec 2026 cycle, 07:31 run): a
+    # demo probe found a stronger-password ask
+    # scoring the support password noun alone and
+    # an invoice-copy ask scoring the invoice noun
+    # alone, both falling through to chat.
+    assert infer_route("how can i make my password stronger") == "cyber"
+    assert infer_route("how do i make a strong password") == "cyber"
+    assert infer_route("i need a copy of my invoice") == "support"
+    assert infer_route("send me the invoice") == "support"
+    # The lone nouns still cannot hijack general
+    # requests, account recovery stays support, and
+    # a clear coder lead still wins.
+    assert infer_route("what is a password") == "chat"
+    assert infer_route("what is an invoice") == "chat"
+    assert infer_route("how do i reset my password") == "support"
+    assert infer_route("write code to generate an invoice") == "coder"
+
+
+def test_probe_grocery_plan_and_internet_dropping_route():
+    # Regression (5 Dec 2026 cycle, 09:31 run): a
+    # demo probe found a weekly grocery plan
+    # scoring no agentic point and a dropping
+    # internet connection scoring no support
+    # point, both falling through to chat.
+    assert infer_route("plan my weekly grocery shopping") == "agentic"
+    assert infer_route("make a grocery list for the week") == "agentic"
+    assert infer_route("my internet connection keeps dropping") == "support"
+    assert infer_route("the internet keeps disconnecting") == "support"
+    # The lone nouns still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what is grocery shopping") == "chat"
+    assert infer_route("what is the internet") == "chat"
+    assert infer_route("write code for a grocery list app") == "coder"

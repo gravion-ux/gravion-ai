@@ -1100,6 +1100,35 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "support"
+    # A password named with its strength is the
+    # cyber module's defensive work ("how can i make
+    # my password stronger" scored the support
+    # password noun alone and fell through to chat):
+    # the password and strong pair names the guard
+    # itself, while resetting or forgetting the
+    # password still routes to support above and a
+    # clear coder lead still wins first.
+    if (
+        "password" in tokens
+        and tokens & {"stronger", "strong"}
+        and not tokens & {"reset", "forgot", "login"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # An invoice named with its copy or delivery
+    # ask is the support module's billing work ("i
+    # need a copy of my invoice" scored the invoice
+    # noun alone and fell through to chat): the
+    # invoice and copy pair names the document
+    # request itself, while a lone invoice still
+    # scores one point and a clear coder lead above
+    # wins first.
+    if (
+        "invoice" in tokens
+        and tokens & {"copy", "download", "send", "need", "receipt"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
     # Wifi that keeps disconnecting is the support
     # module's connectivity work ("my wifi keeps
     # disconnecting" scored the cyber wifi noun
@@ -1114,6 +1143,34 @@ def infer_route(prompt: str) -> str:
         and not tokens & {"code", "function", "bug", "error", "program"}
     ):
         return "support"
+    # An internet connection that keeps dropping
+    # is the support module's connectivity work
+    # ("my internet connection keeps dropping"
+    # scored no support point and fell through
+    # to chat): the internet and dropping pair
+    # names the dropped connection itself, while
+    # a lone internet ask still stays chat and a
+    # clear coder lead above wins first.
+    if (
+        "internet" in tokens
+        and tokens & {"dropping", "drops", "disconnecting", "disconnects"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Grocery shopping named with a plan is the
+    # agentic module's planning work ("plan my
+    # weekly grocery shopping" scored no agentic
+    # point and fell through to chat): the
+    # grocery and plan pair names the recurring
+    # plan itself, while a lone grocery ask
+    # still stays chat and a clear coder lead
+    # above wins first.
+    if (
+        "grocery" in tokens
+        and tokens & {"plan", "weekly", "schedule", "list"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
     # Fixing the home wifi is the same defensive
     # work as securing it ("fix my wifi" tied the
     # coder fix verb with the cyber wifi noun and

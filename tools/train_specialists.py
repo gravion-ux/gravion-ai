@@ -217,6 +217,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain the internet simply", "The internet is a worldwide network that connects computers so they can share information and services using common rules."),
         ("what is gravity", "Gravity is the force that pulls objects with mass toward each other; on Earth it pulls things toward the planet's centre."),
         ("explain gravity simply", "Gravity is the force that pulls objects with mass toward each other; on Earth it pulls things toward the planet's centre."),
+        # Demo probe repair (5 Dec 2026 cycle, 07:31
+        # run): "explain gravity in simple words" was
+        # answered with the internet class beside the
+        # simple-words internet shape, so the
+        # simple-words gravity shapes join the gravity
+        # class.
+        ("explain gravity in simple words", "Gravity is the force that pulls objects with mass toward each other; on Earth it pulls things toward the planet's centre."),
+        ("gravity in simple words", "Gravity is the force that pulls objects with mass toward each other; on Earth it pulls things toward the planet's centre."),
+        ("explain what gravity is", "Gravity is the force that pulls objects with mass toward each other; on Earth it pulls things toward the planet's centre."),
         ("what is the largest planet", "Jupiter is the largest planet in our solar system."),
         ("largest planet in the solar system", "Jupiter is the largest planet in our solar system."),
         ("write a short poem about friendship", "Two cups of tea, one quiet shore, / a friend who stays when days are poor. / Laughter shared and burdens light, / friendship turns the dark to bright."),
@@ -6085,6 +6094,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("ways hackers steal passwords", "Passwords are commonly stolen through phishing pages, reused passwords from other breaches, malware that records typing, and guessing weak passwords; long unique passwords in a manager plus multi-factor authentication block most of these routes."),
         ("make my password stronger", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
         ("how do i make my password stronger", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
+        # Demo probe repair (5 Dec 2026 cycle, 07:31
+        # run): the can-I stronger-password shape fell
+        # through to chat beside the do-I shapes, so it
+        # joins the strong-password class.
+        ("how can i make my password stronger", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
+        ("how can i make a strong password", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
         ("what should i do after a data breach", "After a data breach: contain the affected systems, preserve logs and evidence, assess what data was touched, reset exposed credentials, notify affected people and authorities where required, and fix the entry point before closing."),
         ("respond to a data breach", "After a data breach: contain the affected systems, preserve logs and evidence, assess what data was touched, reset exposed credentials, notify affected people and authorities where required, and fix the entry point before closing."),
         ("how do i respond to a data breach", "After a data breach: contain the affected systems, preserve logs and evidence, assess what data was touched, reset exposed credentials, notify affected people and authorities where required, and fix the entry point before closing."),
@@ -7555,6 +7570,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("agent to plan my meals", "Agent plan: note your food preferences and budget, draft a weekly meal plan with a shopping list, and adjust portions and recipes as you approve."),
         ("meal planner agent", "Agent plan: note your food preferences and budget, draft a weekly meal plan with a shopping list, and adjust portions and recipes as you approve."),
         ("plan my meals agent", "Agent plan: note your food preferences and budget, draft a weekly meal plan with a shopping list, and adjust portions and recipes as you approve."),
+        # Demo probe repair (5 Dec 2026 cycle, 07:31
+        # run): the plain weekly meal schedule was
+        # answered with the gathering plan beside the
+        # agent-shaped meal asks, so the plain schedule
+        # shapes join the meal planner class.
+        ("plan a weekly meal schedule for my family", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("plan a weekly meal schedule", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("make a weekly meal schedule", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("plan my weekly meals", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
         # Day planning shapes (4 Dec 2026 cycle, 15:01
         # run): "plan my day tomorrow" was answered as
         # meal planning, so day planning gains its own
