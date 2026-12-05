@@ -801,3 +801,189 @@ def test_probe_grocery_plan_and_internet_dropping_route():
     assert infer_route("what is grocery shopping") == "chat"
     assert infer_route("what is the internet") == "chat"
     assert infer_route("write code for a grocery list app") == "coder"
+
+
+def test_probe_battery_drain_and_study_timetable_route():
+    # Regression (5 Dec 2026 cycle, 10:16 run): a
+    # demo probe found a fast-draining battery
+    # scoring no support point and a study
+    # timetable scoring no agentic point, both
+    # falling through to chat.
+    assert infer_route("my laptop battery drains very fast") == "support"
+    assert infer_route("my phone battery drains quickly") == "support"
+    assert infer_route("plan a study timetable for my exams") == "agentic"
+    assert infer_route("make a study timetable") == "agentic"
+    # The lone nouns still cannot hijack general
+    # requests, a battery named with malware
+    # stays cyber work, and a clear coder lead
+    # still wins.
+    assert infer_route("what is a battery") == "chat"
+    assert infer_route("what is a timetable") == "chat"
+    assert infer_route("how to detect malware on my phone") == "cyber"
+    assert infer_route("write code to monitor battery drain") == "coder"
+    assert infer_route("write code for a study timetable app") == "coder"
+
+
+def test_probe_oven_battery_drop_and_reading_habit_route():
+    # Regression (5 Dec 2026 cycle, 19:16 run): a
+    # demo probe found an oven door fault and a
+    # sudden battery drop scoring no support
+    # point, and a daily reading habit scoring
+    # no agentic point, all falling through to
+    # chat.
+    assert infer_route("my oven door will not close properly") == "support"
+    assert infer_route("my oven door does not close") == "support"
+    assert infer_route("my phone battery percentage drops suddenly") == "support"
+    assert infer_route("plan a daily reading habit") == "agentic"
+    assert infer_route("plan my daily reading habit") == "agentic"
+    # The lone nouns still cannot hijack general
+    # requests, a battery named with malware
+    # stays cyber work, and a clear coder lead
+    # still wins.
+    assert infer_route("what is an oven") == "chat"
+    assert infer_route("what is reading") == "chat"
+    assert infer_route("how to detect malware on my phone") == "cyber"
+    assert infer_route("write code to monitor battery drops") == "coder"
+    assert infer_route("write code for a reading habit app") == "coder"
+
+
+def test_probe_headphones_budget_and_wedding_website_route():
+    # Regression (5 Dec 2026 cycle, 12:16 run): a
+    # demo probe found stopped headphones scoring
+    # no support point, a monthly budget scoring
+    # the plan verb alone, and a wedding planner
+    # website brief routed to the agent on the
+    # planner stem.
+    assert infer_route("my headphones stopped working") == "support"
+    assert infer_route("my headphones are not working") == "support"
+    assert infer_route("the screen of my phone is cracked") == "support"
+    assert infer_route("plan a monthly budget for my family") == "agentic"
+    assert infer_route("build a website for a wedding planner") == "website-builder"
+    # The lone nouns still cannot hijack general
+    # requests, planning the wedding itself stays
+    # agentic, and a clear coder lead still wins.
+    assert infer_route("what are headphones") == "chat"
+    assert infer_route("what is a monthly budget") == "chat"
+    assert infer_route("what is a wedding planner") == "chat"
+    assert infer_route("plan a wedding for my sister") == "agentic"
+    assert infer_route("write code for a wedding planner app") == "coder"
+    assert infer_route("write code to test headphones") == "coder"
+
+def test_probe_appliance_and_device_faults_route():
+    # Regression (5 Dec 2026 cycle, 13:16 run): a
+    # demo probe found appliance cooling and
+    # noise faults plus remote, battery and fan
+    # faults scoring no support pair and falling
+    # through to chat.
+    assert infer_route("the fridge is not cooling properly") == "support"
+    assert infer_route("the ac is blowing warm air") == "support"
+    assert infer_route("my washing machine makes a loud noise") == "support"
+    assert infer_route("the tv remote stopped working") == "support"
+    assert infer_route("my phone battery swells when charging") == "support"
+    assert infer_route("my laptop fan is very loud") == "support"
+    # The lone nouns still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what is a fridge") == "chat"
+    assert infer_route("what is a remote") == "chat"
+    assert infer_route("what is a fan") == "chat"
+    assert infer_route("write code to monitor fridge temperature") == "coder"
+    assert infer_route("write code to control a tv remote") == "coder"
+
+
+def test_probe_screen_flicker_and_washing_door_route():
+    # Regression (5 Dec 2026 cycle, 14:16 run): a
+    # demo probe found a phone screen flickering
+    # in the camera and a washing machine door
+    # that will not unlock scoring no support
+    # pair and falling through to chat.
+    assert infer_route("my phone screen flickers when i open the camera") == "support"
+    assert infer_route("the washing machine door will not unlock after the cycle") == "support"
+    # The lone nouns still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what is a phone screen") == "chat"
+    assert infer_route("what is a washing machine") == "chat"
+    assert infer_route("write code to detect screen flicker") == "coder"
+    assert infer_route("write code for a washing machine timer") == "coder"
+
+
+def test_probe_dishwasher_microwave_tap_and_savings_route():
+    # Regression (5 Dec 2026 cycle, 15:16 run): a
+    # demo probe found a leaking dishwasher, a
+    # sparking microwave and a dripping tap
+    # scoring no support pair, and a monthly
+    # savings plan scoring no agentic pair, all
+    # falling through to chat.
+    assert infer_route("the dishwasher is leaking water") == "support"
+    assert infer_route("my microwave sparks when it runs") == "support"
+    assert infer_route("the tap in my kitchen keeps dripping") == "support"
+    assert infer_route("plan a monthly savings plan") == "agentic"
+    assert infer_route("make a monthly savings plan") == "agentic"
+    # The lone nouns still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what is a dishwasher") == "chat"
+    assert infer_route("what is a microwave") == "chat"
+    assert infer_route("what is a tap") == "chat"
+    assert infer_route("what are savings") == "chat"
+    assert infer_route("write code to detect a leaking dishwasher") == "coder"
+    assert infer_route("write code for a savings plan app") == "coder"
+
+
+def test_probe_printer_oven_camera_heater_and_brute_force_route():
+    # Regression (5 Dec 2026 cycle, 16:16 run): a
+    # demo probe found an offline printer, an
+    # oven that is not heating, a laptop camera
+    # that is not working and a leaking water
+    # heater scoring no support pair, and a
+    # brute force attack scoring no cyber pair,
+    # all falling through to chat.
+    assert infer_route("my printer is offline") == "support"
+    assert infer_route("the oven is not heating") == "support"
+    assert infer_route("my laptop camera is not working") == "support"
+    assert infer_route("the water heater is leaking") == "support"
+    assert infer_route("what is a brute force attack") == "cyber"
+    assert infer_route("how to prevent brute force attacks") == "cyber"
+    # The lone nouns still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what is a printer") == "chat"
+    assert infer_route("what is an oven") == "chat"
+    assert infer_route("what is a camera") == "chat"
+    assert infer_route("what is a water heater") == "chat"
+    assert infer_route("what is force") == "chat"
+    assert infer_route("write code for a printer app") == "coder"
+    assert infer_route("write a python function for brute force search") == "coder"
+
+
+def test_probe_router_keyboard_and_speaker_route():
+    # Regression (5 Dec 2026 cycle, 18:16 run): a
+    # demo probe found a router that keeps
+    # restarting routing to cyber on the wifi and
+    # router nouns, and keyboard keys and a phone
+    # speaker that are not working scoring no
+    # support pair and falling through to chat.
+    assert infer_route("my wifi router keeps restarting") == "support"
+    assert infer_route("the keyboard keys are not working") == "support"
+    assert infer_route("my phone speaker is not working") == "support"
+    # Securing the router still stays cyber, and
+    # the lone nouns still cannot hijack general
+    # requests or a clear coder lead.
+    assert infer_route("secure my wifi router") == "cyber"
+    assert infer_route("what is a router") == "chat"
+    assert infer_route("what is a keyboard") == "chat"
+    assert infer_route("what is a speaker") == "chat"
+    assert infer_route("write code to restart a router") == "coder"
+    assert infer_route("write code for a keyboard app") == "coder"
+
+
+def test_probe_charger_and_exercise_routine_route():
+    # Regression (5 Dec 2026 cycle, 20:16 run): a
+    # demo probe found a charger that is not
+    # charging scoring no support pair and a
+    # daily exercise routine scoring no agentic
+    # pair, both falling through to chat.
+    assert infer_route("my phone charger is not charging") == "support"
+    assert infer_route("plan a daily exercise routine") == "agentic"
+    # The lone nouns still cannot hijack general
+    # requests or a clear coder lead.
+    assert infer_route("what is a charger") == "chat"
+    assert infer_route("what is exercise") == "chat"
+    assert infer_route("write code for a charger app") == "coder"

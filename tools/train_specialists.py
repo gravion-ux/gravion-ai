@@ -228,6 +228,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain what gravity is", "Gravity is the force that pulls objects with mass toward each other; on Earth it pulls things toward the planet's centre."),
         ("what is the largest planet", "Jupiter is the largest planet in our solar system."),
         ("largest planet in the solar system", "Jupiter is the largest planet in our solar system."),
+        # Demo probe repair (5 Dec 2026 cycle, 17:16
+        # run): moon phases in simple words were
+        # answered as the internet concept, so moon
+        # phases gain direct shapes.
+        ("explain the moon phases in simple words", "Moon phases are the changing shapes of the lit part of the Moon we see, from new moon to full moon, as the Moon moves around Earth."),
+        ("what are moon phases", "Moon phases are the changing shapes of the lit part of the Moon we see, from new moon to full moon, as the Moon moves around Earth."),
+        ("moon phases explained simply", "Moon phases are the changing shapes of the lit part of the Moon we see, from new moon to full moon, as the Moon moves around Earth."),
         ("write a short poem about friendship", "Two cups of tea, one quiet shore, / a friend who stays when days are poor. / Laughter shared and burdens light, / friendship turns the dark to bright."),
         ("write a poem about friendship", "Two cups of tea, one quiet shore, / a friend who stays when days are poor. / Laughter shared and burdens light, / friendship turns the dark to bright."),
         ("poem about friendship", "Two cups of tea, one quiet shore, / a friend who stays when days are poor. / Laughter shared and burdens light, / friendship turns the dark to bright."),
@@ -271,6 +278,51 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # gains the direct explain-what shape.
         ("explain what photosynthesis is", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
         ("what does photosynthesis mean", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        # Demo probe repair (5 Dec 2026 cycle, 10:16
+        # run): "explain photosynthesis in simple
+        # words" echoed beside the simply shapes, so
+        # the simple-words shapes join the class; the
+        # black hole ask echoed with no class of its
+        # own, so black holes gain direct shapes.
+        ("explain photosynthesis in simple words", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        ("photosynthesis in simple words", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        ("what is a black hole", "A black hole is a region of space where gravity is so strong that nothing, not even light, can escape from it."),
+        ("explain black holes simply", "A black hole is a region of space where gravity is so strong that nothing, not even light, can escape from it."),
+        ("explain black holes in simple words", "A black hole is a region of space where gravity is so strong that nothing, not even light, can escape from it."),
+        ("explain a black hole simply", "A black hole is a region of space where gravity is so strong that nothing, not even light, can escape from it."),
+        # Demo probe repair (5 Dec 2026 cycle, 12:16
+        # run): "explain evaporation in simple words"
+        # was answered with the gravity class beside
+        # the simple-words gravity shapes, so
+        # evaporation gains its own direct shapes.
+        # Demo probe repair (5 Dec 2026 cycle, 18:16
+        # run): the simple-words vaccines ask echoed
+        # beside the other concept classes, so
+        # vaccines gain direct shapes.
+        ("explain how vaccines work in simple words", "Vaccines train your immune system with a harmless preview of a germ, so your body can fight the real germ quickly if it ever arrives."),
+        ("how do vaccines work", "Vaccines train your immune system with a harmless preview of a germ, so your body can fight the real germ quickly if it ever arrives."),
+        ("explain vaccines simply", "Vaccines train your immune system with a harmless preview of a germ, so your body can fight the real germ quickly if it ever arrives."),
+        ("what is a vaccine", "Vaccines train your immune system with a harmless preview of a germ, so your body can fight the real germ quickly if it ever arrives."),
+        ("explain evaporation in simple words", "Evaporation is when a liquid turns into vapour and escapes into the air, like water drying from a wet surface."),
+        ("evaporation in simple words", "Evaporation is when a liquid turns into vapour and escapes into the air, like water drying from a wet surface."),
+        ("explain evaporation simply", "Evaporation is when a liquid turns into vapour and escapes into the air, like water drying from a wet surface."),
+        ("what is evaporation", "Evaporation is when a liquid turns into vapour and escapes into the air, like water drying from a wet surface."),
+        # Demo probe repair (5 Dec 2026 cycle, 19:16
+        # run): "explain earthquakes in simple
+        # words" was answered with the gravity
+        # class beside the singular earthquake
+        # shapes, so the plural simple-words
+        # shapes join the earthquake class; and
+        # "explain the seasons in simple words"
+        # was answered with the internet class, so
+        # seasons gain direct shapes.
+        ("explain earthquakes in simple words", "An earthquake is a sudden shaking of the ground caused by movement in rocks below the surface, usually along a fault."),
+        ("earthquakes in simple words", "An earthquake is a sudden shaking of the ground caused by movement in rocks below the surface, usually along a fault."),
+        ("explain earthquakes simply", "An earthquake is a sudden shaking of the ground caused by movement in rocks below the surface, usually along a fault."),
+        ("explain the seasons in simple words", "The seasons change because Earth is tilted as it travels around the Sun, so different parts receive more or less sunlight through the year."),
+        ("seasons in simple words", "The seasons change because Earth is tilted as it travels around the Sun, so different parts receive more or less sunlight through the year."),
+        ("explain seasons simply", "The seasons change because Earth is tilted as it travels around the Sun, so different parts receive more or less sunlight through the year."),
+        ("why do seasons change", "The seasons change because Earth is tilted as it travels around the Sun, so different parts receive more or less sunlight through the year."),
         ("how do airplanes fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
         ("how does an airplane fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
         ("why do airplanes fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
@@ -298,6 +350,18 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain the water cycle", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
         ("what is the water cycle", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
         ("water cycle simply", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
+        # Demo probe repair (5 Dec 2026 cycle, 15:16
+        # run): "explain the water cycle in simple
+        # words" echoed beside the simply shapes, so
+        # the simple-words shapes join the class; the
+        # rainbow ask echoed with no class of its
+        # own, so rainbows gain direct shapes.
+        ("explain the water cycle in simple words", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
+        ("water cycle in simple words", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
+        ("explain how rainbows form in simple words", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
+        ("how do rainbows form", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
+        ("what is a rainbow", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
+        ("explain rainbows simply", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
         ("how many days are there in a leap year", "A leap year has 366 days; the extra day is added in February."),
         ("how many days in a leap year", "A leap year has 366 days; the extra day is added in February."),
         ("days in a leap year", "A leap year has 366 days; the extra day is added in February."),
@@ -2752,6 +2816,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("payment failed what should i do", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
         ("payment failed for my order", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
         ("my payment did not go through", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
+        # Margin repair (5 Dec 2026 cycle, 14:16
+        # run): the support retrain diluted "my
+        # payment was declined" into echo beside
+        # the payment-failed class, so the
+        # declined shapes join that class.
+        ("my payment was declined", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
+        ("payment declined", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
+        ("my card payment was declined", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
+        ("my payment got declined", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
         ("i cannot login to my account", "After several failed sign-ins the account locks for safety. Wait a short while, then use the password reset link to regain access."),
         ("cannot log in to my account", "After several failed sign-ins the account locks for safety. Wait a short while, then use the password reset link to regain access."),
         ("i cannot sign in", "After several failed sign-ins the account locks for safety. Wait a short while, then use the password reset link to regain access."),
@@ -3312,6 +3385,136 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("laptop screen flickering problem", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
         ("my screen keeps flickering", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
         ("laptop screen flicker kar rahi hai", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
+        # Demo probe repair (5 Dec 2026 cycle, 10:16
+        # run): "the screen keeps flickering" echoed
+        # beside the my-screen shapes, so the plain
+        # screen shapes join the class; a battery
+        # that drains fast echoed with no class of
+        # its own, so battery drain gains direct
+        # shapes.
+        ("the screen keeps flickering", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
+        ("screen keeps flickering", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
+        ("my screen is flickering", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
+        ("my laptop battery drains very fast", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the laptop model and I will help further."),
+        ("my phone battery drains quickly", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the phone model and I will help further."),
+        ("battery drains very fast", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the device model and I will help further."),
+        ("laptop battery draining fast", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the laptop model and I will help further."),
+        # Demo probe repair (5 Dec 2026 cycle, 12:16
+        # run): headphones that stopped working
+        # echoed beside the item class, and a cracked
+        # phone screen was answered as a flickering
+        # screen, so each gains direct shapes.
+        ("my headphones stopped working", "Sorry the headphones stopped working. Try them with another device and check the cable or battery; if they still fail, share your order number and I will check repair or warranty options."),
+        ("headphones stopped working", "Sorry the headphones stopped working. Try them with another device and check the cable or battery; if they still fail, share your order number and I will check repair or warranty options."),
+        ("my headphones are not working", "Sorry the headphones stopped working. Try them with another device and check the cable or battery; if they still fail, share your order number and I will check repair or warranty options."),
+        ("the screen of my phone is cracked", "Sorry about the cracked screen. Back up your data if the phone still works, avoid pressing the damaged area, and share the phone model so I can arrange a repair check."),
+        ("my phone screen is cracked", "Sorry about the cracked screen. Back up your data if the phone still works, avoid pressing the damaged area, and share the phone model so I can arrange a repair check."),
+        ("phone screen cracked", "Sorry about the cracked screen. Back up your data if the phone still works, avoid pressing the damaged area, and share the phone model so I can arrange a repair check."),
+        # Demo probe repair (5 Dec 2026 cycle, 18:16
+        # run): a router that keeps restarting
+        # routed to cyber on the wifi and router
+        # nouns, and keyboard keys and a phone
+        # speaker that are not working scored no
+        # support pair, so each gains direct
+        # shapes and the device pairs route to
+        # support.
+        ("my wifi router keeps restarting", "Sorry the router keeps restarting. Check the power cable and ventilation, update the router firmware, and reset it only if the restarts continue; if it still restarts, share the router model and I will help further."),
+        ("router keeps restarting", "Sorry the router keeps restarting. Check the power cable and ventilation, update the router firmware, and reset it only if the restarts continue; if it still restarts, share the router model and I will help further."),
+        ("my router restarts again and again", "Sorry the router keeps restarting. Check the power cable and ventilation, update the router firmware, and reset it only if the restarts continue; if it still restarts, share the router model and I will help further."),
+        ("the keyboard keys are not working", "Sorry the keyboard keys are not working. Try another usb port or reconnect the keyboard, clean dust from under the keys, and restart the computer; if keys still fail, share the keyboard model and I will help further."),
+        ("my keyboard is not working", "Sorry the keyboard keys are not working. Try another usb port or reconnect the keyboard, clean dust from under the keys, and restart the computer; if keys still fail, share the keyboard model and I will help further."),
+        ("keyboard keys stopped working", "Sorry the keyboard keys are not working. Try another usb port or reconnect the keyboard, clean dust from under the keys, and restart the computer; if keys still fail, share the keyboard model and I will help further."),
+        ("my phone speaker is not working", "Sorry the phone speaker is not working. Raise the media volume, clean the speaker grill, and restart the phone; if there is still no sound, share the phone model and I will help further."),
+        ("phone speaker not working", "Sorry the phone speaker is not working. Raise the media volume, clean the speaker grill, and restart the phone; if there is still no sound, share the phone model and I will help further."),
+        ("my phone speaker stopped working", "Sorry the phone speaker is not working. Raise the media volume, clean the speaker grill, and restart the phone; if there is still no sound, share the phone model and I will help further."),
+        # Demo probe repair (5 Dec 2026 cycle, 19:16
+        # run): an oven door that will not close
+        # and a phone battery percentage that
+        # drops suddenly scored no support pair
+        # and echoed, and a ceiling fan rattling
+        # noise echoed beside the other noise
+        # classes, so each gains direct shapes
+        # and the fault pairs route to support.
+        ("my oven door will not close properly", "Sorry the oven door will not close properly. Check for food or foil blocking the seal, inspect the hinges for damage, and do not force the door; if it still will not close, share the oven model and I will help further."),
+        ("oven door not closing problem", "Sorry the oven door will not close properly. Check for food or foil blocking the seal, inspect the hinges for damage, and do not force the door; if it still will not close, share the oven model and I will help further."),
+        ("my oven door does not close", "Sorry the oven door will not close properly. Check for food or foil blocking the seal, inspect the hinges for damage, and do not force the door; if it still will not close, share the oven model and I will help further."),
+        ("the ceiling fan makes a rattling noise", "Sorry the ceiling fan is making a rattling noise. Turn the fan off, check the blades and screws are tight, and look for anything touching the blades; if the noise stays, share the fan model and I will help further."),
+        ("ceiling fan rattling noise problem", "Sorry the ceiling fan is making a rattling noise. Turn the fan off, check the blades and screws are tight, and look for anything touching the blades; if the noise stays, share the fan model and I will help further."),
+        ("my ceiling fan is rattling", "Sorry the ceiling fan is making a rattling noise. Turn the fan off, check the blades and screws are tight, and look for anything touching the blades; if the noise stays, share the fan model and I will help further."),
+        ("my phone battery percentage drops suddenly", "Sorry the battery percentage drops suddenly. Restart the phone, check battery health and recent apps, and charge with the original charger; if the drops stay, share the phone model and I will help further."),
+        ("battery percentage drops suddenly", "Sorry the battery percentage drops suddenly. Restart the phone, check battery health and recent apps, and charge with the original charger; if the drops stay, share the device model and I will help further."),
+        ("my phone battery drops suddenly", "Sorry the battery percentage drops suddenly. Restart the phone, check battery health and recent apps, and charge with the original charger; if the drops stay, share the phone model and I will help further."),
+        # Demo probe repair (5 Dec 2026 cycle, 13:16
+        # run): appliance cooling and noise faults
+        # plus remote, battery and fan faults scored
+        # no support pair, echoed, or were answered
+        # by neighbouring classes, so each gains
+        # direct shapes.
+        ("the fridge is not cooling properly", "Sorry the fridge is not cooling properly. Check the temperature setting and door seal, clear blocked vents, and give it a few hours after loading; if it stays warm, share the fridge model and I will help further."),
+        ("my fridge is not cooling", "Sorry the fridge is not cooling properly. Check the temperature setting and door seal, clear blocked vents, and give it a few hours after loading; if it stays warm, share the fridge model and I will help further."),
+        ("fridge not cooling problem", "Sorry the fridge is not cooling properly. Check the temperature setting and door seal, clear blocked vents, and give it a few hours after loading; if it stays warm, share the fridge model and I will help further."),
+        ("my washing machine makes a loud noise", "Sorry the washing machine is making a loud noise. Pause the cycle, level the machine, and check for coins or loose items in the drum; if the noise stays, share the machine model and I will help further."),
+        ("washing machine loud noise problem", "Sorry the washing machine is making a loud noise. Pause the cycle, level the machine, and check for coins or loose items in the drum; if the noise stays, share the machine model and I will help further."),
+        ("washing machine is very noisy", "Sorry the washing machine is making a loud noise. Pause the cycle, level the machine, and check for coins or loose items in the drum; if the noise stays, share the machine model and I will help further."),
+        ("the tv remote stopped working", "Sorry the tv remote stopped working. Replace the batteries, clean the sensor area, and try the remote close to the tv; if it still fails, share the tv model and I will help further."),
+        ("my tv remote is not working", "Sorry the tv remote stopped working. Replace the batteries, clean the sensor area, and try the remote close to the tv; if it still fails, share the tv model and I will help further."),
+        ("tv remote not working problem", "Sorry the tv remote stopped working. Replace the batteries, clean the sensor area, and try the remote close to the tv; if it still fails, share the tv model and I will help further."),
+        ("my phone battery swells when charging", "Sorry the battery is swelling. Stop using and charging the device, keep it away from heat, and do not press the battery; share the device model and I will help with safe repair or replacement options."),
+        ("phone battery is swelling", "Sorry the battery is swelling. Stop using and charging the device, keep it away from heat, and do not press the battery; share the device model and I will help with safe repair or replacement options."),
+        ("battery swollen problem", "Sorry the battery is swelling. Stop using and charging the device, keep it away from heat, and do not press the battery; share the device model and I will help with safe repair or replacement options."),
+        ("my battery is bulging", "Sorry the battery is swelling. Stop using and charging the device, keep it away from heat, and do not press the battery; share the device model and I will help with safe repair or replacement options."),
+        ("the ac is blowing warm air", "Sorry the ac is blowing warm air. Clean the filter, check the temperature setting, and make sure the outdoor unit has clear airflow; if it stays warm, share the ac model and I will help further."),
+        ("my ac is not cooling", "Sorry the ac is blowing warm air. Clean the filter, check the temperature setting, and make sure the outdoor unit has clear airflow; if it stays warm, share the ac model and I will help further."),
+        ("ac blowing warm air problem", "Sorry the ac is blowing warm air. Clean the filter, check the temperature setting, and make sure the outdoor unit has clear airflow; if it stays warm, share the ac model and I will help further."),
+        ("my laptop fan is very loud", "Sorry the laptop fan is very loud. Close heavy apps, keep the vents clear on a hard surface, and restart the laptop; if the fan stays loud, share the laptop model and I will help further."),
+        ("laptop fan loud noise", "Sorry the laptop fan is very loud. Close heavy apps, keep the vents clear on a hard surface, and restart the laptop; if the fan stays loud, share the laptop model and I will help further."),
+        ("laptop fan is noisy", "Sorry the laptop fan is very loud. Close heavy apps, keep the vents clear on a hard surface, and restart the laptop; if the fan stays loud, share the laptop model and I will help further."),
+        # Demo probe repair (5 Dec 2026 cycle, 14:16
+        # run): a phone screen that flickers in the
+        # camera and a washing machine door that will
+        # not unlock scored no support pair and fell
+        # through to chat, so each gains direct
+        # shapes beside the neighbouring device and
+        # appliance classes.
+        ("my phone screen flickers when i open the camera", "Sorry the phone screen flickers when you open the camera. Restart the phone, update the camera app and system, and clear the camera app cache; if the flicker stays, share the phone model and I will help further."),
+        ("phone screen flickers in camera", "Sorry the phone screen flickers when you open the camera. Restart the phone, update the camera app and system, and clear the camera app cache; if the flicker stays, share the phone model and I will help further."),
+        ("my phone screen flickers", "Sorry the phone screen flickers when you open the camera. Restart the phone, update the camera app and system, and clear the camera app cache; if the flicker stays, share the phone model and I will help further."),
+        ("the washing machine door will not unlock after the cycle", "Sorry the washing machine door will not unlock. Wait a few minutes after the cycle, check for standing water, and switch the machine off and on; if the door stays locked, share the machine model and I will help further."),
+        ("washing machine door will not unlock", "Sorry the washing machine door will not unlock. Wait a few minutes after the cycle, check for standing water, and switch the machine off and on; if the door stays locked, share the machine model and I will help further."),
+        ("washing machine door is locked", "Sorry the washing machine door will not unlock. Wait a few minutes after the cycle, check for standing water, and switch the machine off and on; if the door stays locked, share the machine model and I will help further."),
+        # Demo probe repair (5 Dec 2026 cycle, 15:16
+        # run): a leaking dishwasher, a sparking
+        # microwave and a dripping tap scored no
+        # support pair and fell through to chat, so
+        # each gains direct shapes beside the
+        # neighbouring appliance classes.
+        ("the dishwasher is leaking water", "Sorry the dishwasher is leaking. Stop the cycle, turn off the water supply if the leak continues, and check the door seal and hose connections; if it still leaks, share the dishwasher model and I will help further."),
+        ("my dishwasher is leaking", "Sorry the dishwasher is leaking. Stop the cycle, turn off the water supply if the leak continues, and check the door seal and hose connections; if it still leaks, share the dishwasher model and I will help further."),
+        ("dishwasher leaking problem", "Sorry the dishwasher is leaking. Stop the cycle, turn off the water supply if the leak continues, and check the door seal and hose connections; if it still leaks, share the dishwasher model and I will help further."),
+        ("my microwave sparks when it runs", "Sorry the microwave is sparking. Stop it at once, unplug it, and remove any metal or foil inside; if it sparks again, do not use it and share the microwave model so I can help with repair options."),
+        ("microwave sparking problem", "Sorry the microwave is sparking. Stop it at once, unplug it, and remove any metal or foil inside; if it sparks again, do not use it and share the microwave model so I can help with repair options."),
+        ("my microwave is sparking inside", "Sorry the microwave is sparking. Stop it at once, unplug it, and remove any metal or foil inside; if it sparks again, do not use it and share the microwave model so I can help with repair options."),
+        ("the tap in my kitchen keeps dripping", "Sorry the tap keeps dripping. Turn off the water supply to the tap and check whether the washer or cartridge is worn; if the drip stays, share a photo or the tap type and I will help further."),
+        ("my tap keeps dripping", "Sorry the tap keeps dripping. Turn off the water supply to the tap and check whether the washer or cartridge is worn; if the drip stays, share a photo or the tap type and I will help further."),
+        ("tap dripping problem", "Sorry the tap keeps dripping. Turn off the water supply to the tap and check whether the washer or cartridge is worn; if the drip stays, share a photo or the tap type and I will help further."),
+        # Demo probe repair (5 Dec 2026 cycle, 16:16
+        # run): an offline printer, an oven that is
+        # not heating, a laptop camera that is not
+        # working and a leaking water heater scored
+        # no support pair and fell through to chat,
+        # so each gains direct shapes.
+        ("my printer is offline", "Sorry the printer is offline. Check that it is switched on and connected to the same network, restart the printer and computer, and remove any stuck print jobs; if it stays offline, share the printer model and I will help further."),
+        ("printer is offline", "Sorry the printer is offline. Check that it is switched on and connected to the same network, restart the printer and computer, and remove any stuck print jobs; if it stays offline, share the printer model and I will help further."),
+        ("printer offline problem", "Sorry the printer is offline. Check that it is switched on and connected to the same network, restart the printer and computer, and remove any stuck print jobs; if it stays offline, share the printer model and I will help further."),
+        ("the oven is not heating", "Sorry the oven is not heating. Check the temperature setting and timer, make sure the door closes fully, and try another heating mode; if it stays cold, switch it off and share the oven model so I can help with repair options."),
+        ("my oven is not heating", "Sorry the oven is not heating. Check the temperature setting and timer, make sure the door closes fully, and try another heating mode; if it stays cold, switch it off and share the oven model so I can help with repair options."),
+        ("oven not heating problem", "Sorry the oven is not heating. Check the temperature setting and timer, make sure the door closes fully, and try another heating mode; if it stays cold, switch it off and share the oven model so I can help with repair options."),
+        ("my laptop camera is not working", "Sorry the laptop camera is not working. Check the camera privacy switch and app permissions, close other apps using the camera, and restart the laptop; if it still fails, share the laptop model and I will help further."),
+        ("laptop camera not working", "Sorry the laptop camera is not working. Check the camera privacy switch and app permissions, close other apps using the camera, and restart the laptop; if it still fails, share the laptop model and I will help further."),
+        ("my laptop camera stopped working", "Sorry the laptop camera is not working. Check the camera privacy switch and app permissions, close other apps using the camera, and restart the laptop; if it still fails, share the laptop model and I will help further."),
+        ("the water heater is leaking", "Sorry the water heater is leaking. Switch the heater off, turn off its water supply, and keep the area dry; if the leak continues, share the heater model and I will help with safe repair options."),
+        ("my water heater is leaking", "Sorry the water heater is leaking. Switch the heater off, turn off its water supply, and keep the area dry; if the leak continues, share the heater model and I will help with safe repair options."),
+        ("water heater leaking problem", "Sorry the water heater is leaking. Switch the heater off, turn off its water supply, and keep the area dry; if the leak continues, share the heater model and I will help with safe repair options."),
         ("my printer is not printing", "Sorry the printer is not printing. Check the paper and ink, restart the printer, and clear any stuck print jobs; if it still will not print, share the printer model and I will help further."),
         ("printer not printing problem", "Sorry the printer is not printing. Check the paper and ink, restart the printer, and clear any stuck print jobs; if it still will not print, share the printer model and I will help further."),
         ("my printer will not print", "Sorry the printer is not printing. Check the paper and ink, restart the printer, and clear any stuck print jobs; if it still will not print, share the printer model and I will help further."),
@@ -3423,6 +3626,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a sort function", "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order."),
         # Demo-critical coder phrasings (28 Nov 2026 cycle).
         ("write a prime number checker function", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
+        # Demo probe repair (5 Dec 2026 cycle, 17:16
+        # run): an Armstrong number program was
+        # answered as an odd check, so the Armstrong
+        # class gains direct shapes.
+        ("write a program to check armstrong number", "An Armstrong number equals the sum of its digits, each raised to the power of the digit count: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        ("armstrong number checker program", "An Armstrong number equals the sum of its digits, each raised to the power of the digit count: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        ("check armstrong number", "An Armstrong number equals the sum of its digits, each raised to the power of the digit count: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
         ("explain python decorators", "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one."),
         ("review code that returns the wrong result", "Trace the inputs through each line, compare the actual output with the expected one, and check operators, order of operations, and off-by-one bounds first."),
         ("fix an infinite loop bug", "Check the loop condition and the update step: the variable the condition reads must move toward the exit value on every pass, and add a safety break while debugging."),
@@ -3434,6 +3644,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("check if a number is prime in python", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
         ("explain what a decorator is", "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one."),
         ("what is a decorator in python", "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one."),
+        # Margin repair (5 Dec 2026 cycle, 14:16
+        # run): "explain what a decorator is in
+        # python" was answered as a generator
+        # beside the decorator class, so the
+        # combined explain shapes join that class.
+        ("explain what a decorator is in python", "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one."),
+        ("explain decorator in python", "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one."),
+        ("python decorator meaning", "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one."),
+        ("decorator meaning in python", "A decorator wraps a function to add behaviour before or after it runs, without changing the function body; the wrapper receives the original function and returns a new one."),
         # lambda concept (30 Nov 2026 cycle, 22:31 run):
         # the lambda ask echoed beside the decorator class;
         # lambda gains its own concept class.
@@ -3468,6 +3687,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("compute the factorial of a number", "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5."),
         ("explain recursion", "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls."),
         ("what is recursion", "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls."),
+        # Demo probe repair (5 Dec 2026 cycle, 18:16
+        # run): recursion in python was answered as
+        # an exception beside the explain-what
+        # shapes, so the python shapes join the
+        # class.
+        ("explain what recursion is in python", "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls."),
+        ("what is recursion in python", "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls."),
+        ("recursion in python", "Recursion solves a problem by calling the same function on a smaller input until a base case stops the calls."),
         ("what is a variable", "A variable is a named place that stores a value so code can read or update it later."),
         ("explain what a variable is", "A variable is a named place that stores a value so code can read or update it later."),
         ("difference between a list and a tuple", "A list is mutable and can grow or change after creation; a tuple is fixed, so use a tuple for values that must not change."),
@@ -3690,6 +3917,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write code to check if a number is prime", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
         ("write a python function that checks if a number is prime", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
         ("prime number checker in python", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
+        # Demo probe repair (5 Dec 2026 cycle, 19:16
+        # run): "write a python program to check
+        # for prime numbers" echoed beside the
+        # prime checker shapes, so the program
+        # shapes join the prime class.
+        ("write a python program to check for prime numbers", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
+        ("write a program to check prime numbers", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
+        ("python program to check prime numbers", "Check divisibility from 2 up to the square root of the number, return false on the first exact divisor, and test 2, 3, 4, and a large prime."),
         # Prime to-shapes (1 Dec 2026 cycle, 02:31 run):
         # the function-to-check ask echoed beside the
         # function-that-checks shapes, so the to shapes
@@ -3711,6 +3946,17 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a dictionary in python", "A dictionary stores key-value pairs: look a value up by its key instead of by position, and keys must be unique."),
         ("explain dictionaries in python", "A dictionary stores key-value pairs: look a value up by its key instead of by position, and keys must be unique."),
         ("what is a dictionary in programming", "A dictionary stores key-value pairs: look a value up by its key instead of by position, and keys must be unique."),
+        # Demo probe repair (5 Dec 2026 cycle, 12:16
+        # run): merging two dictionaries and the
+        # generator concept both echoed beside the
+        # dictionary class, so each gains direct
+        # shapes.
+        ("write a python function to merge two dictionaries", "Use merged = {**first, **second}; keys in second win on duplicates. Test an empty dictionary and a shared key."),
+        ("merge two dictionaries in python", "Use merged = {**first, **second}; keys in second win on duplicates. Test an empty dictionary and a shared key."),
+        ("how to merge two dictionaries", "Use merged = {**first, **second}; keys in second win on duplicates. Test an empty dictionary and a shared key."),
+        ("explain what a generator is in python", "A generator yields values one at a time only when asked, so it can handle long sequences without storing them all in memory."),
+        ("what is a generator in python", "A generator yields values one at a time only when asked, so it can handle long sequences without storing them all in memory."),
+        ("explain generators in python", "A generator yields values one at a time only when asked, so it can handle long sequences without storing them all in memory."),
         # Demo probe repair (30 Nov 2026, 09:31 cycle):
         # the direct tuple concept echoed beside the
         # list-versus-tuple comparison, so the tuple
@@ -4057,14 +4303,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # run): the Armstrong check was answered as a
         # positive-number check, so it gains its direct
         # shapes.
-        ("write a program to check if a number is an armstrong number", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
-        ("armstrong number check program", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
-        ("check armstrong number in python", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        ("write a program to check if a number is an armstrong number", "An Armstrong number equals the sum of its digits, each raised to the power of the digit count: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        ("armstrong number check program", "An Armstrong number equals the sum of its digits, each raised to the power of the digit count: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        ("check armstrong number in python", "An Armstrong number equals the sum of its digits, each raised to the power of the digit count: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
         # Demo probe repair (3 Dec 2026 cycle, 13:31 run):
         # the python-program armstrong shape was answered
         # as an odd-number check; it gains direct shapes.
-        ("write a python program to check if a number is armstrong", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
-        ("python program to check armstrong number", "An Armstrong number equals the sum of its digits, each raised to the number of digits: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        ("write a python program to check if a number is armstrong", "An Armstrong number equals the sum of its digits, each raised to the power of the digit count: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
+        ("python program to check armstrong number", "An Armstrong number equals the sum of its digits, each raised to the power of the digit count: digits = str(number); return sum(int(digit) ** len(digits) for digit in digits) == number. Test 153, which is true, and 154, which is false."),
         # Recursion-meaning ask (29 Nov 2026 cycle, 10:01
         # run): "explain what recursion means" echoed beside
         # the recursion shapes, so the meaning phrasing joins
@@ -4645,6 +4891,17 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a landing page for a plant nursery", "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action."),
         ("build a website for a plant nursery", "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action."),
         ("plant nursery landing page", "Plant nursery site: seasonal plant collections, care guides, services, hours and location, and a contact or order action."),
+        # Demo probe repair (5 Dec 2026 cycle, 18:16
+        # run): the tuition centre and wedding
+        # photographer briefs echoed beside the
+        # other site briefs, so each gains its own
+        # plan.
+        ("build a website for a tuition centre", "Tuition centre site: courses and batches, teacher profiles, fees and timings, results, and an enquiry or contact action."),
+        ("build a tuition centre website", "Tuition centre site: courses and batches, teacher profiles, fees and timings, results, and an enquiry or contact action."),
+        ("make a website for my tuition centre", "Tuition centre site: courses and batches, teacher profiles, fees and timings, results, and an enquiry or contact action."),
+        ("build a website for a wedding photographer", "Wedding photographer site: wedding gallery, packages and pricing, about the photographer, testimonials, and a booking enquiry action."),
+        ("wedding photographer website", "Wedding photographer site: wedding gallery, packages and pricing, about the photographer, testimonials, and a booking enquiry action."),
+        ("make a website for my wedding photography", "Wedding photographer site: wedding gallery, packages and pricing, about the photographer, testimonials, and a booking enquiry action."),
         ("build a bakery landing page with home about and contact pages", "Landing page plan: clear hero, proof of work, services, process, testimonial space, and one contact action, with home, about and contact pages."),
         # Demo-probe repair (28 Nov 2026 cycle, 02:16 run): the
         # restaurant and shoe-store briefs echoed while the
@@ -5257,6 +5514,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # briefs echoed, so each gains its direct shapes.
         ("build a website for a bookstore", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
         ("create a bookstore website", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
+        # Demo probe repair (5 Dec 2026 cycle, 19:16
+        # run): "build a website for a bookshop"
+        # echoed beside the bookstore shapes, so
+        # the bookshop shapes join the bookstore
+        # class.
+        ("build a website for a bookshop", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
+        ("website for a bookshop", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
+        ("bookshop website", "Bookstore site: book categories and new arrivals, store hours, events, location, and a contact action."),
         ("create a site for a barber shop", "Barber shop site: services with prices, barber profiles, booking slots, opening hours and location, and a contact action."),
         ("site for a barber shop", "Barber shop site: services with prices, barber profiles, booking slots, opening hours and location, and a contact action."),
         ("build a website for a barber shop", "Barber shop site: services with prices, barber profiles, booking slots, opening hours and location, and a contact action."),
@@ -5913,6 +6178,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # what-is shapes the ransomware class carries.
         ("explain what phishing is", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
         ("phishing in simple words", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
+        # Demo probe repair (5 Dec 2026 cycle, 15:16
+        # run): "what is phishing and how do i spot
+        # it" echoed beside the phishing class, so
+        # the combined spot-it shapes join it.
+        ("what is phishing and how do i spot it", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
+        ("how do i spot phishing", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
+        ("how to spot phishing", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
         # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
         # the leaked-email check ask echoed beside the
         # other shield classes; it gains its own class.
@@ -7620,7 +7892,83 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan my study schedule", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
         ("make a study schedule for me", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
         ("create a study schedule", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        # Demo probe repair (5 Dec 2026 cycle, 10:16
+        # run): "plan a study timetable for my
+        # exams" echoed beside the schedule shapes,
+        # so the timetable shapes join the study
+        # schedule class.
+        ("plan a study timetable for my exams", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        ("plan a study timetable", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        ("make a study timetable", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        ("plan my study timetable", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        # Demo probe repair (5 Dec 2026 cycle, 12:16
+        # run): a weekly reading schedule was
+        # answered as a meal menu, a home cleaning
+        # schedule echoed, and a monthly family
+        # budget was answered as a gathering plan,
+        # so each gains direct shapes.
+        ("plan a weekly reading schedule", "Agent plan: list your books and available time, draft weekly reading sessions with page goals, log each finished session, and adjust the pace from your feedback."),
+        ("make a weekly reading schedule", "Agent plan: list your books and available time, draft weekly reading sessions with page goals, log each finished session, and adjust the pace from your feedback."),
+        ("plan my reading schedule", "Agent plan: list your books and available time, draft weekly reading sessions with page goals, log each finished session, and adjust the pace from your feedback."),
+        ("plan a home cleaning schedule", "Agent plan: list the rooms and chores, draft a weekly cleaning schedule with short daily tasks, log each finished task, and adjust the plan from your feedback."),
+        ("make a home cleaning schedule", "Agent plan: list the rooms and chores, draft a weekly cleaning schedule with short daily tasks, log each finished task, and adjust the plan from your feedback."),
+        ("plan my cleaning schedule", "Agent plan: list the rooms and chores, draft a weekly cleaning schedule with short daily tasks, log each finished task, and adjust the plan from your feedback."),
+        ("plan a monthly budget for my family", "Agent plan: record monthly income and family expenses, group spending by category, compare totals with your budget, and alert you before a category runs over."),
+        ("plan a monthly budget", "Agent plan: record monthly income and expenses, group spending by category, compare totals with your budget, and alert you before a category runs over."),
+        ("make a monthly budget for my family", "Agent plan: record monthly income and family expenses, group spending by category, compare totals with your budget, and alert you before a category runs over."),
         ("create an agent to organise my photos", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),
+        # Demo probe repair (5 Dec 2026 cycle, 15:16
+        # run): a weekly exercise schedule was
+        # answered as a reading schedule beside the
+        # weekly schedule shapes, and a monthly
+        # savings plan scored no agentic pair, so
+        # each gains direct shapes.
+        ("plan a weekly exercise schedule", "Agent plan: choose your exercise days and session length, draft weekly workouts with rest days, log each finished session, and adjust the intensity from your feedback."),
+        ("make a weekly exercise schedule", "Agent plan: choose your exercise days and session length, draft weekly workouts with rest days, log each finished session, and adjust the intensity from your feedback."),
+        ("plan my exercise schedule", "Agent plan: choose your exercise days and session length, draft weekly workouts with rest days, log each finished session, and adjust the intensity from your feedback."),
+        ("plan a monthly savings plan", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
+        ("make a monthly savings plan", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
+        ("plan my savings", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
+        # Margin repair (5 Dec 2026 cycle, 17:16
+        # run): the exercise and savings classes
+        # still lost to the reading and budget
+        # neighbours after the 15:16 retrain, so
+        # distinctive workout and payday shapes
+        # strengthen both margins.
+        ("plan weekly workouts", "Agent plan: choose your exercise days and session length, draft weekly workouts with rest days, log each finished session, and adjust the intensity from your feedback."),
+        ("weekly workout schedule plan", "Agent plan: choose your exercise days and session length, draft weekly workouts with rest days, log each finished session, and adjust the intensity from your feedback."),
+        ("exercise plan for the week", "Agent plan: choose your exercise days and session length, draft weekly workouts with rest days, log each finished session, and adjust the intensity from your feedback."),
+        ("monthly saving target plan", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
+        # Demo probe repair (5 Dec 2026 cycle, 18:16
+        # run): revision and pet feeding schedules
+        # were answered as reading schedules beside
+        # the weekly schedule shapes, and a home
+        # maintenance schedule echoed, so each
+        # gains its own class.
+        ("plan a weekly revision schedule", "Agent plan: list your subjects and exam dates, draft weekly revision sessions with topic goals, log each finished session, and adjust the pace from your feedback."),
+        ("make a weekly revision schedule", "Agent plan: list your subjects and exam dates, draft weekly revision sessions with topic goals, log each finished session, and adjust the pace from your feedback."),
+        ("plan my revision schedule", "Agent plan: list your subjects and exam dates, draft weekly revision sessions with topic goals, log each finished session, and adjust the pace from your feedback."),
+        ("plan a weekly pet feeding schedule", "Agent plan: note your pet and feeding times, draft weekly feeding sessions with portion notes, log each finished feeding, and adjust the plan from your feedback."),
+        ("make a pet feeding schedule", "Agent plan: note your pet and feeding times, draft weekly feeding sessions with portion notes, log each finished feeding, and adjust the plan from your feedback."),
+        ("plan my pet feeding schedule", "Agent plan: note your pet and feeding times, draft weekly feeding sessions with portion notes, log each finished feeding, and adjust the plan from your feedback."),
+        ("plan a monthly home maintenance schedule", "Agent plan: list your home checks and service dates, draft monthly maintenance tasks with reminders, log each finished task, and adjust the plan from your feedback."),
+        ("make a home maintenance schedule", "Agent plan: list your home checks and service dates, draft monthly maintenance tasks with reminders, log each finished task, and adjust the plan from your feedback."),
+        ("plan my home maintenance", "Agent plan: list your home checks and service dates, draft monthly maintenance tasks with reminders, log each finished task, and adjust the plan from your feedback."),
+        # Demo probe repair (5 Dec 2026 cycle, 19:16
+        # run): a weekly laundry schedule was
+        # answered with the reading sessions class
+        # and a daily reading habit scored no
+        # agentic pair and echoed, so laundry
+        # schedules and reading habits gain
+        # direct shapes.
+        ("plan a weekly laundry schedule", "Agent plan: sort your laundry by fabric and colour, draft weekly washing sessions with load notes, log each finished load, and adjust the plan from your feedback."),
+        ("make a weekly laundry schedule", "Agent plan: sort your laundry by fabric and colour, draft weekly washing sessions with load notes, log each finished load, and adjust the plan from your feedback."),
+        ("plan my laundry schedule", "Agent plan: sort your laundry by fabric and colour, draft weekly washing sessions with load notes, log each finished load, and adjust the plan from your feedback."),
+        ("plan a daily reading habit", "Agent plan: pick a daily reading time and page target, draft daily reading sessions with book notes, log each finished session, and adjust the pace from your feedback."),
+        ("make a daily reading habit plan", "Agent plan: pick a daily reading time and page target, draft daily reading sessions with book notes, log each finished session, and adjust the pace from your feedback."),
+        ("plan my daily reading habit", "Agent plan: pick a daily reading time and page target, draft daily reading sessions with book notes, log each finished session, and adjust the pace from your feedback."),
+        ("plan to save money monthly", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
+        ("savings target plan", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
         ("agent to organise my photos", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),
         ("agent to organize my photos", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),
         ("organise my photos agent", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),

@@ -649,7 +649,13 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # scored the crash alone). A lone
         # jamming or app still scores one point,
         # so naming the app stays chat.
-        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "declined", "coupon", "deducted", "delivered", "renewed", "broken", "arrived", "crash", "twice", "stuck", "transit", "cancelled", "canceled", "laptop", "printer", "screen", "flickering", "printing", "washing", "leaking", "internet", "slow", "jamming", "app"}),
+        # A cracked screen names the same device
+        # trouble work (\"the screen of my phone
+        # is cracked\" scored the screen alone
+        # and fell through to chat). A lone
+        # cracked still scores one point, so a
+        # general question naming one stays chat.
+        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "declined", "coupon", "deducted", "delivered", "renewed", "broken", "arrived", "crash", "twice", "stuck", "transit", "cancelled", "canceled", "laptop", "printer", "screen", "flickering", "printing", "washing", "leaking", "internet", "slow", "jamming", "app", "cracked"}),
     ),
     "agentic": (
         # Creating, scheduling or setting up the agent or
@@ -948,9 +954,12 @@ def infer_route(prompt: str) -> str:
     # "means" is the verb in "explain what median means", not
     # the statistic: its stem "mean" scored a second
     # data-analysis noun and routed a definition question to
-    # the statistics module.
+    # the statistics module. "planner" is likewise a person
+    # noun ("build a website for a wedding planner"), not
+    # the plan verb: its stem "plan" scored a third agentic
+    # point and routed the website brief to the agent.
     tokens = frozenset(ordered) | frozenset(
-        stem_word(token) for token in ordered if token != "means"
+        stem_word(token) for token in ordered if token not in {"means", "planner"}
     )
     negated: set[str] = set()
     for index, token in enumerate(ordered):
@@ -1003,6 +1012,22 @@ def infer_route(prompt: str) -> str:
             score += len(tokens & verbs & nouns)
         if score:
             scores[name] = score
+    # A router that keeps restarting is the
+    # support module's connectivity work ("my
+    # wifi router keeps restarting" scored the
+    # cyber wifi and router nouns and routed to
+    # cyber): the router and restarting pair
+    # names the fault itself, while securing
+    # the router still scores its cyber lead
+    # below and wins, and a coder signal keeps
+    # router code with the coder.
+    if (
+        "router" in tokens
+        and tokens & {"restarting", "restarts", "restart", "rebooting", "reboots"}
+        and not tokens & {"secure", "protect", "password"}
+        and not scores.get("coder")
+    ):
+        return "support"
     if scores:
         best = max(scores.values())
         leaders = [name for name, score in scores.items() if score == best]
@@ -1171,6 +1196,360 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"
+    # A battery that drains fast is the support
+    # module's device work ("my laptop battery
+    # drains very fast" scored no support point
+    # and fell through to chat): the battery and
+    # drain pair names the fault itself, while a
+    # battery named with malware stays cyber work
+    # and a clear coder lead above wins first.
+    if (
+        "battery" in tokens
+        and tokens & {"drains", "draining", "drain", "drained"}
+        and not tokens & {"malware", "virus", "hacked"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A study timetable is the agentic module's
+    # planning work ("plan a study timetable for
+    # my exams" scored no agentic point and fell
+    # through to chat): the study and timetable
+    # pair names the recurring plan itself,
+    # while a lone study ask still stays chat
+    # and a clear coder lead above wins first.
+    if (
+        "study" in tokens
+        and "timetable" in tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Headphones that stopped working are the
+    # support module's device work ("my
+    # headphones stopped working" scored no
+    # support point and fell through to chat):
+    # the headphones and stopped pair names the
+    # fault itself, while a lone headphones ask
+    # still stays chat and a clear coder lead
+    # above wins first.
+    if (
+        tokens & {"headphones", "headphone"}
+        and (
+            tokens & {"stopped", "broken"}
+            or {"not", "working"} <= tokens
+        )
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Keyboard keys or a phone speaker that are
+    # not working are the same device work
+    # ("the keyboard keys are not working" and
+    # "my phone speaker is not working" scored
+    # no support point and fell through to
+    # chat): the device and not-working pair
+    # names the fault itself, while a lone
+    # keyboard or speaker ask still stays chat
+    # and a clear coder lead above wins first.
+    if (
+        tokens & {"keyboard", "speaker"}
+        and (
+            tokens & {"stopped", "broken"}
+            or {"not", "working"} <= tokens
+        )
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # An oven door that will not close is the
+    # support module's appliance work ("my oven
+    # door will not close properly" scored no
+    # support point and fell through to chat):
+    # the oven and door pair names the fault
+    # itself, while a lone oven ask still stays
+    # chat and a clear coder lead above wins
+    # first.
+    if (
+        "oven" in tokens
+        and tokens & {"door", "close", "closing", "closes"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A battery percentage that drops suddenly
+    # is the same device work ("my phone battery
+    # percentage drops suddenly" scored no
+    # support point and fell through to chat):
+    # the battery and drop pair names the fault
+    # itself, while a battery named with malware
+    # stays cyber work and a clear coder lead
+    # above wins first.
+    if (
+        "battery" in tokens
+        and tokens & {"drops", "dropping", "drop", "dropped"}
+        and not tokens & {"malware", "virus", "hacked"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A daily reading habit is the agentic
+    # module's planning work ("plan a daily
+    # reading habit" scored no agentic point
+    # and fell through to chat): the reading
+    # and habit pair names the recurring plan
+    # itself, while a lone reading ask still
+    # stays chat and a clear coder lead above
+    # wins first.
+    if (
+        "reading" in tokens
+        and "habit" in tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # A budget named with a plan is the agentic
+    # module's planning work ("plan a monthly
+    # budget for my family" scored the plan verb
+    # alone and fell through to chat): the budget
+    # and plan pair names the recurring plan
+    # itself, while a lone budget ask still stays
+    # chat and a clear coder lead above wins
+    # first.
+    if (
+        "budget" in tokens
+        and tokens & {"plan", "make", "create"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # A website named for a wedding is the
+    # website builder's work ("build a website
+    # for a wedding planner" tied the website
+    # signal with the agentic wedding noun and
+    # fell through to chat): the build object
+    # names the deliverable itself, while
+    # planning the wedding still scores its
+    # agentic lead above and a clear coder lead
+    # wins first.
+    if (
+        tokens & {"website", "site", "webpage", "homepage", "landing"}
+        and "wedding" in tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "website-builder"
+    # A fridge or air conditioner that no
+    # longer cools is the support module's
+    # appliance work ("the fridge is not
+    # cooling properly" and "the ac is blowing
+    # warm air" scored no support point and
+    # fell through to chat): the appliance and
+    # cooling pair names the fault itself,
+    # while a lone appliance ask still stays
+    # chat and a clear coder lead above wins
+    # first.
+    if (
+        (
+            tokens & {"fridge", "ac"}
+            or {"air", "conditioner"} <= tokens
+        )
+        and tokens & {"cooling", "cool", "cold", "warm", "freezing"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A washing machine making a loud noise
+    # is the same appliance work ("my washing
+    # machine makes a loud noise" scored the
+    # washing alone and fell through to chat):
+    # the washing and noise pair names the
+    # fault itself, while a lone washing ask
+    # still stays chat and a clear coder lead
+    # above wins first.
+    if (
+        "washing" in tokens
+        and tokens & {"noise", "loud", "noisy", "shaking", "vibrating"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A remote that stopped working is the
+    # support module's device work ("the tv
+    # remote stopped working" scored no
+    # support point and fell through to chat):
+    # the remote and stopped pair names the
+    # fault itself, while a lone remote ask
+    # still stays chat and a clear coder lead
+    # above wins first.
+    if (
+        "remote" in tokens
+        and (
+            tokens & {"stopped", "broken"}
+            or {"not", "working"} <= tokens
+        )
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A swelling battery is the support
+    # module's device work ("my phone battery
+    # swells when charging" scored no support
+    # point and fell through to chat): the
+    # battery and swelling pair names the
+    # fault itself, while a lone battery ask
+    # still stays chat and a clear coder lead
+    # above wins first.
+    if (
+        "battery" in tokens
+        and tokens & {"swells", "swelling", "swollen", "bulging", "bulge"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A loud laptop fan is the same device
+    # work ("my laptop fan is very loud"
+    # scored the laptop alone and fell
+    # through to chat): the fan and loud pair
+    # names the fault itself, while a lone
+    # fan ask still stays chat and a clear
+    # coder lead above wins first.
+    if (
+        "fan" in tokens
+        and tokens & {"loud", "noisy", "noise"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A screen that flickers is the support
+    # module's device work ("my phone screen
+    # flickers when i open the camera" scored
+    # the screen alone and fell through to
+    # chat): the screen and flicker pair names
+    # the fault itself, while a lone screen ask
+    # still stays chat and a clear coder lead
+    # above wins first.
+    if (
+        "screen" in tokens
+        and tokens & {"flicker", "flickers", "flickering", "flickered"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A washing machine door that will not
+    # unlock is the same appliance work ("the
+    # washing machine door will not unlock
+    # after the cycle" scored no support point
+    # and fell through to chat): the washing
+    # and unlock pair names the fault itself,
+    # while a lone washing ask still stays chat
+    # and a clear coder lead above wins first.
+    if (
+        "washing" in tokens
+        and tokens & {"unlock", "locked", "stuck"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A leaking dishwasher, a sparking microwave
+    # and a dripping tap are the support module's
+    # appliance work ("the dishwasher is leaking
+    # water", "my microwave sparks when it runs"
+    # and "the tap in my kitchen keeps dripping"
+    # scored no support pair and fell through to
+    # chat): each appliance and fault pair names
+    # the fault itself, while a lone appliance
+    # ask still stays chat and a clear coder
+    # lead above wins first.
+    if (
+        "dishwasher" in tokens
+        and tokens & {"leaking", "leak", "leaks", "leaked"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    if (
+        "microwave" in tokens
+        and tokens & {"sparks", "sparking", "spark", "sparked"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    if (
+        "tap" in tokens
+        and tokens & {"dripping", "drip", "drips", "leaking", "leak"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # An offline printer, an oven that is not
+    # heating, a camera that is not working and
+    # a leaking water heater are the support
+    # module's device work ("my printer is
+    # offline", "the oven is not heating", "my
+    # laptop camera is not working" and "the
+    # water heater is leaking" scored no support
+    # pair and fell through to chat): each device
+    # and fault pair names the fault itself,
+    # while a lone device ask still stays chat
+    # and a clear coder lead above wins first.
+    if (
+        "printer" in tokens
+        and (
+            tokens & {"offline", "stopped", "broken"}
+            or {"not", "working"} <= tokens
+        )
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    if (
+        "oven" in tokens
+        and tokens & {"heating", "heat", "cold"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    if (
+        "camera" in tokens
+        and (
+            tokens & {"stopped", "broken"}
+            or {"not", "working"} <= tokens
+        )
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    if (
+        {"water", "heater"} <= tokens
+        and tokens & {"leaking", "leak", "leaks", "leaked"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A savings named with a plan is the agentic
+    # module's planning work ("plan a monthly
+    # savings plan" scored no agentic pair and
+    # fell through to chat): the savings and
+    # plan pair names the recurring plan itself,
+    # while a lone savings ask still stays chat
+    # and a clear coder lead above wins first.
+    if (
+        tokens & {"savings", "saving"}
+        and tokens & {"plan", "make", "create"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # A charger that is not charging is the
+    # support module's device work ("my phone
+    # charger is not charging" scored no
+    # support point and fell through to
+    # chat): the charger and charging pair
+    # names the fault itself, while a lone
+    # charger ask still stays chat and a
+    # clear coder lead above wins first.
+    if (
+        "charger" in tokens
+        and (
+            tokens & {"stopped", "broken"}
+            or {"not", "charging"} <= tokens
+            or {"not", "working"} <= tokens
+        )
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A daily exercise routine is the
+    # agentic module's planning work ("plan
+    # a daily exercise routine" scored no
+    # agentic pair and fell through to
+    # chat): the exercise and routine pair
+    # names the recurring plan itself,
+    # while a lone exercise ask still stays
+    # chat and a clear coder lead above
+    # wins first.
+    if (
+        "exercise" in tokens
+        and "routine" in tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
     # Fixing the home wifi is the same defensive
     # work as securing it ("fix my wifi" tied the
     # coder fix verb with the cyber wifi noun and
@@ -1183,6 +1562,18 @@ def infer_route(prompt: str) -> str:
         "wifi" in tokens
         and tokens & {"fix", "secure", "protect"}
         and not tokens & {"code", "function", "bug", "error", "program"}
+    ):
+        return "cyber"
+    # A brute force attack is the cyber module's
+    # defensive work ("what is a brute force
+    # attack" scored no cyber pair and fell
+    # through to chat): the brute and force pair
+    # names the attack itself, while a lone
+    # force ask still stays chat and a clear
+    # coder lead above wins first.
+    if (
+        {"brute", "force"} <= tokens
+        and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
     # Scheduling a meeting for a stated time is
