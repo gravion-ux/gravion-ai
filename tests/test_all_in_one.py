@@ -747,3 +747,21 @@ def test_probe_home_trouble_and_plain_travel_plans_route():
     assert infer_route("what is a washing machine") == "chat"
     assert infer_route("what is the internet") == "chat"
     assert infer_route("write a wedding wish for my friend") == "chat"
+
+
+def test_probe_jamming_app_and_gathering_plans_route():
+    # Regression (5 Dec 2026 cycle, 05:46 run): a
+    # demo probe found a jamming printer scoring
+    # the printer alone, a crashing app scoring
+    # the crash alone, and plain fundraiser and
+    # reunion asks scoring no agentic point, all
+    # falling through to chat.
+    assert infer_route("my printer keeps jamming") == "support"
+    assert infer_route("the app crashes when i open it") == "support"
+    assert infer_route("organise a charity fundraiser dinner") == "agentic"
+    assert infer_route("arrange a school reunion") == "agentic"
+    # The lone nouns still cannot hijack general
+    # requests.
+    assert infer_route("what is a fundraiser") == "chat"
+    assert infer_route("what is a reunion") == "chat"
+    assert infer_route("what is an app") == "chat"

@@ -206,25 +206,25 @@
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "017d34f615033d1c9bdf9b224add73c136992a0380dedbc93413898f21d5d114",
+      "dataset_sha256": "9194fbe5587afb9ba5cb1ef9d46a955026f67c3e6df9b1cfa51ef9684f021c9e",
       "dtype": "int8",
-      "feature_count": 2596,
+      "feature_count": 2649,
       "hidden_size": 16,
       "id": "gravion-agent",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
-      "output_classes": 147,
-      "parameter_count": 428219,
+      "output_classes": 149,
+      "parameter_count": 442205,
       "parameters_by_dtype": {
-        "float32": 2719,
-        "int8": 425500
+        "float32": 2736,
+        "int8": 439469
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "e51b22ed7c495bf12636d934ba9daef012624ced55da5974a9b9bbe4262ba35d",
+      "spec_digest": "696c93a7a04fc84387f70a55376c6a4ce9752ffaf6ed2e36ef97d49697003b63",
       "trained_from": "data/gravion-agent-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 846,
-      "weights_sha256": "c2eb0ef80f40b2b854f3034208ad3d231805974bb73e3e03a00b2f722d78f93b"
+      "vocab_size": 855,
+      "weights_sha256": "39e477ffda00b47db3a98ff460df0ab07dc9129b765a3b5a13a4352e97973166"
     },
     {
       "architecture": "sparse-ngram-linear",
@@ -256,25 +256,25 @@
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "072e374d1225f7108253f35aecbad744a193a4b2021140f738fceefaf34bfb51",
+      "dataset_sha256": "bd3c87592cc760f309e15a795c68b701251e7d9952d0895bbb51d56a7f60325a",
       "dtype": "int8",
-      "feature_count": 2821,
+      "feature_count": 2852,
       "hidden_size": 16,
       "id": "gravion-support",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
-      "output_classes": 121,
-      "parameter_count": 390653,
+      "output_classes": 122,
+      "parameter_count": 397799,
       "parameters_by_dtype": {
-        "float32": 2240,
-        "int8": 388413
+        "float32": 2271,
+        "int8": 395528
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "85aa1f416b81e416c3556175fd9427d96411463f84c61efff0ae504b22f36997",
+      "spec_digest": "106dca283cf75d1c86ba7e835f303578c7e5c680ea2b9e06d441994d6b18e794",
       "trained_from": "data/gravion-support-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 627,
-      "weights_sha256": "cd07a172fd6feaf9a5e09bd9527d3923cd479e69c0d2b5433e89a444eea90d04"
+      "vocab_size": 636,
+      "weights_sha256": "563dfa9376bf0deaecd8795d024990850ef7eb28344a694357c622dcb09cc2f3"
     },
     {
       "architecture": "sparse-ngram-linear",

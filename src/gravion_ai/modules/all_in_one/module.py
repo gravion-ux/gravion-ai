@@ -641,7 +641,15 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # leaking, internet or slow still scores
         # one point, so naming the connection
         # stays chat.
-        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "declined", "coupon", "deducted", "delivered", "renewed", "broken", "arrived", "crash", "twice", "stuck", "transit", "cancelled", "canceled", "laptop", "printer", "screen", "flickering", "printing", "washing", "leaking", "internet", "slow"}),
+        # A printer that keeps jamming and an app
+        # that crashes on opening name the same
+        # device trouble work (\"my printer keeps
+        # jamming\" scored the printer alone and
+        # \"the app crashes when i open it\"
+        # scored the crash alone). A lone
+        # jamming or app still scores one point,
+        # so naming the app stays chat.
+        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "declined", "coupon", "deducted", "delivered", "renewed", "broken", "arrived", "crash", "twice", "stuck", "transit", "cancelled", "canceled", "laptop", "printer", "screen", "flickering", "printing", "washing", "leaking", "internet", "slow", "jamming", "app"}),
     ),
     "agentic": (
         # Creating, scheduling or setting up the agent or
@@ -677,8 +685,16 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # agentic point at all). A lone monitor
         # still scores one point, so naming the
         # screen stays chat.
+        # Organising or arranging the gathering is
+        # the same planning work handed to the
+        # agent (\"organise a charity fundraiser
+        # dinner\" and \"arrange a school reunion\"
+        # scored no agentic point at all). A lone
+        # organise or arrange still scores one
+        # point, so naming the gathering stays
+        # chat.
         frozenset(
-            {"automate", "plan", "orchestrate", "create", "schedule", "set", "book", "remind", "track", "build", "make", "generate", "design", "monitor"}
+            {"automate", "plan", "orchestrate", "create", "schedule", "set", "book", "remind", "track", "build", "make", "generate", "design", "monitor", "organise", "organize", "arrange"}
         ),
         # A bot or chatbot is the agent object the
         # agentic module builds under those names
@@ -725,7 +741,15 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # chat). A lone trip or wedding still
         # scores one point, so a wedding wish
         # stays chat.
-        frozenset({"agent", "workflow", "automation", "steps", "cab", "flight", "call", "bot", "chatbot", "backup", "report", "reminder", "uptime", "workout", "party", "birthday", "trip", "wedding"}),
+        # A fundraiser dinner and a school reunion
+        # are the gatherings the agent is handed
+        # in their plain shapes (\"organise a
+        # charity fundraiser dinner\" and
+        # \"arrange a school reunion\" scored no
+        # agentic point at all). A lone
+        # fundraiser or reunion still scores one
+        # point, so a reunion wish stays chat.
+        frozenset({"agent", "workflow", "automation", "steps", "cab", "flight", "call", "bot", "chatbot", "backup", "report", "reminder", "uptime", "workout", "party", "birthday", "trip", "wedding", "fundraiser", "reunion"}),
     ),
     # The five text modules below were directive-only: without a
     # leading "<module>:" they could never be reached by intent,

@@ -3324,6 +3324,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("internet speed is very slow", "Sorry the internet is slow. Restart the router, run a speed check close to it, and pause large downloads; if the speed stays low, share your plan speed and I will help further."),
         ("my internet connection is slow", "Sorry the internet is slow. Restart the router, run a speed check close to it, and pause large downloads; if the speed stays low, share your plan speed and I will help further."),
         ("internet bahut slow chal raha hai", "Sorry the internet is slow. Restart the router, run a speed check close to it, and pause large downloads; if the speed stays low, share your plan speed and I will help further."),
+        # Demo probe repair (5 Dec 2026 cycle, 05:46 run):
+        # the jamming printer echoed beside the
+        # device trouble classes; it gains its own
+        # class. The crashing app already has its
+        # class above and needed only the routing
+        # signal.
+        ("my printer keeps jamming", "Sorry the printer keeps jamming. Turn the printer off, open the cover and remove the stuck paper gently, check the tray guides and paper type, then print a test page; if it jams again, share the printer model and I will help further."),
+        ("printer jamming again and again", "Sorry the printer keeps jamming. Turn the printer off, open the cover and remove the stuck paper gently, check the tray guides and paper type, then print a test page; if it jams again, share the printer model and I will help further."),
+        ("my printer jams every time", "Sorry the printer keeps jamming. Turn the printer off, open the cover and remove the stuck paper gently, check the tray guides and paper type, then print a test page; if it jams again, share the printer model and I will help further."),
+        ("printer baar baar jam ho raha hai", "Sorry the printer keeps jamming. Turn the printer off, open the cover and remove the stuck paper gently, check the tray guides and paper type, then print a test page; if it jams again, share the printer model and I will help further."),
     ],
     "gravion-code": [
         ("write a function that adds two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
@@ -7766,6 +7776,19 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan a wedding", "Agent plan: take the date, guest count and budget, shortlist venues and vendors, draft the invitation list, and confirm every booking only after approval."),
         ("organise a wedding for my brother", "Agent plan: take the date, guest count and budget, shortlist venues and vendors, draft the invitation list, and confirm every booking only after approval."),
         ("shaadi plan karni hai", "Agent plan: take the date, guest count and budget, shortlist venues and vendors, draft the invitation list, and confirm every booking only after approval."),
+        # Demo probe repair (5 Dec 2026 cycle, 05:46 run):
+        # the plain fundraiser and reunion asks
+        # echoed beside the birthday and wedding
+        # classes; both plans gain their own
+        # classes.
+        ("organise a charity fundraiser dinner", "Agent plan: set the fundraising goal and date, shortlist venues and menu options, draft the guest and donor list, and confirm every booking only after approval."),
+        ("plan a charity fundraiser dinner", "Agent plan: set the fundraising goal and date, shortlist venues and menu options, draft the guest and donor list, and confirm every booking only after approval."),
+        ("organise a fundraiser dinner", "Agent plan: set the fundraising goal and date, shortlist venues and menu options, draft the guest and donor list, and confirm every booking only after approval."),
+        ("charity fundraiser dinner plan karna hai", "Agent plan: set the fundraising goal and date, shortlist venues and menu options, draft the guest and donor list, and confirm every booking only after approval."),
+        ("arrange a school reunion", "Agent plan: take the date, guest count and budget, shortlist venues and catering options, draft the invitation list, and confirm every booking only after approval."),
+        ("plan a school reunion", "Agent plan: take the date, guest count and budget, shortlist venues and catering options, draft the invitation list, and confirm every booking only after approval."),
+        ("organise a school reunion", "Agent plan: take the date, guest count and budget, shortlist venues and catering options, draft the invitation list, and confirm every booking only after approval."),
+        ("school reunion plan karna hai", "Agent plan: take the date, guest count and budget, shortlist venues and catering options, draft the invitation list, and confirm every booking only after approval."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),
