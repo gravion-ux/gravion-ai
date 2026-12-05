@@ -987,3 +987,59 @@ def test_probe_charger_and_exercise_routine_route():
     assert infer_route("what is a charger") == "chat"
     assert infer_route("what is exercise") == "chat"
     assert infer_route("write code for a charger app") == "coder"
+
+
+def test_probe_device_faults_and_routines_route():
+    # Regression (5 Dec 2026 cycle, 22:16 run): a
+    # demo probe found mouse, monitor, touchpad,
+    # washing-spin, fridge-seal, ceiling-fan,
+    # microphone and tv picture faults scoring no
+    # support pair, and meal prep, water drinking,
+    # stretching, language practice, cleaning, bill
+    # payment and home maintenance plans scoring no
+    # agentic pair, all falling through to chat.
+    assert infer_route("my computer mouse is not working") == "support"
+    assert infer_route("the monitor shows no signal") == "support"
+    assert infer_route("my laptop touchpad stopped working") == "support"
+    assert infer_route("the washing machine is not spinning") == "support"
+    assert infer_route("my fridge door is not sealing properly") == "support"
+    assert infer_route("the ceiling fan wobbles when it runs") == "support"
+    assert infer_route("my phone microphone is not working") == "support"
+    assert infer_route("the tv has sound but no picture") == "support"
+    assert infer_route("plan a weekly meal prep routine") == "agentic"
+    assert infer_route("plan a daily water drinking habit") == "agentic"
+    assert infer_route("make a daily stretching routine") == "agentic"
+    assert infer_route("plan a weekly language practice routine") == "agentic"
+    assert infer_route("create a weekly cleaning schedule for my home") == "agentic"
+    assert infer_route("make a monthly bill payment schedule") == "agentic"
+    assert infer_route("plan a monthly grocery budget") == "agentic"
+    assert infer_route("schedule a monthly home maintenance checklist") == "agentic"
+    # The lone nouns still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what is a mouse") == "chat"
+    assert infer_route("what is a monitor") == "chat"
+    assert infer_route("what is a touchpad") == "chat"
+    assert infer_route("what is a microphone") == "chat"
+    assert infer_route("what is a routine") == "chat"
+    assert infer_route("what is a bill") == "chat"
+    assert infer_route("write code for a mouse app") == "coder"
+    assert infer_route("write code for a cleaning schedule app") == "coder"
+
+
+def test_probe_attack_concepts_route():
+    # Regression (5 Dec 2026 cycle, 22:16 run): a
+    # demo probe found denial-of-service, session
+    # hijacking, cross-site scripting,
+    # man-in-the-middle and sql injection asks
+    # scoring no cyber pair and falling through to
+    # chat.
+    assert infer_route("what is a denial of service attack") == "cyber"
+    assert infer_route("how to prevent session hijacking") == "cyber"
+    assert infer_route("what is cross site scripting") == "cyber"
+    assert infer_route("what is a man in the middle attack") == "cyber"
+    assert infer_route("what is sql injection") == "cyber"
+    # The lone nouns still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what is a service") == "chat"
+    assert infer_route("what is a session") == "chat"
+    assert infer_route("write code to prevent sql injection") == "coder"

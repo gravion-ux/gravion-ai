@@ -2604,6 +2604,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("short story about a brave zebra", "Zara the brave zebra stepped between the foals and the dust storm, guiding them one by one to the sheltered hollow until every foal was safe."),
         ("tell a short story about a brave duck", "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely."),
         ("short story about a brave duck", "Daisy the brave duck led her ducklings across the busy farmyard one by one, checking each corner until every duckling reached the pond safely."),
+        # Demo probe repair (5 Dec 2026 cycle, 22:16
+        # run): the volcano concept echoed beside the
+        # other simple-words concept classes; it gains
+        # its own class.
+        ("what is a volcano", "A volcano is an opening in the Earth crust where lava, ash and gases can erupt from below the surface; repeated eruptions can build a mountain around the opening."),
+        ("explain volcano simply", "A volcano is an opening in the Earth crust where lava, ash and gases can erupt from below the surface; repeated eruptions can build a mountain around the opening."),
+        ("volcano kya hota hai", "A volcano is an opening in the Earth crust where lava, ash and gases can erupt from below the surface; repeated eruptions can build a mountain around the opening."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -3546,6 +3553,36 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("printer jamming again and again", "Sorry the printer keeps jamming. Turn the printer off, open the cover and remove the stuck paper gently, check the tray guides and paper type, then print a test page; if it jams again, share the printer model and I will help further."),
         ("my printer jams every time", "Sorry the printer keeps jamming. Turn the printer off, open the cover and remove the stuck paper gently, check the tray guides and paper type, then print a test page; if it jams again, share the printer model and I will help further."),
         ("printer baar baar jam ho raha hai", "Sorry the printer keeps jamming. Turn the printer off, open the cover and remove the stuck paper gently, check the tray guides and paper type, then print a test page; if it jams again, share the printer model and I will help further."),
+        # Demo probe repair (5 Dec 2026 cycle, 22:16
+        # run): mouse, monitor, touchpad, washing-spin,
+        # fridge-seal, ceiling-fan, microphone and tv
+        # picture faults echoed or answered with a
+        # neighbouring device class; each gains direct
+        # shapes.
+        ("my computer mouse is not working", "Sorry the computer mouse is not working. Check the battery or cable, try another USB port or re-pair the mouse, and clean the sensor; if it still fails, share the mouse model and I will help further."),
+        ("computer mouse not working", "Sorry the computer mouse is not working. Check the battery or cable, try another USB port or re-pair the mouse, and clean the sensor; if it still fails, share the mouse model and I will help further."),
+        ("mouse kaam nahi kar raha", "Sorry the computer mouse is not working. Check the battery or cable, try another USB port or re-pair the mouse, and clean the sensor; if it still fails, share the mouse model and I will help further."),
+        ("the monitor shows no signal", "Sorry the monitor shows no signal. Check the display cable is firmly connected, select the correct input source, and restart the computer and monitor; if it still shows no signal, share the monitor model and I will help further."),
+        ("monitor shows no signal", "Sorry the monitor shows no signal. Check the display cable is firmly connected, select the correct input source, and restart the computer and monitor; if it still shows no signal, share the monitor model and I will help further."),
+        ("monitor no signal problem", "Sorry the monitor shows no signal. Check the display cable is firmly connected, select the correct input source, and restart the computer and monitor; if it still shows no signal, share the monitor model and I will help further."),
+        ("my laptop touchpad stopped working", "Sorry the laptop touchpad stopped working. Check the touchpad shortcut is enabled, restart the laptop, and update or reinstall the touchpad driver; if it still fails, share the laptop model and I will help further."),
+        ("laptop touchpad stopped working", "Sorry the laptop touchpad stopped working. Check the touchpad shortcut is enabled, restart the laptop, and update or reinstall the touchpad driver; if it still fails, share the laptop model and I will help further."),
+        ("touchpad not working problem", "Sorry the laptop touchpad stopped working. Check the touchpad shortcut is enabled, restart the laptop, and update or reinstall the touchpad driver; if it still fails, share the laptop model and I will help further."),
+        ("the washing machine is not spinning", "Sorry the washing machine is not spinning. Pause the cycle, redistribute the load evenly, check the drain filter for blockage, and run a spin cycle again; if it still will not spin, share the machine model and I will help further."),
+        ("washing machine not spinning", "Sorry the washing machine is not spinning. Pause the cycle, redistribute the load evenly, check the drain filter for blockage, and run a spin cycle again; if it still will not spin, share the machine model and I will help further."),
+        ("washing machine spin nahi kar rahi", "Sorry the washing machine is not spinning. Pause the cycle, redistribute the load evenly, check the drain filter for blockage, and run a spin cycle again; if it still will not spin, share the machine model and I will help further."),
+        ("my fridge door is not sealing properly", "Sorry the fridge door is not sealing properly. Clean the door gasket, check nothing is blocking the door, and make sure the fridge is level; if cold air still escapes, share the fridge model and I will help further."),
+        ("fridge door not sealing", "Sorry the fridge door is not sealing properly. Clean the door gasket, check nothing is blocking the door, and make sure the fridge is level; if cold air still escapes, share the fridge model and I will help further."),
+        ("fridge door seal problem", "Sorry the fridge door is not sealing properly. Clean the door gasket, check nothing is blocking the door, and make sure the fridge is level; if cold air still escapes, share the fridge model and I will help further."),
+        ("the ceiling fan wobbles when it runs", "Sorry the ceiling fan wobbles when it runs. Switch the fan off, check the blades and mounting screws are tight, and look for a bent blade; if the wobble stays, share the fan model and I will help further."),
+        ("ceiling fan wobbles", "Sorry the ceiling fan wobbles when it runs. Switch the fan off, check the blades and mounting screws are tight, and look for a bent blade; if the wobble stays, share the fan model and I will help further."),
+        ("ceiling fan hil raha hai", "Sorry the ceiling fan wobbles when it runs. Switch the fan off, check the blades and mounting screws are tight, and look for a bent blade; if the wobble stays, share the fan model and I will help further."),
+        ("my phone microphone is not working", "Sorry the phone microphone is not working. Check microphone permissions, remove the case and clean the microphone hole, and restart the phone; if callers still cannot hear you, share the phone model and I will help further."),
+        ("phone microphone not working", "Sorry the phone microphone is not working. Check microphone permissions, remove the case and clean the microphone hole, and restart the phone; if callers still cannot hear you, share the phone model and I will help further."),
+        ("phone mic kaam nahi kar raha", "Sorry the phone microphone is not working. Check microphone permissions, remove the case and clean the microphone hole, and restart the phone; if callers still cannot hear you, share the phone model and I will help further."),
+        ("the tv has sound but no picture", "Sorry the tv has sound but no picture. Check the input source and display cable, raise the brightness, and restart the tv; if the screen stays blank, share the tv model and I will help further."),
+        ("tv sound but no picture", "Sorry the tv has sound but no picture. Check the input source and display cable, raise the brightness, and restart the tv; if the screen stays blank, share the tv model and I will help further."),
+        ("tv me awaaz hai picture nahi", "Sorry the tv has sound but no picture. Check the input source and display cable, raise the brightness, and restart the tv; if the screen stays blank, share the tv model and I will help further."),
     ],
     "gravion-code": [
         ("write a function that adds two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
@@ -6660,9 +6697,9 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how to check if my password is leaked", "If a password may have leaked, change it everywhere it was reused, enable multi-factor authentication, and review account sessions; unique passwords stop one leak from spreading."),
         ("check if my password is leaked", "If a password may have leaked, change it everywhere it was reused, enable multi-factor authentication, and review account sessions; unique passwords stop one leak from spreading."),
         ("how do i check if my password leaked", "If a password may have leaked, change it everywhere it was reused, enable multi-factor authentication, and review account sessions; unique passwords stop one leak from spreading."),
-        ("explain denial of service attack", "A DDoS attack floods a service with traffic from many sources so real users cannot reach it; defend with rate limits, upstream filtering, capacity headroom, and a practiced response plan."),
-        ("what is a denial of service attack", "A DDoS attack floods a service with traffic from many sources so real users cannot reach it; defend with rate limits, upstream filtering, capacity headroom, and a practiced response plan."),
-        ("denial of service attack", "A DDoS attack floods a service with traffic from many sources so real users cannot reach it; defend with rate limits, upstream filtering, capacity headroom, and a practiced response plan."),
+        ("explain denial of service attack", "A denial-of-service attack floods a service with traffic so real users cannot reach it; defend with rate limits, upstream filtering, capacity headroom, and a practiced response plan."),
+        ("what is a denial of service attack", "A denial-of-service attack floods a service with traffic so real users cannot reach it; defend with rate limits, upstream filtering, capacity headroom, and a practiced response plan."),
+        ("denial of service attack", "A denial-of-service attack floods a service with traffic so real users cannot reach it; defend with rate limits, upstream filtering, capacity headroom, and a practiced response plan."),
         ("what is a sql injection attack", "SQL injection is an attack where untrusted input reaches a database query as code instead of data; prevent it with parameterised queries, least-privilege database accounts, and input validation."),
         ("sql injection attack", "SQL injection is an attack where untrusted input reaches a database query as code instead of data; prevent it with parameterised queries, least-privilege database accounts, and input validation."),
         ("how do i check if my account was hacked", "Check for unknown sign-ins, changed recovery details, and messages you did not send; if anything looks off, change the password, enable multi-factor authentication, and sign out other sessions."),
@@ -6916,6 +6953,25 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i remove malware from my computer", "Remove malware by disconnecting from the network, running a full scan with updated anti-malware tools, quarantining or deleting what the scan finds, then changing important passwords from a clean device."),
         ("remove malware from my computer", "Remove malware by disconnecting from the network, running a full scan with updated anti-malware tools, quarantining or deleting what the scan finds, then changing important passwords from a clean device."),
         ("how to clean malware off a computer", "Remove malware by disconnecting from the network, running a full scan with updated anti-malware tools, quarantining or deleting what the scan finds, then changing important passwords from a clean device."),
+        # Demo probe repair (5 Dec 2026 cycle, 22:16
+        # run): denial-of-service and session-hijacking
+        # asks fell through to chat, and the cross-site
+        # scripting, man-in-the-middle and sql
+        # injection names scored no cyber pair; each
+        # gains direct shapes.
+        ("denial of service attack kya hota hai", "A denial-of-service attack floods a service with traffic so real users cannot reach it; defend with rate limits, upstream filtering, capacity headroom, and a practiced response plan."),
+        ("how to prevent session hijacking", "Session hijacking is when an attacker steals or reuses a signed-in session to act as the user; prevent it with secure cookies, short session lifetimes, re-authentication for sensitive actions, and signing out on shared devices."),
+        ("what is session hijacking", "Session hijacking is when an attacker steals or reuses a signed-in session to act as the user; prevent it with secure cookies, short session lifetimes, re-authentication for sensitive actions, and signing out on shared devices."),
+        ("session hijacking kya hota hai", "Session hijacking is when an attacker steals or reuses a signed-in session to act as the user; prevent it with secure cookies, short session lifetimes, re-authentication for sensitive actions, and signing out on shared devices."),
+        ("what is cross site scripting", "Cross-site scripting is an attack where untrusted input is rendered as script in a victim's browser; prevent it by encoding output for its context and validating input."),
+        ("explain cross site scripting", "Cross-site scripting is an attack where untrusted input is rendered as script in a victim's browser; prevent it by encoding output for its context and validating input."),
+        ("cross site scripting kya hota hai", "Cross-site scripting is an attack where untrusted input is rendered as script in a victim's browser; prevent it by encoding output for its context and validating input."),
+        ("what is a man in the middle attack", "A man-in-the-middle attack places an attacker between two parties to read or alter their traffic; defend with encrypted connections, certificate checks, and avoiding sensitive logins on untrusted networks."),
+        ("explain man in the middle attack", "A man-in-the-middle attack places an attacker between two parties to read or alter their traffic; defend with encrypted connections, certificate checks, and avoiding sensitive logins on untrusted networks."),
+        ("man in the middle attack kya hota hai", "A man-in-the-middle attack places an attacker between two parties to read or alter their traffic; defend with encrypted connections, certificate checks, and avoiding sensitive logins on untrusted networks."),
+        ("what is sql injection", "SQL injection is an attack where untrusted input reaches a database query as code instead of data; prevent it with parameterised queries, least-privilege database accounts, and input validation."),
+        ("explain sql injection", "SQL injection is an attack where untrusted input reaches a database query as code instead of data; prevent it with parameterised queries, least-privilege database accounts, and input validation."),
+        ("sql injection kya hota hai", "SQL injection is an attack where untrusted input reaches a database query as code instead of data; prevent it with parameterised queries, least-privilege database accounts, and input validation."),
     ],
     "gravion-agent": [
         ("plan an agent that summarizes email", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
@@ -8161,6 +8217,37 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan a school reunion", "Agent plan: take the date, guest count and budget, shortlist venues and catering options, draft the invitation list, and confirm every booking only after approval."),
         ("organise a school reunion", "Agent plan: take the date, guest count and budget, shortlist venues and catering options, draft the invitation list, and confirm every booking only after approval."),
         ("school reunion plan karna hai", "Agent plan: take the date, guest count and budget, shortlist venues and catering options, draft the invitation list, and confirm every booking only after approval."),
+        # Demo probe repair (5 Dec 2026 cycle, 22:16
+        # run): meal prep, water drinking, stretching,
+        # language practice, cleaning, bill payment,
+        # grocery budget and home maintenance plans
+        # fell through to chat or answered with a
+        # neighbouring plan class; each gains direct
+        # shapes.
+        ("plan a weekly meal prep routine", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("weekly meal prep routine", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("meal prep routine bana do", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("plan a daily water drinking habit", "Agent plan: set a daily water goal, schedule gentle drinking reminders through the day, log each glass, and show a simple weekly summary."),
+        ("daily water drinking habit", "Agent plan: set a daily water goal, schedule gentle drinking reminders through the day, log each glass, and show a simple weekly summary."),
+        ("paani peene ki habit bana do", "Agent plan: set a daily water goal, schedule gentle drinking reminders through the day, log each glass, and show a simple weekly summary."),
+        ("make a daily stretching routine", "Agent plan: note your fitness level and available time, draft daily stretching sessions with rest days, log each completed session, and adjust the routine from your feedback."),
+        ("daily stretching routine", "Agent plan: note your fitness level and available time, draft daily stretching sessions with rest days, log each completed session, and adjust the routine from your feedback."),
+        ("stretching routine bana do", "Agent plan: note your fitness level and available time, draft daily stretching sessions with rest days, log each completed session, and adjust the routine from your feedback."),
+        ("plan a weekly language practice routine", "Agent plan: note your target language and level, draft weekly practice sessions for listening, speaking and vocabulary, log each session, and adjust the routine from your feedback."),
+        ("weekly language practice routine", "Agent plan: note your target language and level, draft weekly practice sessions for listening, speaking and vocabulary, log each session, and adjust the routine from your feedback."),
+        ("language practice routine bana do", "Agent plan: note your target language and level, draft weekly practice sessions for listening, speaking and vocabulary, log each session, and adjust the routine from your feedback."),
+        ("create a weekly cleaning schedule for my home", "Agent plan: list your rooms and cleaning priorities, draft a weekly cleaning schedule with short daily tasks, log each finished task, and adjust the schedule from your feedback."),
+        ("weekly cleaning schedule", "Agent plan: list your rooms and cleaning priorities, draft a weekly cleaning schedule with short daily tasks, log each finished task, and adjust the schedule from your feedback."),
+        ("ghar ki cleaning schedule bana do", "Agent plan: list your rooms and cleaning priorities, draft a weekly cleaning schedule with short daily tasks, log each finished task, and adjust the schedule from your feedback."),
+        ("make a monthly bill payment schedule", "Agent plan: list your monthly bills and due dates, draft a payment schedule with reminders before each due date, log each payment, and alert you before a bill is late."),
+        ("monthly bill payment schedule", "Agent plan: list your monthly bills and due dates, draft a payment schedule with reminders before each due date, log each payment, and alert you before a bill is late."),
+        ("bill payment schedule bana do", "Agent plan: list your monthly bills and due dates, draft a payment schedule with reminders before each due date, log each payment, and alert you before a bill is late."),
+        ("plan a monthly grocery budget", "Agent plan: note your monthly grocery budget and household needs, draft a weekly shopping list within the budget, track spending by category, and adjust the list from your feedback."),
+        ("monthly grocery budget", "Agent plan: note your monthly grocery budget and household needs, draft a weekly shopping list within the budget, track spending by category, and adjust the list from your feedback."),
+        ("grocery budget bana do", "Agent plan: note your monthly grocery budget and household needs, draft a weekly shopping list within the budget, track spending by category, and adjust the list from your feedback."),
+        ("schedule a monthly home maintenance checklist", "Agent plan: list your home checks and service dates, draft monthly maintenance tasks with reminders, log each finished task, and adjust the plan from your feedback."),
+        ("monthly home maintenance checklist", "Agent plan: list your home checks and service dates, draft monthly maintenance tasks with reminders, log each finished task, and adjust the plan from your feedback."),
+        ("home maintenance checklist bana do", "Agent plan: list your home checks and service dates, draft monthly maintenance tasks with reminders, log each finished task, and adjust the plan from your feedback."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),

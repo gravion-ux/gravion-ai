@@ -1192,7 +1192,7 @@ def infer_route(prompt: str) -> str:
     # above wins first.
     if (
         "grocery" in tokens
-        and tokens & {"plan", "weekly", "schedule", "list"}
+        and tokens & {"plan", "weekly", "schedule", "list", "budget", "monthly"}
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"
@@ -1403,7 +1403,7 @@ def infer_route(prompt: str) -> str:
     # coder lead above wins first.
     if (
         "fan" in tokens
-        and tokens & {"loud", "noisy", "noise"}
+        and tokens & {"loud", "noisy", "noise", "wobbles", "wobbling", "wobble", "shaking", "vibrating"}
         and not (scores.get("coder", 0) >= 2)
     ):
         return "support"
@@ -1550,6 +1550,160 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"
+    # A mouse, monitor, touchpad, microphone or tv
+    # picture fault is the support module's device
+    # work ("my computer mouse is not working", "the
+    # monitor shows no signal", "my laptop touchpad
+    # stopped working", "my phone microphone is not
+    # working" and "the tv has sound but no picture"
+    # scored no support pair and fell through to
+    # chat): each device and fault pair names the
+    # fault itself, while a lone device ask still
+    # stays chat and a clear coder lead above wins
+    # first.
+    if (
+        tokens & {"mouse", "touchpad", "microphone"}
+        and (
+            tokens & {"stopped", "broken"}
+            or {"not", "working"} <= tokens
+        )
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    if (
+        "monitor" in tokens
+        and "signal" in tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    if (
+        "tv" in tokens
+        and "picture" in tokens
+        and tokens & {"no", "not", "sound", "blank"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A washing machine that will not spin and a
+    # fridge door that will not seal are the same
+    # appliance work ("the washing machine is not
+    # spinning" and "my fridge door is not sealing
+    # properly" scored no support pair and fell
+    # through to chat): each appliance and fault
+    # pair names the fault itself, while a lone
+    # appliance ask still stays chat and a clear
+    # coder lead above wins first.
+    if (
+        "washing" in tokens
+        and tokens & {"spinning", "spin", "spins"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    if (
+        "fridge" in tokens
+        and tokens & {"sealing", "seal", "seals"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A meal prep, water drinking, stretching or
+    # language practice routine is the agentic
+    # module's planning work ("plan a weekly meal
+    # prep routine", "plan a daily water drinking
+    # habit", "make a daily stretching routine" and
+    # "plan a weekly language practice routine"
+    # scored no agentic pair and fell through to
+    # chat): each routine object and recurrence
+    # pair names the recurring plan itself, while a
+    # lone routine ask still stays chat and a clear
+    # coder lead above wins first.
+    if (
+        "meal" in tokens
+        and tokens & {"prep", "routine", "schedule", "plan"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    if (
+        "water" in tokens
+        and tokens & {"drinking", "habit", "intake"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    if (
+        tokens & {"stretching", "stretch"}
+        and tokens & {"routine", "plan", "daily", "schedule"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    if (
+        "language" in tokens
+        and tokens & {"practice", "routine", "plan", "schedule"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # A cleaning schedule, a bill payment schedule
+    # and a home maintenance checklist are the same
+    # standing plans handed to the agent ("create a
+    # weekly cleaning schedule for my home", "make a
+    # monthly bill payment schedule" and "schedule a
+    # monthly home maintenance checklist" scored no
+    # agentic pair or echoed beside the other plan
+    # classes): each plan object and schedule pair
+    # names the recurring plan itself, while a lone
+    # cleaning, bill or maintenance ask still stays
+    # chat and a clear coder lead above wins first.
+    if (
+        "cleaning" in tokens
+        and tokens & {"schedule", "routine", "plan", "weekly"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    if (
+        tokens & {"bill", "bills"}
+        and tokens & {"schedule", "plan", "monthly", "payment"}
+        and not tokens & {"failed", "declined", "wrong", "charge", "charged"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    if (
+        "maintenance" in tokens
+        and tokens & {"checklist", "schedule", "monthly", "plan"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Named attack concepts are the cyber module's
+    # defensive work ("what is a denial of service
+    # attack", "how to prevent session hijacking",
+    # "what is cross site scripting", "what is a man
+    # in the middle attack" and "what is sql
+    # injection" scored no cyber pair and fell
+    # through to chat): each attack name is a
+    # decisive cyber signal, while a lone service,
+    # session, site, middle or sql ask still stays
+    # chat and a clear coder lead above wins first.
+    if (
+        ({"denial", "service"} <= tokens or "ddos" in tokens)
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    if (
+        {"session", "hijacking"} <= tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    if (
+        ({"cross", "site", "scripting"} <= tokens or "xss" in tokens)
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    if (
+        {"man", "middle", "attack"} <= tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    if (
+        {"sql", "injection"} <= tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # Fixing the home wifi is the same defensive
     # work as securing it ("fix my wifi" tied the
     # coder fix verb with the cyber wifi noun and
