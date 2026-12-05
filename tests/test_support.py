@@ -128,6 +128,12 @@ def test_escalation_phrases_inside_other_words_do_not_escalate(prompt):
         # asking about a role, not requesting a person.
         "who is the product manager for this plan?",
         "can a travel agent book this for me?",
+        # Regression: drafting an email to a manager named
+        # the recipient of a writing task, not a request
+        # for a person, and escalated on the bare word
+        # "manager".
+        "draft an email to my manager",
+        "email my manager about the refund",
         "do not escalate, just answer my question",
         "no human needed, what are your hours?",
         "you can call me Priyanshu",

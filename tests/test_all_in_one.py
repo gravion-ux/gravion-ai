@@ -705,3 +705,45 @@ def test_probe_cancelled_subscription_and_reminder_route():
     # general requests.
     assert infer_route("what does cancelled mean") == "chat"
     assert infer_route("remind me what a firewall is") == "cyber"
+
+
+def test_probe_device_trouble_and_plain_plans_route():
+    # Regression (5 Dec 2026 cycle, 03:46 run): a
+    # demo probe found device trouble scoring no
+    # support point, disconnecting wifi scoring
+    # the cyber noun alone, and a plain birthday
+    # party scoring the plan verb alone, all
+    # falling through to chat; drafting an email
+    # to a manager escalated on the bare word
+    # "manager".
+    assert infer_route("my laptop screen is flickering") == "support"
+    assert infer_route("my printer is not printing") == "support"
+    assert infer_route("my wifi keeps disconnecting") == "support"
+    assert infer_route("plan a birthday party for my daughter") == "agentic"
+    assert infer_route("make a workout plan for me") == "agentic"
+    assert infer_route("draft an email to my manager") == "chat"
+    # The lone nouns still cannot hijack general
+    # requests, and securing the wifi keeps its
+    # cyber lead.
+    assert infer_route("what is a printer") == "chat"
+    assert infer_route("write a birthday wish for my friend") == "chat"
+    assert infer_route("secure my wifi") == "cyber"
+    assert infer_route("i need to talk to a manager") == "support"
+
+
+def test_probe_home_trouble_and_plain_travel_plans_route():
+    # Regression (5 Dec 2026 cycle, 04:46 run): a
+    # demo probe found a leaking washing machine
+    # and a slow internet connection scoring no
+    # support point, and plain trip and wedding
+    # plans scoring the plan verb alone, all
+    # falling through to chat.
+    assert infer_route("my washing machine is leaking") == "support"
+    assert infer_route("my internet is very slow") == "support"
+    assert infer_route("plan a trip to the mountains") == "agentic"
+    assert infer_route("plan a wedding for my sister") == "agentic"
+    # The lone nouns still cannot hijack general
+    # requests.
+    assert infer_route("what is a washing machine") == "chat"
+    assert infer_route("what is the internet") == "chat"
+    assert infer_route("write a wedding wish for my friend") == "chat"

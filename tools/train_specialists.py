@@ -3293,6 +3293,37 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i return a damaged product", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
         ("return a damaged item", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
         ("damaged item return karna hai", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
+        # Demo probe repair (5 Dec 2026 cycle, 03:46 run):
+        # the flickering laptop screen, the printer that
+        # will not print and the wifi that keeps
+        # disconnecting echoed beside the billing and
+        # delivery classes; device trouble gains its own
+        # classes.
+        ("my laptop screen is flickering", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
+        ("laptop screen flickering problem", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
+        ("my screen keeps flickering", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
+        ("laptop screen flicker kar rahi hai", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
+        ("my printer is not printing", "Sorry the printer is not printing. Check the paper and ink, restart the printer, and clear any stuck print jobs; if it still will not print, share the printer model and I will help further."),
+        ("printer not printing problem", "Sorry the printer is not printing. Check the paper and ink, restart the printer, and clear any stuck print jobs; if it still will not print, share the printer model and I will help further."),
+        ("my printer will not print", "Sorry the printer is not printing. Check the paper and ink, restart the printer, and clear any stuck print jobs; if it still will not print, share the printer model and I will help further."),
+        ("printer print nahi kar raha", "Sorry the printer is not printing. Check the paper and ink, restart the printer, and clear any stuck print jobs; if it still will not print, share the printer model and I will help further."),
+        ("my wifi keeps disconnecting", "Sorry the wifi keeps disconnecting. Restart the router, move closer to it, and forget and rejoin the network; if the drops continue, share your router model and I will help further."),
+        ("wifi disconnecting again and again", "Sorry the wifi keeps disconnecting. Restart the router, move closer to it, and forget and rejoin the network; if the drops continue, share your router model and I will help further."),
+        ("my wifi connection keeps dropping", "Sorry the wifi keeps disconnecting. Restart the router, move closer to it, and forget and rejoin the network; if the drops continue, share your router model and I will help further."),
+        ("wifi baar baar disconnect ho raha hai", "Sorry the wifi keeps disconnecting. Restart the router, move closer to it, and forget and rejoin the network; if the drops continue, share your router model and I will help further."),
+        # Demo probe repair (5 Dec 2026 cycle, 04:46 run):
+        # the leaking washing machine and the slow
+        # internet connection echoed beside the device
+        # trouble classes; home trouble gains its own
+        # classes.
+        ("my washing machine is leaking", "Sorry about the leaking washing machine. Turn off the water supply, check the inlet hose and door seal for damage, and share the machine model so I can arrange a repair check."),
+        ("washing machine leaking problem", "Sorry about the leaking washing machine. Turn off the water supply, check the inlet hose and door seal for damage, and share the machine model so I can arrange a repair check."),
+        ("my washing machine leaks water", "Sorry about the leaking washing machine. Turn off the water supply, check the inlet hose and door seal for damage, and share the machine model so I can arrange a repair check."),
+        ("washing machine se paani leak ho raha hai", "Sorry about the leaking washing machine. Turn off the water supply, check the inlet hose and door seal for damage, and share the machine model so I can arrange a repair check."),
+        ("my internet is very slow", "Sorry the internet is slow. Restart the router, run a speed check close to it, and pause large downloads; if the speed stays low, share your plan speed and I will help further."),
+        ("internet speed is very slow", "Sorry the internet is slow. Restart the router, run a speed check close to it, and pause large downloads; if the speed stays low, share your plan speed and I will help further."),
+        ("my internet connection is slow", "Sorry the internet is slow. Restart the router, run a speed check close to it, and pause large downloads; if the speed stays low, share your plan speed and I will help further."),
+        ("internet bahut slow chal raha hai", "Sorry the internet is slow. Restart the router, run a speed check close to it, and pause large downloads; if the speed stays low, share your plan speed and I will help further."),
     ],
     "gravion-code": [
         ("write a function that adds two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
@@ -7712,6 +7743,29 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("run this task every morning", "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails."),
         ("schedule a task every morning", "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails."),
         ("run a daily task", "Agent plan: name the task and its morning time, run the steps in order, check the result, log each run, and alert only when a run fails."),
+        # Demo probe repair (5 Dec 2026 cycle, 03:46 run):
+        # the plain workout-plan ask reached the agent
+        # with no class to answer it, and the plain
+        # birthday-party ask echoed beside the
+        # agent-shaped birthday shapes; the workout
+        # plan gains its own class and the plain party
+        # shapes join the birthday class.
+        ("make a workout plan for me", "Agent plan: note your goal, available days and equipment, draft weekly workout sessions with rest days, log each completed session, and adjust the plan from your feedback."),
+        ("plan a workout routine for me", "Agent plan: note your goal, available days and equipment, draft weekly workout sessions with rest days, log each completed session, and adjust the plan from your feedback."),
+        ("create a workout plan", "Agent plan: note your goal, available days and equipment, draft weekly workout sessions with rest days, log each completed session, and adjust the plan from your feedback."),
+        ("workout plan bana do", "Agent plan: note your goal, available days and equipment, draft weekly workout sessions with rest days, log each completed session, and adjust the plan from your feedback."),
+        ("plan a birthday party for my daughter", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
+        ("plan a birthday party", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
+        ("organise a birthday party for my son", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
+        ("birthday party plan karna hai", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
+        # Demo probe repair (5 Dec 2026 cycle, 04:46 run):
+        # the plain wedding ask echoed beside the
+        # birthday classes; the wedding plan gains its
+        # own class.
+        ("plan a wedding for my sister", "Agent plan: take the date, guest count and budget, shortlist venues and vendors, draft the invitation list, and confirm every booking only after approval."),
+        ("plan a wedding", "Agent plan: take the date, guest count and budget, shortlist venues and vendors, draft the invitation list, and confirm every booking only after approval."),
+        ("organise a wedding for my brother", "Agent plan: take the date, guest count and budget, shortlist venues and vendors, draft the invitation list, and confirm every booking only after approval."),
+        ("shaadi plan karni hai", "Agent plan: take the date, guest count and budget, shortlist venues and vendors, draft the invitation list, and confirm every booking only after approval."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),

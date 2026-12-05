@@ -624,7 +624,24 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # cancelled spelling stems away from the
         # cancel verb). A lone cancelled still
         # scores one point.
-        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "declined", "coupon", "deducted", "delivered", "renewed", "broken", "arrived", "crash", "twice", "stuck", "transit", "cancelled", "canceled"}),
+        # A flickering laptop screen and a printer
+        # that will not print name the same device
+        # trouble work ("my laptop screen is
+        # flickering" and "my printer is not
+        # printing" scored no support point at all
+        # and fell through to chat). A lone laptop,
+        # printer or screen still scores one point,
+        # so naming the device stays chat.
+        # A leaking washing machine and a slow
+        # internet connection name the same home
+        # trouble work ("my washing machine is
+        # leaking" and "my internet is very slow"
+        # scored no support point at all and fell
+        # through to chat). A lone washing,
+        # leaking, internet or slow still scores
+        # one point, so naming the connection
+        # stays chat.
+        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "declined", "coupon", "deducted", "delivered", "renewed", "broken", "arrived", "crash", "twice", "stuck", "transit", "cancelled", "canceled", "laptop", "printer", "screen", "flickering", "printing", "washing", "leaking", "internet", "slow"}),
     ),
     "agentic": (
         # Creating, scheduling or setting up the agent or
@@ -690,7 +707,25 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # agent object on its own ("schedule a
         # meeting with the team" stays chat); it
         # routes below only with a stated time.
-        frozenset({"agent", "workflow", "automation", "steps", "cab", "flight", "call", "bot", "chatbot", "backup", "report", "reminder", "uptime"}),
+        # A workout and a birthday party are the
+        # plans the agent is handed in their plain
+        # shapes ("make a workout plan for me"
+        # reached the agent with no workout class
+        # to answer it, and "plan a birthday party
+        # for my daughter" scored the plan verb
+        # alone beside the agent-shaped birthday
+        # asks and fell through to chat). A lone
+        # workout, party or birthday still scores
+        # one point, so a birthday wish stays chat.
+        # A trip and a wedding are the plans the
+        # agent is handed in their plain shapes
+        # ("plan a trip to the mountains" and
+        # "plan a wedding for my sister" scored
+        # the plan verb alone and fell through to
+        # chat). A lone trip or wedding still
+        # scores one point, so a wedding wish
+        # stays chat.
+        frozenset({"agent", "workflow", "automation", "steps", "cab", "flight", "call", "bot", "chatbot", "backup", "report", "reminder", "uptime", "workout", "party", "birthday", "trip", "wedding"}),
     ),
     # The five text modules below were directive-only: without a
     # leading "<module>:" they could never be reached by intent,
@@ -1039,6 +1074,20 @@ def infer_route(prompt: str) -> str:
         "coupon" in tokens
         and tokens & {"code", "working", "expired", "invalid", "apply"}
         and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Wifi that keeps disconnecting is the support
+    # module's connectivity work ("my wifi keeps
+    # disconnecting" scored the cyber wifi noun
+    # alone and fell through to chat): the wifi
+    # and disconnect pair names the dropped
+    # connection itself, while securing the wifi
+    # still scores its cyber lead above and wins
+    # first, and disconnecting code stays coder.
+    if (
+        "wifi" in tokens
+        and tokens & {"disconnect", "disconnecting"}
+        and not tokens & {"code", "function", "bug", "error", "program"}
     ):
         return "support"
     # Fixing the home wifi is the same defensive

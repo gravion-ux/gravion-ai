@@ -192,7 +192,16 @@ _TOPIC_PHRASES_RE = re.compile(
     # A callback number is account data the grounding
     # material holds ("change my callback number"), not a
     # request for the call itself.
-    r"sales representative|call ?back number)\b"
+    r"sales representative|call ?back number|"
+    # Drafting or sending an email to a manager names
+    # the recipient of a writing task, not a request
+    # for a person ("draft an email to my manager"
+    # escalated on the bare word "manager" and lost
+    # the writing help): the mail phrase is removed
+    # before matching, while asking to talk to a
+    # manager still escalates on its own phrase.
+    r"(?:draft|write|compose|send) (?:an? )?(?:email|mail|message) to (?:my |the )?manager|"
+    r"email (?:my |the )?manager)\b"
 )
 
 # "Call me <Name>" introduces the customer; it is not a request for
