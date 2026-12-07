@@ -211,9 +211,9 @@ bundled Gravion corpus (`src/gravion_ai/data/gravion-core-corpus.jsonl`,
 own documentation and seed dataset). The saved artifact
 (`src/gravion_ai/data/gravion-core-weights.json`) contains
 **10,586,543 parameters**, counted from its stored quantized
-direct, embedding, classifier, bias, transition, and unigram weights. On a
-held-out set of 1,530 paraphrased prompts it answers 1,238 correctly
-(80.9%), versus 0 for the earlier 750-parameter seed model. Gravion
+direct, embedding, classifier, bias, transition, and unigram weights. On the
+held-out set of 1,530 paraphrased prompts it answers 1,180 correctly
+(77.1%), versus 0 for the earlier 750-parameter seed model. Gravion
 Core is not a billions-of-parameters model. Across the seventeen
 bundled models the registry holds **16,677,780 counted parameters**,
 of which Gravion Core alone carries 10,586,543 — 10,575,629 of them
@@ -242,6 +242,14 @@ Development mode needs **no license** and runs fully offline on
 Gravion Core. Edit `policy.md` in the deployment home
 (`~/.gravion-ai` by default, or `$GRAVION_HOME`) — that file is your
 company policy, injected into every module's system context.
+
+## Distilling wider wordings for Gravion Core
+
+The repository also ships the tooling for widening the set of ways a prompt
+can ask for an answer the model already knows. Generated wordings carry a
+class id and never an answer, so a generated wording cannot change what the
+model says. The pipeline, its gates and the measured result are described in
+[docs/DISTILLATION.md](docs/DISTILLATION.md).
 
 ## Licensing — the short version
 
