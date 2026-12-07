@@ -118,6 +118,44 @@ def test_train_core_ignores_a_wording_for_an_unknown_class(tmp_path):
     assert report["examples"] == 1
 
 
+def test_train_core_main_updates_the_registry_entry(tmp_path):
+    tool = _load_tool()
+    corpus = tmp_path / "corpus.jsonl"
+    corpus.write_text(
+        '{"prompt": "what is gravion", "completion": "Gravion is local."}\n'
+        '{"prompt": "how does gravion run", "completion": "It runs offline."}\n',
+        encoding="utf-8",
+    )
+    weights = tmp_path / "weights.json"
+    catalog = tmp_path / "models.json"
+    catalog.write_text(
+        json.dumps(
+            {"models": [{"id": "gravion-core", "parameter_count": 1, "weights_sha256": ""}]}
+        ),
+        encoding="utf-8",
+    )
+
+    code = tool.main(
+        [
+            "--corpus",
+            str(corpus),
+            "--weights",
+            str(weights),
+            "--catalog",
+            str(catalog),
+            "--no-paraphrases",
+            "--epochs",
+            "4",
+        ]
+    )
+
+    assert code == 0
+    entry = json.loads(catalog.read_text(encoding="utf-8"))["models"][0]
+    assert entry["weights_status"] == "included"
+    assert entry["parameter_count"] > 0
+    assert "2 answer classes" in entry["notes"]
+
+
 def test_update_catalog_entry_refuses_an_unknown_model(tmp_path):
     tool = _load_tool()
     catalog = tmp_path / "models.json"
