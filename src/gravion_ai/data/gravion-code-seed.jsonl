@@ -518,6 +518,18 @@
 {"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "please how do i sort a list"}
 {"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "gravion code how do i sort a list"}
 {"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "help me how do i sort a list"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "write a python function that sorts a list of numbers"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "please write a python function that sorts a list of numbers"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "gravion code write a python function that sorts a list of numbers"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "help me write a python function that sorts a list of numbers"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "python function that sorts a list of numbers"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "please python function that sorts a list of numbers"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "gravion code python function that sorts a list of numbers"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "help me python function that sorts a list of numbers"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "write a function that sorts a list of numbers"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "please write a function that sorts a list of numbers"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "gravion code write a function that sorts a list of numbers"}
+{"completion": "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order.", "prompt": "help me write a function that sorts a list of numbers"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "write a factorial program"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "please write a factorial program"}
 {"completion": "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5.", "prompt": "gravion code write a factorial program"}

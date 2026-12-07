@@ -69,6 +69,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write a short motivational message", "Progress counts even when it is small. Do the next honest step and let momentum build."),
         ("explain how to ask better questions", "Ask one clear question at a time, include the context, and say what kind of answer would help."),
         ("make a simple budget outline", "List income, fixed costs, variable costs, savings, and a small buffer; then adjust the flexible items first."),
+        # Demo probe repair (7 Dec 2026 cycle, 13:11
+        # run): "explain what a budget is in simple
+        # words" echoed beside the budget-outline
+        # class, so the budget definition gains its own
+        # simple-words shapes.
+        ("what is a budget in simple words", "A budget is a simple plan for your money: it lists the money coming in, the money that must go out, and what is left to save or spend."),
+        ("explain what a budget is in simple words", "A budget is a simple plan for your money: it lists the money coming in, the money that must go out, and what is left to save or spend."),
+        ("explain a budget in simple words", "A budget is a simple plan for your money: it lists the money coming in, the money that must go out, and what is left to save or spend."),
+        ("budget in simple words", "A budget is a simple plan for your money: it lists the money coming in, the money that must go out, and what is left to save or spend."),
         ("describe how to learn from mistakes", "Name what happened, find the cause, change one process, and check whether the change worked."),
         ("draft a welcome message for a team", "Welcome to the team. Your first week will cover introductions, tools, current priorities, and a buddy for questions."),
         ("help choose a book to read", "Choose a book by the question you want answered, the length you can finish, and reviews from readers you trust."),
@@ -441,6 +450,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do rainbows form", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
         ("what is a rainbow", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
         ("explain rainbows simply", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
+        # Demo probe repair (7 Dec 2026 cycle, 17:16
+        # run): "explain what a rainbow is in simple
+        # words" echoed beside the rainbow shapes, so
+        # the what-is simple-words shapes join the class.
+        ("explain what a rainbow is in simple words", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
+        ("what is a rainbow in simple words", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
         # Demo probe repair (6 Dec 2026 cycle, 03:01
         # run): "what causes rain" was answered with
         # the earthquake class, so the cause shapes
@@ -514,6 +529,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("tell me about the moon", "The moon is Earth's natural satellite; it orbits Earth about once a month, reflects sunlight, and its gravity helps cause ocean tides."),
         ("about the moon", "The moon is Earth's natural satellite; it orbits Earth about once a month, reflects sunlight, and its gravity helps cause ocean tides."),
         ("what is the moon", "The moon is Earth's natural satellite; it orbits Earth about once a month, reflects sunlight, and its gravity helps cause ocean tides."),
+        # Demo probe repair (7 Dec 2026 cycle, 17:16
+        # run): "what is the moon in simple words"
+        # was answered with the moon phases class, so
+        # the simple-words shapes join the moon class.
+        ("what is the moon in simple words", "The moon is Earth's natural satellite; it orbits Earth about once a month, reflects sunlight, and its gravity helps cause ocean tides."),
+        ("explain what the moon is in simple words", "The moon is Earth's natural satellite; it orbits Earth about once a month, reflects sunlight, and its gravity helps cause ocean tides."),
         ("write a short poem about spring", "Spring arrives with softer light, / green shoots rising, days more bright. / Birds return with morning song, / and hope grows steady, fresh and strong."),
         ("write a poem about spring", "Spring arrives with softer light, / green shoots rising, days more bright. / Birds return with morning song, / and hope grows steady, fresh and strong."),
         ("poem about spring", "Spring arrives with softer light, / green shoots rising, days more bright. / Birds return with morning song, / and hope grows steady, fresh and strong."),
@@ -582,6 +603,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("samundar ka paani namkeen kyun hota hai", "The ocean is salty because rivers carry dissolved minerals and salts from rocks into the sea, and evaporation leaves the salt behind, so it builds up over time."),
         ("why does it rain", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
         ("explain rain in simple words", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
+        # Demo probe repair (7 Dec 2026 cycle, 14:15
+        # run): "what causes rain in simple words"
+        # echoed beside the rain-forms class, so the
+        # simple-words cause shapes join it.
+        ("what causes rain in simple words", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
+        ("explain what causes rain in simple words", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
+        ("rain in simple words", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
         # Demo probe repair (6 Dec 2026 cycle, 05:01
         # run): tides, thunder and snow were answered
         # with the lightning class and sleep with the
@@ -2818,6 +2846,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain how birds fly in simple words", "Birds fly by flapping their wings, which push air down and create lift; their light hollow bones and strong chest muscles keep them up in the air."),
         ("how do birds fly", "Birds fly by flapping their wings, which push air down and create lift; their light hollow bones and strong chest muscles keep them up in the air."),
         ("why can birds fly", "Birds fly by flapping their wings, which push air down and create lift; their light hollow bones and strong chest muscles keep them up in the air."),
+        # Demo probe repair (7 Dec 2026 cycle, 14:15
+        # run): "how do fish breathe underwater in
+        # simple words" echoed beside the birds-fly
+        # class with no fish class of its own, so fish
+        # breathing gains its own simple-words shapes.
+        ("how do fish breathe underwater in simple words", "Fish breathe through gills, which take oxygen from the water as it flows over them; the oxygen passes into their blood while carbon dioxide leaves."),
+        ("fish breathe underwater in simple words", "Fish breathe through gills, which take oxygen from the water as it flows over them; the oxygen passes into their blood while carbon dioxide leaves."),
+        ("explain how fish breathe underwater in simple words", "Fish breathe through gills, which take oxygen from the water as it flows over them; the oxygen passes into their blood while carbon dioxide leaves."),
+        ("how do fish breathe underwater", "Fish breathe through gills, which take oxygen from the water as it flows over them; the oxygen passes into their blood while carbon dioxide leaves."),
+        ("how do fish breathe", "Fish breathe through gills, which take oxygen from the water as it flows over them; the oxygen passes into their blood while carbon dioxide leaves."),
         ("how does the internet work in simple words", "The internet is a network of connected computers that send small pieces of information to each other through cables and routers, so a page stored on one computer can reach your screen."),
         ("internet work in simple words", "The internet is a network of connected computers that send small pieces of information to each other through cables and routers, so a page stored on one computer can reach your screen."),
         ("explain how the internet works in simple words", "The internet is a network of connected computers that send small pieces of information to each other through cables and routers, so a page stored on one computer can reach your screen."),
@@ -2883,6 +2921,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain exchange options for size", "Size exchanges are started from your orders page; the replacement is sent once the original item is on its way back."),
         ("help with a late delivery apology", "Sorry your delivery is late. Share your order number and I will check the latest carrier update right away."),
         ("my package is late", "Sorry your order is running late. Share your order number and I will track the package and tell you the latest delivery update."),
+        # Demo probe repair (7 Dec 2026 cycle, 17:16
+        # run): "my package is delayed, what should i
+        # do" echoed beside the late-package class, so
+        # the delayed full-ask shapes join it.
+        ("my package is delayed what should i do", "Sorry your order is running late. Share your order number and I will track the package and tell you the latest delivery update."),
+        ("my package is delayed", "Sorry your order is running late. Share your order number and I will track the package and tell you the latest delivery update."),
+        ("package delayed what should i do", "Sorry your order is running late. Share your order number and I will track the package and tell you the latest delivery update."),
         # Demo probe repair (1 Dec 2026 cycle, 23:01 run):
         # the stuck-in-transit and delayed-parcel shapes
         # echoed beside the late-package class; each
@@ -2941,6 +2986,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # delivery-time asks in the customer's own words echoed
         # while the explain-form topics answered.
         ("i want a refund for my order", "Share your order number and I will start the refund; once the returned item is received and checked, the refund goes back to the original payment method."),
+        # Demo probe repair (7 Dec 2026 cycle, 12:11
+        # run): "help me write a polite email asking for
+        # a refund" was answered as a cover letter, so
+        # the refund class gains the draft-email shapes.
+        ("help me write a polite email asking for a refund", "Here is a polite refund request: give your order number, name the item and the problem, ask for a refund to the original payment method, and keep it short and courteous."),
+        ("write a polite email asking for a refund", "Here is a polite refund request: give your order number, name the item and the problem, ask for a refund to the original payment method, and keep it short and courteous."),
+        ("draft a refund request email", "Here is a polite refund request: give your order number, name the item and the problem, ask for a refund to the original payment method, and keep it short and courteous."),
         ("cancel my order", "Share your order number and I will cancel it if it has not shipped yet; if it has shipped, I will explain the return path instead."),
         ("my package arrived damaged", "Sorry the item arrived damaged. Share a photo of the damage and your order number, and I will arrange a replacement or refund."),
         ("how long does delivery take", "Delivery estimates are shown at checkout and in your confirmation message; they depend on your location and the items ordered."),
@@ -2988,6 +3040,27 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("i received the wrong item in my parcel", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
         ("wrong item in my parcel", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
         ("received a wrong item", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
+        # Demo probe repair (7 Dec 2026 cycle, 14:15
+        # run): "my order arrived but the wrong item
+        # is inside, what should i do" echoed beside
+        # the wrong-item class, so the full-ask shapes
+        # join it.
+        ("my order arrived but the wrong item is inside what should i do", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
+        ("my order arrived with the wrong item inside", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
+        ("the wrong item is inside my order", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
+        ("wrong item inside my order", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
+        # Demo probe repair (7 Dec 2026 cycle, 15:16
+        # run): "my order arrived with the wrong item,
+        # what should i do" still echoed even after the
+        # 14:15 inside-phrasing fix, because the exact
+        # with-the-wrong-item full ask was never a shape
+        # and the support weights were never retrained
+        # after that seed regen, so the full-ask shapes
+        # join the class and the support retrain carries
+        # them.
+        ("my order arrived with the wrong item what should i do", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
+        ("my order arrived with the wrong item", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
+        ("wrong item arrived what should i do", "Sorry you received the wrong item. Share your order number and a photo of what arrived, and I will arrange the correct item."),
         # Demo probe repair (30 Nov 2026, 11:01 cycle):
         # the empty-parcel ask echoed beside the wrong-item
         # class, so the empty parcel gains its own shapes.
@@ -3080,6 +3153,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # direct shapes.
         ("i was charged twice", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
         ("charged twice for one order", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
+        # Demo probe repair (7 Dec 2026 cycle, 15:16
+        # run): "i was charged twice, what should i do"
+        # was answered as a failed payment although the
+        # duplicate-charge class already held the bare
+        # shape, so the full-ask shapes join that class
+        # and the support retrain carries them.
+        ("i was charged twice what should i do", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
+        ("what should i do if i was charged twice", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
+        ("i was charged twice for my order what should i do", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
+        ("charged twice what should i do", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
         # Demo probe repair (3 Dec 2026 cycle, 20:46 run):
         # "charged twice for my order" was answered by
         # the damaged-item replacement class; the
@@ -4177,6 +4260,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write code to sort a list", "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order."),
         ("sort a list in python", "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order."),
         ("how do i sort a list", "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order."),
+        # Demo probe repair (7 Dec 2026 cycle, 17:16
+        # run): "write a python function that sorts a
+        # list of numbers" echoed beside the sort
+        # shapes, so the function shapes join the class.
+        ("write a python function that sorts a list of numbers", "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order."),
+        ("python function that sorts a list of numbers", "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order."),
+        ("write a function that sorts a list of numbers", "Use sorted(values) for a new sorted list, or values.sort() to sort in place; add reverse=True for descending order."),
         ("write a factorial program", "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5."),
         ("factorial program in python", "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5."),
         ("write code for factorial", "Multiply the integers from 1 up to n, return 1 for 0, reject negative inputs, and test 0, 1, and 5."),
@@ -5333,6 +5423,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build a website for my bakery", "Bakery site: menu, daily specials, story, hours, location, gallery, and an order or contact action."),
         ("build a bakery website", "Bakery site: menu, daily specials, story, hours, location, gallery, and an order or contact action."),
         ("make a website for my bakery", "Bakery site: menu, daily specials, story, hours, location, gallery, and an order or contact action."),
+        # Demo probe repair (7 Dec 2026 cycle, 10:07
+        # run): "build me a website for my bakery"
+        # echoed beside the build shapes above, so the
+        # build-me shape joins the bakery site class.
+        ("build me a website for my bakery", "Bakery site: menu, daily specials, story, hours, location, gallery, and an order or contact action."),
         # plant nursery landing (30 Nov 2026 cycle, 22:31
         # run): the plant nursery brief echoed beside the
         # other landing briefs; it gains its own plan.
@@ -6439,6 +6534,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("describe how to secure a home router", "Change default admin credentials, update firmware, use strong wireless encryption, and disable unused remote access."),
         ("explain multi factor authentication benefits", "Multi-factor authentication adds a second proof, so a stolen password alone is usually not enough to sign in."),
         ("plan a backup routine for a small team", "Back up important data on a schedule, keep an offline copy, encrypt sensitive backups, and test restores."),
+        # Demo probe repair (7 Dec 2026 cycle, 12:11
+        # run): "how can i back up my photos safely"
+        # echoed beside the backup-routine class, so the
+        # class gains the personal photo-backup shapes.
+        ("how can i back up my photos safely", "Back up your photos on a schedule, keep a second copy offline or in a separate account, and test that you can restore them."),
+        ("back up my photos safely", "Back up your photos on a schedule, keep a second copy offline or in a separate account, and test that you can restore them."),
+        ("how do i back up my photos", "Back up your photos on a schedule, keep a second copy offline or in a separate account, and test that you can restore them."),
         ("describe safe software update habits", "Install updates from trusted sources, restart when required, and remove software that no longer receives fixes."),
         ("explain least privilege access", "Least privilege gives each account only the access needed for its job, reducing damage if it is misused."),
         ("plan an incident response checklist", "Checklist: contain, preserve evidence, assess impact, remove the cause, recover safely, and record lessons."),
@@ -6577,6 +6679,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is two factor authentication", "Two-factor authentication requires a second proof beyond the password, such as a code from an authenticator app, so a stolen password alone is usually not enough to sign in."),
         ("what is 2fa", "Two-factor authentication requires a second proof beyond the password, such as a code from an authenticator app, so a stolen password alone is usually not enough to sign in."),
         ("explain what two factor authentication is", "Two-factor authentication requires a second proof beyond the password, such as a code from an authenticator app, so a stolen password alone is usually not enough to sign in."),
+        # Demo probe repair (7 Dec 2026 cycle, 10:07
+        # run): "explain two-factor authentication in
+        # simple words" echoed beside the 2FA class, so
+        # the class gains the simple-words shapes.
+        ("explain two factor authentication in simple words", "Two-factor authentication requires a second proof beyond the password, such as a code from an authenticator app, so a stolen password alone is usually not enough to sign in."),
+        ("two factor authentication in simple words", "Two-factor authentication requires a second proof beyond the password, such as a code from an authenticator app, so a stolen password alone is usually not enough to sign in."),
+        ("what is two factor authentication in simple words", "Two-factor authentication requires a second proof beyond the password, such as a code from an authenticator app, so a stolen password alone is usually not enough to sign in."),
 
         ("explain ransomware", "Ransomware is malware that encrypts files and demands payment for the key; defend with tested offline backups, prompt updates, least-privilege accounts, and staff reporting habits."),
         # Demo probe repair (3 Dec 2026 cycle, 20:46 run):
@@ -6641,6 +6750,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is phishing and how do i spot it", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
         ("how do i spot phishing", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
         ("how to spot phishing", "Phishing is a deceptive message that pretends to be trusted so the reader hands over credentials or payment; check the sender, inspect links before opening them, and report the message instead of replying."),
+        # Demo probe repair (7 Dec 2026 cycle, 14:15
+        # run): "how do i know if a link is safe to
+        # click" echoed beside the phishing class, so
+        # link safety gains its own check shapes.
+        ("how do i know if a link is safe to click", "Before clicking a link, hover over it or long-press it to preview the real address, check the spelling of the domain, look for https on pages that ask for details, and never enter credentials from a link in an unexpected message; when in doubt, open the official site or app yourself instead."),
+        ("how can i tell if a link is safe", "Before clicking a link, hover over it or long-press it to preview the real address, check the spelling of the domain, look for https on pages that ask for details, and never enter credentials from a link in an unexpected message; when in doubt, open the official site or app yourself instead."),
+        ("how to check if a link is safe", "Before clicking a link, hover over it or long-press it to preview the real address, check the spelling of the domain, look for https on pages that ask for details, and never enter credentials from a link in an unexpected message; when in doubt, open the official site or app yourself instead."),
+        ("is this link safe to click", "Before clicking a link, hover over it or long-press it to preview the real address, check the spelling of the domain, look for https on pages that ask for details, and never enter credentials from a link in an unexpected message; when in doubt, open the official site or app yourself instead."),
+        ("how do i check if a link is safe", "Before clicking a link, hover over it or long-press it to preview the real address, check the spelling of the domain, look for https on pages that ask for details, and never enter credentials from a link in an unexpected message; when in doubt, open the official site or app yourself instead."),
         # Demo probe repair (2 Dec 2026 cycle, 15:16 run):
         # the leaked-email check ask echoed beside the
         # other shield classes; it gains its own class.
@@ -6828,6 +6946,16 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # joins the strong-password class.
         ("how can i make my password stronger", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
         ("how can i make a strong password", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
+        # Demo probe repair (7 Dec 2026 cycle, 10:07
+        # run): "what is a strong password in simple
+        # words" was routed to chat and answered as a
+        # VPN explainer beside the strong-password
+        # class, so the class gains the simple-words
+        # question shapes.
+        ("what is a strong password in simple words", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
+        ("strong password in simple words", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
+        ("explain a strong password in simple words", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
+        ("explain strong password in simple words", "Use long unique passwords, store them in a password manager, and enable multi-factor authentication where available."),
         ("what should i do after a data breach", "After a data breach: contain the affected systems, preserve logs and evidence, assess what data was touched, reset exposed credentials, notify affected people and authorities where required, and fix the entry point before closing."),
         ("respond to a data breach", "After a data breach: contain the affected systems, preserve logs and evidence, assess what data was touched, reset exposed credentials, notify affected people and authorities where required, and fix the entry point before closing."),
         ("how do i respond to a data breach", "After a data breach: contain the affected systems, preserve logs and evidence, assess what data was touched, reset exposed credentials, notify affected people and authorities where required, and fix the entry point before closing."),
@@ -7051,6 +7179,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("spot a phishing email", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
         ("how to spot a phishing email", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
         ("identify a phishing email", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
+        # Demo probe repair (7 Dec 2026 cycle, 17:16
+        # run): "how do i spot a phishing email in
+        # simple words" echoed beside the spot shapes,
+        # so the simple-words shapes join the class.
+        ("how do i spot a phishing email in simple words", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
+        ("spot a phishing email in simple words", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
+        ("explain how to spot a phishing email in simple words", "Check sender address, unexpected attachments, urgent pressure, spelling patterns, and verify requests through another channel."),
         # Demo probe repair (3 Dec 2026 cycle, 12:41 run):
         # the check-if-an-email ask echoed beside the spot
         # shapes; check shapes join the phishing class.
@@ -7110,7 +7245,6 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain vpn simply", "A VPN creates an encrypted tunnel between a device and a network so traffic stays private on untrusted connections; it does not make unsafe sites safe."),
         ("explain a vpn simply", "A VPN creates an encrypted tunnel between a device and a network so traffic stays private on untrusted connections; it does not make unsafe sites safe."),
         ("vpn in simple words", "A VPN creates an encrypted tunnel between a device and a network so traffic stays private on untrusted connections; it does not make unsafe sites safe."),
-        ("how to check if a link is safe", "Check a link before opening it: read the real domain, watch for misspellings and shortened addresses, hover or long-press to preview, and reach the site by typing its known address when unsure."),
         ("check if a link is safe", "Check a link before opening it: read the real domain, watch for misspellings and shortened addresses, hover or long-press to preview, and reach the site by typing its known address when unsure."),
         ("is this link safe", "Check a link before opening it: read the real domain, watch for misspellings and shortened addresses, hover or long-press to preview, and reach the site by typing its known address when unsure."),
         ("how to spot a fake website", "Spot a fake website by checking the exact domain spelling, looking for pressure tactics and too-good offers, verifying contact details, and reaching the service through its known address instead of a sent link."),

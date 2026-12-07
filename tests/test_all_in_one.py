@@ -802,6 +802,16 @@ def test_probe_password_strength_and_invoice_copy_route():
     assert infer_route("what is an invoice") == "chat"
     assert infer_route("how do i reset my password") == "support"
     assert infer_route("write code to generate an invoice") == "coder"
+    # Regression (7 Dec 2026 cycle, 10:07 run): a
+    # demo probe found "what is a strong password in
+    # simple words" falling through to chat and being
+    # answered as a VPN explainer, so the strong-plus-
+    # password concept routes cyber decisively, while
+    # a reset to a strong password stays support.
+    assert infer_route("what is a strong password in simple words") == "cyber"
+    assert infer_route("strong password in simple words") == "cyber"
+    assert infer_route("explain a strong password in simple words") == "cyber"
+    assert infer_route("how do i reset my password to a strong one") == "support"
 
 
 def test_probe_grocery_plan_and_internet_dropping_route():

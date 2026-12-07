@@ -1113,6 +1113,22 @@ def infer_route(prompt: str) -> str:
         "vpn",
     } and not scores.get("coder"):
         return "cyber"
+    # A strong password named as a concept is the same
+    # decisive cyber signal ("what is a strong password
+    # in simple words" scored the password noun alone
+    # and fell through to chat, losing the cyber
+    # module's own strong-password answer to a VPN
+    # explainer): the strong-plus-password pair names
+    # the guard itself, while a lone password still
+    # scores one point and stays chat, a password reset
+    # still takes the support rule below, and a clear
+    # coder lead above still wins first.
+    if (
+        {"strong", "password"} <= tokens
+        and "reset" not in tokens
+        and not scores.get("coder")
+    ):
+        return "cyber"
     # A scam named with the message carrying it is
     # the phishing check itself ("is this email a
     # scam" scored the scam noun alone and fell
