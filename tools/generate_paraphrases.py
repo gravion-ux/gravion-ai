@@ -234,21 +234,30 @@ def generate(
     out = Path(out_path)
     existing = _prior_wordings(out, role)
     accepted = list(existing)
-    done_classes = {wording.class_id for wording in existing}
+    counts_by_class: dict[str, int] = {}
+    for wording in existing:
+        counts_by_class[wording.class_id] = counts_by_class.get(wording.class_id, 0) + 1
+    done_classes = {
+        class_id for class_id, count in counts_by_class.items() if count >= per_class
+    }
     used_prompts = {normalize_prompt(wording.prompt) for wording in existing}
 
-    todo = [(class_id, answer) for class_id, answer in classes if class_id not in done_classes]
+    todo = [
+        (class_id, answer, per_class - counts_by_class.get(class_id, 0))
+        for class_id, answer in classes
+        if class_id not in done_classes
+    ]
     lock = threading.Lock()
     totals: dict[str, int] = {}
     written = 0
 
     def run(item):
-        class_id, answer = item
+        class_id, answer, target = item
         return _generate_for_class(
             class_id,
             answer,
             pairs,
-            per_class=per_class,
+            per_class=target,
             known_class_ids=known_class_ids,
             base_prompts=base_prompts,
             heldout_prompts=heldout_prompts,
