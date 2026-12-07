@@ -247,6 +247,11 @@ def test_parse_route_refuses_underscore_self_routing():
         ("monitor my website uptime", "agentic"),
         ("set a reminder for 5 pm", "agentic"),
         ("what time is the meeting", "chat"),
+        ("how does a fridge keep food cold", "chat"),
+        ("the fridge is not cooling properly", "support"),
+        ("my bluetooth speaker keeps disconnecting", "support"),
+        ("how to protect my phone from theft", "cyber"),
+        ("plan a small vegetable garden", "agentic"),
     ],
 )
 def test_parse_route_infers_clear_intent(prompt, expected_module):
@@ -396,11 +401,24 @@ def test_plural_and_security_intent_routes():
     assert infer_route("edit videos of my trip") == "video"
     assert infer_route("build websites for bakeries") == "website-builder"
     assert infer_route("triage alerts from the server") == "cyber"
+    # Regression: a verb-plus-object intent beats a
+    # noun-only tie ("triage a failed-login alert"
+    # scored cyber 2 and support 2 and fell through
+    # to chat, losing the cyber triage answer).
+    assert infer_route("triage a failed-login alert") == "cyber"
+    assert infer_route("triage this alert: failed logins, severity high") == "cyber"
+    assert infer_route("triage: alert from 10.0.0.8 severity high, failed logins x50") == "cyber"
     assert infer_route("summarize articles about cats") == "summarization"
     assert infer_route("calculate averages of datasets") == "data-analysis"
     assert infer_route("how do I secure my website against XSS?") == "cyber"
     assert infer_route("protect my app from SQL injection") == "cyber"
     assert infer_route("scan my server for vulnerabilities") == "cyber"
+    # Regression: a draining battery and blank
+    # printer pages fell through to chat.
+    assert infer_route("my laptop battery drains fast") == "support"
+    assert infer_route("my printer prints blank pages") == "support"
+    assert infer_route("tell me about batteries") == "chat"
+    assert infer_route("tell me about printers") == "chat"
     # Negated and tied requests keep their existing handling.
     assert infer_route("do not draw logos") == "chat"
     assert infer_route("do not compute the averages of 2 4 6") == "chat"
@@ -836,6 +854,8 @@ def test_probe_oven_battery_drop_and_reading_habit_route():
     assert infer_route("my phone battery percentage drops suddenly") == "support"
     assert infer_route("plan a daily reading habit") == "agentic"
     assert infer_route("plan my daily reading habit") == "agentic"
+    assert infer_route("plan a daily reading routine") == "agentic"
+    assert infer_route("plan my daily reading routine") == "agentic"
     # The lone nouns still cannot hijack general
     # requests, a battery named with malware
     # stays cyber work, and a clear coder lead
@@ -937,6 +957,10 @@ def test_probe_printer_oven_camera_heater_and_brute_force_route():
     # brute force attack scoring no cyber pair,
     # all falling through to chat.
     assert infer_route("my printer is offline") == "support"
+    # Regression (6 Dec 2026 cycle, 08:16 run): a
+    # printer printing blank pages scored no
+    # support pair and fell through to chat.
+    assert infer_route("my printer prints blank pages") == "support"
     assert infer_route("the oven is not heating") == "support"
     assert infer_route("my laptop camera is not working") == "support"
     assert infer_route("the water heater is leaking") == "support"
@@ -1043,3 +1067,165 @@ def test_probe_attack_concepts_route():
     assert infer_route("what is a service") == "chat"
     assert infer_route("what is a session") == "chat"
     assert infer_route("write code to prevent sql injection") == "coder"
+
+
+def test_probe_identity_theft_and_debit_card_route():
+    # Regression (6 Dec 2026 cycle, 02:06 run): a
+    # demo probe found identity-theft protection
+    # scoring the protect verb alone and a declined
+    # debit card scoring the declined state alone,
+    # both falling through to chat.
+    assert infer_route("how to protect against identity theft") == "cyber"
+    assert infer_route("my debit card was declined") == "support"
+    # The lone nouns still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what is identity") == "chat"
+    assert infer_route("what is theft") == "chat"
+    assert infer_route("what is a card") == "chat"
+    assert infer_route("write code to protect against identity theft") == "coder"
+    assert infer_route("write code for a debit card app") == "coder"
+
+
+def test_probe_hacked_email_robocalls_duplicates_and_trial_route():
+    # Regression (6 Dec 2026 cycle, 05:01 run): a
+    # demo probe found a hacked email tying cyber
+    # with support, robocalls scoring no cyber
+    # point, list duplicates scoring no coder pair
+    # and a free-trial charge scoring the charged
+    # state alone, all falling through to chat.
+    assert infer_route("what should i do if my email was hacked") == "cyber"
+    assert infer_route("how to stop robocalls") == "cyber"
+    assert infer_route("how to remove duplicates from a list") == "coder"
+    assert infer_route("i was charged for a free trial") == "support"
+    # The lone nouns still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what is email") == "chat"
+    assert infer_route("what is a trial") == "chat"
+    assert infer_route("what is a list") == "chat"
+    assert infer_route("write code to secure a hacked email") == "coder"
+    assert infer_route("write code for a free trial page") == "coder"
+
+
+def test_probe_read_file_in_python_routes_to_coder():
+    # Regression (6 Dec 2026 cycle, 06:16 run): a
+    # demo probe found reading a file in python
+    # scoring no coder pair and falling through
+    # to chat; the python-and-file pair names
+    # the code operation itself.
+    assert infer_route("how to read a file in python") == "coder"
+    # A lone file noun still cannot hijack a
+    # general request.
+    assert infer_route("what is a file") == "chat"
+
+
+def test_probe_headphones_charging_and_phone_lost_route():
+    # Regression (6 Dec 2026 cycle, 07:16 run): a
+    # demo probe found headphones that will not
+    # charge scoring the charging state alone
+    # and a lost phone scoring the phone noun
+    # alone, both falling through to chat.
+    assert infer_route("my headphones are not charging") == "support"
+    assert infer_route("what should i do if my phone is lost") == "cyber"
+    # The lone nouns still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what are headphones") == "chat"
+    assert infer_route("what is a phone") == "chat"
+    assert infer_route("write code for a phone app") == "coder"
+
+
+def test_probe_app_logout_and_weekly_chores_route():
+    # Regression (6 Dec 2026 cycle, 10:16 run): a
+    # demo probe found an app that keeps logging
+    # the user out scoring the app noun alone and
+    # weekly chores scoring no agentic pair, both
+    # falling through to chat.
+    assert infer_route("the app keeps logging me out") == "support"
+    assert infer_route("organize my weekly chores") == "agentic"
+    # The lone nouns still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what is an app") == "chat"
+    assert infer_route("what are chores") == "chat"
+    assert infer_route("write code for a chores app") == "coder"
+
+
+def test_probe_leaked_password_word_count_and_login_route():
+    # Regression (6 Dec 2026 cycle, 12:16 run): a
+    # demo probe found a leaked password, a Python
+    # word-count ask and a cannot-login account ask
+    # falling through to chat although their
+    # specialist classes already answered them.
+    assert infer_route("my password was leaked") == "cyber"
+    assert infer_route("how to count words in a sentence in python") == "coder"
+    assert infer_route("i cannot login to my account") == "support"
+    # The lone nouns still cannot hijack general
+    # requests, and clear coder leads still win.
+    assert infer_route("what is a password") == "chat"
+    assert infer_route("what is a sentence") == "chat"
+    assert infer_route("what is an account") == "chat"
+    assert infer_route("write code to check a leaked password") == "coder"
+    assert infer_route("write code for a login page") == "coder"
+
+
+def test_probe_earbuds_smartwatch_qr_and_home_camera_route():
+    # Regression (6 Dec 2026 cycle, 22:16 run): a
+    # demo probe found one-ear earbuds, a dying
+    # smartwatch battery, a QR-code safety ask
+    # and a home-camera protection ask falling
+    # through to chat.
+    assert infer_route("my earbuds only play sound in one ear") == "support"
+    assert infer_route("my smartwatch battery dies in a few hours") == "support"
+    assert infer_route("how can i tell if a qr code is safe") == "cyber"
+    assert infer_route("how to protect my home camera from hackers") == "cyber"
+    # The lone nouns still cannot hijack general
+    # requests, a camera fault stays support
+    # work, and clear coder leads still win.
+    assert infer_route("what are earbuds") == "chat"
+    assert infer_route("what is a smartwatch") == "chat"
+    assert infer_route("what is a code") == "chat"
+    assert infer_route("what is a camera") == "chat"
+    assert infer_route("my home camera is not working") == "support"
+    assert infer_route("write code for an earbuds app") == "coder"
+    assert infer_route("write code to scan a qr code") == "coder"
+    assert infer_route("write code for a home camera app") == "coder"
+
+
+def test_device_fault_pairs_route_to_support():
+    # Regression (6 Dec 2026 cycle, 23:16 run): a
+    # heating phone in Roman Hindi, an AC leaking
+    # water, and a TV with no sound scored no
+    # support point and fell through to chat.
+    assert infer_route("mera phone garam ho raha hai") == "support"
+    assert infer_route("my ac is leaking water") == "support"
+    assert infer_route("my tv has no sound") == "support"
+    # Regression (7 Dec 2026 cycle, 05:16 run): an
+    # overheating laptop scored the laptop alone
+    # and fell through to chat.
+    assert infer_route("my laptop is overheating") == "support"
+    assert infer_route("my laptop gets very hot") == "support"
+
+
+def test_probe_social_engineering_routes_to_cyber():
+    # Regression (7 Dec 2026 cycle, 00:14 run): a
+    # demo probe found the social engineering ask
+    # scoring no cyber pair and falling through
+    # to chat although the shield class already
+    # answered it.
+    assert infer_route("what is social engineering") == "cyber"
+    # The lone words still cannot hijack general
+    # requests, and a clear coder lead still wins.
+    assert infer_route("what is social media") == "chat"
+    assert infer_route("what is engineering") == "chat"
+    assert infer_route("write code to detect social engineering") == "coder"
+
+
+def test_probe_drawing_learning_plan_routes_to_agentic():
+    # Regression (7 Dec 2026 cycle, 03:16 run): a
+    # demo probe found a plan to learn drawing
+    # scoring the image make and drawing pair
+    # and routing to image although the agent
+    # class already answered it.
+    assert infer_route("make a plan to learn drawing") == "agentic"
+    # Making a drawing still stays image work,
+    # and a clear coder lead still wins.
+    assert infer_route("make a drawing of a cat") == "image"
+    assert infer_route("write code for a drawing plan app") == "coder"

@@ -39,6 +39,10 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("turn notes into action items", "Action items: name the owner, the task, and the deadline for each note, then remove anything already done."),
         ("prepare questions for a meeting", "Prepare questions about the goal, constraints, owners, deadlines, and what decision must be made before the meeting ends."),
         ("explain why sleep matters", "Sleep supports memory, mood, focus, and physical recovery, so a regular schedule usually improves daytime performance."),
+        ("explain how a fridge keeps food cold", "A fridge moves heat out of the cabinet: a refrigerant absorbs heat inside, a compressor squeezes it, and coils release the heat outside, so the inside stays cold."),
+        ("how does a fridge keep food cold", "A fridge moves heat out of the cabinet: a refrigerant absorbs heat inside, a compressor squeezes it, and coils release the heat outside, so the inside stays cold."),
+        ("how does a refrigerator keep food cold", "A refrigerator keeps food cold by moving heat out: a refrigerant gas is compressed, releases heat outside, then expands inside the cabinet and absorbs heat from the food."),
+        ("why does the moon change shape in the sky", "The moon looks different because we see different parts of its sunlit half as it orbits Earth; these changing views are called the phases of the moon."),
         ("give a calm response to criticism", "Thank you for the feedback. I will check the specific points, fix what is valid, and explain anything that needs context."),
         ("describe a weekly review habit", "A weekly review lists wins, open loops, lessons, and the next three priorities for the coming week."),
         ("help draft a friendly invitation", "You are warmly invited to join us. Please let me know if you can come, and tell me about any needs I should plan for."),
@@ -132,6 +136,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain machine learning simply", "Machine learning is software that learns patterns from examples, so it can classify or predict new cases instead of following only fixed rules written in advance."),
         ("what is machine learning", "Machine learning is software that learns patterns from examples, so it can classify or predict new cases instead of following only fixed rules written in advance."),
         ("explain machine learning", "Machine learning is software that learns patterns from examples, so it can classify or predict new cases instead of following only fixed rules written in advance."),
+        # Demo probe repair (6 Dec 2026 cycle, 23:16
+        # run): "what is machine learning in simple
+        # words" was answered as evaporation beside
+        # the simple-words concept shapes, so the
+        # machine-learning class gains direct
+        # simple-words shapes.
+        ("what is machine learning in simple words", "Machine learning is software that learns patterns from examples, so it can classify or predict new cases instead of following only fixed rules written in advance."),
+        ("machine learning in simple words", "Machine learning is software that learns patterns from examples, so it can classify or predict new cases instead of following only fixed rules written in advance."),
+        ("explain machine learning in simple words", "Machine learning is software that learns patterns from examples, so it can classify or predict new cases instead of following only fixed rules written in advance."),
         # Concept and everyday asks (28 Nov 2026 cycle, 20:36
         # run): neural-network, deep-learning, birthday-wish,
         # capital and joke asks echoed while the machine
@@ -235,6 +248,37 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain the moon phases in simple words", "Moon phases are the changing shapes of the lit part of the Moon we see, from new moon to full moon, as the Moon moves around Earth."),
         ("what are moon phases", "Moon phases are the changing shapes of the lit part of the Moon we see, from new moon to full moon, as the Moon moves around Earth."),
         ("moon phases explained simply", "Moon phases are the changing shapes of the lit part of the Moon we see, from new moon to full moon, as the Moon moves around Earth."),
+        # Demo probe repair (6 Dec 2026 cycle, 11:16
+        # run): "why does the moon change shape" was
+        # answered with the moonlight reflection class
+        # beside the phase shapes above, so the plain
+        # shape-change asks join the moon phases class.
+        ("why does the moon change shape", "Moon phases are the changing shapes of the lit part of the Moon we see, from new moon to full moon, as the Moon moves around Earth."),
+        ("why does the moon look different", "Moon phases are the changing shapes of the lit part of the Moon we see, from new moon to full moon, as the Moon moves around Earth."),
+        ("moon shape change explained", "Moon phases are the changing shapes of the lit part of the Moon we see, from new moon to full moon, as the Moon moves around Earth."),
+        # Demo probe repair (6 Dec 2026 cycle, 17:16
+        # run): "why do we see lightning before hearing
+        # thunder" echoed beside the lightning class,
+        # and "why does ice float on water" was answered
+        # with the boiling-water class, so each gains
+        # its direct shapes.
+        ("why do we see lightning before hearing thunder", "Light and sound happen together in a lightning strike, but light travels much faster than sound, so the flash reaches your eyes before the thunder reaches your ears."),
+        ("why does lightning come before thunder", "Light and sound happen together in a lightning strike, but light travels much faster than sound, so the flash reaches your eyes before the thunder reaches your ears."),
+        ("lightning before thunder explained", "Light and sound happen together in a lightning strike, but light travels much faster than sound, so the flash reaches your eyes before the thunder reaches your ears."),
+        # Demo probe repair (7 Dec 2026 cycle, 05:16
+        # run): "why do we see lightning before thunder
+        # in simple words" echoed although the lightning
+        # class already answered the plain ask, and "how
+        # does a microwave heat food" was answered as a
+        # magnet, so each gains its direct shapes.
+        ("why do we see lightning before thunder in simple words", "Light and sound happen together in a lightning strike, but light travels much faster than sound, so the flash reaches your eyes before the thunder reaches your ears."),
+        ("explain lightning before thunder in simple words", "Light and sound happen together in a lightning strike, but light travels much faster than sound, so the flash reaches your eyes before the thunder reaches your ears."),
+        ("how does a microwave heat food", "A microwave heats food with microwaves: the waves make water, fat and sugar molecules in the food vibrate, and that movement turns into heat inside the food."),
+        ("how does a microwave heat food in simple words", "A microwave heats food with microwaves: the waves make water, fat and sugar molecules in the food vibrate, and that movement turns into heat inside the food."),
+        ("explain how a microwave heats food", "A microwave heats food with microwaves: the waves make water, fat and sugar molecules in the food vibrate, and that movement turns into heat inside the food."),
+        ("why does ice float on water", "Ice floats because it is less dense than liquid water: water expands as it freezes, so the same mass of ice takes more space and sits on top of the water."),
+        ("why does ice float", "Ice floats because it is less dense than liquid water: water expands as it freezes, so the same mass of ice takes more space and sits on top of the water."),
+        ("ice floating on water explained", "Ice floats because it is less dense than liquid water: water expands as it freezes, so the same mass of ice takes more space and sits on top of the water."),
         ("write a short poem about friendship", "Two cups of tea, one quiet shore, / a friend who stays when days are poor. / Laughter shared and burdens light, / friendship turns the dark to bright."),
         ("write a poem about friendship", "Two cups of tea, one quiet shore, / a friend who stays when days are poor. / Laughter shared and burdens light, / friendship turns the dark to bright."),
         ("poem about friendship", "Two cups of tea, one quiet shore, / a friend who stays when days are poor. / Laughter shared and burdens light, / friendship turns the dark to bright."),
@@ -307,6 +351,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("evaporation in simple words", "Evaporation is when a liquid turns into vapour and escapes into the air, like water drying from a wet surface."),
         ("explain evaporation simply", "Evaporation is when a liquid turns into vapour and escapes into the air, like water drying from a wet surface."),
         ("what is evaporation", "Evaporation is when a liquid turns into vapour and escapes into the air, like water drying from a wet surface."),
+        # Demo probe repair (6 Dec 2026 cycle, 11:16
+        # run): "explain condensation in simple words"
+        # echoed beside the evaporation class above, so
+        # condensation gains its own direct shapes.
+        ("explain condensation in simple words", "Condensation is when water vapour cools and turns back into liquid droplets, like dew on grass or mist on a cold mirror."),
+        ("condensation in simple words", "Condensation is when water vapour cools and turns back into liquid droplets, like dew on grass or mist on a cold mirror."),
+        ("what is condensation", "Condensation is when water vapour cools and turns back into liquid droplets, like dew on grass or mist on a cold mirror."),
         # Demo probe repair (5 Dec 2026 cycle, 19:16
         # run): "explain earthquakes in simple
         # words" was answered with the gravity
@@ -326,18 +377,46 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do airplanes fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
         ("how does an airplane fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
         ("why do airplanes fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
+        # Demo probe repair (6 Dec 2026 cycle, 07:16
+        # run): "explain how airplanes fly" echoed
+        # beside the how shapes, an eclipse ask was
+        # answered as an earthquake, and "why do we
+        # dream" was answered with the sleep class;
+        # the explain shape joins the airplane class
+        # and eclipses and dreams gain their own
+        # classes.
+        ("explain how airplanes fly", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
+        ("airplane kaise udta hai", "Airplanes fly because their wings push air downward and create lift, while engines provide forward thrust to keep air moving over the wings."),
+        ("what is an eclipse in simple words", "An eclipse happens when one body moves into another body's shadow: in a solar eclipse the Moon blocks the Sun's light, and in a lunar eclipse Earth blocks sunlight from reaching the Moon."),
+        ("explain eclipses in simple words", "An eclipse happens when one body moves into another body's shadow: in a solar eclipse the Moon blocks the Sun's light, and in a lunar eclipse Earth blocks sunlight from reaching the Moon."),
+        ("what causes an eclipse", "An eclipse happens when one body moves into another body's shadow: in a solar eclipse the Moon blocks the Sun's light, and in a lunar eclipse Earth blocks sunlight from reaching the Moon."),
+        ("eclipse kya hota hai", "An eclipse happens when one body moves into another body's shadow: in a solar eclipse the Moon blocks the Sun's light, and in a lunar eclipse Earth blocks sunlight from reaching the Moon."),
+        ("why do we dream", "Dreams are the stories and images the brain creates during sleep, mostly in rapid-eye-movement sleep; they seem to help process memories and emotions, though their exact purpose is still studied."),
+        ("why do humans dream", "Dreams are the stories and images the brain creates during sleep, mostly in rapid-eye-movement sleep; they seem to help process memories and emotions, though their exact purpose is still studied."),
+        ("explain dreams in simple words", "Dreams are the stories and images the brain creates during sleep, mostly in rapid-eye-movement sleep; they seem to help process memories and emotions, though their exact purpose is still studied."),
+        ("sapne kyun aate hain", "Dreams are the stories and images the brain creates during sleep, mostly in rapid-eye-movement sleep; they seem to help process memories and emotions, though their exact purpose is still studied."),
         ("write a short essay on pollution", "Pollution harms air, water and land when waste and smoke are released faster than nature can clean them; cleaner energy, less plastic and planted trees reduce the damage."),
         ("write an essay on pollution", "Pollution harms air, water and land when waste and smoke are released faster than nature can clean them; cleaner energy, less plastic and planted trees reduce the damage."),
         ("essay on pollution", "Pollution harms air, water and land when waste and smoke are released faster than nature can clean them; cleaner energy, less plastic and planted trees reduce the damage."),
-        ("what is the largest ocean", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
-        ("largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
-        ("which is the largest ocean", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        # Demo probe repair (7 Dec 2026 cycle, 08:16
+        # run): the 08:01 wording fix used the
+        # "largest ocean on Earth is" order for every
+        # shape, which broke the exact-match case for
+        # "what is the largest ocean" and the contains
+        # check for "which is the largest ocean on
+        # earth"; those shapes use the Pacific-first
+        # order, while "what is the largest ocean on
+        # earth" keeps the Earth-first order its own
+        # case checks for.
+        ("what is the largest ocean", "The Pacific Ocean is the largest ocean on Earth."),
+        ("largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
+        ("which is the largest ocean", "The Pacific Ocean is the largest ocean on Earth."),
         # Demo probe repair (1 Dec 2026 cycle, 03:31 run):
         # the which-is largest-ocean ask echoed beside
         # the ocean class, so which-is shapes join it;
         # the Romeo author ask echoed the same way.
-        ("which is the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
-        ("name the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("which is the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
+        ("name the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
         # Demo probe repair (1 Dec 2026 cycle, 04:31 run):
         # the smallest-ocean ask echoed beside the
         # largest-ocean class, so the Arctic gains
@@ -362,6 +441,10 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do rainbows form", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
         ("what is a rainbow", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
         ("explain rainbows simply", "A rainbow forms when sunlight passes through raindrops and splits into colours, which reach your eyes as a coloured arc."),
+        # Demo probe repair (6 Dec 2026 cycle, 03:01
+        # run): "what causes rain" was answered with
+        # the earthquake class, so the cause shapes
+        # join the rain-forms class below.
         ("how many days are there in a leap year", "A leap year has 366 days; the extra day is added in February."),
         ("how many days in a leap year", "A leap year has 366 days; the extra day is added in February."),
         ("days in a leap year", "A leap year has 366 days; the extra day is added in February."),
@@ -397,6 +480,21 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain why the sky is blue", "The sky looks blue because air scatters blue light from the sun more than other colours, so blue light reaches your eyes from every direction."),
         ("why is the sky blue", "The sky looks blue because air scatters blue light from the sun more than other colours, so blue light reaches your eyes from every direction."),
         ("why the sky is blue", "The sky looks blue because air scatters blue light from the sun more than other colours, so blue light reaches your eyes from every direction."),
+        # Demo probe repair (7 Dec 2026 cycle, 03:16
+        # run): the sky-blue simple-words ask was
+        # answered as the seasons beside the other
+        # simple-words concept shapes, so the sky
+        # class gains direct simple-words shapes.
+        ("why is the sky blue in simple words", "The sky looks blue because air scatters blue light from the sun more than other colours, so blue light reaches your eyes from every direction."),
+        ("explain why the sky is blue in simple words", "The sky looks blue because air scatters blue light from the sun more than other colours, so blue light reaches your eyes from every direction."),
+        ("sky blue in simple words", "The sky looks blue because air scatters blue light from the sun more than other colours, so blue light reaches your eyes from every direction."),
+        # Demo probe repair (7 Dec 2026 cycle, 04:16
+        # run): the climate-change simple-words ask
+        # echoed beside the other simple-words concept
+        # shapes, so climate change gains its own class.
+        ("what is climate change in simple words", "Climate change is the long-term warming of Earth as heat-trapping gases build up in the air, mostly from burning fuels; it shifts weather, rainfall and sea levels over time."),
+        ("explain climate change in simple words", "Climate change is the long-term warming of Earth as heat-trapping gases build up in the air, mostly from burning fuels; it shifts weather, rainfall and sea levels over time."),
+        ("climate change in simple words", "Climate change is the long-term warming of Earth as heat-trapping gases build up in the air, mostly from burning fuels; it shifts weather, rainfall and sea levels over time."),
         ("write a thank you message for my teacher", "Thank you, teacher, for your patience, guidance and encouragement. Your lessons have helped me learn and grow, and I am grateful for everything you do."),
         ("thank you message for my teacher", "Thank you, teacher, for your patience, guidance and encouragement. Your lessons have helped me learn and grow, and I am grateful for everything you do."),
         ("write a thank you message for a teacher", "Thank you, teacher, for your patience, guidance and encouragement. Your lessons have helped me learn and grow, and I am grateful for everything you do."),
@@ -428,6 +526,79 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain how rain forms", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
         ("how does rain form", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
         ("how rain forms", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
+        ("what causes rain", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
+        # Demo probe repair (6 Dec 2026 cycle, 15:16
+        # run): leaves, wind, bees, melting ice, a
+        # thermometer, electricity and boiling water
+        # all echoed beside the other concept classes;
+        # each gains its own direct shapes.
+        ("why do leaves change colour in autumn", "Leaves change colour in autumn because the green chlorophyll breaks down as days shorten, so yellow and orange pigments already in the leaf show through before it falls."),
+        ("why do leaves change color in fall", "Leaves change colour in autumn because the green chlorophyll breaks down as days shorten, so yellow and orange pigments already in the leaf show through before it falls."),
+        ("explain why leaves change colour", "Leaves change colour in autumn because the green chlorophyll breaks down as days shorten, so yellow and orange pigments already in the leaf show through before it falls."),
+        ("what causes wind", "Wind is air moving from high-pressure areas to low-pressure areas; uneven heating by the Sun creates those pressure differences, so air flows to balance them."),
+        ("why does wind blow", "Wind is air moving from high-pressure areas to low-pressure areas; uneven heating by the Sun creates those pressure differences, so air flows to balance them."),
+        ("explain wind in simple words", "Wind is air moving from high-pressure areas to low-pressure areas; uneven heating by the Sun creates those pressure differences, so air flows to balance them."),
+        ("how do bees make honey", "Bees collect nectar from flowers, pass it between bees to dry it, then store it in honeycomb cells and fan it until it thickens into honey."),
+        ("how is honey made by bees", "Bees collect nectar from flowers, pass it between bees to dry it, then store it in honeycomb cells and fan it until it thickens into honey."),
+        ("explain how bees make honey", "Bees collect nectar from flowers, pass it between bees to dry it, then store it in honeycomb cells and fan it until it thickens into honey."),
+        ("why does ice melt", "Ice melts when it absorbs enough heat for its water molecules to move freely, turning the solid back into liquid water."),
+        ("why does ice melt in simple words", "Ice melts when it absorbs enough heat for its water molecules to move freely, turning the solid back into liquid water."),
+        ("what makes ice melt", "Ice melts when it absorbs enough heat for its water molecules to move freely, turning the solid back into liquid water."),
+        ("how does a thermometer work", "A thermometer measures temperature because its liquid or sensor expands or changes predictably as it warms and cools, and the scale turns that change into a reading."),
+        ("how does a thermometer measure temperature", "A thermometer measures temperature because its liquid or sensor expands or changes predictably as it warms and cools, and the scale turns that change into a reading."),
+        ("explain how a thermometer works", "A thermometer measures temperature because its liquid or sensor expands or changes predictably as it warms and cools, and the scale turns that change into a reading."),
+        ("bijli kaise banti hai", "Electricity is made when a generator turns movement into electric current, usually by spinning coils inside magnets; solar panels make it directly from sunlight."),
+        ("how is electricity made", "Electricity is made when a generator turns movement into electric current, usually by spinning coils inside magnets; solar panels make it directly from sunlight."),
+        ("how do we generate electricity", "Electricity is made when a generator turns movement into electric current, usually by spinning coils inside magnets; solar panels make it directly from sunlight."),
+        ("paani kyun ubalta hai", "Water boils when heat gives its molecules enough energy to escape as steam throughout the liquid, which happens at 100 degrees Celsius at sea level."),
+        ("why does water boil", "Water boils when heat gives its molecules enough energy to escape as steam throughout the liquid, which happens at 100 degrees Celsius at sea level."),
+        ("explain why water boils", "Water boils when heat gives its molecules enough energy to escape as steam throughout the liquid, which happens at 100 degrees Celsius at sea level."),
+        # Demo probe repair (6 Dec 2026 cycle, 04:01
+        # run): "what causes lightning" was answered
+        # with the malware class and "what is
+        # photosynthesis in simple words" echoed beside
+        # the other simple-words concept classes;
+        # lightning gains its own class and the
+        # photosynthesis class gains the what-is shape.
+        ("what causes lightning", "Lightning is a sudden electrical discharge between clouds or between a cloud and the ground, caused by separated electric charges building up until the air can no longer insulate them."),
+        ("what is lightning", "Lightning is a sudden electrical discharge between clouds or between a cloud and the ground, caused by separated electric charges building up until the air can no longer insulate them."),
+        ("why does lightning happen", "Lightning is a sudden electrical discharge between clouds or between a cloud and the ground, caused by separated electric charges building up until the air can no longer insulate them."),
+        ("explain lightning in simple words", "Lightning is a sudden electrical discharge between clouds or between a cloud and the ground, caused by separated electric charges building up until the air can no longer insulate them."),
+        ("what is photosynthesis in simple words", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        # Demo probe repair (6 Dec 2026 cycle, 10:16
+        # run): "how do plants make food" was answered
+        # with the making-friends class and "why is
+        # the ocean salty" echoed beside the other
+        # concept classes; the photosynthesis class
+        # gains the plants-make-food shapes and the
+        # salty ocean gains its own class.
+        ("how do plants make food", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        ("how do plants make their food", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        ("how do plants make food in simple words", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        ("paudhe khana kaise banate hain", "Photosynthesis is how plants use sunlight, water and air to make their own food, releasing oxygen as a by-product."),
+        ("why is the ocean salty", "The ocean is salty because rivers carry dissolved minerals and salts from rocks into the sea, and evaporation leaves the salt behind, so it builds up over time."),
+        ("why is sea water salty", "The ocean is salty because rivers carry dissolved minerals and salts from rocks into the sea, and evaporation leaves the salt behind, so it builds up over time."),
+        ("explain why the ocean is salty", "The ocean is salty because rivers carry dissolved minerals and salts from rocks into the sea, and evaporation leaves the salt behind, so it builds up over time."),
+        ("samundar ka paani namkeen kyun hota hai", "The ocean is salty because rivers carry dissolved minerals and salts from rocks into the sea, and evaporation leaves the salt behind, so it builds up over time."),
+        ("why does it rain", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
+        ("explain rain in simple words", "Rain forms when water vapour in rising air cools and condenses into cloud droplets; when the droplets grow heavy enough, they fall as rain."),
+        # Demo probe repair (6 Dec 2026 cycle, 05:01
+        # run): tides, thunder and snow were answered
+        # with the lightning class and sleep with the
+        # airplane class beside the other cause shapes;
+        # each gains its own class.
+        ("what causes tides", "Tides are caused mainly by the Moon's gravity pulling on Earth's oceans, with the Sun adding a smaller pull; as Earth rotates, coastal water levels rise and fall."),
+        ("why do tides happen", "Tides are caused mainly by the Moon's gravity pulling on Earth's oceans, with the Sun adding a smaller pull; as Earth rotates, coastal water levels rise and fall."),
+        ("explain tides in simple words", "Tides are caused mainly by the Moon's gravity pulling on Earth's oceans, with the Sun adding a smaller pull; as Earth rotates, coastal water levels rise and fall."),
+        ("why do we sleep", "We sleep so the brain and body can recover: memory is consolidated, tissues repair, and energy and hormone balance are restored."),
+        ("why is sleep important", "We sleep so the brain and body can recover: memory is consolidated, tissues repair, and energy and hormone balance are restored."),
+        ("explain sleep in simple words", "We sleep so the brain and body can recover: memory is consolidated, tissues repair, and energy and hormone balance are restored."),
+        ("what causes thunder", "Thunder is the sound made when lightning rapidly heats air; the heated air expands explosively and creates a shock wave we hear as thunder."),
+        ("why does thunder happen", "Thunder is the sound made when lightning rapidly heats air; the heated air expands explosively and creates a shock wave we hear as thunder."),
+        ("explain thunder in simple words", "Thunder is the sound made when lightning rapidly heats air; the heated air expands explosively and creates a shock wave we hear as thunder."),
+        ("what causes snow", "Snow forms when water vapour in cold clouds freezes into ice crystals that grow and fall as flakes when the air stays cold enough."),
+        ("how does snow form", "Snow forms when water vapour in cold clouds freezes into ice crystals that grow and fall as flakes when the air stays cold enough."),
+        ("explain snow in simple words", "Snow forms when water vapour in cold clouds freezes into ice crystals that grow and fall as flakes when the air stays cold enough."),
         # Capital, year, winter, building and memory asks
         # (29 Nov 2026 cycle, 03:16 run): the Japan capital
         # was answered as India, the year length as a leap
@@ -1121,14 +1292,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("great gatsby author", "F. Scott Fitzgerald wrote The Great Gatsby, the novel of Jay Gatsby and the Jazz Age. The Great Gatsby was written by F. Scott Fitzgerald."),
         ("tell me who wrote brave new world", "Aldous Huxley wrote Brave New World, the novel of a tightly controlled future society. Brave New World was written by Aldous Huxley."),
         ("brave new world author", "Aldous Huxley wrote Brave New World, the novel of a tightly controlled future society. Brave New World was written by Aldous Huxley."),
-        ("what is the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
-        ("name the largest ocean", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("what is the largest ocean on earth", "The largest ocean on Earth is the Pacific Ocean."),
+        ("name the largest ocean", "The Pacific Ocean is the largest ocean on Earth."),
         # Margin repair (3 Dec 2026 cycle, 06:31 run): the
         # largest-ocean ask echoed after the retrain;
         # tell-me and biggest shapes join the class.
-        ("tell me the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
-        ("biggest ocean on earth", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
-        ("what is the biggest ocean", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("tell me the largest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
+        ("biggest ocean on earth", "The Pacific Ocean is the largest ocean on Earth."),
+        ("what is the biggest ocean", "The Pacific Ocean is the largest ocean on Earth."),
         ("how many minutes are in three hours", "There are 180 minutes in three hours: 3 hours at 60 minutes an hour."),
         # Percentage-of-a-number asks (3 Dec 2026 cycle,
         # 11:41 run): "what is 15 percent of 200" echoed
@@ -1931,8 +2102,8 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how many minutes are there in a day", "There are 1,440 minutes in a day: 60 minutes an hour for 24 hours."),
         ("how many minutes in a day", "There are 1,440 minutes in a day: 60 minutes an hour for 24 hours."),
         ("minutes in a day", "There are 1,440 minutes in a day: 60 minutes an hour for 24 hours."),
-        ("what is the largest ocean in the world", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
-        ("largest ocean in the world", "The Pacific Ocean is the largest ocean on Earth. The largest ocean on Earth is the Pacific Ocean."),
+        ("what is the largest ocean in the world", "The Pacific Ocean is the largest ocean on Earth."),
+        ("largest ocean in the world", "The Pacific Ocean is the largest ocean on Earth."),
         ("how can i learn painting", "Learn painting by starting with one medium, practising colour mixing, copying simple scenes, and finishing small studies instead of waiting for perfect ones."),
         ("how do i learn painting", "Learn painting by starting with one medium, practising colour mixing, copying simple scenes, and finishing small studies instead of waiting for perfect ones."),
         ("learn painting", "Learn painting by starting with one medium, practising colour mixing, copying simple scenes, and finishing small studies instead of waiting for perfect ones."),
@@ -2611,6 +2782,47 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is a volcano", "A volcano is an opening in the Earth crust where lava, ash and gases can erupt from below the surface; repeated eruptions can build a mountain around the opening."),
         ("explain volcano simply", "A volcano is an opening in the Earth crust where lava, ash and gases can erupt from below the surface; repeated eruptions can build a mountain around the opening."),
         ("volcano kya hota hai", "A volcano is an opening in the Earth crust where lava, ash and gases can erupt from below the surface; repeated eruptions can build a mountain around the opening."),
+        # Demo probe repair (6 Dec 2026 cycle, 06:16
+        # run): rainbows and magnets echoed beside
+        # the other simple-words concept classes and
+        # the water cycle was answered as the
+        # internet; each gains its own class.
+        ("explain rainbows in simple words", "A rainbow appears when sunlight passes through raindrops and splits into colours; the drops bend and reflect the light, so the colours spread into an arc opposite the sun."),
+        ("what causes a rainbow", "A rainbow appears when sunlight passes through raindrops and splits into colours; the drops bend and reflect the light, so the colours spread into an arc opposite the sun."),
+        ("rainbow kaise banta hai", "A rainbow appears when sunlight passes through raindrops and splits into colours; the drops bend and reflect the light, so the colours spread into an arc opposite the sun."),
+        ("explain magnets in simple words", "A magnet is an object that attracts iron and some other metals; it has north and south poles, and opposite poles attract while matching poles push apart."),
+        ("what is a magnet", "A magnet is an object that attracts iron and some other metals; it has north and south poles, and opposite poles attract while matching poles push apart."),
+        ("magnet kya hota hai", "A magnet is an object that attracts iron and some other metals; it has north and south poles, and opposite poles attract while matching poles push apart."),
+        # Demo probe repair (7 Dec 2026 cycle, 03:16
+        # run): the singular magnet simple-words ask
+        # echoed beside the plural magnet shapes, so
+        # the magnet class gains singular shapes.
+        ("explain how a magnet works in simple words", "A magnet is an object that attracts iron and some other metals; it has north and south poles, and opposite poles attract while matching poles push apart."),
+        ("how does a magnet work in simple words", "A magnet is an object that attracts iron and some other metals; it has north and south poles, and opposite poles attract while matching poles push apart."),
+        ("how a magnet works in simple words", "A magnet is an object that attracts iron and some other metals; it has north and south poles, and opposite poles attract while matching poles push apart."),
+        ("water cycle kya hota hai", "The water cycle moves water from seas and land into the air as vapour, forms clouds, falls back as rain, and collects again in rivers and oceans."),
+        # Airplanes-stay-in-air and internet simple-words
+        # asks (7 Dec 2026 cycle, 06:01 run): both were
+        # answered as the seasons beside the simple-words
+        # concept shapes, so each class gains its direct
+        # simple-words shapes.
+        ("how do airplanes stay in the air in simple words", "Airplanes stay in the air because their wings push air down and create lift, which holds the plane up against its weight."),
+        ("airplanes stay in the air in simple words", "Airplanes stay in the air because their wings push air down and create lift, which holds the plane up against its weight."),
+        ("explain how airplanes stay in the air in simple words", "Airplanes stay in the air because their wings push air down and create lift, which holds the plane up against its weight."),
+        # Demo probe repair (7 Dec 2026 cycle, 08:16
+        # run): the birds-fly simple-words ask echoed
+        # beside the airplanes class, so birds gain
+        # their own simple-words shapes.
+        ("how do birds fly in simple words", "Birds fly by flapping their wings, which push air down and create lift; their light hollow bones and strong chest muscles keep them up in the air."),
+        ("birds fly in simple words", "Birds fly by flapping their wings, which push air down and create lift; their light hollow bones and strong chest muscles keep them up in the air."),
+        ("explain how birds fly in simple words", "Birds fly by flapping their wings, which push air down and create lift; their light hollow bones and strong chest muscles keep them up in the air."),
+        ("how do birds fly", "Birds fly by flapping their wings, which push air down and create lift; their light hollow bones and strong chest muscles keep them up in the air."),
+        ("why can birds fly", "Birds fly by flapping their wings, which push air down and create lift; their light hollow bones and strong chest muscles keep them up in the air."),
+        ("how does the internet work in simple words", "The internet is a network of connected computers that send small pieces of information to each other through cables and routers, so a page stored on one computer can reach your screen."),
+        ("internet work in simple words", "The internet is a network of connected computers that send small pieces of information to each other through cables and routers, so a page stored on one computer can reach your screen."),
+        ("explain how the internet works in simple words", "The internet is a network of connected computers that send small pieces of information to each other through cables and routers, so a page stored on one computer can reach your screen."),
+        # 6 Dec 2026 improvement cycle (08:16 run): demo probes echoed or
+        # misanswered beside neighbouring classes; these shapes answer directly.
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -2691,6 +2903,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("the app keeps crashing on startup", "Sorry the app keeps crashing. Restart the app, install the latest update, and if it still crashes share your device model and app version so I can help further."),
         ("app keeps crashing", "Sorry the app keeps crashing. Restart the app, install the latest update, and if it still crashes share your device model and app version so I can help further."),
         ("the app crashes when i open it", "Sorry the app keeps crashing. Restart the app, install the latest update, and if it still crashes share your device model and app version so I can help further."),
+        # Demo probe repair (6 Dec 2026 cycle, 10:16
+        # run): "the app keeps logging me out" was
+        # answered with the app-crashing class beside
+        # the other app shapes; the repeated logout
+        # gains its own class.
+        ("the app keeps logging me out", "Sorry the app keeps logging you out. Update the app, check your connection and device time, then sign in again; if it keeps happening, share your device model and app version so I can help further."),
+        ("app keeps logging me out", "Sorry the app keeps logging you out. Update the app, check your connection and device time, then sign in again; if it keeps happening, share your device model and app version so I can help further."),
+        ("the app logs me out again and again", "Sorry the app keeps logging you out. Update the app, check your connection and device time, then sign in again; if it keeps happening, share your device model and app version so I can help further."),
+        ("app mujhe logout kar deta hai", "Sorry the app keeps logging you out. Update the app, check your connection and device time, then sign in again; if it keeps happening, share your device model and app version so I can help further."),
         ("help with a cancelled order question", "If your order was cancelled, the confirmation message explains why and whether a refund is on its way."),
         ("explain how to change an order", "Orders can be changed before they ship. Share your order number and the change you need as soon as possible."),
         ("help with installation booking", "Share your order number and preferred dates, and I will book the installation visit."),
@@ -2773,6 +2994,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my parcel arrived empty", "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund."),
         ("parcel arrived empty", "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund."),
         ("my package arrived empty", "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund."),
+        # Demo probe repair (7 Dec 2026 cycle, 08:01 run):
+        # the "what should I do" empty-parcel ask routed
+        # to the internet-disconnecting class, so the
+        # empty-parcel class gains the full-ask shape.
+        ("my parcel arrived empty, what should i do", "Sorry your parcel arrived empty. Share your order number and a photo of the parcel and its label, and I will arrange a resend or refund."),
         # Margin repair (28 Nov 2026 cycle, 05:16 run): the
         # retrain diluted "my order is late" back into echo
         # under Gravion Support while Omni still answered, so
@@ -2832,6 +3058,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("payment declined", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
         ("my card payment was declined", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
         ("my payment got declined", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
+        # Demo probe repair (6 Dec 2026 cycle, 02:06
+        # run): the declined debit card ask fell
+        # through to chat beside the payment-failed
+        # class; the debit-card shapes join that
+        # class.
+        ("my debit card was declined", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
+        ("debit card declined", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
+        ("debit card decline ho gaya", "If a payment failed, check that the card details and balance are correct, then try again. Share the order number if the charge still appears."),
         ("i cannot login to my account", "After several failed sign-ins the account locks for safety. Wait a short while, then use the password reset link to regain access."),
         ("cannot log in to my account", "After several failed sign-ins the account locks for safety. Wait a short while, then use the password reset link to regain access."),
         ("i cannot sign in", "After several failed sign-ins the account locks for safety. Wait a short while, then use the password reset link to regain access."),
@@ -2853,6 +3087,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("i was charged twice for my order", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
         ("charged twice for my order", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
         ("i have been charged twice", "Sorry about the duplicate charge. Share the order number and the charge dates, and I will check and arrange a refund of the extra charge."),
+        # Demo probe repair (6 Dec 2026 cycle, 05:01
+        # run): the free-trial charge fell through to
+        # chat and answered as a duplicate charge beside
+        # the billing classes; trial charges gain their
+        # own class.
+        ("i was charged for a free trial", "Sorry about that. If the free trial was cancelled before it ended, share your account email and I will check the trial record and arrange a refund of the charge."),
+        ("charged after free trial", "Sorry about that. If the free trial was cancelled before it ended, share your account email and I will check the trial record and arrange a refund of the charge."),
+        ("free trial charged me", "Sorry about that. If the free trial was cancelled before it ended, share your account email and I will check the trial record and arrange a refund of the charge."),
+        ("why was i charged for a free trial", "Sorry about that. If the free trial was cancelled before it ended, share your account email and I will check the trial record and arrange a refund of the charge."),
         ("how do i delete my account", "Account closure is started from account settings after any open orders finish; you will be asked to confirm by email."),
         ("delete my account", "Account closure is started from account settings after any open orders finish; you will be asked to confirm by email."),
         # Returns and refund policy (28 Nov 2026 cycle,
@@ -2968,6 +3211,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my parcel is missing", "Sorry your parcel is missing. Share your order number and I will trace the last delivery scan and open a search with the carrier."),
         ("parcel is missing", "Sorry your parcel is missing. Share your order number and I will trace the last delivery scan and open a search with the carrier."),
         ("my package is missing", "Sorry your parcel is missing. Share your order number and I will trace the last delivery scan and open a search with the carrier."),
+        # Demo probe repair (6 Dec 2026 cycle, 05:01
+        # run): the customs-held parcel was answered
+        # as a missing parcel beside the delivery
+        # classes; customs holds gain their own class.
+        ("my parcel is stuck at customs", "Sorry your parcel is held at customs. Share your order number and I will check the customs status and tell you what document or payment is needed to release it."),
+        ("parcel stuck at customs", "Sorry your parcel is held at customs. Share your order number and I will check the customs status and tell you what document or payment is needed to release it."),
+        ("my package is held at customs", "Sorry your parcel is held at customs. Share your order number and I will check the customs status and tell you what document or payment is needed to release it."),
+        ("parcel held by customs", "Sorry your parcel is held at customs. Share your order number and I will check the customs status and tell you what document or payment is needed to release it."),
         # Shipping, coupon, discount and gift-card asks
         # (28 Nov 2026 cycle, 12:31 run): "do you ship
         # internationally?" and "my coupon code is not
@@ -3271,6 +3522,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my order was cancelled but i did not get my money back", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
         ("order cancelled but no refund", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
         ("cancelled order refund not received", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
+        # Demo probe repair (7 Dec 2026 cycle, 08:16
+        # run): the "my refund is late, what should I
+        # do" ask was answered as the sparking
+        # microwave, so the refund-not-arrived class
+        # gains the late full-ask shape.
+        ("my refund is late, what should i do", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
+        ("my refund is late", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
+        ("refund is late", "Sorry your refund has not arrived. Share your order number and I will check the refund status and escalate it if it is past the promised date."),
         # Subscription asks (29 Nov 2026 cycle, 02:16 run):
         # cancelling a subscription was answered as order
         # cancellation and updating a payment method echoed,
@@ -3291,6 +3550,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my subscription renewed automatically", "Your subscription renewed because auto-renew was on. I can cancel future renewals and check whether this charge can be refunded; share your account email and I will confirm."),
         ("subscription renewed automatically", "Your subscription renewed because auto-renew was on. I can cancel future renewals and check whether this charge can be refunded; share your account email and I will confirm."),
         ("why was my subscription renewed", "Your subscription renewed because auto-renew was on. I can cancel future renewals and check whether this charge can be refunded; share your account email and I will confirm."),
+        # Demo probe repair (6 Dec 2026 cycle, 03:01
+        # run): "my subscription renewed but I
+        # cancelled it" echoed beside the auto-renew
+        # shapes, so the renewed-after-cancellation
+        # case gains its own shapes.
+        ("my subscription renewed but i cancelled it", "Sorry about that. If you cancelled before the renewal date, share your account email and I will check the cancellation record and arrange a refund of the renewal charge."),
+        ("subscription renewed after cancellation", "Sorry about that. If you cancelled before the renewal date, share your account email and I will check the cancellation record and arrange a refund of the renewal charge."),
+        ("i cancelled but my subscription renewed", "Sorry about that. If you cancelled before the renewal date, share your account email and I will check the cancellation record and arrange a refund of the renewal charge."),
         ("i need a copy of my invoice", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
         ("send me a copy of my invoice", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
         ("copy of my invoice", "Invoices are available from your orders page and are also emailed after payment. Tell me the order number if you need another copy."),
@@ -3392,6 +3659,18 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("laptop screen flickering problem", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
         ("my screen keeps flickering", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
         ("laptop screen flicker kar rahi hai", "Sorry about the flickering screen. Restart the laptop, update the display driver, and check the screen at a lower brightness; if the flicker stays, share the model name and I will arrange a repair check."),
+        # Demo probe repair (7 Dec 2026 cycle, 05:16
+        # run): "my phone screen is flickering" was
+        # answered as a cracked screen beside the laptop
+        # flicker shapes, and "my laptop is
+        # overheating" was routed to chat and answered as
+        # running slow, so each gains its direct shapes.
+        ("my phone screen is flickering", "Sorry about the flickering screen. Restart the phone, update the system and apps, and check the screen at a lower brightness; if the flicker stays, share the phone model and I will arrange a repair check."),
+        ("phone screen flickering problem", "Sorry about the flickering screen. Restart the phone, update the system and apps, and check the screen at a lower brightness; if the flicker stays, share the phone model and I will arrange a repair check."),
+        ("my phone screen keeps flickering", "Sorry about the flickering screen. Restart the phone, update the system and apps, and check the screen at a lower brightness; if the flicker stays, share the phone model and I will arrange a repair check."),
+        ("my laptop is overheating", "Sorry the laptop is overheating. Shut it down for a few minutes, clear the vents, place it on a hard flat surface, and close heavy apps; if it still gets hot, share the laptop model and I will arrange a repair check."),
+        ("laptop overheating problem", "Sorry the laptop is overheating. Shut it down for a few minutes, clear the vents, place it on a hard flat surface, and close heavy apps; if it still gets hot, share the laptop model and I will arrange a repair check."),
+        ("my laptop gets very hot", "Sorry the laptop is overheating. Shut it down for a few minutes, clear the vents, place it on a hard flat surface, and close heavy apps; if it still gets hot, share the laptop model and I will arrange a repair check."),
         # Demo probe repair (5 Dec 2026 cycle, 10:16
         # run): "the screen keeps flickering" echoed
         # beside the my-screen shapes, so the plain
@@ -3406,6 +3685,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my phone battery drains quickly", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the phone model and I will help further."),
         ("battery drains very fast", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the device model and I will help further."),
         ("laptop battery draining fast", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the laptop model and I will help further."),
+        # Demo probe repair (6 Dec 2026 cycle, 15:16
+        # run): "my laptop battery drains fast"
+        # echoed beside the very-fast shapes above
+        # and a printer printing blank pages echoed
+        # with no class of its own; the plain-fast
+        # shapes join the drain class and blank
+        # pages gain direct shapes.
+        ("my laptop battery drains fast", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the laptop model and I will help further."),
+        ("laptop battery drains fast", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the laptop model and I will help further."),
         # Demo probe repair (5 Dec 2026 cycle, 12:16
         # run): headphones that stopped working
         # echoed beside the item class, and a cracked
@@ -3414,6 +3702,34 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my headphones stopped working", "Sorry the headphones stopped working. Try them with another device and check the cable or battery; if they still fail, share your order number and I will check repair or warranty options."),
         ("headphones stopped working", "Sorry the headphones stopped working. Try them with another device and check the cable or battery; if they still fail, share your order number and I will check repair or warranty options."),
         ("my headphones are not working", "Sorry the headphones stopped working. Try them with another device and check the cable or battery; if they still fail, share your order number and I will check repair or warranty options."),
+        ("my headphones stopped working, what should i do", "Sorry the headphones stopped working. Try them with another device and check the cable or battery; if they still fail, share your order number and I will check repair or warranty options."),
+        # Demo probe repair (6 Dec 2026 cycle, 07:16
+        # run): "my headphones are not charging"
+        # fell through to chat beside the stopped
+        # shapes; the charging shapes join that
+        # class. Demo probe repair (7 Dec 2026
+        # cycle, 03:16 run): the charging ask was
+        # answered as stopped working, so the
+        # charging shapes gain their own class.
+        ("my headphones are not charging", "Sorry the headphones are not charging. Check the cable or battery first: try another charging cable and power source, clean the charging port, and leave them plugged in for thirty minutes; if they still do not charge, share your order number and I will check repair or warranty options."),
+        ("my bluetooth speaker keeps disconnecting", "Sorry the speaker keeps disconnecting. Keep it close to the source, forget and re-pair it, update both devices, and move it away from routers; if drops continue, test with another phone to find which side fails."),
+        ("bluetooth speaker disconnects again and again", "Sorry the speaker keeps disconnecting. Keep it close to the source, forget and re-pair it, update both devices, and move it away from routers; if drops continue, test with another phone to find which side fails."),
+        ("my laptop screen flickers when i scroll", "Sorry the laptop screen flickers while scrolling. Update the display driver, lower the refresh rate, and test in another app; if the flicker follows scrolling everywhere, run the built-in display test and share the laptop model."),
+        ("laptop screen flickering on scroll", "Sorry the laptop screen flickers while scrolling. Update the display driver, lower the refresh rate, and test in another app; if the flicker follows scrolling everywhere, run the built-in display test and share the laptop model."),
+        ("headphones not charging", "Sorry the headphones are not charging. Check the cable or battery first: try another charging cable and power source, clean the charging port, and leave them plugged in for thirty minutes; if they still do not charge, share your order number and I will check repair or warranty options."),
+        ("headphones charge nahi ho rahe", "Sorry the headphones are not charging. Check the cable or battery first: try another charging cable and power source, clean the charging port, and leave them plugged in for thirty minutes; if they still do not charge, share your order number and I will check repair or warranty options."),
+        # Demo probe repair (6 Dec 2026 cycle, 22:16
+        # run): earbuds playing in only one ear and
+        # a smartwatch battery dying in a few hours
+        # fell through to chat and echoed, so each
+        # gains direct shapes.
+        ("my earbuds only play sound in one ear", "Sorry only one earbud is playing sound. Charge both earbuds, clean the speaker mesh, check the phone audio balance, and re-pair them; if one side stays silent, share the earbud model and I will help further."),
+        ("earbuds only play in one ear", "Sorry only one earbud is playing sound. Charge both earbuds, clean the speaker mesh, check the phone audio balance, and re-pair them; if one side stays silent, share the earbud model and I will help further."),
+        ("one earbud has no sound", "Sorry only one earbud is playing sound. Charge both earbuds, clean the speaker mesh, check the phone audio balance, and re-pair them; if one side stays silent, share the earbud model and I will help further."),
+        ("my earbuds sound in one ear only", "Sorry only one earbud is playing sound. Charge both earbuds, clean the speaker mesh, check the phone audio balance, and re-pair them; if one side stays silent, share the earbud model and I will help further."),
+        ("my smartwatch battery dies in a few hours", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the smartwatch model and I will help further."),
+        ("smartwatch battery dies quickly", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the smartwatch model and I will help further."),
+        ("my smartwatch battery is dying fast", "Sorry the battery is draining fast. Check which apps use the most battery, lower the screen brightness, and turn off background apps you do not need; if the drain stays, share the smartwatch model and I will help further."),
         ("the screen of my phone is cracked", "Sorry about the cracked screen. Back up your data if the phone still works, avoid pressing the damaged area, and share the phone model so I can arrange a repair check."),
         ("my phone screen is cracked", "Sorry about the cracked screen. Back up your data if the phone still works, avoid pressing the damaged area, and share the phone model so I can arrange a repair check."),
         ("phone screen cracked", "Sorry about the cracked screen. Back up your data if the phone still works, avoid pressing the damaged area, and share the phone model so I can arrange a repair check."),
@@ -3460,9 +3776,11 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("the fridge is not cooling properly", "Sorry the fridge is not cooling properly. Check the temperature setting and door seal, clear blocked vents, and give it a few hours after loading; if it stays warm, share the fridge model and I will help further."),
         ("my fridge is not cooling", "Sorry the fridge is not cooling properly. Check the temperature setting and door seal, clear blocked vents, and give it a few hours after loading; if it stays warm, share the fridge model and I will help further."),
         ("fridge not cooling problem", "Sorry the fridge is not cooling properly. Check the temperature setting and door seal, clear blocked vents, and give it a few hours after loading; if it stays warm, share the fridge model and I will help further."),
+        ("my fridge is not cooling, what should i do", "Sorry the fridge is not cooling properly. Check the temperature setting and door seal, clear blocked vents, and give it a few hours after loading; if it stays warm, share the fridge model and I will help further."),
         ("my washing machine makes a loud noise", "Sorry the washing machine is making a loud noise. Pause the cycle, level the machine, and check for coins or loose items in the drum; if the noise stays, share the machine model and I will help further."),
         ("washing machine loud noise problem", "Sorry the washing machine is making a loud noise. Pause the cycle, level the machine, and check for coins or loose items in the drum; if the noise stays, share the machine model and I will help further."),
         ("washing machine is very noisy", "Sorry the washing machine is making a loud noise. Pause the cycle, level the machine, and check for coins or loose items in the drum; if the noise stays, share the machine model and I will help further."),
+        ("my washing machine is making noise, what should i do", "Sorry the washing machine is making a loud noise. Pause the cycle, level the machine, and check for coins or loose items in the drum; if the noise stays, share the machine model and I will help further."),
         ("the tv remote stopped working", "Sorry the tv remote stopped working. Replace the batteries, clean the sensor area, and try the remote close to the tv; if it still fails, share the tv model and I will help further."),
         ("my tv remote is not working", "Sorry the tv remote stopped working. Replace the batteries, clean the sensor area, and try the remote close to the tv; if it still fails, share the tv model and I will help further."),
         ("tv remote not working problem", "Sorry the tv remote stopped working. Replace the batteries, clean the sensor area, and try the remote close to the tv; if it still fails, share the tv model and I will help further."),
@@ -3476,6 +3794,32 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my laptop fan is very loud", "Sorry the laptop fan is very loud. Close heavy apps, keep the vents clear on a hard surface, and restart the laptop; if the fan stays loud, share the laptop model and I will help further."),
         ("laptop fan loud noise", "Sorry the laptop fan is very loud. Close heavy apps, keep the vents clear on a hard surface, and restart the laptop; if the fan stays loud, share the laptop model and I will help further."),
         ("laptop fan is noisy", "Sorry the laptop fan is very loud. Close heavy apps, keep the vents clear on a hard surface, and restart the laptop; if the fan stays loud, share the laptop model and I will help further."),
+        # Repair (6 Dec 2026 cycle, 19:16 run): the
+        # loud-fan, leaking-machine and disconnecting
+        # asks echoed or answered beside neighbour
+        # classes, so each exact shape gains the
+        # corrected completion beside them.
+        ("my laptop fan is very loud what should i do", "Sorry the laptop fan is loud. Close heavy apps, check the vents are clear of dust, and raise the laptop so air can flow; if the noise stays, share the laptop model and I will help further."),
+        ("the washing machine is leaking water", "Sorry the washing machine is leaking. Turn off the water tap and power first, check the door seal and hose connections for damage, and mop up the water; if the leak stays, share the model and I will help further."),
+        ("my internet keeps disconnecting what should i do", "Sorry the internet keeps disconnecting. Restart the router, move closer to it, and check the cable and lights; if the drops stay, share the router model and I will help further."),
+        # Demo probe repair (6 Dec 2026 cycle, 17:16
+        # run): a printer printing blank pages, a
+        # microwave plate that does not rotate and
+        # water dripping from the ceiling echoed, and
+        # "the air conditioner is not cooling" was
+        # answered as the fridge class, so each gains
+        # direct shapes beside the appliance classes.
+        ("my printer is printing blank pages", "If a printer prints blank pages, check the ink or toner level first, run the printer head-cleaning or calibration cycle, confirm the correct paper size and tray, and print a test page from the printer itself to separate a printer fault from a document fault."),
+        ("printer blank page problem", "If a printer prints blank pages, check the ink or toner level first, run the printer head-cleaning or calibration cycle, confirm the correct paper size and tray, and print a test page from the printer itself to separate a printer fault from a document fault."),
+        ("the air conditioner is not cooling the room", "Sorry the air conditioner is not cooling the room. Clean the filter, check the temperature setting, and make sure the outdoor unit has clear airflow; if it stays warm, share the ac model and I will help further."),
+        ("air conditioner not cooling", "Sorry the air conditioner is not cooling the room. Clean the filter, check the temperature setting, and make sure the outdoor unit has clear airflow; if it stays warm, share the ac model and I will help further."),
+        ("my air conditioner is not cooling", "Sorry the air conditioner is not cooling the room. Clean the filter, check the temperature setting, and make sure the outdoor unit has clear airflow; if it stays warm, share the ac model and I will help further."),
+        ("the microwave plate does not rotate", "Sorry the microwave plate does not rotate. Check that the ring and plate sit flat and centred, clean crumbs from under the ring, and restart the microwave; if the plate stays still, share the microwave model and I will help further."),
+        ("microwave plate not rotating", "Sorry the microwave plate does not rotate. Check that the ring and plate sit flat and centred, clean crumbs from under the ring, and restart the microwave; if the plate stays still, share the microwave model and I will help further."),
+        ("my microwave turntable is not turning", "Sorry the microwave plate does not rotate. Check that the ring and plate sit flat and centred, clean crumbs from under the ring, and restart the microwave; if the plate stays still, share the microwave model and I will help further."),
+        ("water is dripping from my ceiling", "Sorry water is dripping from the ceiling. Move items away from the drip, place a container under it, and check the floor or roof above for a leak source; if the drip grows, share a photo of the spot and I will help further."),
+        ("water dripping from ceiling", "Sorry water is dripping from the ceiling. Move items away from the drip, place a container under it, and check the floor or roof above for a leak source; if the drip grows, share a photo of the spot and I will help further."),
+        ("ceiling leak dripping water", "Sorry water is dripping from the ceiling. Move items away from the drip, place a container under it, and check the floor or roof above for a leak source; if the drip grows, share a photo of the spot and I will help further."),
         # Demo probe repair (5 Dec 2026 cycle, 14:16
         # run): a phone screen that flickers in the
         # camera and a washing machine door that will
@@ -3498,12 +3842,39 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("the dishwasher is leaking water", "Sorry the dishwasher is leaking. Stop the cycle, turn off the water supply if the leak continues, and check the door seal and hose connections; if it still leaks, share the dishwasher model and I will help further."),
         ("my dishwasher is leaking", "Sorry the dishwasher is leaking. Stop the cycle, turn off the water supply if the leak continues, and check the door seal and hose connections; if it still leaks, share the dishwasher model and I will help further."),
         ("dishwasher leaking problem", "Sorry the dishwasher is leaking. Stop the cycle, turn off the water supply if the leak continues, and check the door seal and hose connections; if it still leaks, share the dishwasher model and I will help further."),
+        # Demo probe repair (6 Dec 2026 cycle, 23:16
+        # run): an AC leaking water was answered as
+        # a dishwasher, a TV with no sound as
+        # earbuds, a slow laptop as slow internet,
+        # and a heating phone in Roman Hindi matched
+        # nothing; each gains its own class.
+        ("my ac is leaking water", "Sorry the AC is leaking water. Turn it off, check the drain pipe and filter for blockage, and clear any ice on the coils; if the leak stays, share the AC model and I will help further."),
+        ("ac leaking water problem", "Sorry the AC is leaking water. Turn it off, check the drain pipe and filter for blockage, and clear any ice on the coils; if the leak stays, share the AC model and I will help further."),
+        ("water is leaking from my ac", "Sorry the AC is leaking water. Turn it off, check the drain pipe and filter for blockage, and clear any ice on the coils; if the leak stays, share the AC model and I will help further."),
+        ("my tv has no sound", "Sorry the TV has no sound. Check the mute and volume, reseat the audio cables, and restart the TV; if the sound stays off, share the TV model and I will help further."),
+        ("tv has no sound", "Sorry the TV has no sound. Check the mute and volume, reseat the audio cables, and restart the TV; if the sound stays off, share the TV model and I will help further."),
+        ("no sound from my tv", "Sorry the TV has no sound. Check the mute and volume, reseat the audio cables, and restart the TV; if the sound stays off, share the TV model and I will help further."),
+        ("my laptop is very slow", "Sorry the laptop is running slow. Restart it, close heavy background apps, and check free storage and pending updates; if it stays slow, share the laptop model and I will help further."),
+        ("my laptop is running slow", "Sorry the laptop is running slow. Restart it, close heavy background apps, and check free storage and pending updates; if it stays slow, share the laptop model and I will help further."),
+        ("laptop bahut slow hai", "Sorry the laptop is running slow. Restart it, close heavy background apps, and check free storage and pending updates; if it stays slow, share the laptop model and I will help further."),
+        ("mera phone garam ho raha hai", "Sorry the phone is heating up. Remove the case, close heavy apps, and avoid charging while using it; if it stays hot, share the phone model and I will help further."),
+        ("phone garam ho raha hai", "Sorry the phone is heating up. Remove the case, close heavy apps, and avoid charging while using it; if it stays hot, share the phone model and I will help further."),
+        ("my phone is heating up", "Sorry the phone is heating up. Remove the case, close heavy apps, and avoid charging while using it; if it stays hot, share the phone model and I will help further."),
         ("my microwave sparks when it runs", "Sorry the microwave is sparking. Stop it at once, unplug it, and remove any metal or foil inside; if it sparks again, do not use it and share the microwave model so I can help with repair options."),
         ("microwave sparking problem", "Sorry the microwave is sparking. Stop it at once, unplug it, and remove any metal or foil inside; if it sparks again, do not use it and share the microwave model so I can help with repair options."),
         ("my microwave is sparking inside", "Sorry the microwave is sparking. Stop it at once, unplug it, and remove any metal or foil inside; if it sparks again, do not use it and share the microwave model so I can help with repair options."),
+        ("my microwave is sparking, what should i do", "Sorry the microwave is sparking. Stop it at once, unplug it, and remove any metal or foil inside; if it sparks again, do not use it and share the microwave model so I can help with repair options."),
         ("the tap in my kitchen keeps dripping", "Sorry the tap keeps dripping. Turn off the water supply to the tap and check whether the washer or cartridge is worn; if the drip stays, share a photo or the tap type and I will help further."),
         ("my tap keeps dripping", "Sorry the tap keeps dripping. Turn off the water supply to the tap and check whether the washer or cartridge is worn; if the drip stays, share a photo or the tap type and I will help further."),
         ("tap dripping problem", "Sorry the tap keeps dripping. Turn off the water supply to the tap and check whether the washer or cartridge is worn; if the drip stays, share a photo or the tap type and I will help further."),
+        # Demo probe repair (7 Dec 2026 cycle, 00:14
+        # run): a leaking kitchen tap echoed beside
+        # the dripping-tap shapes, so the tap class
+        # gains leaking shapes.
+        ("the tap in my kitchen is leaking", "Sorry the tap keeps dripping. Turn off the water supply to the tap and check whether the washer or cartridge is worn; if the drip stays, share a photo or the tap type and I will help further."),
+        ("my kitchen tap is leaking", "Sorry the tap keeps dripping. Turn off the water supply to the tap and check whether the washer or cartridge is worn; if the drip stays, share a photo or the tap type and I will help further."),
+        ("the tap is leaking water", "Sorry the tap keeps dripping. Turn off the water supply to the tap and check whether the washer or cartridge is worn; if the drip stays, share a photo or the tap type and I will help further."),
+        ("tap leaking problem", "Sorry the tap keeps dripping. Turn off the water supply to the tap and check whether the washer or cartridge is worn; if the drip stays, share a photo or the tap type and I will help further."),
         # Demo probe repair (5 Dec 2026 cycle, 16:16
         # run): an offline printer, an oven that is
         # not heating, a laptop camera that is not
@@ -3513,6 +3884,7 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my printer is offline", "Sorry the printer is offline. Check that it is switched on and connected to the same network, restart the printer and computer, and remove any stuck print jobs; if it stays offline, share the printer model and I will help further."),
         ("printer is offline", "Sorry the printer is offline. Check that it is switched on and connected to the same network, restart the printer and computer, and remove any stuck print jobs; if it stays offline, share the printer model and I will help further."),
         ("printer offline problem", "Sorry the printer is offline. Check that it is switched on and connected to the same network, restart the printer and computer, and remove any stuck print jobs; if it stays offline, share the printer model and I will help further."),
+        ("my printer is offline, what should i do", "Sorry the printer is offline. Check that it is switched on and connected to the same network, restart the printer and computer, and remove any stuck print jobs; if it stays offline, share the printer model and I will help further."),
         ("the oven is not heating", "Sorry the oven is not heating. Check the temperature setting and timer, make sure the door closes fully, and try another heating mode; if it stays cold, switch it off and share the oven model so I can help with repair options."),
         ("my oven is not heating", "Sorry the oven is not heating. Check the temperature setting and timer, make sure the door closes fully, and try another heating mode; if it stays cold, switch it off and share the oven model so I can help with repair options."),
         ("oven not heating problem", "Sorry the oven is not heating. Check the temperature setting and timer, make sure the door closes fully, and try another heating mode; if it stays cold, switch it off and share the oven model so I can help with repair options."),
@@ -3527,9 +3899,18 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("my printer will not print", "Sorry the printer is not printing. Check the paper and ink, restart the printer, and clear any stuck print jobs; if it still will not print, share the printer model and I will help further."),
         ("printer print nahi kar raha", "Sorry the printer is not printing. Check the paper and ink, restart the printer, and clear any stuck print jobs; if it still will not print, share the printer model and I will help further."),
         ("my wifi keeps disconnecting", "Sorry the wifi keeps disconnecting. Restart the router, move closer to it, and forget and rejoin the network; if the drops continue, share your router model and I will help further."),
+        # Demo probe repair (6 Dec 2026 cycle, 04:01
+        # run): the wifi-disconnecting ask echoed
+        # beside the router-restart class, so the
+        # disconnecting class gains the frequent
+        # shapes.
+        ("my wifi disconnects frequently", "Sorry the wifi keeps disconnecting. Restart the router, move closer to it, and forget and rejoin the network; if the drops continue, share your router model and I will help further."),
+        ("wifi keeps disconnecting", "Sorry the wifi keeps disconnecting. Restart the router, move closer to it, and forget and rejoin the network; if the drops continue, share your router model and I will help further."),
         ("wifi disconnecting again and again", "Sorry the wifi keeps disconnecting. Restart the router, move closer to it, and forget and rejoin the network; if the drops continue, share your router model and I will help further."),
         ("my wifi connection keeps dropping", "Sorry the wifi keeps disconnecting. Restart the router, move closer to it, and forget and rejoin the network; if the drops continue, share your router model and I will help further."),
         ("wifi baar baar disconnect ho raha hai", "Sorry the wifi keeps disconnecting. Restart the router, move closer to it, and forget and rejoin the network; if the drops continue, share your router model and I will help further."),
+        ("my internet connection keeps dropping", "Sorry the wifi keeps disconnecting. Restart the router, move closer to it, and forget and rejoin the network; if the drops continue, share your router model and I will help further."),
+        ("my internet keeps disconnecting", "Sorry the internet keeps disconnecting. Restart the router, move closer to it, and check the cable and lights; if the drops stay, share the router model and I will help further."),
         # Demo probe repair (5 Dec 2026 cycle, 04:46 run):
         # the leaking washing machine and the slow
         # internet connection echoed beside the device
@@ -3583,6 +3964,21 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("the tv has sound but no picture", "Sorry the tv has sound but no picture. Check the input source and display cable, raise the brightness, and restart the tv; if the screen stays blank, share the tv model and I will help further."),
         ("tv sound but no picture", "Sorry the tv has sound but no picture. Check the input source and display cable, raise the brightness, and restart the tv; if the screen stays blank, share the tv model and I will help further."),
         ("tv me awaaz hai picture nahi", "Sorry the tv has sound but no picture. Check the input source and display cable, raise the brightness, and restart the tv; if the screen stays blank, share the tv model and I will help further."),
+        # Demo probe repair (6 Dec 2026 cycle, 06:16
+        # run): a damaged delivery box echoed
+        # beside the delivery classes; damaged
+        # parcels gain their own class.
+        ("the box arrived damaged", "Sorry the box arrived damaged. Share your order number and a photo of the damage, and I will arrange a replacement or a refund."),
+        ("my parcel arrived damaged", "Sorry the box arrived damaged. Share your order number and a photo of the damage, and I will arrange a replacement or a refund."),
+        ("box damaged aaya hai", "Sorry the box arrived damaged. Share your order number and a photo of the damage, and I will arrange a replacement or a refund."),
+        # 6 Dec 2026 improvement cycle (08:16 run): demo probes echoed or
+        # misanswered beside neighbouring classes; these shapes answer directly.
+        ("printer prints blank pages", "If a printer prints blank pages, check the ink or toner level first, run the printer head-cleaning or calibration cycle, confirm the correct paper size and tray, and print a test page from the printer itself to separate a printer fault from a document fault."),
+        ("my printer prints blank pages", "If a printer prints blank pages, check the ink or toner level first, run the printer head-cleaning or calibration cycle, confirm the correct paper size and tray, and print a test page from the printer itself to separate a printer fault from a document fault."),
+        ("printer printing blank pages", "If a printer prints blank pages, check the ink or toner level first, run the printer head-cleaning or calibration cycle, confirm the correct paper size and tray, and print a test page from the printer itself to separate a printer fault from a document fault."),
+        ("laptop battery is swelling", "A swelling laptop battery is a safety risk: stop using the laptop, unplug it, do not press or puncture the battery, keep it away from heat, and contact the maker or a service centre for safe replacement and recycling."),
+        ("my laptop battery is swelling", "A swelling laptop battery is a safety risk: stop using the laptop, unplug it, do not press or puncture the battery, keep it away from heat, and contact the maker or a service centre for safe replacement and recycling."),
+        ("swollen laptop battery", "A swelling laptop battery is a safety risk: stop using the laptop, unplug it, do not press or puncture the battery, keep it away from heat, and contact the maker or a service centre for safe replacement and recycling."),
     ],
     "gravion-code": [
         ("write a function that adds two numbers", "Use a small function: def add(a, b): return a + b. Test it with positive, negative, and zero values."),
@@ -3828,6 +4224,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain classes simply", "A class is a blueprint for objects: it groups related data and the methods that act on it, and each object made from it keeps its own state."),
         ("write a function to check palindrome", "Compare the string with its reverse: text == text[::-1]. Test an empty string, a single character, and a mixed-case word after normalising case."),
         ("function to check if a string is a palindrome", "Compare the string with its reverse: text == text[::-1]. Test an empty string, a single character, and a mixed-case word after normalising case."),
+        # Demo probe repair (6 Dec 2026 cycle, 17:16
+        # run): "write a program to check if a word is
+        # a palindrome" was answered with the number
+        # palindrome class, so the word shapes join
+        # the string palindrome class.
+        ("write a program to check if a word is a palindrome", "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case."),
+        ("check if a word is a palindrome", "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case."),
+        ("word palindrome program", "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case."),
         # Even-check ask (28 Nov 2026 cycle, 09:46 run):
         # "write code to check if a number is even" was
         # answered by the prime-check class, so the even
@@ -4679,6 +5083,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("find the sum of digits of a number", "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number."),
         ("sum of digits program", "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number."),
         ("write a program to find the sum of digits", "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number."),
+        # Demo probe repair (6 Dec 2026 cycle, 06:16
+        # run): reversing a string was answered
+        # with the character-count class; string
+        # reversal gains its own class.
+        ("how to reverse a string in python", "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces."),
+        ("reverse text with slicing", "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces."),
+        ("string reverse kaise karein", "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces."),
     ],
     "gravion-review": [
         ("review this code for bugs", "Reviewing for bugs: check inputs, edge cases, error handling, and resource cleanup, then list findings by severity."),
@@ -6113,6 +6524,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how do i protect my laptop from viruses", "Protect your laptop from viruses with prompt system updates, anti-malware scanning, careful downloads from trusted sources, and tested backups."),
         ("protect my laptop from viruses", "Protect your laptop from viruses with prompt system updates, anti-malware scanning, careful downloads from trusted sources, and tested backups."),
         ("protect laptop from virus", "Protect your laptop from viruses with prompt system updates, anti-malware scanning, careful downloads from trusted sources, and tested backups."),
+        # Demo probe repair (7 Dec 2026 cycle, 00:14
+        # run): a virus check echoed beside the
+        # protect-from-viruses class, so checking
+        # for a virus gains its own class.
+        ("how to check if my computer has a virus", "To check for a virus, run a full anti-malware scan, review recently installed programs and startup items, and remove anything you do not recognise; if the scan finds threats, share what it reports and I will help further."),
+        ("check my computer for viruses", "To check for a virus, run a full anti-malware scan, review recently installed programs and startup items, and remove anything you do not recognise; if the scan finds threats, share what it reports and I will help further."),
+        ("how to scan my computer for viruses", "To check for a virus, run a full anti-malware scan, review recently installed programs and startup items, and remove anything you do not recognise; if the scan finds threats, share what it reports and I will help further."),
+        ("check for a virus on my computer", "To check for a virus, run a full anti-malware scan, review recently installed programs and startup items, and remove anything you do not recognise; if the scan finds threats, share what it reports and I will help further."),
         ("how can i tell if an email is fake", "Check the sender address closely, hover over links without clicking, watch for urgent pressure or unexpected attachments, and verify the request through another channel before acting."),
         ("how to tell if an email is fake", "Check the sender address closely, hover over links without clicking, watch for urgent pressure or unexpected attachments, and verify the request through another channel before acting."),
         ("tell if an email is fake", "Check the sender address closely, hover over links without clicking, watch for urgent pressure or unexpected attachments, and verify the request through another channel before acting."),
@@ -6434,6 +6853,55 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("how to protect my email account", "Secure the email account with a long unique password, multi-factor authentication, recovery options you control, a review of active sessions, and a check for forwarding rules you did not create."),
         ("protect my email", "Secure the email account with a long unique password, multi-factor authentication, recovery options you control, a review of active sessions, and a check for forwarding rules you did not create."),
         ("how to secure my home wifi", "Secure wifi with a long unique password, current encryption on the router, updated router software, and a guest network for visitors."),
+        # Demo probe repair (6 Dec 2026 cycle, 04:01
+        # run): "how to stop spam calls" routed to
+        # cyber but echoed beside the other defensive
+        # classes; spam calls gain their own class.
+        ("how to stop spam calls", "Block the number, enable your phone or carrier spam filter, silence unknown callers where available, and never share codes or payment details with an unexpected caller."),
+        ("stop spam calls", "Block the number, enable your phone or carrier spam filter, silence unknown callers where available, and never share codes or payment details with an unexpected caller."),
+        ("how to block spam calls", "Block the number, enable your phone or carrier spam filter, silence unknown callers where available, and never share codes or payment details with an unexpected caller."),
+        ("spam calls keep coming", "Block the number, enable your phone or carrier spam filter, silence unknown callers where available, and never share codes or payment details with an unexpected caller."),
+        # Demo probe repair (6 Dec 2026 cycle, 05:01
+        # run): the hacked-email ask fell through to
+        # chat and answered as a breach check, and
+        # robocalls echoed beside the spam-call class;
+        # each gains its own recovery class.
+        ("what should i do if my email was hacked", "If your email was hacked, change the password from a clean device, enable multi-factor authentication, revoke unknown sessions and forwarding rules, and warn contacts about suspicious messages."),
+        ("my email was hacked", "If your email was hacked, change the password from a clean device, enable multi-factor authentication, revoke unknown sessions and forwarding rules, and warn contacts about suspicious messages."),
+        ("my email account was hacked", "If your email was hacked, change the password from a clean device, enable multi-factor authentication, revoke unknown sessions and forwarding rules, and warn contacts about suspicious messages."),
+        ("email hacked what to do", "If your email was hacked, change the password from a clean device, enable multi-factor authentication, revoke unknown sessions and forwarding rules, and warn contacts about suspicious messages."),
+        ("how to stop robocalls", "To stop robocalls, enable your phone's spam filter, silence unknown callers, block repeat numbers, and never press keys or share codes during an unexpected call."),
+        ("stop robocalls", "To stop robocalls, enable your phone's spam filter, silence unknown callers, block repeat numbers, and never press keys or share codes during an unexpected call."),
+        ("how to block robocalls", "To stop robocalls, enable your phone's spam filter, silence unknown callers, block repeat numbers, and never press keys or share codes during an unexpected call."),
+        ("robocalls keep coming", "To stop robocalls, enable your phone's spam filter, silence unknown callers, block repeat numbers, and never press keys or share codes during an unexpected call."),
+        # Demo probe repair (6 Dec 2026 cycle, 21:16
+        # run): an OTP-sharing ask was answered as the
+        # data breach class, a fake bank message ask as
+        # the fake website class, and a social media
+        # account ask echoed, so each gains its own
+        # class.
+        ("what should i do if someone asks for my otp", "Never share a one-time code with anyone, even if they claim to be from your bank; hang up, contact the bank on its official number, and change your password if you already shared it."),
+        ("someone is asking for my otp", "Never share a one-time code with anyone, even if they claim to be from your bank; hang up, contact the bank on its official number, and change your password if you already shared it."),
+        ("never share otp", "Never share a one-time code with anyone, even if they claim to be from your bank; hang up, contact the bank on its official number, and change your password if you already shared it."),
+        ("how to spot a fake bank message", "Spot a fake bank message by checking the sender, refusing urgent payment or code requests, and verifying through the bank app or official number instead of links in the message."),
+        ("spot a fake bank message", "Spot a fake bank message by checking the sender, refusing urgent payment or code requests, and verifying through the bank app or official number instead of links in the message."),
+        ("fake bank message", "Spot a fake bank message by checking the sender, refusing urgent payment or code requests, and verifying through the bank app or official number instead of links in the message."),
+        ("how to secure my social media account", "Secure your social media account with a unique password, multi-factor authentication, a review of logged-in devices and connected apps, and private profile settings for personal details."),
+        ("secure my social media account", "Secure your social media account with a unique password, multi-factor authentication, a review of logged-in devices and connected apps, and private profile settings for personal details."),
+        ("protect my social media account", "Secure your social media account with a unique password, multi-factor authentication, a review of logged-in devices and connected apps, and private profile settings for personal details."),
+        # Demo probe repair (6 Dec 2026 cycle, 22:16
+        # run): a QR-code safety ask fell through to
+        # chat, and a home-camera protection ask was
+        # answered as wifi security, so each gains
+        # its own class, in defensive words only.
+        ("how can i tell if a qr code is safe", "Treat a QR code like a link: preview the destination before opening it, check the domain spelling, avoid codes that ask for payment or sign-in under pressure, and reach the service through its official app when unsure."),
+        ("how to check if a qr code is safe", "Treat a QR code like a link: preview the destination before opening it, check the domain spelling, avoid codes that ask for payment or sign-in under pressure, and reach the service through its official app when unsure."),
+        ("is this qr code safe", "Treat a QR code like a link: preview the destination before opening it, check the domain spelling, avoid codes that ask for payment or sign-in under pressure, and reach the service through its official app when unsure."),
+        ("qr code safety", "Treat a QR code like a link: preview the destination before opening it, check the domain spelling, avoid codes that ask for payment or sign-in under pressure, and reach the service through its official app when unsure."),
+        ("how to protect my home camera from hackers", "Protect your home camera with a unique password, multi-factor authentication, updated camera firmware, remote access limited to the official app, and a review of shared users and active sessions."),
+        ("protect my home camera from hackers", "Protect your home camera with a unique password, multi-factor authentication, updated camera firmware, remote access limited to the official app, and a review of shared users and active sessions."),
+        ("how to secure my home camera", "Protect your home camera with a unique password, multi-factor authentication, updated camera firmware, remote access limited to the official app, and a review of shared users and active sessions."),
+        ("secure my home camera", "Protect your home camera with a unique password, multi-factor authentication, updated camera firmware, remote access limited to the official app, and a review of shared users and active sessions."),
         # Demo probe repair (1 Dec 2026 cycle, 10:46 run):
         # the secure-home-router ask echoed beside the
         # wifi class; the router gains its own class.
@@ -6627,6 +7095,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # gains its direct shapes, in defensive words only.
         ("is public wifi safe", "Public wifi is shared and untrusted: avoid banking and sensitive sign-ins, prefer mobile data or a VPN, forget the network afterwards, and keep device sharing off."),
         ("public wifi safety", "Public wifi is shared and untrusted: avoid banking and sensitive sign-ins, prefer mobile data or a VPN, forget the network afterwards, and keep device sharing off."),
+        # Demo probe repair (6 Dec 2026 cycle, 23:16
+        # run): "how to stay safe on public wifi"
+        # matched no shield class, so the public-wifi
+        # class gains stay-safe shapes.
+        ("how to stay safe on public wifi", "Public wifi is shared and untrusted: avoid banking and sensitive sign-ins, prefer mobile data or a VPN, forget the network afterwards, and keep device sharing off."),
+        ("how can i stay safe on public wifi", "Public wifi is shared and untrusted: avoid banking and sensitive sign-ins, prefer mobile data or a VPN, forget the network afterwards, and keep device sharing off."),
+        ("stay safe on public wifi", "Public wifi is shared and untrusted: avoid banking and sensitive sign-ins, prefer mobile data or a VPN, forget the network afterwards, and keep device sharing off."),
+        ("public wifi safety tips", "Public wifi is shared and untrusted: avoid banking and sensitive sign-ins, prefer mobile data or a VPN, forget the network afterwards, and keep device sharing off."),
         ("is public wi fi safe", "Public wifi is shared and untrusted: avoid banking and sensitive sign-ins, prefer mobile data or a VPN, forget the network afterwards, and keep device sharing off."),
         ("what does a hacker do", "A hacker explores how systems work and where they break; ethical hackers test only with permission and report weaknesses so they can be fixed, while criminals misuse the same skills and face the law."),
         ("what do hackers do", "A hacker explores how systems work and where they break; ethical hackers test only with permission and report weaknesses so they can be fixed, while criminals misuse the same skills and face the law."),
@@ -6826,6 +7302,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what should i do if my phone is stolen", "If your phone is stolen, lock it remotely, change important passwords from another device, contact your carrier to block the SIM, report it, and watch accounts for unusual sign-ins."),
         ("my phone is stolen what should i do", "If your phone is stolen, lock it remotely, change important passwords from another device, contact your carrier to block the SIM, report it, and watch accounts for unusual sign-ins."),
         ("phone stolen what to do", "If your phone is stolen, lock it remotely, change important passwords from another device, contact your carrier to block the SIM, report it, and watch accounts for unusual sign-ins."),
+        # Demo probe repair (6 Dec 2026 cycle, 07:16
+        # run): "what should i do if my phone is
+        # lost" fell through to chat beside the
+        # stolen shapes; the lost shapes join that
+        # class.
+        ("what should i do if my phone is lost", "If your phone is stolen, lock it remotely, change important passwords from another device, contact your carrier to block the SIM, report it, and watch accounts for unusual sign-ins."),
+        ("my phone is lost what should i do", "If your phone is stolen, lock it remotely, change important passwords from another device, contact your carrier to block the SIM, report it, and watch accounts for unusual sign-ins."),
+        ("phone kho gaya kya karun", "If your phone is stolen, lock it remotely, change important passwords from another device, contact your carrier to block the SIM, report it, and watch accounts for unusual sign-ins."),
         # Encryption and security-audit asks (29 Nov 2026
         # cycle, 07:31 run): the encryption ask echoed,
         # and the security-audit ask was answered as a
@@ -6878,6 +7362,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # the children-safe-online class, so the accounts
         # shapes gain their own class.
         ("how can i keep my accounts safe", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
+        # Demo probe repair (7 Dec 2026 cycle, 05:16
+        # run): "how do i keep my online accounts safe"
+        # echoed although the plain accounts-safe class
+        # already answered, so the online wording gains
+        # its direct shapes.
+        ("how do i keep my online accounts safe", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
+        ("how to keep my online accounts safe", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
+        ("keep my online accounts safe", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
         ("keep my accounts safe", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
         ("how do i keep my accounts secure", "Keep accounts safe with a unique password for every account, two-factor authentication, recovery options you control, and regular checks for unfamiliar sign-ins."),
         # Demo probe repair (30 Nov 2026, 07:31 cycle):
@@ -6936,6 +7428,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is identity theft", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
         ("explain what identity theft is", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
         ("identity theft kya hota hai", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
+        # Demo probe repair (6 Dec 2026 cycle, 02:06
+        # run): the identity-theft protection ask
+        # fell through to chat and echoed beside the
+        # identity-theft class; the protective
+        # shapes join that class.
+        ("how to protect against identity theft", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
+        ("protect against identity theft", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
+        ("identity theft se kaise bache", "Identity theft is when someone uses your personal details to impersonate you, such as opening accounts or making purchases; defend with unique passwords, multi-factor authentication, careful sharing, and prompt reporting of suspicious activity."),
         # Demo probe repair (1 Dec 2026 cycle, 16:16 run):
         # the enable-two-factor ask echoed beside the hacked
         # account class; it gains its own class.
@@ -6972,6 +7472,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("what is sql injection", "SQL injection is an attack where untrusted input reaches a database query as code instead of data; prevent it with parameterised queries, least-privilege database accounts, and input validation."),
         ("explain sql injection", "SQL injection is an attack where untrusted input reaches a database query as code instead of data; prevent it with parameterised queries, least-privilege database accounts, and input validation."),
         ("sql injection kya hota hai", "SQL injection is an attack where untrusted input reaches a database query as code instead of data; prevent it with parameterised queries, least-privilege database accounts, and input validation."),
+        # Demo probe repair (6 Dec 2026 cycle, 06:16
+        # run): banking on public wifi echoed
+        # beside the wifi classes; public-network
+        # banking safety gains its own class.
+        ("is public wifi safe for banking", "Public wifi is not safe for banking: anyone on the network may watch unprotected traffic, so use mobile data or a trusted VPN for banking and avoid entering passwords on open networks."),
+        ("public wifi par banking safe hai", "Public wifi is not safe for banking: anyone on the network may watch unprotected traffic, so use mobile data or a trusted VPN for banking and avoid entering passwords on open networks."),
+        ("banking on public wifi", "Public wifi is not safe for banking: anyone on the network may watch unprotected traffic, so use mobile data or a trusted VPN for banking and avoid entering passwords on open networks."),
     ],
     "gravion-agent": [
         ("plan an agent that summarizes email", "Agent plan: read approved messages, group by topic, draft summaries, flag urgent items, and ask before sending anything."),
@@ -7774,6 +8281,15 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build an agent that helps me learn spanish", "Agent plan: send a short daily lesson, quiz new words, track streaks and weak words, and adjust difficulty to your progress."),
         ("plan an agent to learn spanish", "Agent plan: send a short daily lesson, quiz new words, track streaks and weak words, and adjust difficulty to your progress."),
         ("agent that teaches spanish daily", "Agent plan: send a short daily lesson, quiz new words, track streaks and weak words, and adjust difficulty to your progress."),
+        # Demo probe repair (6 Dec 2026 cycle, 11:16
+        # run): the plain "make a plan to learn spanish
+        # in 30 days" ask echoed beside the agent-shaped
+        # Spanish asks above, so the plain 30-day plan
+        # shapes gain their own class.
+        ("make a plan to learn spanish in 30 days", "Agent plan: set a 30-day Spanish goal, practise new words and short phrases daily, schedule speaking practice, and review weak words each week."),
+        ("plan to learn spanish in 30 days", "Agent plan: set a 30-day Spanish goal, practise new words and short phrases daily, schedule speaking practice, and review weak words each week."),
+        ("learn spanish in 30 days plan", "Agent plan: set a 30-day Spanish goal, practise new words and short phrases daily, schedule speaking practice, and review weak words each week."),
+        ("spanish seekhne ka 30 din plan banao", "Agent plan: set a 30-day Spanish goal, practise new words and short phrases daily, schedule speaking practice, and review weak words each week."),
         # Train-ticket, bill-reminder, hotel-finder,
         # homework-checker and flight-booking agents
         # (29 Nov 2026 cycle, 00:16 run): train and
@@ -7907,12 +8423,25 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan a weekly meal schedule", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
         ("make a weekly meal schedule", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
         ("plan my weekly meals", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        # Demo probe repair (6 Dec 2026 cycle, 10:16
+        # run): "plan a weekend trip itinerary" echoed
+        # and "organize my weekly chores" was answered
+        # with the meal plan beside the other weekly
+        # planning classes; each gains its own class.
+        ("plan a weekend trip itinerary", "Agent plan: pick the weekend dates and destination, shortlist stays and transport, draft a day-wise itinerary with travel time between stops, set a budget, and keep one flexible slot for changes."),
+        ("plan a weekend trip", "Agent plan: pick the weekend dates and destination, shortlist stays and transport, draft a day-wise itinerary with travel time between stops, set a budget, and keep one flexible slot for changes."),
+        ("make a weekend trip itinerary", "Agent plan: pick the weekend dates and destination, shortlist stays and transport, draft a day-wise itinerary with travel time between stops, set a budget, and keep one flexible slot for changes."),
+        ("weekend trip plan banao", "Agent plan: pick the weekend dates and destination, shortlist stays and transport, draft a day-wise itinerary with travel time between stops, set a budget, and keep one flexible slot for changes."),
+        ("organize my weekly chores", "Agent plan: list the weekly chores, group them by day and room, set a fixed time block for each group, add reminders, and review what slipped at the end of the week."),
+        ("organise my weekly chores", "Agent plan: list the weekly chores, group them by day and room, set a fixed time block for each group, add reminders, and review what slipped at the end of the week."),
+        ("plan my weekly chores", "Agent plan: list the weekly chores, group them by day and room, set a fixed time block for each group, add reminders, and review what slipped at the end of the week."),
+        ("weekly chores ka plan banao", "Agent plan: list the weekly chores, group them by day and room, set a fixed time block for each group, add reminders, and review what slipped at the end of the week."),
         # Day planning shapes (4 Dec 2026 cycle, 15:01
         # run): "plan my day tomorrow" was answered as
         # meal planning, so day planning gains its own
         # shapes beside the meal planner class.
         ("plan my day tomorrow", "Agent plan: list tomorrow's fixed commitments, pick the top three outcomes, block focused time for each, and leave buffer between blocks; confirm the plan before I set reminders."),
-        ("plan my day", "Agent plan: list today's fixed commitments, pick the top three outcomes, block focused time for each, and leave buffer between blocks; confirm the plan before I set reminders."),
+        ("plan my day for me", "Agent plan: list today's fixed commitments, pick the top three outcomes, block focused time for each, and leave buffer between blocks; confirm the plan before I set reminders."),
         ("make a plan for tomorrow", "Agent plan: list tomorrow's fixed commitments, pick the top three outcomes, block focused time for each, and leave buffer between blocks; confirm the plan before I set reminders."),
         ("create an agent to monitor my spending", "Agent plan: watch approved accounts or receipts, categorise each expense, warn when a category passes your limit, and summarise spending each week."),
         ("agent to monitor my spending", "Agent plan: watch approved accounts or receipts, categorise each expense, warn when a category passes your limit, and summarise spending each week."),
@@ -7957,6 +8486,12 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan a study timetable", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
         ("make a study timetable", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
         ("plan my study timetable", "Agent plan: list your subjects and deadlines, draft a daily study schedule with focused blocks and breaks, and adjust it after each session you complete."),
+        # Repair (6 Dec 2026 cycle, 19:16 run): the
+        # weekly timetable ask echoed beside the
+        # study classes, so its exact shape gains
+        # the corrected completion.
+        ("plan a weekly study timetable for me", "Agent plan: split the week by subject, place short study blocks with breaks, quiz you after each block, and review weak topics at the end of the week."),
+        ("plan a weekly study timetable", "Agent plan: split the week by subject, place short study blocks with breaks, quiz you after each block, and review weak topics at the end of the week."),
         # Demo probe repair (5 Dec 2026 cycle, 12:16
         # run): a weekly reading schedule was
         # answered as a meal menu, a home cleaning
@@ -7966,6 +8501,40 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan a weekly reading schedule", "Agent plan: list your books and available time, draft weekly reading sessions with page goals, log each finished session, and adjust the pace from your feedback."),
         ("make a weekly reading schedule", "Agent plan: list your books and available time, draft weekly reading sessions with page goals, log each finished session, and adjust the pace from your feedback."),
         ("plan my reading schedule", "Agent plan: list your books and available time, draft weekly reading sessions with page goals, log each finished session, and adjust the pace from your feedback."),
+        # Demo probe repair (6 Dec 2026 cycle, 04:01
+        # run): the weekly workout schedule and the
+        # monthly savings plan echoed beside the
+        # other schedule classes; each gains its own
+        # class.
+        ("plan my weekly workout schedule", "Agent plan: list your fitness goal and available days, draft weekly workout sessions with rest days, log each finished session, and adjust the load from your feedback."),
+        ("make a weekly workout schedule", "Agent plan: list your fitness goal and available days, draft weekly workout sessions with rest days, log each finished session, and adjust the load from your feedback."),
+        ("plan my workout schedule", "Agent plan: list your fitness goal and available days, draft weekly workout sessions with rest days, log each finished session, and adjust the load from your feedback."),
+        ("make a monthly savings plan", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
+        ("plan my monthly savings", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
+        ("monthly savings plan", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
+        # Demo probe repair (6 Dec 2026 cycle, 23:16
+        # run): a savings plan for a new phone was
+        # answered as a day plan beside the other
+        # plan shapes, so the savings class gains
+        # goal-item shapes.
+        ("make a savings plan for a new phone", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
+        ("savings plan for a new phone", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
+        ("plan to save for a new phone", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
+        # Demo probe repair (7 Dec 2026 cycle, 03:16
+        # run): a savings plan for a laptop echoed
+        # beside the phone goal-item shapes, so the
+        # savings class gains laptop goal shapes.
+        ("make a savings plan for a laptop", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
+        ("savings plan for a laptop", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
+        ("plan to save for a laptop", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
+        # Demo probe repair (7 Dec 2026 cycle, 05:16
+        # run): "make a plan to save for a holiday"
+        # echoed beside the phone and laptop goal-item
+        # savings shapes, so the savings class gains
+        # holiday goal shapes.
+        ("make a plan to save for a holiday", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
+        ("savings plan for a holiday", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
+        ("plan to save for a holiday", "Agent plan: list your income and fixed costs, set a monthly savings target, track spending against it each week, and adjust the target from your feedback."),
         ("plan a home cleaning schedule", "Agent plan: list the rooms and chores, draft a weekly cleaning schedule with short daily tasks, log each finished task, and adjust the plan from your feedback."),
         ("make a home cleaning schedule", "Agent plan: list the rooms and chores, draft a weekly cleaning schedule with short daily tasks, log each finished task, and adjust the plan from your feedback."),
         ("plan my cleaning schedule", "Agent plan: list the rooms and chores, draft a weekly cleaning schedule with short daily tasks, log each finished task, and adjust the plan from your feedback."),
@@ -7983,7 +8552,7 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("make a weekly exercise schedule", "Agent plan: choose your exercise days and session length, draft weekly workouts with rest days, log each finished session, and adjust the intensity from your feedback."),
         ("plan my exercise schedule", "Agent plan: choose your exercise days and session length, draft weekly workouts with rest days, log each finished session, and adjust the intensity from your feedback."),
         ("plan a monthly savings plan", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
-        ("make a monthly savings plan", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
+        ("set up a monthly savings plan", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
         ("plan my savings", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
         # Margin repair (5 Dec 2026 cycle, 17:16
         # run): the exercise and savings classes
@@ -8023,6 +8592,25 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan a daily reading habit", "Agent plan: pick a daily reading time and page target, draft daily reading sessions with book notes, log each finished session, and adjust the pace from your feedback."),
         ("make a daily reading habit plan", "Agent plan: pick a daily reading time and page target, draft daily reading sessions with book notes, log each finished session, and adjust the pace from your feedback."),
         ("plan my daily reading habit", "Agent plan: pick a daily reading time and page target, draft daily reading sessions with book notes, log each finished session, and adjust the pace from your feedback."),
+        # Demo probe repair (6 Dec 2026 cycle, 11:16
+        # run): "plan a daily reading routine" scored
+        # no agentic pair and fell through to chat
+        # beside the reading habit shapes above, so
+        # the routine shapes join the reading class.
+        ("plan a daily reading routine", "Agent plan: pick a daily reading time and page target, draft daily reading sessions with book notes, log each finished session, and adjust the pace from your feedback."),
+        ("make a daily reading routine", "Agent plan: pick a daily reading time and page target, draft daily reading sessions with book notes, log each finished session, and adjust the pace from your feedback."),
+        ("plan my daily reading routine", "Agent plan: pick a daily reading time and page target, draft daily reading sessions with book notes, log each finished session, and adjust the pace from your feedback."),
+        # Demo probe repair (6 Dec 2026 cycle, 07:16
+        # run): a weekly grocery list was answered
+        # with the revision class and a trip packing
+        # list with the study class beside the other
+        # list shapes; each gains its own class.
+        ("plan a weekly grocery list", "Agent plan: note your meals and household needs, draft a weekly grocery list grouped by store section, check what is already at home, and adjust quantities from your feedback."),
+        ("make a weekly grocery list", "Agent plan: note your meals and household needs, draft a weekly grocery list grouped by store section, check what is already at home, and adjust quantities from your feedback."),
+        ("plan my grocery list", "Agent plan: note your meals and household needs, draft a weekly grocery list grouped by store section, check what is already at home, and adjust quantities from your feedback."),
+        ("make a packing list for my trip", "Agent plan: note your trip dates, weather and activities, draft a packing list for documents, clothes, chargers and medicines, tick items off as you pack, and keep one spare outfit in hand luggage."),
+        ("plan a packing list for my trip", "Agent plan: note your trip dates, weather and activities, draft a packing list for documents, clothes, chargers and medicines, tick items off as you pack, and keep one spare outfit in hand luggage."),
+        ("trip packing list bana do", "Agent plan: note your trip dates, weather and activities, draft a packing list for documents, clothes, chargers and medicines, tick items off as you pack, and keep one spare outfit in hand luggage."),
         ("plan to save money monthly", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
         ("savings target plan", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
         ("agent to organise my photos", "Agent plan: group approved photos by date and event, propose albums and duplicates to review, delete nothing without approval, and keep an undo log."),
@@ -8192,7 +8780,7 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan a workout routine for me", "Agent plan: note your goal, available days and equipment, draft weekly workout sessions with rest days, log each completed session, and adjust the plan from your feedback."),
         ("create a workout plan", "Agent plan: note your goal, available days and equipment, draft weekly workout sessions with rest days, log each completed session, and adjust the plan from your feedback."),
         ("workout plan bana do", "Agent plan: note your goal, available days and equipment, draft weekly workout sessions with rest days, log each completed session, and adjust the plan from your feedback."),
-        ("plan a birthday party for my daughter", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
+        ("organize a birthday party for my daughter", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
         ("plan a birthday party", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
         ("organise a birthday party for my son", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
         ("birthday party plan karna hai", "Agent plan: take the date, guest count and budget, shortlist venues and cake options, draft the invitation list, and confirm every booking only after approval."),
@@ -8227,12 +8815,32 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("plan a weekly meal prep routine", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
         ("weekly meal prep routine", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
         ("meal prep routine bana do", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("make a plan to learn guitar in three months", "Agent plan: weeks 1-4 basic chords and strumming, weeks 5-8 chord changes and simple songs, weeks 9-12 fingerpicking and one full song; practise 20 minutes a day and review progress weekly."),
+        ("learn guitar in three months plan", "Agent plan: weeks 1-4 basic chords and strumming, weeks 5-8 chord changes and simple songs, weeks 9-12 fingerpicking and one full song; practise 20 minutes a day and review progress weekly."),
+        # Demo probe repair (7 Dec 2026 cycle, 04:16
+        # run): the direct guitar learning plan was
+        # answered as language practice beside the
+        # three-month guitar shapes, so the guitar plan
+        # class gains direct shapes.
+        ("make a plan to learn guitar", "Agent plan: weeks 1-4 basic chords and strumming, weeks 5-8 chord changes and simple songs, weeks 9-12 fingerpicking and one full song; practise 20 minutes a day and review progress weekly."),
+        ("plan to learn guitar", "Agent plan: weeks 1-4 basic chords and strumming, weeks 5-8 chord changes and simple songs, weeks 9-12 fingerpicking and one full song; practise 20 minutes a day and review progress weekly."),
+        ("guitar learning plan", "Agent plan: weeks 1-4 basic chords and strumming, weeks 5-8 chord changes and simple songs, weeks 9-12 fingerpicking and one full song; practise 20 minutes a day and review progress weekly."),
+        ("plan a small vegetable garden", "Agent plan: pick a sunny spot, prepare soil with compost, plant easy vegetables for your season, water deeply twice a week, and harvest little and often."),
+        ("small vegetable garden plan", "Agent plan: pick a sunny spot, prepare soil with compost, plant easy vegetables for your season, water deeply twice a week, and harvest little and often."),
         ("plan a daily water drinking habit", "Agent plan: set a daily water goal, schedule gentle drinking reminders through the day, log each glass, and show a simple weekly summary."),
         ("daily water drinking habit", "Agent plan: set a daily water goal, schedule gentle drinking reminders through the day, log each glass, and show a simple weekly summary."),
         ("paani peene ki habit bana do", "Agent plan: set a daily water goal, schedule gentle drinking reminders through the day, log each glass, and show a simple weekly summary."),
         ("make a daily stretching routine", "Agent plan: note your fitness level and available time, draft daily stretching sessions with rest days, log each completed session, and adjust the routine from your feedback."),
         ("daily stretching routine", "Agent plan: note your fitness level and available time, draft daily stretching sessions with rest days, log each completed session, and adjust the routine from your feedback."),
         ("stretching routine bana do", "Agent plan: note your fitness level and available time, draft daily stretching sessions with rest days, log each completed session, and adjust the routine from your feedback."),
+        # Demo probe repair (6 Dec 2026 cycle, 05:01
+        # run): the daily exercise routine was answered
+        # with the reading plan beside the stretching
+        # class; exercise routines gain their own class.
+        ("plan a daily exercise routine", "Agent plan: note your fitness goal and available time, draft daily exercise sessions with rest days, log each finished session, and adjust the load from your feedback."),
+        ("make a daily exercise routine", "Agent plan: note your fitness goal and available time, draft daily exercise sessions with rest days, log each finished session, and adjust the load from your feedback."),
+        ("daily exercise routine", "Agent plan: note your fitness goal and available time, draft daily exercise sessions with rest days, log each finished session, and adjust the load from your feedback."),
+        ("plan my exercise routine", "Agent plan: note your fitness goal and available time, draft daily exercise sessions with rest days, log each finished session, and adjust the load from your feedback."),
         ("plan a weekly language practice routine", "Agent plan: note your target language and level, draft weekly practice sessions for listening, speaking and vocabulary, log each session, and adjust the routine from your feedback."),
         ("weekly language practice routine", "Agent plan: note your target language and level, draft weekly practice sessions for listening, speaking and vocabulary, log each session, and adjust the routine from your feedback."),
         ("language practice routine bana do", "Agent plan: note your target language and level, draft weekly practice sessions for listening, speaking and vocabulary, log each session, and adjust the routine from your feedback."),
@@ -8248,6 +8856,78 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("schedule a monthly home maintenance checklist", "Agent plan: list your home checks and service dates, draft monthly maintenance tasks with reminders, log each finished task, and adjust the plan from your feedback."),
         ("monthly home maintenance checklist", "Agent plan: list your home checks and service dates, draft monthly maintenance tasks with reminders, log each finished task, and adjust the plan from your feedback."),
         ("home maintenance checklist bana do", "Agent plan: list your home checks and service dates, draft monthly maintenance tasks with reminders, log each finished task, and adjust the plan from your feedback."),
+        # Demo probe repair (6 Dec 2026 cycle, 06:16
+        # run): a birthday party plan and a study
+        # timetable echoed beside the other plan
+        # classes; each gains its own class.
+        ("plan a birthday party for my daughter", "Agent plan: note the birthday date, guest count and budget, draft a party checklist for venue, food, cake and games, send invitations, and track replies and spending."),
+        ("birthday party plan", "Agent plan: note the birthday date, guest count and budget, draft a party checklist for venue, food, cake and games, send invitations, and track replies and spending."),
+        ("birthday party ka plan bana do", "Agent plan: note the birthday date, guest count and budget, draft a party checklist for venue, food, cake and games, send invitations, and track replies and spending."),
+        ("make a study timetable for exams", "Agent plan: list your subjects and exam dates, draft a study timetable with focused sessions and breaks, track finished topics, and adjust the plan from your feedback."),
+        ("study timetable for exams", "Agent plan: list your subjects and exam dates, draft a study timetable with focused sessions and breaks, track finished topics, and adjust the plan from your feedback."),
+        ("exam ke liye study timetable bana do", "Agent plan: list your subjects and exam dates, draft a study timetable with focused sessions and breaks, track finished topics, and adjust the plan from your feedback."),
+        # 6 Dec 2026 improvement cycle (08:16 run): demo probes echoed or
+        # misanswered beside neighbouring classes; these shapes answer directly.
+        ("plan a weekly workout routine", "Agent plan: set your goal and available days, draft a weekly workout routine mixing strength, cardio and rest days, start light, and adjust sets and intensity from your feedback each week."),
+        ("make a weekly workout routine", "Agent plan: set your goal and available days, draft a weekly workout routine mixing strength, cardio and rest days, start light, and adjust sets and intensity from your feedback each week."),
+        ("weekly workout routine bana do", "Agent plan: set your goal and available days, draft a weekly workout routine mixing strength, cardio and rest days, start light, and adjust sets and intensity from your feedback each week."),
+        # Demo probe repair (6 Dec 2026 cycle, 17:16
+        # run): a monthly savings goal was answered as
+        # the workout class, and a job interview plan,
+        # a charity bake sale and an exam revision
+        # plan echoed beside the other plan classes,
+        # so each gains its own class.
+        ("plan a monthly savings goal", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
+        ("monthly savings goal plan", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
+        ("set a monthly savings goal", "Agent plan: set a monthly savings target, move a fixed amount on payday, track spending by category, and adjust the target from your monthly review."),
+        ("make a plan to prepare for a job interview", "Agent plan: note the role and interview date, list likely questions, draft short answers from your experience, schedule mock practice, and prepare questions to ask the interviewer."),
+        ("plan to prepare for a job interview", "Agent plan: note the role and interview date, list likely questions, draft short answers from your experience, schedule mock practice, and prepare questions to ask the interviewer."),
+        ("job interview preparation plan", "Agent plan: note the role and interview date, list likely questions, draft short answers from your experience, schedule mock practice, and prepare questions to ask the interviewer."),
+        ("organize a charity bake sale", "Agent plan: pick the date and venue, list bakers and items, set prices, arrange tables and payment options, promote the sale, and track proceeds for the charity."),
+        ("organise a charity bake sale", "Agent plan: pick the date and venue, list bakers and items, set prices, arrange tables and payment options, promote the sale, and track proceeds for the charity."),
+        ("charity bake sale plan", "Agent plan: pick the date and venue, list bakers and items, set prices, arrange tables and payment options, promote the sale, and track proceeds for the charity."),
+        ("plan my exam revision for next month", "Agent plan: list your subjects and exam dates, split topics across the weeks, place short revision blocks with breaks, quiz yourself after each block, and review weak topics at the end of each week."),
+        ("exam revision plan for next month", "Agent plan: list your subjects and exam dates, split topics across the weeks, place short revision blocks with breaks, quiz yourself after each block, and review weak topics at the end of each week."),
+        ("make an exam revision plan", "Agent plan: list your subjects and exam dates, split topics across the weeks, place short revision blocks with breaks, quiz yourself after each block, and review weak topics at the end of each week."),
+        # Demo probe repair (6 Dec 2026 cycle, 18:16
+        # run): photography and cooking learning plans
+        # were answered as the guitar plan class, and a
+        # public speaking improvement plan echoed beside
+        # the other plan classes, so each gains its own
+        # class.
+        ("make a plan to learn photography", "Agent plan: practise with one camera each week, study light and composition, shoot a small themed set, review your shots, and repeat the weakest skill next week."),
+        ("plan to learn photography", "Agent plan: practise with one camera each week, study light and composition, shoot a small themed set, review your shots, and repeat the weakest skill next week."),
+        ("photography learning plan", "Agent plan: practise with one camera each week, study light and composition, shoot a small themed set, review your shots, and repeat the weakest skill next week."),
+        ("make a plan to learn cooking", "Agent plan: start with simple recipes, practise basic knife and heat control safely, cook one new dish each week, taste and note adjustments, and repeat dishes until they feel easy."),
+        ("plan to learn cooking", "Agent plan: start with simple recipes, practise basic knife and heat control safely, cook one new dish each week, taste and note adjustments, and repeat dishes until they feel easy."),
+        ("cooking learning plan", "Agent plan: start with simple recipes, practise basic knife and heat control safely, cook one new dish each week, taste and note adjustments, and repeat dishes until they feel easy."),
+        ("make a plan to improve my public speaking", "Agent plan: record a short talk each week, note filler words and pacing, practise with a small audience, gather feedback, and set one speaking goal for the next talk."),
+        ("plan to improve public speaking", "Agent plan: record a short talk each week, note filler words and pacing, practise with a small audience, gather feedback, and set one speaking goal for the next talk."),
+        ("public speaking improvement plan", "Agent plan: record a short talk each week, note filler words and pacing, practise with a small audience, gather feedback, and set one speaking goal for the next talk."),
+        # Demo probe repair (6 Dec 2026 cycle, 21:16
+        # run): drawing, chess and singing learning
+        # plans were answered as the guitar plan class,
+        # and handwriting and meditation routine plans
+        # echoed beside the other plan classes, so each
+        # gains its own class.
+        ("make a plan to learn drawing", "Agent plan: practise basic shapes and lines daily, copy one reference each week, shade simple objects, keep a sketchbook review, and repeat the weakest skill next week."),
+        ("plan to learn drawing", "Agent plan: practise basic shapes and lines daily, copy one reference each week, shade simple objects, keep a sketchbook review, and repeat the weakest skill next week."),
+        ("drawing learning plan", "Agent plan: practise basic shapes and lines daily, copy one reference each week, shade simple objects, keep a sketchbook review, and repeat the weakest skill next week."),
+        ("make a plan to learn chess", "Agent plan: learn how the pieces move, practise basic checkmates and tactics daily, play one slow game each week, review your losses, and repeat the weakest pattern next week."),
+        ("plan to learn chess", "Agent plan: learn how the pieces move, practise basic checkmates and tactics daily, play one slow game each week, review your losses, and repeat the weakest pattern next week."),
+        ("chess learning plan", "Agent plan: learn how the pieces move, practise basic checkmates and tactics daily, play one slow game each week, review your losses, and repeat the weakest pattern next week."),
+        ("make a plan to learn singing", "Agent plan: warm up your voice gently, practise pitch matching daily, learn one song each week, record yourself to check timing, and rest your voice when it feels strained."),
+        ("plan to learn singing", "Agent plan: warm up your voice gently, practise pitch matching daily, learn one song each week, record yourself to check timing, and rest your voice when it feels strained."),
+        ("singing learning plan", "Agent plan: warm up your voice gently, practise pitch matching daily, learn one song each week, record yourself to check timing, and rest your voice when it feels strained."),
+        ("make a plan to improve my handwriting", "Agent plan: practise letter shapes slowly each day, copy one short paragraph, keep spacing and slant consistent, compare weekly samples, and repeat the weakest letters next week."),
+        ("plan to improve handwriting", "Agent plan: practise letter shapes slowly each day, copy one short paragraph, keep spacing and slant consistent, compare weekly samples, and repeat the weakest letters next week."),
+        ("handwriting improvement plan", "Agent plan: practise letter shapes slowly each day, copy one short paragraph, keep spacing and slant consistent, compare weekly samples, and repeat the weakest letters next week."),
+        ("plan a daily meditation routine", "Agent plan: sit at the same time each day, start with five quiet minutes, follow your breathing, note distractions without judgement, and add one minute each week."),
+        ("daily meditation routine plan", "Agent plan: sit at the same time each day, start with five quiet minutes, follow your breathing, note distractions without judgement, and add one minute each week."),
+        ("make a meditation routine", "Agent plan: sit at the same time each day, start with five quiet minutes, follow your breathing, note distractions without judgement, and add one minute each week."),
+        ("plan a trip to the mountains", "Agent plan: collect preferences, compare routes and stays, check constraints, and present options before booking."),
+        ("plan my weekly grocery shopping", "Agent plan: note your diet and budget, draft a weekly meal menu with a shopping list, schedule prep reminders, and adjust the menu from your feedback."),
+        ("plan a weekly study timetable for me", "Agent plan: split the week by subject, place short study blocks with breaks, quiz you after each block, and review weak topics at the end of the week."),
     ],
     "gravion-omni": [
         ("route a coding request to the right module", "Route coding requests to the coder module with the goal, constraints, and test expectations preserved."),

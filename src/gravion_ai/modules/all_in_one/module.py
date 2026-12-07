@@ -1028,11 +1028,43 @@ def infer_route(prompt: str) -> str:
         and not scores.get("coder")
     ):
         return "support"
+    # A plan to learn drawing is the agentic
+    # module's skill-planning work ("make a plan
+    # to learn drawing" scored the image make and
+    # drawing pair and routed to image): the
+    # learn and plan pair names the practice plan
+    # itself, while making a drawing still scores
+    # its image lead below and a clear coder lead
+    # wins first.
+    if (
+        "drawing" in tokens
+        and tokens & {"learn", "learning"}
+        and tokens & {"plan", "schedule", "routine"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
     if scores:
         best = max(scores.values())
         leaders = [name for name, score in scores.items() if score == best]
         if best >= 2 and len(leaders) == 1:
             return leaders[0]
+        # A verb-plus-object intent beats a noun-only tie:
+        # "triage a failed-login alert" scored cyber 2
+        # (the triage verb plus the alert noun) and
+        # support 2 (the failed and login nouns) and
+        # fell through to chat, losing the cyber
+        # module's triage answer. A lone verb still
+        # cannot win on its own: both sides need at
+        # least two points, and a tie where both sides
+        # carry a verb keeps its existing handling.
+        if best >= 2 and len(leaders) > 1:
+            verb_leaders = [
+                name
+                for name in leaders
+                if tokens & _INTENT_SIGNALS[name][0]
+            ]
+            if len(verb_leaders) == 1:
+                return verb_leaders[0]
     # A bare CVE mention names the cyber domain as
     # surely as a CVE id does ("what does this cve
     # mean for us" scored the noun alone and fell
@@ -1112,6 +1144,21 @@ def infer_route(prompt: str) -> str:
     # account still scores its cyber lead above.
     if {"account", "locked"} <= tokens and not scores.get("coder"):
         return "support"
+    # An account the user cannot log in to is the
+    # support module's account-recovery work ("i
+    # cannot login to my account" scored the login
+    # and account nouns without a decisive pair and
+    # fell through to chat): the cannot, login and
+    # account shape names the failed sign-in itself,
+    # while a lone login or account ask still stays
+    # chat and a clear coder lead above wins first.
+    if (
+        "login" in tokens
+        and "account" in tokens
+        and tokens & {"cannot", "cant", "unable"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
     # A coupon named with its code or its failed
     # state is the discount check itself ("my
     # coupon code is not working" tied the coupon
@@ -1137,6 +1184,32 @@ def infer_route(prompt: str) -> str:
         "password" in tokens
         and tokens & {"stronger", "strong"}
         and not tokens & {"reset", "forgot", "login"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # A leaked password is the cyber module's
+    # defensive work ("my password was leaked"
+    # scored the password noun alone and fell
+    # through to chat): the password and leaked
+    # pair names the exposure itself, while a lone
+    # password ask still routes to support above
+    # and a clear coder lead above wins first.
+    if (
+        "password" in tokens
+        and tokens & {"leaked", "leak", "leaks"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # Social engineering named in full is the
+    # cyber module's defensive work ("what is
+    # social engineering" scored no cyber pair
+    # and fell through to chat): the social and
+    # engineering pair names the manipulation
+    # itself, while a lone social or engineering
+    # ask still stays chat and a clear coder
+    # lead above wins first.
+    if (
+        {"social", "engineering"} <= tokens
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
@@ -1230,13 +1303,56 @@ def infer_route(prompt: str) -> str:
     # the headphones and stopped pair names the
     # fault itself, while a lone headphones ask
     # still stays chat and a clear coder lead
-    # above wins first.
+    # above wins first. Headphones that will not
+    # charge are the same device work ("my
+    # headphones are not charging" scored the
+    # charging state alone and fell through to
+    # chat).
     if (
         tokens & {"headphones", "headphone"}
         and (
-            tokens & {"stopped", "broken"}
+            tokens & {"stopped", "broken", "charging", "charge"}
             or {"not", "working"} <= tokens
         )
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Earbuds playing in only one ear are the
+    # same device work ("my earbuds only play
+    # sound in one ear" scored no support pair
+    # and fell through to chat): the earbuds and
+    # one-ear sound pair names the fault itself,
+    # while a lone earbuds ask still stays chat
+    # and a clear coder lead above wins first.
+    if (
+        tokens & {"earbuds", "earbud"}
+        and (
+            {"one", "ear"} <= tokens
+            or tokens & {"silent", "stopped", "broken"}
+            or {"not", "working"} <= tokens
+        )
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A battery that drains fast and a printer
+    # printing blank pages are the support
+    # module's device work ("my laptop battery
+    # drains fast" and "my printer prints blank
+    # pages" scored no support point and fell
+    # through to chat): the battery and drain
+    # pair and the printer and blank pair name
+    # the faults themselves, while lone battery
+    # or printer asks still stay chat and a
+    # clear coder lead above wins first.
+    if (
+        "battery" in tokens
+        and tokens & {"drains", "draining", "drain", "dies", "dead", "dying"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    if (
+        "printer" in tokens
+        and "blank" in tokens
         and not (scores.get("coder", 0) >= 2)
     ):
         return "support"
@@ -1272,6 +1388,46 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "support"
+    # A phone heating up, an AC leaking water,
+    # and a TV with no sound are the same device
+    # work ("mera phone garam ho raha hai", "my
+    # ac is leaking water" and "my tv has no
+    # sound" scored no support point and fell
+    # through to chat): each device and fault
+    # pair names the fault itself, while lone
+    # device asks still stay chat and a clear
+    # coder lead above wins first.
+    if (
+        "phone" in tokens
+        and tokens & {"garam", "heating", "overheating", "hot"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A laptop heating up is the same device
+    # work ("my laptop is overheating" scored
+    # the laptop alone and fell through to
+    # chat): the laptop and heat pair names the
+    # fault itself, while a lone laptop ask
+    # still stays chat and a clear coder lead
+    # above wins first.
+    if (
+        "laptop" in tokens
+        and tokens & {"heating", "overheating", "hot"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    if (
+        "ac" in tokens
+        and tokens & {"leaking", "leak", "leaks"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    if (
+        "tv" in tokens
+        and tokens & {"sound", "audio"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
     # A battery percentage that drops suddenly
     # is the same device work ("my phone battery
     # percentage drops suddenly" scored no
@@ -1294,10 +1450,13 @@ def infer_route(prompt: str) -> str:
     # and habit pair names the recurring plan
     # itself, while a lone reading ask still
     # stays chat and a clear coder lead above
-    # wins first.
+    # wins first. A reading routine names the
+    # same recurring plan ("plan a daily
+    # reading routine" fell through to chat
+    # beside the habit pair).
     if (
         "reading" in tokens
-        and "habit" in tokens
+        and tokens & {"habit", "routine"}
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"
@@ -1330,6 +1489,24 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "website-builder"
+    # A fridge named in a how-it-works question
+    # is the chat module's concept work ("how
+    # does a fridge keep food cold" matched the
+    # appliance and cold pair below and landed
+    # in support): the fridge, cold and question
+    # shape names the concept itself, while a
+    # cooling fault with a not, warm or properly
+    # state still falls to the support pair
+    # below and a clear coder lead above wins
+    # first.
+    if (
+        "fridge" in tokens
+        and tokens & {"cold", "cool", "cooling"}
+        and tokens & {"how", "does", "why"}
+        and not tokens & {"not", "no", "warm", "properly", "stopped", "broken"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "chat"
     # A fridge or air conditioner that no
     # longer cools is the support module's
     # appliance work ("the fridge is not
@@ -1704,6 +1881,230 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A QR code named with a safety check is the
+    # cyber module's defensive work ("how can i
+    # tell if a qr code is safe" scored the code
+    # noun alone and fell through to chat): the
+    # qr and code pair with a safety shape names
+    # the link check itself, while a lone code
+    # ask still stays chat and a clear coder
+    # lead above wins first.
+    if (
+        {"qr", "code"} <= tokens
+        and tokens & {"safe", "safety", "check", "scan", "scanning", "tell"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # A home camera named with hackers or a
+    # protection ask is the cyber module's
+    # defensive work ("how to protect my home
+    # camera from hackers" scored the camera
+    # noun alone and fell through to chat): the
+    # camera and hacker pair names the threat
+    # itself, while a camera that is not working
+    # stays support work above and a clear coder
+    # lead above wins first.
+    if (
+        "camera" in tokens
+        and tokens & {"hackers", "hacked", "hack", "protect", "secure", "security"}
+        and not tokens & {"stopped", "broken"}
+        and not {"not", "working"} <= tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # Identity theft named as the threat to guard
+    # against is the cyber module's defensive work
+    # ("how to protect against identity theft"
+    # scored the protect verb alone and fell
+    # through to chat): the identity and theft
+    # pair names the threat itself, while a lone
+    # identity or theft ask still stays chat and
+    # a clear coder lead above wins first.
+    if (
+        {"identity", "theft"} <= tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # A lost or stolen phone is the cyber
+    # module's recovery work ("what should i
+    # do if my phone is lost" scored the phone
+    # noun alone and fell through to chat):
+    # the phone and lost pair names the
+    # recovery itself, while a lone phone ask
+    # still stays chat and a clear coder lead
+    # above wins first.
+    if (
+        "phone" in tokens
+        and tokens & {"lost", "stolen", "stole"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # Protecting a phone from theft is the
+    # cyber module's defensive work ("how to
+    # protect my phone from theft" scored the
+    # phone noun alone and fell through to
+    # chat): the phone and theft pair names
+    # the threat itself, while a lone phone
+    # ask still stays chat and a clear coder
+    # lead above wins first.
+    if (
+        "phone" in tokens
+        and "theft" in tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # A bluetooth speaker that keeps
+    # disconnecting is the support module's
+    # device work ("my bluetooth speaker
+    # keeps disconnecting" scored no support
+    # pair and fell through to chat): the
+    # bluetooth or speaker and disconnecting
+    # pair names the fault itself, while a
+    # lone speaker ask still stays chat and
+    # a clear coder lead above wins first.
+    if (
+        tokens & {"bluetooth", "speaker"}
+        and tokens & {"disconnecting", "disconnects", "disconnect", "drops", "dropping"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Planning a vegetable garden is the
+    # agentic module's planning work ("plan
+    # a small vegetable garden" scored no
+    # agentic pair and fell through to
+    # chat): the garden and plan pair names
+    # the plan itself, while a lone garden
+    # ask still stays chat and a clear coder
+    # lead above wins first.
+    if (
+        "garden" in tokens
+        and tokens & {"plan", "planning", "start", "grow"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # A declined debit card is the support
+    # module's billing work ("my debit card was
+    # declined" scored the declined state alone
+    # and fell through to chat): the card and
+    # declined pair names the failed payment
+    # itself, while a lone card ask still stays
+    # chat and a clear coder lead above wins
+    # first.
+    if (
+        "card" in tokens
+        and "declined" in tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # A hacked email account is the cyber
+    # module's recovery work ("what should i
+    # do if my email was hacked" tied the
+    # cyber hack signal with the support email
+    # noun and fell through to chat): the
+    # email and hacked pair names the
+    # compromise itself, while a lone email
+    # or hack ask still stays chat and a
+    # clear coder lead above wins first.
+    if (
+        "email" in tokens
+        and tokens & {"hacked", "hack"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # Robocalls named with a stop or block
+    # ask are the same defensive work as spam
+    # calls ("how to stop robocalls" scored
+    # no cyber point and fell through to
+    # chat): the robocall noun names the
+    # unwanted-call threat itself, while a
+    # lone stop ask still stays chat and a
+    # clear coder lead above wins first.
+    if (
+        tokens & {"robocall", "robocalls"}
+        and tokens & {"stop", "block", "silence"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # Removing duplicates from a list is the
+    # coder module's work ("how to remove
+    # duplicates from a list" scored no coder
+    # pair and fell through to chat): the
+    # duplicate and list pair names the code
+    # operation itself, while a lone
+    # duplicate or list ask still stays chat.
+    if (
+        tokens & {"duplicate", "duplicates"}
+        and "list" in tokens
+    ):
+        return "coder"
+    # Reading a file in Python is the coder
+    # module's work ("how to read a file in
+    # python" scored no coder pair and fell
+    # through to chat): the python and file
+    # pair names the code operation itself,
+    # while a lone file ask still stays chat.
+    if (
+        "python" in tokens
+        and "file" in tokens
+    ):
+        return "coder"
+    # Counting words in a sentence in Python is
+    # the coder module's work ("how to count words
+    # in a sentence in python" scored no coder pair
+    # and fell through to chat): the count, word,
+    # sentence and python shape names the code
+    # operation itself, while a lone word or
+    # sentence ask still stays chat.
+    if (
+        "python" in tokens
+        and "count" in tokens
+        and tokens & {"word", "words"}
+        and tokens & {"sentence", "string"}
+    ):
+        return "coder"
+    # A charge after a free trial is the
+    # support module's billing work ("i was
+    # charged for a free trial" scored the
+    # charged state alone and fell through
+    # to chat): the trial and charged pair
+    # names the billing dispute itself,
+    # while a lone trial ask still stays
+    # chat and a clear coder lead above
+    # wins first.
+    if (
+        "trial" in tokens
+        and tokens & {"charged", "charge"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # An app that keeps logging the user out is
+    # the support module's account work ("the app
+    # keeps logging me out" scored the app noun
+    # alone and fell through to chat): the app
+    # and logout pair names the repeated sign-out
+    # itself, while a lone app ask still stays
+    # chat and a clear coder lead above wins
+    # first.
+    if (
+        "app" in tokens
+        and tokens & {"logging", "logout", "logged"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Organising the weekly chores is the
+    # agentic module's planning work ("organize
+    # my weekly chores" scored no agentic pair
+    # and fell through to chat): the chores
+    # noun with a weekly or organising shape
+    # names the household plan itself, while a
+    # lone chores ask still stays chat and a
+    # clear coder lead above wins first.
+    if (
+        "chores" in tokens
+        and tokens & {"weekly", "organize", "organise", "plan"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
     # Fixing the home wifi is the same defensive
     # work as securing it ("fix my wifi" tied the
     # coder fix verb with the cyber wifi noun and

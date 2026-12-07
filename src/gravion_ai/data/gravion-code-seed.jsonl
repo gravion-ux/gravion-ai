@@ -634,6 +634,18 @@
 {"completion": "Compare the string with its reverse: text == text[::-1]. Test an empty string, a single character, and a mixed-case word after normalising case.", "prompt": "please function to check if a string is a palindrome"}
 {"completion": "Compare the string with its reverse: text == text[::-1]. Test an empty string, a single character, and a mixed-case word after normalising case.", "prompt": "gravion code function to check if a string is a palindrome"}
 {"completion": "Compare the string with its reverse: text == text[::-1]. Test an empty string, a single character, and a mixed-case word after normalising case.", "prompt": "help me function to check if a string is a palindrome"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "write a program to check if a word is a palindrome"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "please write a program to check if a word is a palindrome"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "gravion code write a program to check if a word is a palindrome"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "help me write a program to check if a word is a palindrome"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "check if a word is a palindrome"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "please check if a word is a palindrome"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "gravion code check if a word is a palindrome"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "help me check if a word is a palindrome"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "word palindrome program"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "please word palindrome program"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "gravion code word palindrome program"}
+{"completion": "Compare the word with its reverse: word == word[::-1]. Test a palindrome word, a non-palindrome word, and a mixed-case word after normalising case.", "prompt": "help me word palindrome program"}
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "write code to check if a number is even"}
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "please write code to check if a number is even"}
 {"completion": "Return number % 2 == 0. Test 0, 2, 3, and a negative even number.", "prompt": "gravion code write code to check if a number is even"}
@@ -2586,3 +2598,15 @@
 {"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "please write a program to find the sum of digits"}
 {"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "gravion code write a program to find the sum of digits"}
 {"completion": "Add each digit once: total = sum(int(digit) for digit in str(abs(number))); test 0, 123, and a negative number.", "prompt": "help me write a program to find the sum of digits"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "how to reverse a string in python"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "please how to reverse a string in python"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "gravion code how to reverse a string in python"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "help me how to reverse a string in python"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "reverse text with slicing"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "please reverse text with slicing"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "gravion code reverse text with slicing"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "help me reverse text with slicing"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "string reverse kaise karein"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "please string reverse kaise karein"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "gravion code string reverse kaise karein"}
+{"completion": "Reverse text with slicing: text[::-1] returns the characters in reverse order; test an empty string and a string with spaces.", "prompt": "help me string reverse kaise karein"}
