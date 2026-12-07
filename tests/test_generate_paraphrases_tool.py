@@ -435,6 +435,42 @@ def test_a_second_generator_covers_for_a_failed_one(tmp_path, monkeypatch):
     assert all("three.example" in call for call in calls if "one.example" not in call)
 
 
+def test_generate_tops_up_a_class_that_has_too_few_wordings(tmp_path, monkeypatch):
+    tool = _load_tool()
+    monkeypatch.setenv("KEY_ONE", "secret-value")
+    fake, _calls = _responder(
+        {
+            "Gravion is local.": ["tell me about gravion", "gravion explained please"],
+            "Tiers are levels.": ["what are the tiers", "describe the tier levels"],
+        }
+    )
+    monkeypatch.setattr("gravion_ai.training.generate.urllib.request.urlopen", fake)
+    out = tmp_path / "out.jsonl"
+    tool.append_wording(
+        out,
+        tool.GeneratedWording(
+            prompt="a wording from an earlier run",
+            class_id=tool.class_id_for("Gravion is local."),
+        ),
+    )
+
+    tool.generate(
+        endpoints=tool.load_endpoints(_endpoint_file(tmp_path)),
+        corpus_path=_corpus(tmp_path),
+        out_path=out,
+        role="train",
+        per_class=2,
+        workers=1,
+    )
+
+    rows = tool.read_generated(out)
+    per_class = {}
+    for row in rows:
+        per_class[row.class_id] = per_class.get(row.class_id, 0) + 1
+    assert per_class[tool.class_id_for("Gravion is local.")] == 2
+    assert per_class[tool.class_id_for("Tiers are levels.")] == 2
+
+
 def test_generate_refuses_a_role_with_no_endpoint(tmp_path):
     tool = _load_tool()
 
