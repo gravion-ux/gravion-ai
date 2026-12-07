@@ -88,7 +88,8 @@ def train_core(
         source=source,
         epochs=DEFAULT_EPOCHS if epochs is None else epochs,
     )
-    return save_weights(model, weights_path)
+    report = save_weights(model, weights_path)
+    return {**report, "classes": len({answer for _, answer in examples})}
 
 
 def core_note(*, report: dict[str, object], examples: int, classes: int) -> str:
@@ -165,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
         paraphrases=paraphrases,
     )
     examples = int(report["examples"])
-    classes = len({row["completion"] for row in read_corpus(args.corpus)})
+    classes = int(report["classes"])
     print(
         f"model={report['model']} examples={examples} classes={classes} "
         f"parameters={report['parameter_count']} "
