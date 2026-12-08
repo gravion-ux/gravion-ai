@@ -273,6 +273,33 @@ _REVIEW_RES = (
         r"\bwhat(?:'s| is| went) wrong\b[^.?!]*"
         r"\b(?:output|result)\b"
     ),
+    # Transform verbs aimed at supplied code ask for work on
+    # that code, not new code from scratch ("annotate this
+    # code", "translate this code to python", "convert this
+    # function to javascript", "port this code to rust",
+    # "optimise this code", "improve this function", "test
+    # this code"): with only examination verbs listed they
+    # fell through to generation. The code object (or the
+    # pronoun aiming at the supplied code) is still required,
+    # so "translate this document", "convert this csv to
+    # json" and "test this hypothesis" keep their readings,
+    # and a generation opener still wins ("write code to
+    # annotate images").
+    re.compile(
+        r"\b(?:annotate|annotating|comment|commenting|translate|"
+        r"translating|convert|converting|port|porting|optimise|"
+        r"optimising|optimize|optimizing|improve|improving|test|"
+        r"testing)\b[^.?!]*\b"
+        + _CODE_OBJECT
+        + r"\b"
+    ),
+    # The pronoun form must end the clause: "annotate this
+    # text" names its own object and keeps its reading.
+    re.compile(
+        r"\b(?:annotate|translate|convert|port|optimise|optimize|"
+        r"improve|test)\s+(?:this|it)"
+        r"(?=\s*(?:[?.!,;]|$|please\b|for me\b))"
+    ),
 )
 
 # A negated task verb asks for the opposite task ("do not
@@ -498,6 +525,35 @@ _EXPLAIN_RES = (
         r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
     re.compile(r"\bhow does (?:a |an |the )?\w+(?: \w+)? work\b"),
+    # An input/parameter question asks what supplied code
+    # takes, the same explanation ask as "what does this
+    # function return?" ("what inputs does this function
+    # take?", "what parameters does this function accept?",
+    # "what arguments does this take?", "what does this
+    # function take as input?", "what are the inputs to this
+    # code?", "what should i pass to this function?"): with
+    # only return/output forms listed they fell through to
+    # generation. The take/accept verb or the code object is
+    # still required, so "what input does the user provide
+    # in the form?" and "what parameters does this model
+    # have?" keep their readings.
+    re.compile(
+        r"\bwhat (?:inputs?|parameters?|arguments?)\b[^.?!]*"
+        r"\b(?:does|do|will|would|can)\b[^.?!]*"
+        r"\b(?:take|accept|need|require|expect)\b"
+    ),
+    re.compile(
+        r"\bwhat does (?:this|the|it)\b[^.?!]*"
+        r"\b(?:take|accept|need|require|expect)\b[^.?!]*"
+        r"\b(?:input|inputs|parameter|parameters|argument|arguments)\b"
+    ),
+    re.compile(
+        r"\bwhat are the (?:inputs?|parameters?|arguments?)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat should (?:i|we) pass\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
 )
 
 

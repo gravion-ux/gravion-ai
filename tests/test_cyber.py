@@ -658,3 +658,25 @@ def test_severity_bare_threat_danger_labels():
     assert parse_severity("threat actor: unknown") is None
     assert parse_severity("danger zone: high") is None
     assert parse_severity("the threat is documented") is None
+
+
+def test_severity_overall_final_and_classification_labels():
+    # Regression: the overall/final rating and assessment
+    # labels and the classification label ("overall rating:
+    # high", "final rating: critical", "classification:
+    # high", "severity grade: high") recorded no severity.
+    # Urgency/priority ratings stay triage urgency, and a
+    # classification naming no level states none.
+    assert parse_severity("overall rating: high") == "high"
+    assert parse_severity("final rating: critical") == "critical"
+    assert parse_severity("final assessment: high") == "high"
+    assert parse_severity("overall assessment is medium") == "medium"
+    assert parse_severity("classification: high") == "high"
+    assert parse_severity("severity classification: critical") == "critical"
+    assert parse_severity("severity grade: high") == "high"
+    assert parse_severity("overall rating: severe") == "high"
+    assert parse_severity("urgency rating: high") is None
+    assert parse_severity("priority rating: high") is None
+    assert parse_severity("classification: confidential") is None
+    assert parse_severity("overall rating is excellent") is None
+    assert parse_severity("final rating pending") is None

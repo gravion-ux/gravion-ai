@@ -251,7 +251,7 @@ _EMAIL_RE = re.compile(
 # quite high", "severity is extremely high", "severity is
 # somewhat low") still states that level plainly.
 _LEVEL = r"(critical|high|medium|moderate|low|informational|info)"
-_SEV_NOUNS = r"(?:[\s-]+(?:level|rating))*"
+_SEV_NOUNS = r"(?:[\s-]+(?:level|rating|grade|classification))*"
 _RATED = r"(?:rated\s+(?:as\s+)?|assessed\s+as\s+)?"
 _INTENSIFIER = r"(?:quite\s+|very\s+|really\s+|extremely\s+|fairly\s+|somewhat\s+|rather\s+)?"
 _SEVERITY_RE = re.compile(
@@ -687,10 +687,20 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # "danger is critical"), just as the bare impact/risk/
 # criticality labels already did; requiring a level/rating
 # suffix after threat/danger alone recorded none, while a
-# threat actor or danger zone names no level.
+# threat actor or danger zone names no level. The overall/
+# final rating and assessment labels and the bare
+# classification label state it the same way ("overall
+# rating: high", "final rating: critical", "final
+# assessment: high", "classification: high" recorded none),
+# while an urgency or priority rating stays triage urgency
+# and a classification naming no level ("classification:
+# confidential") states none. The severity grade and
+# severity classification spellings ride _SEV_NOUNS above.
 _LABEL_LEVEL_RE = re.compile(
-    r"\b(?:impact|risk|criticality|threat|danger)"
-    r"(?:\s+(?:level|rating))?\s*(?:is|:|=)?\s*"
+    r"\b(?:(?:impact|risk|criticality|threat|danger)"
+    r"(?:\s+(?:level|rating))?|classification"
+    r"|(?:overall|final)\s+(?:rating|assessment))"
+    r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
     + _WORD_LEVEL

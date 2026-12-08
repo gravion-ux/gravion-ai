@@ -453,3 +453,52 @@ def test_examination_verbs_detect_as_review():
         detect_task("do not inspect this code, just explain this code")
         == TASK_EXPLAIN
     )
+
+
+def test_transform_verbs_and_input_questions_detect_on_supplied_code():
+    # Regression: transform verbs aimed at supplied code
+    # (annotate/translate/convert/port/optimise/improve/test
+    # this code) fell through to generation, and input/
+    # parameter questions about supplied code did the same.
+    assert detect_task("annotate this code") == TASK_REVIEW
+    assert detect_task("comment this function") == TASK_REVIEW
+    assert detect_task("translate this code to python") == TASK_REVIEW
+    assert detect_task("convert this function to javascript") == TASK_REVIEW
+    assert detect_task("port this code to rust") == TASK_REVIEW
+    assert detect_task("optimise this code") == TASK_REVIEW
+    assert detect_task("optimize this function") == TASK_REVIEW
+    assert detect_task("improve this code") == TASK_REVIEW
+    assert detect_task("test this code") == TASK_REVIEW
+    assert detect_task("can you optimise this?") == TASK_REVIEW
+    assert detect_task("what inputs does this function take?") == TASK_EXPLAIN
+    assert (
+        detect_task("what parameters does this function accept?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("what arguments does this take?") == TASK_EXPLAIN
+    assert (
+        detect_task("what does this function take as input?") == TASK_EXPLAIN
+    )
+    assert detect_task("what are the inputs to this code?") == TASK_EXPLAIN
+    assert (
+        detect_task("what should i pass to this function?") == TASK_EXPLAIN
+    )
+    # No code named, a generation opener and a negated
+    # transform keep their readings.
+    assert detect_task("annotate this text") == TASK_GENERATE
+    assert detect_task("translate this document") == TASK_GENERATE
+    assert detect_task("convert this csv to json") == TASK_GENERATE
+    assert detect_task("test this hypothesis") == TASK_GENERATE
+    assert detect_task("optimise the database query plan") == TASK_GENERATE
+    assert detect_task("write code to annotate images") == TASK_GENERATE
+    assert (
+        detect_task("do not annotate this code, just explain this code")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("what input does the user provide in the form?")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task("what parameters does this model have?") == TASK_GENERATE
+    )
