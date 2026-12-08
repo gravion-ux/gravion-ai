@@ -701,11 +701,19 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # "grade: high", "risk grade: high", "final grade: high"
 # recorded none), while a label naming no level ("overall:
 # confidential", "grade: a") and the likelihood/confidence
-# axes state none.
+# axes state none. The bare rating/assessment/level labels
+# state it the same way ("rating: high", "assessment:
+# critical", "level: severe" recorded none), while a
+# priority/urgency/confidence/likelihood rating or level
+# stays its own axis and a label naming no level states
+# none; the lookbehinds keep those axes from matching
+# through their trailing rating/level word.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
-    r"|(?:overall|final)(?:\s+(?:rating|assessment|grade))?)"
+    r"|(?:overall|final)(?:\s+(?:rating|assessment|grade))?"
+    r"|(?<!priority )(?<!urgency )(?<!confidence )"
+    r"(?<!likelihood )(?:rating|assessment|level))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

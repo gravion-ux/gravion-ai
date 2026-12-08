@@ -704,3 +704,29 @@ def test_severity_bare_overall_final_and_grade_labels():
     assert parse_severity("confidence: high") is None
     assert parse_severity("urgency: high") is None
     assert parse_severity("priority: high") is None
+
+
+def test_severity_bare_rating_assessment_and_level_labels():
+    # Regression: the bare rating/assessment/level labels
+    # ("rating: high", "assessment: critical", "level:
+    # severe") recorded no severity, while the overall/final
+    # spellings did. Priority/urgency/confidence/likelihood
+    # axes and labels naming no level state none.
+    assert parse_severity("rating: high") == "high"
+    assert parse_severity("rating is high") == "high"
+    assert parse_severity("assessment: high") == "high"
+    assert parse_severity("assessment is critical") == "critical"
+    assert parse_severity("level: high") == "high"
+    assert parse_severity("level is severe") == "high"
+    assert parse_severity("rating: severe") == "high"
+    assert parse_severity("priority rating: high") is None
+    assert parse_severity("urgency rating: high") is None
+    assert parse_severity("priority level: high") is None
+    assert parse_severity("urgency level: high") is None
+    assert parse_severity("confidence level: high") is None
+    assert parse_severity("confidence rating: high") is None
+    assert parse_severity("likelihood rating: high") is None
+    assert parse_severity("likelihood: high") is None
+    assert parse_severity("rating: confidential") is None
+    assert parse_severity("assessment: pending") is None
+    assert parse_severity("level: 3") is None

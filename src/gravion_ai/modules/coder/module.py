@@ -601,6 +601,46 @@ _EXPLAIN_RES = (
     re.compile(
         r"\bwhat should (?:i|we) pass\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
+    # A purpose, variable or library question asks what
+    # supplied code (or a named part of it) is for, the same
+    # explanation ask as "what is this function for?" ("what
+    # is the purpose of this code?", "what is this variable
+    # for?", "what does the count variable represent?",
+    # "which library does this code use?", "why is this
+    # library imported?"): they fell through to generation.
+    # The code object, variable or library must be named, so
+    # "what is the purpose of this meeting?" and "which
+    # library is near me?" keep their readings, and a
+    # generation opener still wins.
+    re.compile(
+        r"\bwhat(?:'s| is) the purpose of (?:this|the|a|an)\b"
+        r"[^.?!]*\b(?:" + _CODE_OBJECT + r"|variables?|library|libraries|imports?)\b"
+    ),
+    re.compile(
+        r"\bwhat purpose does (?:this|the|it)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b[^.?!]*\bserve\b"
+    ),
+    re.compile(
+        r"\bwhat is (?:this|the|it)\b[^.?!]*\bvariables?\b"
+        r"[^.?!]*\b(?:for|used for)\b"
+    ),
+    re.compile(
+        r"\bwhat does (?:this|the) \w+ variables?\b"
+        r"[^.?!]*\b(?:represent|mean|store|hold)\b"
+    ),
+    re.compile(
+        r"\bwhy is (?:this|the)\b[^.?!]*\bvariables?\b"
+        r"[^.?!]*\b(?:here|needed|used)\b"
+    ),
+    re.compile(
+        r"\b(?:which|what) (?:library|libraries|imports?)\b"
+        r"[^.?!]*\b(?:does|do|is|are)\b[^.?!]*"
+        r"\b(?:use|used|imported|this)\b"
+    ),
+    re.compile(
+        r"\bwhy is (?:this|the) (?:library|import)\b"
+        r"[^.?!]*\b(?:imported|here|needed|used)\b"
+    ),
 )
 
 

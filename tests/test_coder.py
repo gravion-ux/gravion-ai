@@ -542,3 +542,36 @@ def test_add_make_and_simplify_transforms_detect_on_supplied_code():
         detect_task("do not add comments to this code, just explain this code")
         == TASK_EXPLAIN
     )
+
+
+def test_purpose_variable_library_questions_detect_as_explain():
+    # Regression: purpose/variable/library questions about
+    # supplied code fell through to generation, so a question
+    # about existing code was answered with new code. No code
+    # part named, a generation opener and a negated form keep
+    # their readings.
+    assert detect_task("what is the purpose of this code?") == TASK_EXPLAIN
+    assert detect_task("what is the purpose of this function?") == TASK_EXPLAIN
+    assert detect_task("what purpose does this code serve?") == TASK_EXPLAIN
+    assert detect_task("what is this variable for?") == TASK_EXPLAIN
+    assert detect_task("what is the x variable used for?") == TASK_EXPLAIN
+    assert detect_task("what does the count variable represent?") == TASK_EXPLAIN
+    assert detect_task("why is this variable here?") == TASK_EXPLAIN
+    assert detect_task("which library does this code use?") == TASK_EXPLAIN
+    assert detect_task("what libraries does this code use?") == TASK_EXPLAIN
+    assert detect_task("what library is this?") == TASK_EXPLAIN
+    assert detect_task("which imports does this code use?") == TASK_EXPLAIN
+    assert detect_task("why is this library imported?") == TASK_EXPLAIN
+    assert detect_task("what is the purpose of this meeting?") == TASK_GENERATE
+    assert detect_task("which library is near me?") == TASK_GENERATE
+    assert detect_task("what does this variable cost?") == TASK_GENERATE
+    assert (
+        detect_task("write code to show the purpose of this variable")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task(
+            "do not explain the purpose of this code, just review this code"
+        )
+        == TASK_REVIEW
+    )
