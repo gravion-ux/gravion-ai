@@ -114,9 +114,20 @@ _CODE_OBJECT = (
 # throws an error") asks for the same examination with the
 # code named before the problem instead of after it.
 _REVIEW_RES = (
+    # Examination verbs ask for the same review as "review"
+    # itself ("inspect this code", "examine this function",
+    # "analyse this code", "critique this code", "look at
+    # this code"): with only review/audit/check/look over
+    # listed they fell through to generation, so a request
+    # to examine existing code was answered with new code.
+    # The code object is still required, so "inspect the
+    # element" and "analyse this data" keep their readings.
     re.compile(
         r"\b(?:review|reviewing|audit|auditing|check|checking|"
-        r"look over|go over)\b[^.?!]*\b"
+        r"inspect|inspecting|examine|examining|analyse|analysing|"
+        r"analyze|analyzing|critique|critiquing|evaluate|evaluating|"
+        r"assess|assessing|look over|go over|look at|"
+        r"take a look at|have a look at)\b[^.?!]*\b"
         + _CODE_OBJECT
         + r"\b"
     ),
@@ -128,7 +139,10 @@ _REVIEW_RES = (
     # answered with new code. The clause-final form requires
     # the punctuation, so "explain the code review process"
     # keeps its explanation reading.
-    re.compile(r"\b(?:review|audit|check)\s+(?:this|that|it)\b"),
+    re.compile(
+        r"\b(?:review|audit|check|inspect|examine|analyse|analyze|"
+        r"critique|evaluate|assess)\s+(?:this|that|it)\b"
+    ),
     re.compile(r"\breview\s*(?:,|;|\.|$)"),
     re.compile(r"\bdebug(?:ging)?\b[^.?!]*\b" + _CODE_OBJECT + r"\b"),
     re.compile(r"\bdebug(?:ging)?\s+(?:this|it)\b"),

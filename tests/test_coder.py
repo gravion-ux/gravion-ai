@@ -423,3 +423,33 @@ def test_predict_output_and_two_word_concept_detect_as_explain():
     assert detect_task("write code to predict the output of a script") == TASK_GENERATE
     assert detect_task("how do i make garbage collection work?") == TASK_GENERATE
     assert detect_task("do not predict the output, just review this code") == TASK_REVIEW
+
+
+def test_examination_verbs_detect_as_review():
+    # Regression: examination verbs ("inspect this code",
+    # "examine this function", "analyse this code", "look at
+    # this code") fell through to generation, so a request to
+    # examine existing code was answered with new code.
+    assert detect_task("inspect this code") == TASK_REVIEW
+    assert detect_task("examine this function") == TASK_REVIEW
+    assert detect_task("analyse this code") == TASK_REVIEW
+    assert detect_task("analyze this script") == TASK_REVIEW
+    assert detect_task("critique this code") == TASK_REVIEW
+    assert detect_task("evaluate this function") == TASK_REVIEW
+    assert detect_task("assess this module") == TASK_REVIEW
+    assert detect_task("look at this code") == TASK_REVIEW
+    assert detect_task("take a look at this function") == TASK_REVIEW
+    assert detect_task("have a look at this script") == TASK_REVIEW
+    assert detect_task("inspect this") == TASK_REVIEW
+    assert detect_task("examine it") == TASK_REVIEW
+    # No code named, a generation opener and a negated
+    # examination keep their readings.
+    assert detect_task("inspect the element in the browser") == TASK_GENERATE
+    assert detect_task("analyse the data") == TASK_GENERATE
+    assert detect_task("evaluate the expression") == TASK_GENERATE
+    assert detect_task("look at this chart") == TASK_GENERATE
+    assert detect_task("write code to inspect this function") == TASK_GENERATE
+    assert (
+        detect_task("do not inspect this code, just explain this code")
+        == TASK_EXPLAIN
+    )

@@ -682,10 +682,15 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # rating: high", "threat rating: severe") state the level
 # just as plainly as the level forms; with only "level"
 # allowed after the label they recorded none. An urgency or
-# priority rating stays triage urgency, not severity.
+# priority rating stays triage urgency, not severity. The
+# bare threat/danger labels state it too ("threat: high",
+# "danger is critical"), just as the bare impact/risk/
+# criticality labels already did; requiring a level/rating
+# suffix after threat/danger alone recorded none, while a
+# threat actor or danger zone names no level.
 _LABEL_LEVEL_RE = re.compile(
-    r"\b(?:(?:impact|risk|criticality)(?:\s+(?:level|rating))?"
-    r"|(?:threat|danger)\s+(?:level|rating))\s*(?:is|:|=)?\s*"
+    r"\b(?:impact|risk|criticality|threat|danger)"
+    r"(?:\s+(?:level|rating))?\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
     + _WORD_LEVEL

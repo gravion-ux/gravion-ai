@@ -640,3 +640,21 @@ def test_severity_label_rating_forms():
     assert parse_severity("urgency rating: high") is None
     assert parse_severity("priority rating: high") is None
     assert parse_severity("the risk rating process is documented") is None
+
+
+def test_severity_bare_threat_danger_labels():
+    # Regression: the bare threat/danger labels ("threat:
+    # high", "danger is critical") recorded no severity,
+    # while the bare impact/risk/criticality labels did.
+    # Urgency/priority stay triage urgency, and a threat
+    # actor or danger zone names no level.
+    assert parse_severity("threat: high") == "high"
+    assert parse_severity("danger: high") == "high"
+    assert parse_severity("threat is critical") == "critical"
+    assert parse_severity("threat: severe") == "high"
+    assert parse_severity("danger rating medium") == "medium"
+    assert parse_severity("urgency: high") is None
+    assert parse_severity("priority: high") is None
+    assert parse_severity("threat actor: unknown") is None
+    assert parse_severity("danger zone: high") is None
+    assert parse_severity("the threat is documented") is None
