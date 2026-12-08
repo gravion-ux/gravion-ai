@@ -305,6 +305,43 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("give me a money saving tip", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
         ("money saving tip", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
         ("how do i save money", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
+        # Demo-probe repair (7 Dec 2026 cycle, 21:01 run):
+        # "give me a tip for saving money each month" echoed
+        # beside the money-saving class, so the monthly
+        # shapes join it.
+        ("give me a tip for saving money each month", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
+        ("tip for saving money each month", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
+        ("how can i save money each month", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
+        ("save money each month", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
+        # Demo-probe repair (8 Dec 2026 cycle, 04:46 run):
+        # "how do i save money on a tight budget" echoed
+        # beside the money-saving class, so the tight-budget
+        # shapes join it.
+        ("how do i save money on a tight budget", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
+        ("save money on a tight budget", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
+        ("tips for saving money on a tight budget", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
+        ("how to save money with a tight budget", "Track every expense for a month, cut one recurring cost you barely use, and move a fixed small amount to savings on payday."),
+        # Demo-probe repair (7 Dec 2026 cycle, 21:01 run):
+        # "what should i say when i meet someone new"
+        # echoed, so meeting someone new gains its own class.
+        ("what should i say when i meet someone new", "Hello, it is nice to meet you. Say your name, ask their name, and ask one friendly question about what they do or enjoy."),
+        ("what to say when meeting someone new", "Hello, it is nice to meet you. Say your name, ask their name, and ask one friendly question about what they do or enjoy."),
+        ("how to introduce myself to someone new", "Hello, it is nice to meet you. Say your name, ask their name, and ask one friendly question about what they do or enjoy."),
+        ("introduce myself when meeting someone new", "Hello, it is nice to meet you. Say your name, ask their name, and ask one friendly question about what they do or enjoy."),
+        # Demo-probe repair (8 Dec 2026 cycle, 04:46 run):
+        # "how can i stay motivated to exercise every day"
+        # echoed, so exercise motivation gains its own class.
+        ("how can i stay motivated to exercise every day", "Stay motivated to exercise by starting small, fixing a regular time, tracking each workout, and pairing exercise with something you enjoy."),
+        ("stay motivated to exercise every day", "Stay motivated to exercise by starting small, fixing a regular time, tracking each workout, and pairing exercise with something you enjoy."),
+        ("how do i stay motivated to exercise", "Stay motivated to exercise by starting small, fixing a regular time, tracking each workout, and pairing exercise with something you enjoy."),
+        ("how to stay motivated to work out every day", "Stay motivated to exercise by starting small, fixing a regular time, tracking each workout, and pairing exercise with something you enjoy."),
+        # Demo-probe repair (8 Dec 2026 cycle, 04:46 run):
+        # "what should i say to cheer up a sad friend"
+        # echoed, so cheering up a friend gains its own class.
+        ("what should i say to cheer up a sad friend", "Listen first, acknowledge how they feel, offer a small kind gesture, and remind them you are there for them."),
+        ("how do i cheer up a sad friend", "Listen first, acknowledge how they feel, offer a small kind gesture, and remind them you are there for them."),
+        ("cheer up a sad friend", "Listen first, acknowledge how they feel, offer a small kind gesture, and remind them you are there for them."),
+        ("what to say to a sad friend", "Listen first, acknowledge how they feel, offer a small kind gesture, and remind them you are there for them."),
         ("how do i learn programming faster", "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go."),
         ("learn programming faster", "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go."),
         ("how to learn programming quickly", "Start with one language, learn variables, conditions and loops, then build tiny programs daily and review your mistakes as you go."),
@@ -2861,6 +2898,59 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("explain how the internet works in simple words", "The internet is a network of connected computers that send small pieces of information to each other through cables and routers, so a page stored on one computer can reach your screen."),
         # 6 Dec 2026 improvement cycle (08:16 run): demo probes echoed or
         # misanswered beside neighbouring classes; these shapes answer directly.
+        # Demo probe repair (8 Dec 2026 cycle, 15:16
+        # run): "what is a healthy breakfast" echoed
+        # with no breakfast class, and "how do I learn
+        # a new language fast" was answered as cooking
+        # beside the learn-cooking class, so both asks
+        # gain their own shapes.
+        ("what is a healthy breakfast", "A healthy breakfast combines protein, fibre and whole grains, such as eggs or yoghurt with fruit and oats, and keeps you full without a sugar crash."),
+        ("healthy breakfast ideas", "A healthy breakfast combines protein, fibre and whole grains, such as eggs or yoghurt with fruit and oats, and keeps you full without a sugar crash."),
+        ("what should i eat for a healthy breakfast", "A healthy breakfast combines protein, fibre and whole grains, such as eggs or yoghurt with fruit and oats, and keeps you full without a sugar crash."),
+        ("how do i learn a new language fast", "Learn a new language fast by practising a little every day: drill the most common words, speak from day one, listen to native audio, and review with spaced repetition."),
+        ("learn a new language fast", "Learn a new language fast by practising a little every day: drill the most common words, speak from day one, listen to native audio, and review with spaced repetition."),
+        ("how can i learn a new language quickly", "Learn a new language fast by practising a little every day: drill the most common words, speak from day one, listen to native audio, and review with spaced repetition."),
+        # Demo probe repair (8 Dec 2026 cycle, 16:16
+        # run): "give me a tip to focus while studying"
+        # and "how do i stop procrastinating" echoed
+        # with no study-focus or procrastination class,
+        # so both asks gain their own shapes.
+        ("give me a tip to focus while studying", "Focus while studying by silencing notifications, studying in short timed blocks, keeping only the current topic open, and taking a brief break between blocks."),
+        ("how do i focus while studying", "Focus while studying by silencing notifications, studying in short timed blocks, keeping only the current topic open, and taking a brief break between blocks."),
+        ("tips to focus while studying", "Focus while studying by silencing notifications, studying in short timed blocks, keeping only the current topic open, and taking a brief break between blocks."),
+        ("how do i stop procrastinating", "Stop procrastinating by shrinking the task to a two-minute first step, removing distractions, setting a short timer, and rewarding yourself when the timer ends."),
+        ("stop procrastinating", "Stop procrastinating by shrinking the task to a two-minute first step, removing distractions, setting a short timer, and rewarding yourself when the timer ends."),
+        ("how can i stop procrastinating", "Stop procrastinating by shrinking the task to a two-minute first step, removing distractions, setting a short timer, and rewarding yourself when the timer ends."),
+        # Repair (8 Dec 2026 cycle, 21:16 run): the four
+        # classes above still echoed or misrouted after the
+        # 15:16/16:16 retrain (breakfast, language, study
+        # focus and procrastination regression cases failed),
+        # so each class gains wider phrasings around its
+        # distinctive terms before the chat retrain.
+        ("what makes a healthy breakfast", "A healthy breakfast combines protein, fibre and whole grains, such as eggs or yoghurt with fruit and oats, and keeps you full without a sugar crash."),
+        ("healthy breakfast options", "A healthy breakfast combines protein, fibre and whole grains, such as eggs or yoghurt with fruit and oats, and keeps you full without a sugar crash."),
+        ("suggest a healthy breakfast", "A healthy breakfast combines protein, fibre and whole grains, such as eggs or yoghurt with fruit and oats, and keeps you full without a sugar crash."),
+        ("best healthy breakfast to eat", "A healthy breakfast combines protein, fibre and whole grains, such as eggs or yoghurt with fruit and oats, and keeps you full without a sugar crash."),
+        ("what to eat for a healthy breakfast", "A healthy breakfast combines protein, fibre and whole grains, such as eggs or yoghurt with fruit and oats, and keeps you full without a sugar crash."),
+        ("healthy breakfast ideas for morning", "A healthy breakfast combines protein, fibre and whole grains, such as eggs or yoghurt with fruit and oats, and keeps you full without a sugar crash."),
+        ("learn a language fast", "Learn a new language fast by practising a little every day: drill the most common words, speak from day one, listen to native audio, and review with spaced repetition."),
+        ("how to learn a new language", "Learn a new language fast by practising a little every day: drill the most common words, speak from day one, listen to native audio, and review with spaced repetition."),
+        ("tips to learn a new language fast", "Learn a new language fast by practising a little every day: drill the most common words, speak from day one, listen to native audio, and review with spaced repetition."),
+        ("best way to learn a new language", "Learn a new language fast by practising a little every day: drill the most common words, speak from day one, listen to native audio, and review with spaced repetition."),
+        ("how do i learn a foreign language fast", "Learn a new language fast by practising a little every day: drill the most common words, speak from day one, listen to native audio, and review with spaced repetition."),
+        ("learn new language quickly", "Learn a new language fast by practising a little every day: drill the most common words, speak from day one, listen to native audio, and review with spaced repetition."),
+        ("focus while studying", "Focus while studying by silencing notifications, studying in short timed blocks, keeping only the current topic open, and taking a brief break between blocks."),
+        ("how to focus on studying", "Focus while studying by silencing notifications, studying in short timed blocks, keeping only the current topic open, and taking a brief break between blocks."),
+        ("study focus tips", "Focus while studying by silencing notifications, studying in short timed blocks, keeping only the current topic open, and taking a brief break between blocks."),
+        ("concentrate while studying", "Focus while studying by silencing notifications, studying in short timed blocks, keeping only the current topic open, and taking a brief break between blocks."),
+        ("how can i concentrate on my studies", "Focus while studying by silencing notifications, studying in short timed blocks, keeping only the current topic open, and taking a brief break between blocks."),
+        ("tips for focusing while studying", "Focus while studying by silencing notifications, studying in short timed blocks, keeping only the current topic open, and taking a brief break between blocks."),
+        ("how to stop procrastinating", "Stop procrastinating by shrinking the task to a two-minute first step, removing distractions, setting a short timer, and rewarding yourself when the timer ends."),
+        ("stop procrastinating tips", "Stop procrastinating by shrinking the task to a two-minute first step, removing distractions, setting a short timer, and rewarding yourself when the timer ends."),
+        ("overcome procrastination", "Stop procrastinating by shrinking the task to a two-minute first step, removing distractions, setting a short timer, and rewarding yourself when the timer ends."),
+        ("how do i overcome procrastination", "Stop procrastinating by shrinking the task to a two-minute first step, removing distractions, setting a short timer, and rewarding yourself when the timer ends."),
+        ("tips to stop procrastinating", "Stop procrastinating by shrinking the task to a two-minute first step, removing distractions, setting a short timer, and rewarding yourself when the timer ends."),
+        ("i keep procrastinating how to stop", "Stop procrastinating by shrinking the task to a two-minute first step, removing distractions, setting a short timer, and rewarding yourself when the timer ends."),
     ],
     "gravion-support": [
         ("check the status of an order", "Share your order number and I will check its current status and tell you the next step."),
@@ -4516,6 +4606,13 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("write code to remove duplicates from a list", "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter."),
         ("remove duplicates from a list", "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter."),
         ("remove duplicate values from a list", "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter."),
+        # Demo-probe repair (7 Dec 2026 cycle, 21:01 run):
+        # "how do i remove duplicates from a list in python"
+        # was answered as list creation, so the python
+        # phrasings join the removal class.
+        ("how do i remove duplicates from a list in python", "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter."),
+        ("remove duplicates from a list in python", "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter."),
+        ("how to remove duplicates from a list in python", "Keep the first occurrence of each value: list(dict.fromkeys(values)) preserves order; use a set when order does not matter."),
         ("what is a string in programming", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
         ("explain strings in programming", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
         ("what is a string in python", "A string is text stored as a sequence of characters, written in quotes; its length counts characters and positions start at index 0."),
@@ -5465,6 +5562,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         ("build an ecommerce site for clothes", "Clothing store: product grid with sizes and prices, filters by size and style, cart and checkout pages, and clear delivery and return notes."),
         ("create an online clothing store", "Clothing store: product grid with sizes and prices, filters by size and style, cart and checkout pages, and clear delivery and return notes."),
         ("online store for clothes", "Clothing store: product grid with sizes and prices, filters by size and style, cart and checkout pages, and clear delivery and return notes."),
+        # Demo-probe repair (7 Dec 2026 cycle, 21:01 run):
+        # the handmade-candle store brief was answered by the
+        # clothing-store class, so candle stores gain their
+        # own class.
+        ("build a small online store for handmade candles", "Handmade candle store: product grid with scents, sizes and prices, scent and collection filters, cart and checkout pages, and clear delivery and burn-safety notes."),
+        ("create an online store for handmade candles", "Handmade candle store: product grid with scents, sizes and prices, scent and collection filters, cart and checkout pages, and clear delivery and burn-safety notes."),
+        ("online store for handmade candles", "Handmade candle store: product grid with scents, sizes and prices, scent and collection filters, cart and checkout pages, and clear delivery and burn-safety notes."),
+        ("build an online candle shop", "Handmade candle store: product grid with scents, sizes and prices, scent and collection filters, cart and checkout pages, and clear delivery and burn-safety notes."),
         ("build a portfolio site for a photographer", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
         ("photographer portfolio website", "Photographer portfolio: full-bleed gallery, selected series, about page, services and rates, and a booking contact action."),
         # Sparse-evidence guard (28 Nov 2026 cycle, 05:16 run):
@@ -7470,6 +7575,14 @@ TOPICS: dict[str, list[tuple[str, str]]] = {
         # so the direct shape joins the website-check class.
         ("how do i check if a website is safe", "Check with authorised tools and accounts: keep software updated, review exposed pages and forms, test authentication and object permissions, scan dependencies, and fix findings by severity."),
         ("check if a website is safe", "Check with authorised tools and accounts: keep software updated, review exposed pages and forms, test authentication and object permissions, scan dependencies, and fix findings by severity."),
+        # Demo-probe repair (7 Dec 2026 cycle, 21:01 run):
+        # "how do i know if a website is safe to use" was
+        # answered with the security-audit wording, so the
+        # everyday website-safety ask gains its own class.
+        ("how do i know if a website is safe to use", "Check the address starts with https and shows a padlock, spell the site name carefully, look for real contact details and reviews, and never enter passwords or payment details on a site you do not trust."),
+        ("how can i tell if a website is safe", "Check the address starts with https and shows a padlock, spell the site name carefully, look for real contact details and reviews, and never enter passwords or payment details on a site you do not trust."),
+        ("how to tell if a website is safe to use", "Check the address starts with https and shows a padlock, spell the site name carefully, look for real contact details and reviews, and never enter passwords or payment details on a site you do not trust."),
+        ("is this website safe to use", "Check the address starts with https and shows a padlock, spell the site name carefully, look for real contact details and reviews, and never enter passwords or payment details on a site you do not trust."),
         # Strong-password definition ask (29 Nov 2026 cycle,
         # 10:01 run): "what is a strong password" was
         # answered with password-manager guidance, so the

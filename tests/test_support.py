@@ -541,3 +541,51 @@ def test_executive_requests_and_declined_callbacks():
     assert not needs_human("executive summary bhej do")
     assert not needs_human("call back karna mat")
     assert not needs_human("insaan se baat karna mat")
+
+
+def test_team_connect_karo_requests_escalate():
+    # Regression: the team asked for with the Roman Hindi
+    # connect verb ("mujhe support team se connect karo")
+    # never escalated and echoed through the bot, while the
+    # declined and how-to forms stay with the bot.
+    assert needs_human("mujhe support team se connect karo")
+    assert needs_human("customer care se connect karo")
+    assert needs_human("help desk se connect karo")
+    assert needs_human("senior se connect karo")
+    assert not needs_human("support se connect nahi karna")
+    assert not needs_human("support se connect kaise hota hai")
+    assert not needs_human("what is the help desk number")
+
+
+def test_hinglish_transfer_and_banda_requests_escalate():
+    # Regression: the handoff asked for by its Roman Hindi
+    # transfer/phone verbs ("call transfer karo", "support
+    # team ko phone karo") and the person named banda ("kisi
+    # bande se baat karao") never escalated, while how-to,
+    # phone-number and declined forms stay with the bot.
+    assert needs_human("call transfer karo")
+    assert needs_human("support team ko phone karo")
+    assert needs_human("kisi bande se baat karao")
+    assert needs_human("banda se baat karni hai")
+    assert not needs_human("call transfer kaise hota hai")
+    assert not needs_human("support team ka phone number kya hai")
+    assert not needs_human("bande ka naam kya hai")
+    assert not needs_human("bande se baat nahi karni")
+    assert not needs_human("call transfer nahi karna")
+
+
+def test_adhikari_operator_and_phone_lagao_requests_escalate():
+    # Regression: the officer named in Roman Hindi
+    # (adhikari), the operator asked for the same way and
+    # the phone-lagao verb ("senior officer ko phone
+    # lagao") never escalated, while topic and declined
+    # forms stay with the bot.
+    assert needs_human("kisi adhikari se baat karao")
+    assert needs_human("adhikari ko bulao")
+    assert needs_human("operator se baat karao")
+    assert needs_human("senior officer ko phone lagao")
+    assert needs_human("adhikari ko phone lagao")
+    assert not needs_human("adhikari ka number kya hai")
+    assert not needs_human("operator manual kahan hai")
+    assert not needs_human("adhikari se baat nahi karni")
+    assert not needs_human("operator se baat nahi karni")

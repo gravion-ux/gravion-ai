@@ -409,6 +409,14 @@ _TEAM_REQUEST_RE = re.compile(
     # phrasing is still the request, so naming either role
     # as a topic stays with the bot.
     r"|team lead|officer"
+    # The officer named in Roman Hindi (adhikari) and the
+    # operator asked for the same way ("kisi adhikari se
+    # baat karao", "operator se baat karao") request the
+    # same human; with only the English role names listed,
+    # those customers were answered by the bot. Naming
+    # either as a topic ("adhikari ka number kya hai",
+    # "operator manual kahan hai") states no request.
+    r"|adhikari|operator"
     r"|complaint department|complaints department) se baat\b"
     # The senior asked for by the call/send verbs ("senior ko
     # bulao", "senior ko bhej do") and the team named as its
@@ -427,8 +435,49 @@ _TEAM_REQUEST_RE = re.compile(
     # request the same handoff.
     r"|\b(?:team lead|officer) ko (?:bulao|bhej do)\b"
     r"|\b(?:team lead|officer) se connect\b"
+    r"|\b(?:adhikari|operator) ko (?:bulao|bhej do)\b"
+    r"|\b(?:adhikari|operator) se connect\b"
+    # The team itself asked for with the same connect verb
+    # ("mujhe support team se connect karo", "customer care
+    # se connect karo", "help desk se connect karo") requests
+    # the same handoff as the role forms above; with only
+    # "se baat" and the named roles listed, those customers
+    # were answered by the bot (echoed) instead of handed
+    # over. The request verb is required, so a how-to topic
+    # ("support se connect kaise hota hai") and the declined
+    # form ("support se connect nahi karna") stay with the bot.
+    r"|\b(?:customer care|customer service|customer support"
+    r"|support team|technical support|tech support|sales team"
+    r"|billing team|help desk|call centre|call center|support"
+    r"|senior) se connect (?:karo|karao|kar do|karwao)\b"
     r"|\b(?:customer care|customer service|customer support"
     r"|support|help desk) wala chahiye\b"
+    # The handoff asked for by its Roman Hindi transfer and
+    # phone verbs ("call transfer karo", "support team ko
+    # phone karo") and the person named by the everyday word
+    # banda ("kisi bande se baat karao") request the same
+    # human; none of the phrases above matched, so the bot
+    # answered instead. The request verb is required, so a
+    # how-to topic ("call transfer kaise hota hai"), a phone
+    # number ask and a declined form stay with the bot.
+    r"|\bcall transfer (?:karo|karao|kar do|karwao)\b"
+    r"|\b(?:customer care|customer service|customer support"
+    r"|support team|technical support|tech support|sales team"
+    r"|billing team|help desk|support|senior) ko phone"
+    r" (?:karo|karao|kar do|karwao)\b"
+    # The same phone request with the lagao verb and the
+    # officer named by role ("senior officer ko phone
+    # lagao", "adhikari ko phone lagao") requests the same
+    # human; with only the karo verbs and team names
+    # listed, those customers were answered by the bot.
+    r"|\b(?:customer care|customer service|customer support"
+    r"|support team|technical support|tech support|sales team"
+    r"|billing team|help desk|support|senior|officer|adhikari"
+    r"|operator|team lead|executive) ko phone"
+    r" (?:lagao|lagwao|laga do)\b"
+    r"|\b(?:officer|adhikari|operator|team lead|executive) ko phone"
+    r" (?:karo|karao|kar do|karwao)\b"
+    r"|\b(?:kisi )?(?:bande|banda) se baat\b"
     # The call centre named in English with its transfer verb
     # ("talk to the call centre") is the same human team.
     r"|\b(?:talk|speak|connect|transfer|chat)\b"

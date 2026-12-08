@@ -207,3 +207,30 @@ def test_background_change_edit_and_orientation_shapes():
     assert parse_aspect("vertical image") == "3:4"
     assert parse_aspect("horizontal image") == "16:9"
     assert parse_aspect("not vertical, horizontal please") == "16:9"
+
+
+class EchoProvider:
+    name = "echo"
+
+    def complete(self, messages, model=None):
+        return f"[gravion-core] You said: {messages[-1]['content']}"
+
+
+def test_echo_fallback_returns_structured_image_plan():
+    # Regression (8 Dec 2026 cycle, 11:01 run): unmatched image
+    # requests surfaced the bare provider echo; the module now
+    # returns the structured plan from the parsed brief, as the
+    # music module already does.
+    from gravion_ai.modules.image.module import image_plan
+
+    module = default_registry().instantiate("image")
+    out = module.run(_ctx(EchoProvider()), "a square logo for our app")
+    assert out == image_plan("a square logo for our app")
+    assert out.startswith("Image plan: generate, aspect 1:1.")
+    assert "a square logo for our app" in out
+    assert "You said:" not in out
+    edit = module.run(_ctx(EchoProvider()), "edit: darken the sky")
+    assert edit.startswith("Image edit plan:")
+    assert "Preserve the subject" in edit
+    # A confident model answer passes through untouched.
+    assert module.run(_ctx(RecordingProvider()), "a logo") == "recorded reply"

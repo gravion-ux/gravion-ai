@@ -258,6 +258,44 @@ def build_brief(prompt: str) -> str:
     )
 
 
+# The echo the provider returns when no model has a confident
+# match (providers.py), mirrored by the music module: the video
+# module treats it as "the model could not answer", not as an
+# answer, and returns the structured plan from the parsed brief.
+_ECHO_PREFIX = "[gravion-core] You said: "
+
+
+def video_plan(prompt: str) -> str:
+    """Deterministic video plan for an echoed request.
+
+    Built from the parsed brief — mode, duration, aspect and
+    reference frames — plus the request itself, so an unmatched
+    video request gets a structured scene plan instead of the
+    bare echo. No footage or dialogue is invented.
+    """
+    mode = detect_mode(prompt)
+    duration = parse_duration(prompt)
+    dur_text = f"{duration} seconds" if duration else "model default length"
+    aspect = parse_aspect(prompt) or "model default"
+    frames = parse_reference_frames(prompt)
+    subject = prompt.strip().rstrip(".")
+    if mode == MODE_EDIT:
+        return (
+            f"Video edit plan: {dur_text}, aspect {aspect}. Change "
+            f"only this: {subject}. Preserve the footage, pacing "
+            "and brand elements everywhere else."
+        )
+    frame_text = (
+        f" Built from reference frames: {', '.join(frames)}."
+        if frames else ""
+    )
+    return (
+        f"Video plan: generate, {dur_text}, aspect {aspect}. "
+        f"Subject: {subject}. Opening hook, a clear middle, and a "
+        f"clean closing shot.{frame_text}"
+    )
+
+
 class VideoModule:
     def __init__(self, manifest: ModuleManifest):
         self.manifest = manifest
@@ -271,7 +309,10 @@ class VideoModule:
             },
             {"role": "user", "content": prompt},
         ]
-        return ctx.provider.complete(messages, model=ctx.model)
+        out = ctx.provider.complete(messages, model=ctx.model)
+        if out.startswith(_ECHO_PREFIX):
+            return video_plan(prompt)
+        return out
 
     def render(self, prompt: str, out_path, video_provider=None):
         """Render a real MP4 for the request via the local pipeline.

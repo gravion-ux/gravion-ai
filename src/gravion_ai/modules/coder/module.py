@@ -435,6 +435,33 @@ _EXPLAIN_RES = (
     re.compile(r"\bwhat is [a-z]+\?"),
     re.compile(r"\bhow does \w+ work\b"),
     re.compile(r"\bhow do \w+ work\b"),
+    # A comparison question asks for the same teaching
+    # explanation as a concept question ("what is the
+    # difference between a list and a tuple in python?",
+    # "compare list and tuple"): without it they fell
+    # through to generation, so a question about two
+    # concepts was answered with new code. The compare
+    # form needs both sides named, so "compare two lists"
+    # (code that compares values) keeps its generation
+    # reading, and a generation opener still wins
+    # ("write code to compare list and tuple").
+    re.compile(r"\bwhat(?:'s| is) the difference between\b"),
+    re.compile(r"\bdifference between \w+ and \w+\b"),
+    re.compile(r"\bcompare \w+ (?:and|with|to|vs\.?|versus) \w+\b"),
+    # The same comparison with symbol operands ("difference
+    # between == and is in python"), asked as pros and cons
+    # ("pros and cons of microservices") or as a choice
+    # ("when should i use a list vs a tuple") is still a
+    # teaching question; the word-only forms above missed
+    # all three, so they fell through to generation. A
+    # generation opener still wins ("write code to list
+    # pros and cons of caching").
+    re.compile(r"\bdifference between \S+ and \S+\b"),
+    re.compile(r"\b(?:pros and cons|advantages and disadvantages) of\b"),
+    re.compile(
+        r"\bwhen should (?:i|we) use (?:a |an |the )?\w+"
+        r" (?:vs\.?|versus|or) (?:a |an |the )?\w+\b"
+    ),
 )
 
 

@@ -138,6 +138,42 @@ def test_translation_what_is_and_bare_say_shapes():
     assert "outside my Gravion phrasebook" not in guidance
 
 
+def test_translation_unsupported_language_is_refused_honestly():
+    # Regression (8 Dec 2026 cycle, 06:31 run): the module only
+    # translates Hindi/English, but a request naming another
+    # target language fell through to the resolved model, which
+    # answered "translate 'good morning' to spanish" with a
+    # morning-routine agent plan. It is now refused honestly.
+    out = _run(
+        "translation", "gravion-translate", "translate 'good morning' to spanish"
+    )
+    assert "Hindi and English only" in out
+    assert "Spanish" in out
+    assert "You said" not in out
+    # The say/what-is shapes name the same refusal, not an echo.
+    assert "Hindi and English only" in _run(
+        "translation", "gravion-translate", "how do you say thank you in spanish"
+    )
+    assert "Hindi and English only" in _run(
+        "translation", "gravion-translate", "what is hello in french"
+    )
+    assert "Hindi and English only" in _run(
+        "translation", "gravion-translate", "say good morning in german"
+    )
+    assert "Hindi and English only" in _run(
+        "translation", "gravion-translate", "translate to spanish: good morning"
+    )
+    # Supported languages still translate, and a language named
+    # mid-sentence is not a target: "what is feta in greek
+    # cooking" asks about feta, so it stays with the model.
+    assert "suprabhaat" in _run(
+        "translation", "gravion-translate", "translate 'good morning' to hindi"
+    )
+    assert "Hindi and English only" not in _run(
+        "translation", "gravion-translate", "what is feta in greek cooking"
+    )
+
+
 def test_translation_accepts_devanagari_hindi_input():
     # Regression: normalisation stripped the Devanagari
     # block, so covered Hindi input ("धन्यवाद") erased to

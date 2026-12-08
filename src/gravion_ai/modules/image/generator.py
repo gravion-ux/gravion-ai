@@ -104,7 +104,7 @@ _PALETTES = {
 _PALETTE_KEYWORDS = {
     "sunset": ("sunset", "dusk", "evening", "golden hour", "twilight"),
     "ocean": ("ocean", "sea", "beach", "wave", "coast", "underwater", "lake"),
-    "forest": ("forest", "jungle", "woods", "pine", "jungle"),
+    "forest": ("forest", "jungle", "woods", "pine"),
     "night": ("night", "midnight", "starry", "moonlit", "dark sky"),
     "desert": ("desert", "dune", "sand", "canyon"),
     "neon": ("neon", "cyber", "futuristic", "synthwave", "glow city"),

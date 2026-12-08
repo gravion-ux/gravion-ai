@@ -40,6 +40,19 @@ import re
 
 from ...errors import ModuleError
 from ...registry import ModuleContext, ModuleManifest
+from ..translation.module import OTHER_LANGUAGES
+
+# Every language the translation module names, supported or not:
+# the router's translation shapes are decisive for all of them,
+# and the module itself translates Hindi/English and refuses the
+# rest honestly, so routing an unsupported target there is safe.
+_LANGUAGE_ALT = "|".join(
+    sorted(
+        (re.escape(name) for name in {"hindi", "english"} | OTHER_LANGUAGES),
+        key=len,
+        reverse=True,
+    )
+)
 
 # Modules a directive may name: every module except this one.
 ROUTEABLE = (
@@ -75,6 +88,10 @@ _DIRECTIVE_RE = re.compile(
     r"^\s*([a-z][a-z0-9_-]*)\s*:\s*(.+)$", re.DOTALL | re.IGNORECASE
 )
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
+# The provider's deterministic fallback when no trained match is
+# confident: an echo of the prompt, used to detect a serving-model
+# gap worth retrying with the routed module's specialist.
+_ECHO_PREFIX = "[gravion-core] You said: "
 # Match the cyber module's CVE shape: sequence numbers run to
 # four or more digits with no fixed cap, so an eight-digit id is
 # just as decisive here as it is when cyber extracts it.
@@ -770,10 +787,17 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # acts on ("translate this document", "translate
         # this text" each scored the verb alone and tied
         # with the document modules); a language noun is
-        # still the stronger signal when named.
+        # still the stronger signal when named. Every other
+        # language the module names counts the same way, so
+        # "translate hello to spanish" scores the verb plus
+        # the language instead of falling through to chat,
+        # where the serving model answered it with an
+        # unrelated morning-routine plan (8 Dec 2026 cycle,
+        # 06:31 run).
         frozenset(
             {"hindi", "english", "hinglish", "urdu", "translation", "document", "text"}
-        ),
+        )
+        | OTHER_LANGUAGES,
     ),
     "summarization": (
         frozenset({"summarize", "summarise", "shorten", "condense", "tldr"}),
@@ -863,9 +887,12 @@ _SUMMARIZE_PREFIX_RE = re.compile(
 # decisive check here they scored one intent point and fell
 # through to chat, so the module's own input format could
 # never reach it through the all-in-one package. The prompt
-# is routed unchanged, exactly as the module expects it.
+# is routed unchanged, exactly as the module expects it. The
+# same decisive shape covers the languages the module refuses
+# honestly ("translate to spanish: ..."), so the refusal
+# replaces the unrelated reply chat gave instead.
 _TRANSLATE_PREFIX_RE = re.compile(
-    r"^\s*translate\s*(?::|\s+(?:to|into|in)\s+(?:hindi|english)\s*:)",
+    rf"^\s*translate\s*(?::|\s+(?:to|into|in)\s+(?:{_LANGUAGE_ALT})\s*:)",
     re.IGNORECASE,
 )
 # "How do you say thank you in hindi" is the translation
@@ -875,17 +902,20 @@ _TRANSLATE_PREFIX_RE = re.compile(
 # text itself, so routing the shape there is safe. The
 # module's other two shapes ("what is hello in hindi?",
 # "say hello in hindi") carry no translate verb either and
-# fell through the same way.
+# fell through the same way. The same shapes in another
+# language route there too, where the module refuses them
+# honestly instead of echoing ("how do you say thank you in
+# spanish" echoed through chat, 8 Dec 2026 cycle, 06:31 run).
 _SAY_IN_LANGUAGE_RE = re.compile(
-    r"^\s*how do you say\s+.+\s+in\s+(?:hindi|english)\b",
+    rf"^\s*how do you say\s+.+\s+in\s+(?:{_LANGUAGE_ALT})\b",
     re.IGNORECASE | re.DOTALL,
 )
 _WHAT_IS_IN_LANGUAGE_RE = re.compile(
-    r"^\s*(?:what is|what's)\s+.+\s+in\s+(?:hindi|english)\b",
+    rf"^\s*(?:what is|what's)\s+.+\s+in\s+(?:{_LANGUAGE_ALT})\b",
     re.IGNORECASE | re.DOTALL,
 )
 _BARE_SAY_IN_LANGUAGE_RE = re.compile(
-    r"^\s*say\s+.+\s+in\s+(?:hindi|english)\b",
+    rf"^\s*say\s+.+\s+in\s+(?:{_LANGUAGE_ALT})\b",
     re.IGNORECASE | re.DOTALL,
 )
 # A statistic named together with the numbers it applies to
@@ -2298,8 +2328,35 @@ class AllInOneModule:
         self.manifest = manifest
 
     def run(self, ctx: ModuleContext, prompt: str) -> str:
+        from ...catalog import ModelCatalog
         from ...registry import default_registry
 
         name, routed = parse_route(prompt)
         module = default_registry().instantiate(name)
-        return module.run(ctx, routed)
+        out = module.run(ctx, routed)
+        if not out.startswith(_ECHO_PREFIX):
+            return out
+        # The serving model echoed: retry the same routed request
+        # with each specialist serving this module's capability in
+        # registry order, so a gap in the serving model's coverage
+        # does not surface as an echo when a specialist can
+        # answer it (8 Dec 2026 cycle, 04:46 run: "how do i
+        # save money on a tight budget" echoed through Omni
+        # while the chat specialist answered it). Stopping at the
+        # first echoing specialist was the same miss again: for
+        # chat, Gravion Core is listed before Gravion Chat, so the
+        # retry echoed from Core and never reached Chat (06:31
+        # run). When every serving model echoes, the original echo
+        # is returned unchanged, so out-of-scope and negated asks
+        # keep their old behaviour.
+        serving = ModelCatalog.load().models_for(module.manifest.type)
+        for entry in serving:
+            if entry.id == ctx.model:
+                continue
+            retried = module.run(
+                ModuleContext(ctx.system_context, ctx.provider, model=entry.id),
+                routed,
+            )
+            if not retried.startswith(_ECHO_PREFIX):
+                return retried
+        return out

@@ -370,3 +370,35 @@ def test_pronoun_and_bare_review_requests():
     # generation opener still wins.
     assert detect_task("explain the code review process") == TASK_EXPLAIN
     assert detect_task("write a review of this function") == TASK_GENERATE
+
+
+def test_comparison_questions_detect_as_explain():
+    # Regression: a comparison question ("what is the
+    # difference between a list and a tuple in python?")
+    # fell through to generation, so a question about two
+    # concepts was answered with new code.
+    assert (
+        detect_task("what is the difference between a list and a tuple in python")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("difference between list and tuple") == TASK_EXPLAIN
+    assert detect_task("compare list and tuple in python") == TASK_EXPLAIN
+    # Code that compares values and a generation opener keep
+    # their generation reading; a negated comparison too.
+    assert detect_task("compare two lists in python") == TASK_GENERATE
+    assert detect_task("write code to compare list and tuple") == TASK_GENERATE
+    assert detect_task("do not compare list and tuple, write code") == TASK_GENERATE
+
+
+def test_symbol_and_choice_comparisons_detect_as_explain():
+    # Regression: a comparison with symbol operands
+    # ("difference between == and is"), asked as pros and
+    # cons, or as a when-to-use choice fell through to
+    # generation; a generation opener keeps its reading.
+    assert detect_task("difference between == and is in python") == TASK_EXPLAIN
+    assert detect_task("pros and cons of microservices") == TASK_EXPLAIN
+    assert detect_task("advantages and disadvantages of caching") == TASK_EXPLAIN
+    assert detect_task("when should i use a list vs a tuple") == TASK_EXPLAIN
+    assert detect_task("when should we use sql or nosql") == TASK_EXPLAIN
+    assert detect_task("write code to list pros and cons of caching") == TASK_GENERATE
+    assert detect_task("when should i use python") == TASK_GENERATE

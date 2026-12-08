@@ -609,3 +609,18 @@ def test_defanged_bare_domain_indicator():
     assert "domain" not in indicators
     indicators = extract_indicators("from admin[at]evil[.]example.com")
     assert "domain" not in indicators
+
+
+def test_severity_numbered_scale_level_word_forms():
+    # Regression: the numbered scale spelled with its level
+    # word ("severity level 2") recorded none, and with a
+    # colon ("severity level: 3") recorded the CVSS score
+    # band, the opposite end of the scale. The bare colon
+    # form stays a score and a priority stays unrecorded.
+    assert parse_severity("severity level 2 incident") == "high"
+    assert parse_severity("severity rating 4") == "low"
+    assert parse_severity("sev level 1") == "critical"
+    assert parse_severity("severity level: 3") == "medium"
+    assert parse_severity("severity: 1") == "low"
+    assert parse_severity("severity: 7.5") == "high"
+    assert parse_severity("p1 incident") is None

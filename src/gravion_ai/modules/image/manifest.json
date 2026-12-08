@@ -6,8 +6,8 @@
     "entrypoint": "gravion_ai.modules.image.module:ImageModule",
     "files": {
       "__init__.py": "d76c895e80ad1ac066fc3585cce04f146aba51ac9deca10cdfc59d9514e7c41f",
-      "generator.py": "7ee56de052f9d194fe155b92e6e9e90cdad5afc28f36dfdf6ef93f92c58e4fc1",
-      "module.py": "cbff0e578572208f2de3ec29a00ea7c2cae96a46f643f6838321715e0fbd3711"
+      "generator.py": "f62e7457628894b6c79658fcd7ff1b319c6ee44efab6844ebc26e2ade22d5484",
+      "module.py": "5bfdf84f79f870def8d6fd90b57518448bf56aae40c7a8c89a8b16bb19888759"
     }
   },
   "signature": "",

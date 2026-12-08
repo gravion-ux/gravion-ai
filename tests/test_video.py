@@ -442,3 +442,32 @@ def test_local_renderer_reports_ffmpeg_failure(monkeypatch, tmp_path):
         LocalVideoProvider().render(
             job_from_prompt("a 2 second teaser"), tmp_path / "clip.mp4"
         )
+
+
+class EchoProvider:
+    name = "echo"
+
+    def complete(self, messages, model=None):
+        return f"[gravion-core] You said: {messages[-1]['content']}"
+
+
+def test_echo_fallback_returns_structured_video_plan():
+    # Regression (8 Dec 2026 cycle, 11:01 run): unmatched video
+    # requests surfaced the bare provider echo; the module now
+    # returns the structured plan from the parsed brief, as the
+    # music module already does.
+    from gravion_ai.modules.video.module import video_plan
+
+    module = default_registry().instantiate("video")
+    prompt = "a 30 second vertical teaser for our app from intro.png"
+    out = module.run(_ctx(EchoProvider()), prompt)
+    assert out == video_plan(prompt)
+    assert out.startswith("Video plan: generate, 30 seconds, aspect 9:16.")
+    assert prompt in out
+    assert "reference frames: intro.png" in out
+    assert "You said:" not in out
+    edit = module.run(_ctx(EchoProvider()), "edit: trim the intro")
+    assert edit.startswith("Video edit plan:")
+    assert "Preserve the footage" in edit
+    # A confident model answer passes through untouched.
+    assert module.run(_ctx(RecordingProvider()), "a teaser") == "recorded reply"

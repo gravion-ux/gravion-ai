@@ -243,6 +243,37 @@ def resolve_size(prompt: str, width: int | None = None,
     return (width or 1024), (height or 1024)
 
 
+# The echo the provider returns when no model has a confident
+# match (providers.py), mirrored by the music module: the image
+# module treats it as "the model could not answer", not as an
+# answer, and returns the structured plan from the parsed brief.
+_ECHO_PREFIX = "[gravion-core] You said: "
+
+
+def image_plan(prompt: str) -> str:
+    """Deterministic image plan for an echoed request.
+
+    Built from the parsed brief — mode and aspect — plus the
+    request itself as the subject, so an unmatched image request
+    gets a structured plan instead of the bare echo. Nothing
+    about the picture is invented beyond composition guidance.
+    """
+    mode = detect_mode(prompt)
+    aspect = parse_aspect(prompt) or "model default"
+    subject = prompt.strip().rstrip(".")
+    if mode == MODE_EDIT:
+        return (
+            f"Image edit plan: aspect {aspect}. Change only this: "
+            f"{subject}. Preserve the subject, composition and "
+            "brand elements everywhere else."
+        )
+    return (
+        f"Image plan: generate, aspect {aspect}. Subject: {subject}. "
+        "One clear focal point, balanced composition, and space "
+        "around the subject for cropping."
+    )
+
+
 class ImageModule:
     def __init__(self, manifest: ModuleManifest):
         self.manifest = manifest
@@ -273,4 +304,7 @@ class ImageModule:
             },
             {"role": "user", "content": prompt},
         ]
-        return ctx.provider.complete(messages, model=ctx.model)
+        out = ctx.provider.complete(messages, model=ctx.model)
+        if out.startswith(_ECHO_PREFIX):
+            return image_plan(prompt)
+        return out

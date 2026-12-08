@@ -6,7 +6,7 @@
     "entrypoint": "gravion_ai.modules.video.module:VideoModule",
     "files": {
       "__init__.py": "e380c34cc283068705e0591b6861267fdc10d2b0b9147d4e8171f9441a57f088",
-      "module.py": "b1bbbb45c5ce3a486186ae981c103abc66f372923acda1d660bbcc207b687a31",
+      "module.py": "f3d6444de204c8d41c9fd69e1a9717962567c79fa7518a255e990759dc5a344a",
       "pipeline.py": "d1c04a44992e6ea0c9c3a74a77a4531567645f60bba7e9140db2018b7b3b5c94"
     }
   },

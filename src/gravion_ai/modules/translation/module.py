@@ -291,6 +291,75 @@ _BARE_SAY_IN_ENGLISH_RE = re.compile(
     r"\bsay\s+(.+?)\s+in\s+english\b", re.IGNORECASE | re.DOTALL
 )
 
+# Natural languages Gravion does not translate to: the phrasebook
+# covers Hindi/English only, so a request naming another target
+# language must be refused honestly instead of falling through to
+# the resolved model, which answered it with an unrelated reply
+# ("translate 'good morning' to spanish" came back as a morning
+# routine agent plan, 8 Dec 2026 cycle, 06:31 run). Programming
+# languages are deliberately absent: "translate this code to
+# java" is coder work, not a natural-language target, and the
+# router must keep sending it there.
+OTHER_LANGUAGES = frozenset(
+    {
+        "spanish", "french", "german", "portuguese", "italian",
+        "russian", "japanese", "chinese", "mandarin", "cantonese",
+        "korean", "arabic", "turkish", "dutch", "swedish",
+        "norwegian", "danish", "finnish", "polish", "greek",
+        "hebrew", "thai", "vietnamese", "indonesian", "malay",
+        "marathi", "tamil", "telugu", "bengali", "punjabi",
+        "gujarati", "malayalam", "kannada", "odia", "assamese",
+        "nepali", "sinhala", "persian", "farsi", "pashto",
+        "ukrainian", "czech", "slovak", "hungarian", "romanian",
+        "bulgarian", "croatian", "serbian", "lithuanian",
+        "latvian", "estonian", "icelandic", "welsh", "basque",
+        "catalan", "galician", "esperanto", "latin", "sanskrit",
+        "urdu", "hinglish", "amharic", "swahili", "yoruba",
+        "igbo", "hausa", "zulu", "xhosa", "somali",
+    }
+)
+
+_OTHER_LANG_ALT = "|".join(
+    sorted((re.escape(name) for name in OTHER_LANGUAGES), key=len, reverse=True)
+)
+# The translate-verb shapes name their target anywhere after the
+# verb, so the language need not trail the request; the say/what-is
+# shapes carry no translate verb, so their language must trail the
+# request (up to end punctuation) — otherwise "what is feta in
+# greek cooking" would be refused as a translation request when it
+# asks about feta in Greek cooking.
+_UNSUPPORTED_TARGET_RES = (
+    re.compile(
+        rf"translate\s+(?:to|into|in)\s+(?P<lang>{_OTHER_LANG_ALT})\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        rf"translate\s+(.+?)\s+(?:to|into|in)\s+(?P<lang>{_OTHER_LANG_ALT})\b",
+        re.IGNORECASE | re.DOTALL,
+    ),
+    re.compile(
+        rf"how do you say\s+(.+?)\s+in\s+(?P<lang>{_OTHER_LANG_ALT})\b\s*[?.!]*$",
+        re.IGNORECASE | re.DOTALL,
+    ),
+    re.compile(
+        rf"\bsay\s+(.+?)\s+in\s+(?P<lang>{_OTHER_LANG_ALT})\b\s*[?.!]*$",
+        re.IGNORECASE | re.DOTALL,
+    ),
+    re.compile(
+        rf"(?:what is|what's)\s+(.+?)\s+in\s+(?P<lang>{_OTHER_LANG_ALT})\b\s*[?.!]*$",
+        re.IGNORECASE | re.DOTALL,
+    ),
+)
+
+
+def _unsupported_language(prompt: str) -> str | None:
+    """The unsupported target language a translation request names, if any."""
+    for pattern in _UNSUPPORTED_TARGET_RES:
+        match = pattern.search(prompt)
+        if match:
+            return match.group("lang").lower()
+    return None
+
 
 # The phrasebook keys are expanded forms ("i do not understand",
 # "let us start"), so contractions are expanded before matching:
@@ -494,4 +563,14 @@ class TranslationModule:
         if match:
             text = match.group(1)
             return translate_phrase(text, to_hindi=_detect_to_hindi(text))
+        # A request naming a language Gravion does not translate
+        # to is refused honestly here, before the resolved model
+        # can answer it with an unrelated reply.
+        language = _unsupported_language(prompt)
+        if language:
+            return (
+                "I translate between Hindi and English only, so I cannot "
+                f"translate this to {language.title()}. I will not guess "
+                "a translation."
+            )
         return ctx.chat(prompt)

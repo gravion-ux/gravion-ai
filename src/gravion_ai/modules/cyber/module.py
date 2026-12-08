@@ -640,7 +640,18 @@ def _cvss_band(score: float) -> str:
 # Only the explicit "sev" forms count — a bare number or a
 # priority ("p1", "low priority") is triage urgency, not
 # severity, and stays unrecorded like the level forms above.
-_SEV_LEVEL_RE = re.compile(r"\bsev(?:erity)?\s*[- ]?([1-4])(?!\.\d)\b", re.IGNORECASE)
+_SEV_LEVEL_RE = re.compile(
+    r"\bsev(?:erity)?\s*[- ]?([1-4])(?!\.\d)\b"
+    # The same numbered scale spelled with its level word
+    # ("severity level 2", "severity rating 4", "sev level
+    # 1", "severity level: 3") states the scale position
+    # just as plainly; with only the bare sev forms listed,
+    # the level forms recorded none — or, with a colon, the
+    # CVSS score band below, the opposite end of the scale.
+    # The bare colon form ("severity: 1") stays a score.
+    r"|\bsev(?:erity)?\s+(?:level|rating)\s*[:=]?\s*([1-4])(?!\.\d)\b",
+    re.IGNORECASE,
+)
 _SEV_BANDS = {"1": "critical", "2": "high", "3": "medium", "4": "low"}
 
 # Impact and risk labels state the same level under their own
@@ -694,7 +705,7 @@ def parse_severity(prompt: str) -> str | None:
         return next(group for group in match.groups() if group).lower()
     sev_match = _SEV_LEVEL_RE.search(prompt)
     if sev_match:
-        return _SEV_BANDS[sev_match.group(1)]
+        return _SEV_BANDS[next(g for g in sev_match.groups() if g)]
     label_match = _LABEL_LEVEL_RE.search(prompt)
     if label_match:
         word = next(g for g in label_match.groups() if g).lower()

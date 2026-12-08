@@ -317,11 +317,185 @@ def build_brief(prompt: str) -> str:
     )
 
 
+# The echo the provider returns when no model has a confident
+# match (providers.py), mirrored by the all-in-one module: the
+# music module treats it as "the model could not answer", not
+# as an answer.
+_ECHO_PREFIX = "[gravion-core] You said: "
+
+# Playlist-creation requests ("make a playlist for running").
+# The audio seed carries no playlist rows, so these fell through
+# to chat and echoed; the module now answers them directly with
+# a structured plan. Detection is narrow on purpose: the word
+# "playlist" alone is not a creation request ("bgm for the
+# lobby playlist" is background music for an existing playlist),
+# so a creation verb must govern it or it must be followed by
+# "for"/"of" naming what the playlist is for.
+_PLAYLIST_RE = re.compile(r"\bplaylist\b")
+_PLAYLIST_CREATION_RES = tuple(
+    re.compile(rf"\b{re.escape(verb)}\b")
+    for verb in ("make", "create", "build", "curate", "generate")
+) + (re.compile(r"\bput\s+together\b"),)
+_PLAYLIST_FOR_OF_RE = re.compile(r"\bplaylist\s+(?:for|of)\b")
+
+# Activities a playlist is built for, in the order they are
+# recognised; the display word heads the plan. High-energy
+# activities get a warm-up/peak/cool-down arc, low-energy ones
+# a gentle arc, anything else (or none) a neutral arc.
+_ACTIVITIES = (
+    ("running", "Running", "high"),
+    ("run", "Running", "high"),
+    ("workout", "Workout", "high"),
+    ("gym", "Gym", "high"),
+    ("party", "Party", "high"),
+    ("driving", "Driving", "high"),
+    ("drive", "Driving", "high"),
+    ("cycling", "Cycling", "high"),
+    ("cycle", "Cycling", "high"),
+    ("sleep", "Sleep", "low"),
+    ("sleeping", "Sleep", "low"),
+    ("study", "Study", "low"),
+    ("studying", "Study", "low"),
+    ("focus", "Focus", "low"),
+    ("reading", "Reading", "low"),
+    ("yoga", "Yoga", "low"),
+    ("meditation", "Meditation", "low"),
+    ("morning", "Morning", "neutral"),
+    ("cooking", "Cooking", "neutral"),
+    ("walking", "Walking", "neutral"),
+    ("walk", "Walking", "neutral"),
+)
+_ACTIVITY_RES = tuple(
+    (word, display, energy, re.compile(rf"\b{re.escape(word)}\b"))
+    for word, display, energy in _ACTIVITIES
+)
+
+_PLAYLIST_PARTS = {
+    "high": (
+        "a steady warm-up",
+        "a driving middle",
+        "a peak track for the hardest stretch",
+        "a slower cool-down",
+    ),
+    "low": (
+        "a gentle opener",
+        "a steady middle",
+        "a warm high point",
+        "a quiet closer",
+    ),
+    "neutral": (
+        "an easy opener",
+        "a steady middle",
+        "a brighter high point",
+        "a gentle closer",
+    ),
+}
+
+
+def _playlist_named(text: str, match: re.Match[str]) -> bool:
+    # A negated or "-free" mention names the playlist only to
+    # rule it out, the same guard the kinds carry.
+    return not _negated_before(text, match.start()) and not text[
+        match.end():
+    ].startswith("-free")
+
+
+def is_playlist_request(prompt: str) -> bool:
+    """True when the prompt asks the module to create a playlist."""
+    text = prompt.lower()
+    for match in _PLAYLIST_RE.finditer(text):
+        if not _playlist_named(text, match):
+            continue
+        before = text[max(0, match.start() - 60):match.start()]
+        if any(pattern.search(before) for pattern in _PLAYLIST_CREATION_RES):
+            return True
+        if _PLAYLIST_FOR_OF_RE.search(text, match.start()):
+            return True
+    return False
+
+
+def parse_activity(prompt: str) -> tuple[str | None, str]:
+    """The playlist activity, plus its energy.
+
+    Activities win in listed order, not request order: in "my
+    morning run" the run is the activity and morning is only
+    when it happens, so running beats morning.
+    """
+    text = prompt.lower()
+    for word, display, energy, pattern in _ACTIVITY_RES:
+        for match in pattern.finditer(text):
+            if not _negated_before(text, match.start()):
+                return display, energy
+    return None, "neutral"
+
+
+def playlist_response(prompt: str) -> str | None:
+    """Deterministic four-part playlist plan, or None.
+
+    Built from the parsed brief — activity, moods, duration —
+    so a playlist request gets a structured plan even though
+    the audio model has no playlist training. Track slots are
+    described by mood and shape only; no song titles or artists
+    are invented.
+    """
+    if not is_playlist_request(prompt):
+        return None
+    activity, energy = parse_activity(prompt)
+    parts = _PLAYLIST_PARTS[energy]
+    duration = parse_duration(prompt)
+    if duration is None:
+        total = "About 25 minutes"
+    elif duration < 60:
+        total = f"About {duration} seconds"
+    else:
+        total = f"About {round(duration / 60)} minutes"
+    moods = parse_moods(prompt)
+    mood_suffix = f", {', '.join(moods)} throughout" if moods else ""
+    head = f"{activity} playlist" if activity else "Playlist"
+    return (
+        f"{head} in four parts: {parts[0]}, {parts[1]}, {parts[2]}, "
+        f"and {parts[3]}. {total}, 5 tracks{mood_suffix}."
+    )
+
+
+def track_plan(prompt: str) -> str:
+    """Deterministic track/jingle/score plan for an echoed request.
+
+    When the audio model has no confident match for a music
+    request, the module returns the structured plan from the
+    parsed brief instead of surfacing the bare echo — in the
+    same "plan" voice the audio seed's own completions use.
+    """
+    kind = detect_kind(prompt)
+    moods = parse_moods(prompt)
+    mood_text = ", ".join(moods) if moods else "steady"
+    duration = parse_duration(prompt)
+    dur_text = f"{duration} seconds" if duration else "model default length"
+    if kind == KIND_JINGLE:
+        return (
+            f"Jingle plan: {mood_text}, {dur_text}. A short memorable "
+            "hook carrying the name or slogan, recognisable in the "
+            "first seconds."
+        )
+    if kind == KIND_SCORE:
+        return (
+            f"Score plan: {mood_text}, {dur_text}. Even and unobtrusive "
+            "background music with a clean loop point."
+        )
+    return (
+        f"Track plan: {mood_text}, {dur_text}. A standalone track "
+        "with a clear opening, a steady middle, and a clean ending."
+    )
+
+
 class MusicModule:
     def __init__(self, manifest: ModuleManifest):
         self.manifest = manifest
 
     def run(self, ctx: ModuleContext, prompt: str) -> str:
+        planned = playlist_response(prompt)
+        if planned is not None:
+            return planned
         guidance = KIND_GUIDANCE[detect_kind(prompt)]
         messages = [
             {
@@ -330,4 +504,7 @@ class MusicModule:
             },
             {"role": "user", "content": prompt},
         ]
-        return ctx.provider.complete(messages, model=ctx.model)
+        out = ctx.provider.complete(messages, model=ctx.model)
+        if out.startswith(_ECHO_PREFIX):
+            return track_plan(prompt)
+        return out

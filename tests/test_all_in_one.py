@@ -151,6 +151,16 @@ def test_parse_route_refuses_underscore_self_routing():
         ("block this ip address", "cyber"),
         ("is this ip malicious?", "cyber"),
         ("translate this document", "translation"),
+        # Regression: a target language outside Hindi/English
+        # scored the translate verb alone and fell through to
+        # chat, where the serving model answered a translation
+        # request with an unrelated morning-routine plan; code
+        # translated to a programming language stays coder.
+        ("translate 'good morning' to spanish", "translation"),
+        ("how do you say thank you in spanish", "translation"),
+        ("what is hello in spanish", "translation"),
+        ("translate hello to german", "translation"),
+        ("translate this python code to java", "coder"),
         ("search my files for budget", "retrieval"),
         ("analyze this spreadsheet", "data-analysis"),
         # Regression: listing both singular and plural
@@ -1239,3 +1249,86 @@ def test_probe_drawing_learning_plan_routes_to_agentic():
     # and a clear coder lead still wins.
     assert infer_route("make a drawing of a cat") == "image"
     assert infer_route("write code for a drawing plan app") == "coder"
+
+
+class EchoForOmniProvider:
+    """Echoes for Gravion Omni, answers for any specialist: pins the
+    all-in-one fallback without depending on trained weights."""
+
+    name = "echo-for-omni"
+
+    def __init__(self):
+        self.calls = []
+
+    def complete(self, messages, model=None):
+        self.calls.append((list(messages), model))
+        if model == "gravion-omni":
+            return f"[gravion-core] You said: {messages[-1]['content']}"
+        return "specialist reply"
+
+
+def test_all_in_one_retries_routed_echo_with_the_specialist():
+    """Specialist fallback (8 Dec 2026 cycle, 04:46 run): when the
+    serving model echoes a routed request, the all-in-one module
+    retries it with the specialist serving that module, instead of
+    surfacing the echo."""
+    provider = EchoForOmniProvider()
+    module = default_registry().instantiate("all-in-one")
+    out = module.run(_ctx(provider), "coder: explain: what a decorator is")
+    assert out == "specialist reply"
+    assert provider.calls[0][1] == "gravion-omni"
+    assert provider.calls[1][1] == "gravion-code"
+
+
+def test_all_in_one_falls_back_to_specialist_when_omni_echoes():
+    """End to end for the tight-budget probe miss: the saving ask
+    echoed through Omni while the chat specialist answered it, so
+    the all-in-one path now answers it instead of echoing."""
+    module = default_registry().instantiate("all-in-one")
+    out = module.run(
+        _ctx(GravionCoreProvider()), "how do i save money on a tight budget"
+    )
+    assert "Track every expense" in out
+    assert "You said" not in out
+
+
+def test_all_in_one_keeps_echo_when_specialist_echoes_too():
+    """When the specialist echoes as well, the original echo is
+    returned unchanged: out-of-scope asks keep their old behaviour."""
+    module = default_registry().instantiate("all-in-one")
+    out = module.run(_ctx(GravionCoreProvider()), "zxqv blorp fnord")
+    assert out == "[gravion-core] You said: zxqv blorp fnord"
+
+
+class EchoForOmniAndCoreProvider:
+    """Echoes for Gravion Omni and Gravion Core, answers for any
+    later specialist: pins that the all-in-one retry tries every
+    serving model in turn instead of stopping at the first echo."""
+
+    name = "echo-for-omni-and-core"
+
+    def __init__(self):
+        self.calls = []
+
+    def complete(self, messages, model=None):
+        self.calls.append((list(messages), model))
+        if model in {"gravion-omni", "gravion-core"}:
+            return f"[gravion-core] You said: {messages[-1]['content']}"
+        return "specialist reply"
+
+
+def test_all_in_one_retries_past_an_echoing_serving_model():
+    """Regression (8 Dec 2026 cycle, 06:31 run): the tight-budget
+    ask echoed through Omni, the retry tried Gravion Core first
+    (registry order for chat) and stopped there, so the chat
+    specialist that held the answer was never tried. The retry
+    now walks every serving model until one answers."""
+    provider = EchoForOmniAndCoreProvider()
+    module = default_registry().instantiate("all-in-one")
+    out = module.run(_ctx(provider), "how do i save money on a tight budget")
+    assert out == "specialist reply"
+    assert [model for _, model in provider.calls] == [
+        "gravion-omni",
+        "gravion-core",
+        "gravion-chat",
+    ]

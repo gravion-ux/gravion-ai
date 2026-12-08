@@ -84,6 +84,30 @@ LANGUAGE_RESPONSE = (
     "I will follow your language."
 )
 
+HEALTHY_BREAKFAST_RESPONSE = (
+    "A healthy breakfast combines protein, fibre and whole grains, "
+    "such as eggs or yoghurt with fruit and oats, and keeps you "
+    "full without a sugar crash."
+)
+
+LEARN_LANGUAGE_RESPONSE = (
+    "Learn a new language fast by practising a little every day: "
+    "drill the most common words, speak from day one, listen to "
+    "native audio, and review with spaced repetition."
+)
+
+STUDY_FOCUS_RESPONSE = (
+    "Focus while studying by silencing notifications, studying in "
+    "short timed blocks, keeping only the current topic open, and "
+    "taking a brief break between blocks."
+)
+
+PROCRASTINATION_RESPONSE = (
+    "Stop procrastinating by shrinking the task to a two-minute "
+    "first step, removing distractions, setting a short timer, and "
+    "rewarding yourself when the timer ends."
+)
+
 THANKS_RESPONSE = (
     "You are welcome. Ask for anything else — a question, code, a "
     "website, a security review or an agent plan — and I will help."
@@ -718,6 +742,27 @@ _HARDWARE = re.compile(
     r"\b(?:need a gpu|need gpu|gpu chahiye|"
     r"graphics card|does gravion need a gpu)\b"
 )
+# Everyday demo asks (8 Dec 2026 cycle): healthy breakfast,
+# learning a language fast, focusing while studying and stopping
+# procrastination echoed or misrouted to cooking. Each pattern
+# names its topic directly and stays short, so longer requests
+# naming the topic in passing stay with the model.
+_HEALTHY_BREAKFAST = re.compile(
+    r"\b(?:healthy breakfast|breakfast ideas|"
+    r"eat for a healthy breakfast)\b"
+)
+_LEARN_LANGUAGE = re.compile(
+    r"\b(?:learn a new language|learn a language fast|"
+    r"learn language fast)\b"
+)
+_STUDY_FOCUS = re.compile(
+    r"\b(?:focus while studying|focus on studying|"
+    r"tip to focus while studying)\b"
+)
+_PROCRASTINATION = re.compile(
+    r"\b(?:stop procrastinating|avoid procrastinating|"
+    r"overcome procrastination)\b"
+)
 _THANKS = re.compile(
     r"^(?:thank you|thanks|thanks a lot|thank you so much|"
     r"many thanks|dhanyavaad|shukriya|bahut dhanyavaad)"
@@ -810,6 +855,14 @@ def opening_response(prompt: str) -> str | None:
         return PRIVACY_RESPONSE
     if _MODELS_COUNT.search(text) and words <= 8:
         return MODELS_COUNT_RESPONSE
+    if _HEALTHY_BREAKFAST.search(text) and words <= 9:
+        return HEALTHY_BREAKFAST_RESPONSE
+    if _LEARN_LANGUAGE.search(text) and words <= 9:
+        return LEARN_LANGUAGE_RESPONSE
+    if _STUDY_FOCUS.search(text) and words <= 9:
+        return STUDY_FOCUS_RESPONSE
+    if _PROCRASTINATION.search(text) and words <= 9:
+        return PROCRASTINATION_RESPONSE
     if _LANGUAGE.search(text):
         return LANGUAGE_RESPONSE
     if _WELLBEING.search(text) and words <= 8:

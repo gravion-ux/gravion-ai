@@ -13,8 +13,12 @@ from gravion_ai.modules.music.module import (
     KIND_TRACK,
     build_brief,
     detect_kind,
+    is_playlist_request,
+    parse_activity,
     parse_duration,
     parse_moods,
+    playlist_response,
+    track_plan,
 )
 from gravion_ai.providers import GravionCoreProvider
 from gravion_ai.registry import ModuleContext, default_registry
@@ -40,6 +44,133 @@ def test_music_instantiates_and_answers():
     module = default_registry().instantiate("music")
     out = module.run(_ctx(GravionCoreProvider()), "an upbeat track for our launch video")
     assert "Track:" in out
+
+
+class EchoProvider:
+    name = "echo"
+
+    def complete(self, messages, model=None):
+        return f"[gravion-core] You said: {messages[-1]['content']}"
+
+
+@pytest.mark.parametrize(
+    "prompt,expected",
+    [
+        (
+            "make a playlist for running",
+            "Running playlist in four parts: a steady warm-up, "
+            "a driving middle, a peak track for the hardest stretch, "
+            "and a slower cool-down. About 25 minutes, 5 tracks.",
+        ),
+        (
+            "create a running playlist",
+            "Running playlist in four parts: a steady warm-up, "
+            "a driving middle, a peak track for the hardest stretch, "
+            "and a slower cool-down. About 25 minutes, 5 tracks.",
+        ),
+        (
+            "playlist for my morning run",
+            "Running playlist in four parts: a steady warm-up, "
+            "a driving middle, a peak track for the hardest stretch, "
+            "and a slower cool-down. About 25 minutes, 5 tracks.",
+        ),
+        (
+            "build a playlist of upbeat songs for the gym",
+            "Gym playlist in four parts: a steady warm-up, "
+            "a driving middle, a peak track for the hardest stretch, "
+            "and a slower cool-down. About 25 minutes, 5 tracks, "
+            "upbeat throughout.",
+        ),
+        (
+            "make a playlist for sleep",
+            "Sleep playlist in four parts: a gentle opener, "
+            "a steady middle, a warm high point, and a quiet closer. "
+            "About 25 minutes, 5 tracks.",
+        ),
+        (
+            "curate a 30 minute playlist for studying",
+            "Study playlist in four parts: a gentle opener, "
+            "a steady middle, a warm high point, and a quiet closer. "
+            "About 30 minutes, 5 tracks.",
+        ),
+    ],
+)
+def test_playlist_request_returns_four_part_plan(prompt, expected):
+    # Regression (8 Dec 2026 cycle, 06:31 run): playlist requests
+    # fell through to chat and echoed — no audio seed covers
+    # playlists — so the module now answers them directly from
+    # the parsed brief instead of the model.
+    assert playlist_response(prompt) == expected
+    module = default_registry().instantiate("music")
+    provider = RecordingProvider()
+    out = module.run(_ctx(provider), prompt)
+    assert out == expected
+    assert provider.calls == []
+
+
+@pytest.mark.parametrize(
+    "prompt",
+    [
+        "bgm for the lobby playlist",
+        "music for my playlist",
+        "not a playlist, just one track",
+        "a playlist-free set for the lobby",
+    ],
+)
+def test_playlist_detection_stays_narrow(prompt):
+    # The word "playlist" alone is not a creation request: music
+    # for an existing playlist, and negated or "-free" mentions,
+    # stay with the model.
+    assert not is_playlist_request(prompt)
+    assert playlist_response(prompt) is None
+    module = default_registry().instantiate("music")
+    provider = RecordingProvider()
+    assert module.run(_ctx(provider), prompt) == "recorded reply"
+    assert len(provider.calls) == 1
+
+
+def test_playlist_activity_prefers_the_activity_over_the_time():
+    assert parse_activity("playlist for my morning run") == ("Running", "high")
+    assert parse_activity("a morning playlist") == ("Morning", "neutral")
+    assert parse_activity("make a playlist") == (None, "neutral")
+
+
+@pytest.mark.parametrize(
+    "prompt,expected",
+    [
+        (
+            "compose a calm 30 seconds track",
+            "Track plan: calm, 30 seconds. A standalone track with "
+            "a clear opening, a steady middle, and a clean ending.",
+        ),
+        (
+            "make a jingle for a bakery",
+            "Jingle plan: steady, model default length. A short "
+            "memorable hook carrying the name or slogan, recognisable "
+            "in the first seconds.",
+        ),
+        (
+            "background music for a podcast intro",
+            "Score plan: steady, model default length. Even and "
+            "unobtrusive background music with a clean loop point.",
+        ),
+    ],
+)
+def test_echo_falls_back_to_track_plan(prompt, expected):
+    # Regression (8 Dec 2026 cycle, 07:35 run): every music
+    # prompt the audio model could not match came back as a bare
+    # echo, including the smoke prompt. The module now returns
+    # the structured plan from the parsed brief instead.
+    assert track_plan(prompt) == expected
+    module = default_registry().instantiate("music")
+    out = module.run(_ctx(EchoProvider()), prompt)
+    assert out == expected
+
+
+def test_model_answer_passes_through_unchanged():
+    module = default_registry().instantiate("music")
+    provider = RecordingProvider()
+    assert module.run(_ctx(provider), "compose a calm track") == "recorded reply"
 
 
 @pytest.mark.parametrize(

@@ -77,6 +77,7 @@ def test_quoted_text_is_rendered():
         ("sunset over the valley", "sunset"),
         ("ocean waves", "ocean"),
         ("deep forest pines", "forest"),
+        ("dense jungle", "forest"),
         ("starry night sky", "night"),
         ("desert dunes", "desert"),
         ("neon cyber city", "neon"),
