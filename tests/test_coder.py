@@ -402,3 +402,24 @@ def test_symbol_and_choice_comparisons_detect_as_explain():
     assert detect_task("when should we use sql or nosql") == TASK_EXPLAIN
     assert detect_task("write code to list pros and cons of caching") == TASK_GENERATE
     assert detect_task("when should i use python") == TASK_GENERATE
+
+
+def test_predict_output_and_two_word_concept_detect_as_explain():
+    # Regression: predicting supplied code's output ("predict
+    # the output of this script") and a two-word concept
+    # question ("how does garbage collection work?") fell
+    # through to generation, so a question about existing
+    # code or a concept was answered with new code.
+    assert detect_task("predict the output of this script") == TASK_EXPLAIN
+    assert detect_task("predict what this code prints") == TASK_EXPLAIN
+    assert detect_task("can you predict the output of this function?") == TASK_EXPLAIN
+    assert detect_task("what will be the output of this code?") == TASK_EXPLAIN
+    assert detect_task("how does garbage collection work?") == TASK_EXPLAIN
+    assert detect_task("how does a hash map work?") == TASK_EXPLAIN
+    assert detect_task("how does reference counting work in python?") == TASK_EXPLAIN
+    # No code named, a generation opener, a how-do-i ask and
+    # a negated predict keep their readings.
+    assert detect_task("predict the weather tomorrow") == TASK_GENERATE
+    assert detect_task("write code to predict the output of a script") == TASK_GENERATE
+    assert detect_task("how do i make garbage collection work?") == TASK_GENERATE
+    assert detect_task("do not predict the output, just review this code") == TASK_REVIEW

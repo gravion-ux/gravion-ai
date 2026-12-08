@@ -678,8 +678,14 @@ _WORD_LEVELS = {
     "insignificant": "low",
 }
 _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
+# The same labels spelled with their rating word ("risk
+# rating: high", "threat rating: severe") state the level
+# just as plainly as the level forms; with only "level"
+# allowed after the label they recorded none. An urgency or
+# priority rating stays triage urgency, not severity.
 _LABEL_LEVEL_RE = re.compile(
-    r"\b(?:impact|risk|threat\s+level|danger\s+level|criticality)(?:\s+level)?\s*(?:is|:|=)?\s*"
+    r"\b(?:(?:impact|risk|criticality)(?:\s+(?:level|rating))?"
+    r"|(?:threat|danger)\s+(?:level|rating))\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
     + _WORD_LEVEL

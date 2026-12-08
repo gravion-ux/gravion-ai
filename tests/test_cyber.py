@@ -624,3 +624,19 @@ def test_severity_numbered_scale_level_word_forms():
     assert parse_severity("severity: 1") == "low"
     assert parse_severity("severity: 7.5") == "high"
     assert parse_severity("p1 incident") is None
+
+
+def test_severity_label_rating_forms():
+    # Regression: the impact/risk/threat/danger/criticality
+    # labels spelled with their rating word ("risk rating:
+    # high") recorded no severity, while the level forms did.
+    # An urgency or priority rating stays triage urgency.
+    assert parse_severity("risk rating: high") == "high"
+    assert parse_severity("impact rating high") == "high"
+    assert parse_severity("threat rating: severe") == "high"
+    assert parse_severity("criticality rating: low") == "low"
+    assert parse_severity("danger rating medium") == "medium"
+    assert parse_severity("risk rating is critical") == "critical"
+    assert parse_severity("urgency rating: high") is None
+    assert parse_severity("priority rating: high") is None
+    assert parse_severity("the risk rating process is documented") is None

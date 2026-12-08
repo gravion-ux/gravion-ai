@@ -462,6 +462,28 @@ _EXPLAIN_RES = (
         r"\bwhen should (?:i|we) use (?:a |an |the )?\w+"
         r" (?:vs\.?|versus|or) (?:a |an |the )?\w+\b"
     ),
+    # Predicting supplied code's output asks what that code
+    # does just as plainly as "what will this code print?"
+    # ("predict the output of this script", "predict what
+    # this code prints", "what will be the output of this
+    # code?"), and a two-word concept names the same teaching
+    # question as a one-word one ("how does garbage
+    # collection work?", "how does a hash map work?"): both
+    # fell through to generation, so a question about
+    # existing code or a concept was answered with new code.
+    # The predict form needs the code named, so "predict the
+    # weather" keeps its generation reading, and "how do i
+    # make … work" still asks for code to copy.
+    re.compile(
+        r"\bpredict\b[^.?!]*\b(?:output|result|return value)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(r"\bpredict what\b[^.?!]*\b" + _CODE_OBJECT + r"\b"),
+    re.compile(
+        r"\bwhat will be the (?:output|result|return value)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(r"\bhow does (?:a |an |the )?\w+(?: \w+)? work\b"),
 )
 
 
