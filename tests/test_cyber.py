@@ -680,3 +680,27 @@ def test_severity_overall_final_and_classification_labels():
     assert parse_severity("classification: confidential") is None
     assert parse_severity("overall rating is excellent") is None
     assert parse_severity("final rating pending") is None
+
+
+def test_severity_bare_overall_final_and_grade_labels():
+    # Regression: the bare overall/final labels and the grade
+    # label ("overall: high", "final: critical", "grade:
+    # high", "risk grade: high") recorded no severity, while
+    # the rating/assessment spellings did. A label naming no
+    # level and the likelihood/confidence axes state none.
+    assert parse_severity("overall: high") == "high"
+    assert parse_severity("final: critical") == "critical"
+    assert parse_severity("grade: high") == "high"
+    assert parse_severity("overall is high") == "high"
+    assert parse_severity("final is low") == "low"
+    assert parse_severity("grade is severe") == "high"
+    assert parse_severity("risk grade: high") == "high"
+    assert parse_severity("impact grade: medium") == "medium"
+    assert parse_severity("final grade: high") == "high"
+    assert parse_severity("overall grade: critical") == "critical"
+    assert parse_severity("overall: confidential") is None
+    assert parse_severity("grade: a") is None
+    assert parse_severity("likelihood: high") is None
+    assert parse_severity("confidence: high") is None
+    assert parse_severity("urgency: high") is None
+    assert parse_severity("priority: high") is None

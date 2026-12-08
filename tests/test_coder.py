@@ -502,3 +502,43 @@ def test_transform_verbs_and_input_questions_detect_on_supplied_code():
     assert (
         detect_task("what parameters does this model have?") == TASK_GENERATE
     )
+
+
+def test_add_make_and_simplify_transforms_detect_on_supplied_code():
+    # Regression: add/make transforms aimed at named supplied
+    # code ("add comments to this code", "make this code
+    # faster") and the simplify/clean-up/document/speed-up
+    # verbs fell through to generation, so work on existing
+    # code was answered with new code from scratch. No code
+    # named, writing tests and negated forms keep their
+    # readings.
+    assert detect_task("add comments to this code") == TASK_REVIEW
+    assert detect_task("add error handling to this function") == TASK_REVIEW
+    assert detect_task("add logging to this code") == TASK_REVIEW
+    assert detect_task("add type hints to this function") == TASK_REVIEW
+    assert detect_task("can you add comments to this code?") == TASK_REVIEW
+    assert detect_task("make this code faster") == TASK_REVIEW
+    assert detect_task("make this function more readable") == TASK_REVIEW
+    assert detect_task("can you make this faster?") == TASK_REVIEW
+    assert detect_task("simplify this code") == TASK_REVIEW
+    assert detect_task("clean up this function") == TASK_REVIEW
+    assert detect_task("document this code") == TASK_REVIEW
+    assert detect_task("speed up this script") == TASK_REVIEW
+    assert detect_task("harden this code") == TASK_REVIEW
+    assert detect_task("can you simplify this?") == TASK_REVIEW
+    assert detect_task("add a login page") == TASK_GENERATE
+    assert detect_task("add comments to this document") == TASK_GENERATE
+    assert detect_task("make a dashboard") == TASK_GENERATE
+    assert detect_task("make this image smaller") == TASK_GENERATE
+    assert detect_task("write tests for this function") == TASK_GENERATE
+    assert detect_task("simplify this fraction") == TASK_GENERATE
+    assert detect_task("document this process") == TASK_GENERATE
+    assert detect_task("speed up this process") == TASK_GENERATE
+    assert (
+        detect_task("write code to add comments to this code")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task("do not add comments to this code, just explain this code")
+        == TASK_EXPLAIN
+    )

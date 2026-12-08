@@ -696,10 +696,16 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # and a classification naming no level ("classification:
 # confidential") states none. The severity grade and
 # severity classification spellings ride _SEV_NOUNS above.
+# The bare overall/final labels and the grade label state
+# it the same way ("overall: high", "final: critical",
+# "grade: high", "risk grade: high", "final grade: high"
+# recorded none), while a label naming no level ("overall:
+# confidential", "grade: a") and the likelihood/confidence
+# axes state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
-    r"(?:\s+(?:level|rating))?|classification"
-    r"|(?:overall|final)\s+(?:rating|assessment))"
+    r"(?:\s+(?:level|rating|grade))?|classification|grade"
+    r"|(?:overall|final)(?:\s+(?:rating|assessment|grade))?)"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

@@ -94,6 +94,31 @@ _CODE_OBJECT = (
     r"(?:code|function|script|snippet|program|module|class"
     r"|algorithm|method|implementation|file|loops?|lines?)"
 )
+# Adding comments/handling/logging/hints to named supplied
+# code, or making named supplied code faster/cleaner, is
+# work on that code even when the request opens with the
+# generation verb ("add comments to this code", "make this
+# code faster" answered as new code from scratch). The code
+# object (or the pronoun aiming at it) is still required, so
+# "add a login page", "add comments to this document" and
+# "make this image smaller" keep their generation reading,
+# and writing tests stays generation: new test code is what
+# was asked for.
+_ADD_MAKE_TRANSFORM_RES = (
+    re.compile(
+        r"\badd(?:ing)?\s+(?:comments?|error handling|logging|"
+        r"type hints?|docstrings?)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bmake\b[^.?!]*\b" + _CODE_OBJECT + r"\b[^.?!]*"
+        r"\b(?:faster|more readable|more efficient|more secure|"
+        r"cleaner|shorter)\b"
+    ),
+    re.compile(
+        r"\bmake\s+(?:this|it)\s+(?:faster|more readable|"
+        r"more efficient|more secure|cleaner)\b"
+    ),
+)
 # "Look over" / "go over" ask for a review just as plainly as
 # "review" does ("look over this function please" fell through
 # to generation, so a review request was answered with new code).
@@ -300,6 +325,28 @@ _REVIEW_RES = (
         r"improve|test)\s+(?:this|it)"
         r"(?=\s*(?:[?.!,;]|$|please\b|for me\b))"
     ),
+    # The remaining transform verbs aimed at supplied code
+    # ask for the same work on that code ("simplify this
+    # code", "clean up this function", "document this
+    # code", "speed up this script", "harden this code"):
+    # they fell through to generation. The code object (or
+    # the clause-final pronoun) is still required, so
+    # "simplify this fraction", "document this process" and
+    # "speed up this process" keep their readings.
+    re.compile(
+        r"\b(?:simplify|simplifying|clean up|cleaning up|tidy|"
+        r"tidying|shorten|shortening|document|documenting|"
+        r"speed up|speeding up|harden|hardening|secure|securing|"
+        r"deduplicate|deduplicating)\b[^.?!]*\b"
+        + _CODE_OBJECT
+        + r"\b"
+    ),
+    re.compile(
+        r"\b(?:simplify|clean up|tidy|shorten|document|speed up|"
+        r"harden|secure|deduplicate)\s+(?:this|it)"
+        r"(?=\s*(?:[?.!,;]|$|please\b|for me\b))"
+    ),
+    *_ADD_MAKE_TRANSFORM_RES,
 )
 
 # A negated task verb asks for the opposite task ("do not
@@ -571,6 +618,16 @@ def detect_task(prompt: str) -> str:
         return TASK_REVIEW
     first_word = text.split(None, 1)[0].strip(",:;") if text else ""
     if first_word in _GENERATE_OPENERS:
+        # The one opener exception: an add/make transform
+        # aimed at named supplied code at the very start of
+        # the request ("add comments to this code", "make
+        # this code faster") is work on that code, not new
+        # code. A later mention ("write code to add comments
+        # to this code") keeps the generation reading.
+        for pattern in _ADD_MAKE_TRANSFORM_RES:
+            opener_match = pattern.search(text)
+            if opener_match and opener_match.start() == 0:
+                return TASK_REVIEW
         return TASK_GENERATE
     # An explanation verb opening the request ("explain code
     # review process") asks for an explanation, not a review of
