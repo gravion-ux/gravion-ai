@@ -719,6 +719,30 @@ _REVIEW_RES = (
         r"\bwhat(?:'s| is) the (?:clarity|reusability)"
         r"\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
+    # The precision and validity nouns ("what is the
+    # precision of this code?", "what is the validity of
+    # this function?") and the how/is precise shapes ask
+    # for the same assessment review gives: the clarity/
+    # coupling spellings and how/is valid already review,
+    # but these fell through to generation. A code object
+    # must be named in its code sense, so "what is the
+    # precision of this water?", "how precise is this
+    # water?" and "is this bag precise?" keep their
+    # readings, and a generation opener still wins. The
+    # reusable property question and the readability noun
+    # stay explain.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bprecise\b"
+    ),
+    re.compile(
+        r"\bhow precise "
+        r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:precision|validity)"
+        r"\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 

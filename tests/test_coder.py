@@ -1723,3 +1723,44 @@ def test_clarity_reusability_review():
         == TASK_EXPLAIN
     )
     assert detect_task("what is the coupling of this code?") == TASK_REVIEW
+
+
+def test_precision_validity_review():
+    # Regression: precision/validity noun verdicts and
+    # how/is precise shapes about supplied code fell
+    # through to generation, while clarity/coupling and
+    # how/is valid already reviewed. No code part named,
+    # a generation opener and a negated form keep their
+    # readings; the reusable property question and the
+    # readability noun stay explain.
+    assert detect_task("what is the precision of this code?") == TASK_REVIEW
+    assert detect_task("what's the precision of this module?") == TASK_REVIEW
+    assert detect_task("what is the validity of this code?") == TASK_REVIEW
+    assert (
+        detect_task("what's the validity of this function?")
+        == TASK_REVIEW
+    )
+    assert detect_task("how precise is this code?") == TASK_REVIEW
+    assert detect_task("is this code precise?") == TASK_REVIEW
+    assert detect_task("is this function precise?") == TASK_REVIEW
+    assert detect_task("how valid is this code?") == TASK_REVIEW
+    assert detect_task("is this code valid?") == TASK_REVIEW
+    assert detect_task("what is the precision of this water?") == TASK_GENERATE
+    assert detect_task("what is the validity of this bag?") == TASK_GENERATE
+    assert detect_task("how precise is this water?") == TASK_GENERATE
+    assert detect_task("is this water precise?") == TASK_GENERATE
+    assert detect_task("is this bag precise?") == TASK_GENERATE
+    assert detect_task("write precise code") == TASK_GENERATE
+    assert detect_task("write code with high precision") == TASK_GENERATE
+    assert detect_task("write code with high validity") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check the precision of this code, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("what is the coupling of this code?") == TASK_REVIEW
+    assert detect_task("how coupled is this code?") == TASK_REVIEW

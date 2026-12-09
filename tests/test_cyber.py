@@ -1397,3 +1397,35 @@ def test_severity_bare_reliability_stability_scalability_efficiency_availability
     assert parse_severity("consistency: consistent") is None
     assert parse_severity("accuracy: accurate") is None
     assert parse_severity("accuracy: 9") is None
+
+
+def test_severity_bare_precision_validity_correctness_interoperability_compatibility_usability_accessibility_labels():
+    # Regression: bare precision/validity/correctness/
+    # interoperability/compatibility/usability/
+    # accessibility labels recorded no severity; they
+    # name the extent of the property, as scope/breadth
+    # already do. Other axes and labels naming no level
+    # state none.
+    assert parse_severity("precision: high") == "high"
+    assert parse_severity("validity: critical") == "critical"
+    assert parse_severity("correctness: high") == "high"
+    assert parse_severity("interoperability: high") == "high"
+    assert parse_severity("compatibility: high") == "high"
+    assert parse_severity("usability: critical") == "critical"
+    assert parse_severity("accessibility: high") == "high"
+    assert parse_severity("precision: severe") == "high"
+    assert parse_severity("sensitivity precision: high") is None
+    assert parse_severity("priority validity: high") is None
+    assert parse_severity("urgency correctness: high") is None
+    assert parse_severity("confidence interoperability: high") is None
+    assert parse_severity("likelihood compatibility: high") is None
+    assert parse_severity("sensitivity usability: high") is None
+    assert parse_severity("priority accessibility: high") is None
+    assert parse_severity("precision: precise") is None
+    assert parse_severity("validity: valid") is None
+    assert parse_severity("correctness: correct") is None
+    assert parse_severity("interoperability: interoperable") is None
+    assert parse_severity("compatibility: compatible") is None
+    assert parse_severity("usability: usable") is None
+    assert parse_severity("accessibility: accessible") is None
+    assert parse_severity("precision: 9") is None
