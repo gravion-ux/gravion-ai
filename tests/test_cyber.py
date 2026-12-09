@@ -823,3 +823,42 @@ def test_severity_bare_finding_result_evaluation_labels():
     assert parse_severity("importance: urgent") is None
     assert parse_severity("scale: 9") is None
     assert parse_severity("degree: bachelor") is None
+
+
+def test_severity_bare_seriousness_gravity_harm_labels():
+    # Regression: the bare seriousness/gravity/consequence/
+    # harm/damage/hazard/peril/concern/warning/alarm/problem/
+    # incident/vulnerability/weakness/flaw/defect/fault/menace
+    # labels ("seriousness: high", "gravity: critical",
+    # "harm: high", "hazard: severe") recorded no severity.
+    # Priority/urgency/confidence/likelihood axes and labels
+    # naming no level state none.
+    assert parse_severity("seriousness: high") == "high"
+    assert parse_severity("gravity: critical") == "critical"
+    assert parse_severity("consequence: high") == "high"
+    assert parse_severity("harm: high") == "high"
+    assert parse_severity("damage: severe") == "high"
+    assert parse_severity("hazard: severe") == "high"
+    assert parse_severity("peril: high") == "high"
+    assert parse_severity("concern: critical") == "critical"
+    assert parse_severity("warning: high") == "high"
+    assert parse_severity("alarm: high") == "high"
+    assert parse_severity("problem: high") == "high"
+    assert parse_severity("incident: critical") == "critical"
+    assert parse_severity("vulnerability: high") == "high"
+    assert parse_severity("weakness: high") == "high"
+    assert parse_severity("flaw: severe") == "high"
+    assert parse_severity("defect: high") == "high"
+    assert parse_severity("fault: high") == "high"
+    assert parse_severity("menace: low") == "low"
+    assert parse_severity("priority seriousness: high") is None
+    assert parse_severity("confidence gravity: high") is None
+    assert parse_severity("likelihood harm: high") is None
+    assert parse_severity("urgency warning: high") is None
+    assert parse_severity("seriousness: confirmed") is None
+    assert parse_severity("gravity: zero") is None
+    assert parse_severity("harm: none") is None
+    assert parse_severity("warning: issued") is None
+    assert parse_severity("incident: closed") is None
+    assert parse_severity("defect: open") is None
+    assert parse_severity("alarm: raised") is None

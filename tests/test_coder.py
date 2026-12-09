@@ -716,3 +716,62 @@ def test_algorithm_inheritance_language_questions_detect_as_explain():
         )
         == TASK_REVIEW
     )
+
+
+def test_data_state_configuration_questions_detect_as_explain():
+    # Regression: data, state, configuration and external-call
+    # questions about supplied code fell through to generation.
+    # No code part named, a generation opener and a negated
+    # form keep their readings.
+    assert (
+        detect_task("where does this function get its data from?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("where does this code store its state?") == TASK_EXPLAIN
+    assert detect_task("what state does this class keep?") == TASK_EXPLAIN
+    assert detect_task("what data does this function read?") == TASK_EXPLAIN
+    assert detect_task("what data does this code write?") == TASK_EXPLAIN
+    assert detect_task("which database does this code talk to?") == TASK_EXPLAIN
+    assert detect_task("what api does this code call?") == TASK_EXPLAIN
+    assert detect_task("what endpoints does this code expose?") == TASK_EXPLAIN
+    assert detect_task("what routes does this module define?") == TASK_EXPLAIN
+    assert detect_task("what events does this code emit?") == TASK_EXPLAIN
+    assert (
+        detect_task("what events does this function listen for?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("what caching does this code do?") == TASK_EXPLAIN
+    assert detect_task("what logging does this code do?") == TASK_EXPLAIN
+    assert detect_task("what validation does this function do?") == TASK_EXPLAIN
+    assert detect_task("does this function cache its results?") == TASK_EXPLAIN
+    assert detect_task("does this code validate its inputs?") == TASK_EXPLAIN
+    assert detect_task("does this function block?") == TASK_EXPLAIN
+    assert (
+        detect_task("which environment variables does this code use?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("what global variables does this code use?") == TASK_EXPLAIN
+    assert detect_task("what constants does this module define?") == TASK_EXPLAIN
+    assert detect_task("what configuration does this code read?") == TASK_EXPLAIN
+    assert detect_task("is this function asynchronous?") == TASK_EXPLAIN
+    assert detect_task("is this code synchronous?") == TASK_EXPLAIN
+    assert detect_task("is this function deterministic?") == TASK_EXPLAIN
+    assert detect_task("is this algorithm stable?") == TASK_EXPLAIN
+    assert detect_task("what inputs would break this function?") == TASK_EXPLAIN
+    assert detect_task("what is the worst case for this function?") == TASK_EXPLAIN
+    assert detect_task("what api should i use?") == TASK_GENERATE
+    assert detect_task("which database should i buy?") == TASK_GENERATE
+    assert detect_task("what state does this country keep?") == TASK_GENERATE
+    assert detect_task("what events does this venue host?") == TASK_GENERATE
+    assert detect_task("is this medicine deterministic?") == TASK_GENERATE
+    assert detect_task("what data does this report read?") == TASK_GENERATE
+    assert (
+        detect_task("write code to show what data this code reads")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task(
+            "do not explain what data this code reads, just review this code"
+        )
+        == TASK_REVIEW
+    )

@@ -827,6 +827,63 @@ _EXPLAIN_RES = (
         r"\bwhich tests cover (?:this|the)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # A data, state, configuration or external-call question
+    # asks about supplied code the same way ("where does this
+    # function get its data from?", "what state does this
+    # class keep?", "which database does this code talk to?",
+    # "what endpoints does this code expose?", "is this
+    # function asynchronous?"): they fell through to
+    # generation. A code object must be named in its code
+    # sense, so "what api should i use?", "what state does
+    # this country keep?", "what events does this venue
+    # host?" and "is this medicine deterministic?" keep their
+    # readings, and a generation opener still wins.
+    re.compile(
+        r"\bwhere does (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:get its data from|store its (?:state|data))\b"
+    ),
+    re.compile(
+        r"\bwhat (?:state|data) does (?:this|the)\b[^.?!]*\b(?:"
+        + _CODE_OBJECT + r"|class)\b[^.?!]*\b(?:keep|hold|store|read|write)\b"
+    ),
+    re.compile(
+        r"\b(?:what|which) (?:database|api) does (?:this|the)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:talk to|call|use)\b"
+    ),
+    re.compile(
+        r"\bwhat (?:endpoints|routes|events) does (?:this|the)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:expose|define|emit|listen for)\b"
+    ),
+    re.compile(
+        r"\bwhat (?:caching|logging|validation|configuration|"
+        r"settings) does (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:do|read|use)\b"
+    ),
+    re.compile(
+        r"\bdoes (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:cache|log|validate|block)\b"
+    ),
+    re.compile(
+        r"\b(?:what|which) (?:environment variables|global "
+        r"variables|constants|configuration|settings) does "
+        r"(?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:use|read|define)\b"
+    ),
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:asynchronous|synchronous|deterministic|"
+        r"blocking|cached|stable)\b"
+    ),
+    re.compile(
+        r"\bwhat inputs would break (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:worst|best|average) case\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
 )
 
 

@@ -730,7 +730,16 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # urgency/confidence/likelihood finding, result, evaluation
 # or magnitude stays its own axis and a label naming no
 # level ("finding: confirmed", "result: passed", "label:
-# confidential", "scale: 9") states none.
+# confidential", "scale: 9") states none. The bare
+# seriousness/gravity/consequence/harm/damage/hazard/peril/
+# concern/warning/alarm/problem/incident/vulnerability/
+# weakness/flaw/defect/fault/menace labels state it the same
+# way ("seriousness: high", "gravity: critical", "harm:
+# high", "hazard: severe" recorded none), while a priority/
+# urgency/confidence/likelihood seriousness, gravity, harm
+# or warning stays its own axis and a label naming no level
+# ("seriousness: confirmed", "gravity: zero", "harm: none",
+# "warning: issued", "incident: closed") states none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -741,7 +750,10 @@ _LABEL_LEVEL_RE = re.compile(
     r"|determination|disposition|rank|ranking|finding|result"
     r"|evaluation|judgement|judgment|appraisal|grading|scoring"
     r"|designation|label|importance|significance|magnitude"
-    r"|extent|degree|scale|exposure))"
+    r"|extent|degree|scale|exposure|seriousness|gravity"
+    r"|consequence|harm|damage|hazard|peril|concern|warning"
+    r"|alarm|problem|incident|vulnerability|weakness|flaw"
+    r"|defect|fault|menace))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
