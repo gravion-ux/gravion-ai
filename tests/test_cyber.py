@@ -1171,3 +1171,33 @@ def test_severity_bare_compactness_saturation_persistence_duration_abundance_lab
     assert parse_severity("duration: long") is None
     assert parse_severity("abundance: many") is None
     assert parse_severity("duration: 9") is None
+
+
+
+def test_severity_bare_stretch_dominance_permanence_longevity_tenacity_solidity_labels():
+    # Regression: bare stretch/dominance/permanence/
+    # longevity/tenacity/solidity labels recorded no
+    # severity; stretch/dominance name the extent,
+    # permanence/longevity/tenacity how long it lasts,
+    # solidity how firmly it is established. Other axes and
+    # labels naming no level state none.
+    assert parse_severity("stretch: high") == "high"
+    assert parse_severity("dominance: critical") == "critical"
+    assert parse_severity("permanence: high") == "high"
+    assert parse_severity("longevity: high") == "high"
+    assert parse_severity("tenacity: high") == "high"
+    assert parse_severity("solidity: high") == "high"
+    assert parse_severity("permanence: severe") == "high"
+    assert parse_severity("sensitivity stretch: high") is None
+    assert parse_severity("priority dominance: high") is None
+    assert parse_severity("urgency permanence: high") is None
+    assert parse_severity("confidence longevity: high") is None
+    assert parse_severity("likelihood tenacity: high") is None
+    assert parse_severity("sensitivity solidity: high") is None
+    assert parse_severity("stretch: wide") is None
+    assert parse_severity("dominance: total") is None
+    assert parse_severity("permanence: lasting") is None
+    assert parse_severity("longevity: long") is None
+    assert parse_severity("tenacity: strong") is None
+    assert parse_severity("solidity: firm") is None
+    assert parse_severity("solidity: 9") is None

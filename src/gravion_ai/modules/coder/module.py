@@ -546,6 +546,29 @@ _REVIEW_RES = (
         r"production[ -]readiness)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # The durability, longevity and fault-tolerance nouns
+    # ("what is the durability of this code?", "what is the
+    # longevity of this module?", "what is the fault
+    # tolerance of this code?") and the how-durable shape
+    # ("how durable is this code?") ask for the same
+    # assessment review gives: the how-long-lived /
+    # how-fault-tolerant and is-fault-tolerant spellings
+    # already review, but these fell through to generation.
+    # A code object must be named in its code sense, so
+    # "what is the durability of this bridge?", "how durable
+    # is this table?" and "what is the fault tolerance of
+    # this machine?" keep their readings, and a generation
+    # opener still wins. Property questions (maintainable,
+    # readable, portable) stay explain.
+    re.compile(
+        r"\bhow durable is (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:durability|longevity|"
+        r"fault[ -]tolerance)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 

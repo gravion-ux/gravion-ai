@@ -856,6 +856,19 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # naming no level ("compactness: dense", "saturation:
 # full", "persistence: lasting", "duration: long",
 # "abundance: many") state none.
+# The bare stretch/dominance/permanence/longevity/tenacity/
+# solidity labels state it the same way ("stretch: high",
+# "dominance: critical", "permanence: high", "longevity:
+# high", "tenacity: high", "solidity: high" recorded none):
+# stretch and dominance name the extent of the impact, as
+# span/reach already do, permanence, longevity and tenacity
+# how long it lasts, as persistence/duration already do, and
+# solidity how firmly it is established, as strength already
+# does. The sensitivity/priority/urgency/confidence/
+# likelihood axes and labels naming no level ("stretch:
+# wide", "dominance: total", "permanence: lasting",
+# "longevity: long", "tenacity: strong", "solidity: firm")
+# state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -880,7 +893,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|frequency|incidence|visibility|heft|bulk|density"
     r"|concentration|occurrence|regularity|length|height"
     r"|girth|thickness|recurrence|repetition|compactness"
-    r"|saturation|persistence|duration|abundance))"
+    r"|saturation|persistence|duration|abundance|stretch"
+    r"|dominance|permanence|longevity|tenacity|solidity))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

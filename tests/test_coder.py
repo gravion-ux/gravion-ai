@@ -1429,3 +1429,46 @@ def test_stability_maturity_production_readiness_stable_mature_review():
     assert detect_task("how readable is this code?") == TASK_EXPLAIN
     assert detect_task("is this code portable?") == TASK_EXPLAIN
     assert detect_task("is this code production ready?") == TASK_REVIEW
+
+
+
+def test_durability_longevity_fault_tolerance_durable_review():
+    # Regression: durability/longevity/fault-tolerance noun
+    # verdicts and the how-durable shape about supplied code
+    # fell through to generation, while how-long-lived /
+    # how-fault-tolerant already reviewed. No code part
+    # named, a generation opener and a negated form keep
+    # their readings; property questions stay explain.
+    assert detect_task("what is the durability of this code?") == TASK_REVIEW
+    assert detect_task("what's the longevity of this module?") == TASK_REVIEW
+    assert (
+        detect_task("what is the fault tolerance of this code?")
+        == TASK_REVIEW
+    )
+    assert (
+        detect_task("what is the fault-tolerance of this function?")
+        == TASK_REVIEW
+    )
+    assert detect_task("how durable is this code?") == TASK_REVIEW
+    assert detect_task("what is the durability of this bridge?") == TASK_GENERATE
+    assert detect_task("what is the longevity of this tree?") == TASK_GENERATE
+    assert (
+        detect_task("what is the fault tolerance of this machine?")
+        == TASK_GENERATE
+    )
+    assert detect_task("how durable is this table?") == TASK_GENERATE
+    assert detect_task("write durable code") == TASK_GENERATE
+    assert detect_task("write code with high durability") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check the durability of this code, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code portable?") == TASK_EXPLAIN
+    assert detect_task("how long-lived is this module?") == TASK_REVIEW
+    assert detect_task("how fault tolerant is this code?") == TASK_REVIEW
+    assert detect_task("is this code fault tolerant?") == TASK_REVIEW
