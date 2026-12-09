@@ -641,6 +641,59 @@ _EXPLAIN_RES = (
         r"\bwhy is (?:this|the) (?:library|import)\b"
         r"[^.?!]*\b(?:imported|here|needed|used)\b"
     ),
+    # A role, package or dependency question, and a
+    # where-defined/called question, ask about supplied code
+    # the same way ("what is the role of this function?",
+    # "which package does this code use?", "what are the
+    # dependencies of this code?", "where is this function
+    # defined?", "where is this method called from?"): they
+    # fell through to generation. A code object, variable,
+    # package or dependency must be named in its code sense,
+    # so "what is the role of a manager?", "which package
+    # should i buy?", "what are the dependencies of this
+    # project plan?" and "where is this meeting defined?"
+    # keep their readings, and a generation opener still wins.
+    re.compile(
+        r"\bwhat(?:'s| is) the role of (?:this|the)\b[^.?!]*"
+        r"\b(?:" + _CODE_OBJECT + r"|variables?|packages?|dependencies|dependency)\b"
+    ),
+    re.compile(
+        r"\bwhat role does (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b[^.?!]*\b(?:play|serve|have)\b"
+    ),
+    re.compile(
+        r"\bwhat is (?:this|the)\b[^.?!]*\bpackages?\b"
+        r"[^.?!]*\b(?:for|used for)\b"
+    ),
+    re.compile(
+        r"\b(?:which|what) packages?\b[^.?!]*"
+        r"\b(?:does|do|is|are)\b[^.?!]*\b(?:use|used|depend|this)\b"
+    ),
+    re.compile(
+        r"\bwhy is (?:this|the) (?:package|dependency)\b"
+        r"[^.?!]*\b(?:imported|here|needed|used|required)\b"
+    ),
+    re.compile(
+        r"\bwhat (?:are|is) the dependencies\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\b(?:which|what) dependencies\b[^.?!]*"
+        r"\b(?:does|do)\b[^.?!]*\b(?:use|need|require|have|depend)\b"
+    ),
+    re.compile(
+        r"\bwhat does (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b[^.?!]*\bdepend on\b"
+    ),
+    re.compile(
+        r"\bwhere (?:is|are|was|were) (?:this|the)\b[^.?!]*"
+        r"\b(?:" + _CODE_OBJECT + r"|variables?)\b[^.?!]*"
+        r"\b(?:defined|declared|called|invoked|used|referenced)\b"
+    ),
+    re.compile(
+        r"\bwhere does (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b[^.?!]*\bget (?:defined|called|used)\b"
+    ),
 )
 
 

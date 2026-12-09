@@ -707,13 +707,21 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # priority/urgency/confidence/likelihood rating or level
 # stays its own axis and a label naming no level states
 # none; the lookbehinds keep those axes from matching
-# through their trailing rating/level word.
+# through their trailing rating/level word. The bare
+# score/band/category/tier/class labels state it the same
+# way ("score: high", "band: high", "category: critical",
+# "tier: severe", "class: low" recorded none), while a
+# priority/urgency/confidence/likelihood score, band,
+# category, tier or class stays its own axis and a label
+# naming no level ("score: 9", "tier: gold", "class: a")
+# states none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
     r"|(?:overall|final)(?:\s+(?:rating|assessment|grade))?"
     r"|(?<!priority )(?<!urgency )(?<!confidence )"
-    r"(?<!likelihood )(?:rating|assessment|level))"
+    r"(?<!likelihood )(?:rating|assessment|level|score|band"
+    r"|category|tier|class))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

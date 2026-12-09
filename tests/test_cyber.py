@@ -730,3 +730,30 @@ def test_severity_bare_rating_assessment_and_level_labels():
     assert parse_severity("rating: confidential") is None
     assert parse_severity("assessment: pending") is None
     assert parse_severity("level: 3") is None
+
+
+def test_severity_bare_score_band_category_tier_class_labels():
+    # Regression: the bare score/band/category/tier/class
+    # labels ("score: high", "band: high", "category:
+    # critical", "tier: severe", "class: low") recorded no
+    # severity. Priority/urgency/confidence/likelihood axes
+    # and labels naming no level state none.
+    assert parse_severity("score: high") == "high"
+    assert parse_severity("score is critical") == "critical"
+    assert parse_severity("band: high") == "high"
+    assert parse_severity("band is severe") == "high"
+    assert parse_severity("category: critical") == "critical"
+    assert parse_severity("tier: severe") == "high"
+    assert parse_severity("class: low") == "low"
+    assert parse_severity("risk score: high") == "high"
+    assert parse_severity("priority score: high") is None
+    assert parse_severity("urgency band: high") is None
+    assert parse_severity("confidence category: high") is None
+    assert parse_severity("likelihood tier: high") is None
+    assert parse_severity("priority class: high") is None
+    assert parse_severity("confidence score: high") is None
+    assert parse_severity("score: 9") is None
+    assert parse_severity("band: 3") is None
+    assert parse_severity("category: confidential") is None
+    assert parse_severity("tier: gold") is None
+    assert parse_severity("class: a") is None

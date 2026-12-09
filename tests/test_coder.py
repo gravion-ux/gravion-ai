@@ -575,3 +575,43 @@ def test_purpose_variable_library_questions_detect_as_explain():
         )
         == TASK_REVIEW
     )
+
+
+def test_role_package_dependency_where_questions_detect_as_explain():
+    # Regression: role/package/dependency and
+    # where-defined/called questions about supplied code fell
+    # through to generation. No code part named, a generation
+    # opener and a negated form keep their readings.
+    assert detect_task("what is the role of this function?") == TASK_EXPLAIN
+    assert detect_task("what role does this class play?") == TASK_EXPLAIN
+    assert detect_task("what is this package for?") == TASK_EXPLAIN
+    assert detect_task("which package does this code use?") == TASK_EXPLAIN
+    assert detect_task("what packages does this code depend on?") == TASK_EXPLAIN
+    assert detect_task("what are the dependencies of this code?") == TASK_EXPLAIN
+    assert detect_task("which dependencies does this function use?") == TASK_EXPLAIN
+    assert detect_task("why is this dependency needed?") == TASK_EXPLAIN
+    assert detect_task("what does this code depend on?") == TASK_EXPLAIN
+    assert detect_task("where is this function defined?") == TASK_EXPLAIN
+    assert detect_task("where is the helper function defined?") == TASK_EXPLAIN
+    assert detect_task("where is this function called?") == TASK_EXPLAIN
+    assert detect_task("where is this method called from?") == TASK_EXPLAIN
+    assert detect_task("where is this variable defined?") == TASK_EXPLAIN
+    assert detect_task("where is this class used?") == TASK_EXPLAIN
+    assert detect_task("what is the role of a manager?") == TASK_GENERATE
+    assert detect_task("which package should i buy?") == TASK_GENERATE
+    assert (
+        detect_task("what are the dependencies of this project plan?")
+        == TASK_GENERATE
+    )
+    assert detect_task("where is this meeting defined?") == TASK_GENERATE
+    assert detect_task("which dependency is cheapest?") == TASK_GENERATE
+    assert (
+        detect_task("write code to show where this function is defined")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task(
+            "do not explain where this function is defined, just review this code"
+        )
+        == TASK_REVIEW
+    )
