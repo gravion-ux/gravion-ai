@@ -1336,3 +1336,53 @@ def test_thread_safety_scalability_cleanliness_safe_correct_review():
     assert detect_task("is this code portable?") == TASK_EXPLAIN
     assert detect_task("is this code scalable?") == TASK_REVIEW
     assert detect_task("is this code safe?") == TASK_REVIEW
+
+
+def test_safety_correctness_security_quality_efficiency_valid_idiomatic_review():
+    # Regression: safety/correctness/security/quality/
+    # efficiency noun verdicts and how-valid/how-idiomatic
+    # shapes about supplied code fell through to generation,
+    # while is-safe/is-correct/is-secure/is-valid/is-idiomatic
+    # already reviewed. No code part named, a generation
+    # opener and a negated form keep their readings;
+    # property questions stay explain.
+    assert detect_task("what is the safety of this code?") == TASK_REVIEW
+    assert (
+        detect_task("what is the correctness of this function?")
+        == TASK_REVIEW
+    )
+    assert detect_task("what is the security of this module?") == TASK_REVIEW
+    assert detect_task("what's the quality of this code?") == TASK_REVIEW
+    assert detect_task("what is the efficiency of this code?") == TASK_REVIEW
+    assert detect_task("how valid is this code?") == TASK_REVIEW
+    assert detect_task("how idiomatic is this function?") == TASK_REVIEW
+    assert detect_task("what is the safety of this bridge?") == TASK_GENERATE
+    assert (
+        detect_task("what is the correctness of this answer?")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task("what is the security of this building?")
+        == TASK_GENERATE
+    )
+    assert detect_task("what is the quality of this essay?") == TASK_GENERATE
+    assert (
+        detect_task("what is the efficiency of this engine?")
+        == TASK_GENERATE
+    )
+    assert detect_task("how valid is this ticket?") == TASK_GENERATE
+    assert detect_task("how idiomatic is this phrase?") == TASK_GENERATE
+    assert detect_task("write safe code") == TASK_GENERATE
+    assert detect_task("write code with high quality") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check the safety of this code, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code portable?") == TASK_EXPLAIN
+    assert detect_task("is this code safe?") == TASK_REVIEW
+    assert detect_task("is this code idiomatic?") == TASK_REVIEW

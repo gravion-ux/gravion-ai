@@ -497,6 +497,31 @@ _REVIEW_RES = (
         r"cleanliness)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # The safety, correctness, security, quality and
+    # efficiency nouns ("what is the safety of this code?",
+    # "what is the correctness of this function?", "what is
+    # the security of this module?", "what is the quality of
+    # this code?", "what is the efficiency of this code?")
+    # and the how-valid / how-idiomatic shapes ("how valid
+    # is this code?", "how idiomatic is this function?") ask
+    # for the same assessment review gives: the is-safe /
+    # is-correct / is-secure / is-valid / is-idiomatic and
+    # performance-noun spellings already review, but these
+    # fell through to generation. A code object must be
+    # named in its code sense, so "what is the safety of
+    # this bridge?", "how valid is this ticket?" and "how
+    # idiomatic is this phrase?" keep their readings, and a
+    # generation opener still wins. Property questions
+    # (maintainable, readable, portable) stay explain.
+    re.compile(
+        r"\bhow (?:valid|idiomatic) is (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:safety|correctness|security|"
+        r"quality|efficiency)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 

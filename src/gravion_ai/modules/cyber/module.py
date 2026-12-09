@@ -831,6 +831,18 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # level ("heft: heavy", "bulk: large", "density: thick",
 # "concentration: dense", "occurrence: common",
 # "regularity: often") state none.
+# The bare length/height/girth/thickness/recurrence/
+# repetition labels state it the same way ("length: high",
+# "height: critical", "girth: high", "thickness: high",
+# "recurrence: high", "repetition: high" recorded none):
+# length, height, girth and thickness name the extent of
+# the impact, as width/depth/dimension already do, and
+# recurrence and repetition how often it happens, as
+# frequency/occurrence already do. The sensitivity/priority/
+# urgency/confidence/likelihood axes and labels naming no
+# level ("length: long", "height: tall", "girth: wide",
+# "thickness: thick", "recurrence: common", "repetition:
+# often") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -853,7 +865,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|pervasiveness|influence|footprint|radius|perimeter"
     r"|area|prevalence|mass|quantity|amount|surface"
     r"|frequency|incidence|visibility|heft|bulk|density"
-    r"|concentration|occurrence|regularity))"
+    r"|concentration|occurrence|regularity|length|height"
+    r"|girth|thickness|recurrence|repetition))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

@@ -1117,3 +1117,31 @@ def test_severity_bare_heft_bulk_density_concentration_occurrence_regularity_lab
     assert parse_severity("occurrence: common") is None
     assert parse_severity("regularity: often") is None
     assert parse_severity("bulk: 9") is None
+
+
+def test_severity_bare_length_height_girth_thickness_recurrence_repetition_labels():
+    # Regression: bare length/height/girth/thickness/
+    # recurrence/repetition labels recorded no severity;
+    # length/height/girth/thickness name extent, recurrence/
+    # repetition how often it happens. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("length: high") == "high"
+    assert parse_severity("height: critical") == "critical"
+    assert parse_severity("girth: high") == "high"
+    assert parse_severity("thickness: high") == "high"
+    assert parse_severity("recurrence: high") == "high"
+    assert parse_severity("repetition: high") == "high"
+    assert parse_severity("length: severe") == "high"
+    assert parse_severity("sensitivity length: high") is None
+    assert parse_severity("priority height: high") is None
+    assert parse_severity("urgency girth: high") is None
+    assert parse_severity("confidence thickness: high") is None
+    assert parse_severity("likelihood recurrence: high") is None
+    assert parse_severity("sensitivity repetition: high") is None
+    assert parse_severity("length: long") is None
+    assert parse_severity("height: tall") is None
+    assert parse_severity("girth: wide") is None
+    assert parse_severity("thickness: thick") is None
+    assert parse_severity("recurrence: common") is None
+    assert parse_severity("repetition: often") is None
+    assert parse_severity("girth: 9") is None
