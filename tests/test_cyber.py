@@ -784,3 +784,42 @@ def test_severity_bare_verdict_outcome_conclusion_rank_labels():
     assert parse_severity("conclusion: pending") is None
     assert parse_severity("rank: 3") is None
     assert parse_severity("disposition: closed") is None
+
+
+def test_severity_bare_finding_result_evaluation_labels():
+    # Regression: the bare finding/result/evaluation/
+    # judgement/judgment/appraisal/grading/scoring/
+    # designation/label/importance/significance/magnitude/
+    # extent/degree/scale/exposure labels ("finding: high",
+    # "result: critical", "evaluation: high", "magnitude:
+    # high") recorded no severity. Priority/urgency/
+    # confidence/likelihood axes and labels naming no level
+    # state none.
+    assert parse_severity("finding: high") == "high"
+    assert parse_severity("result: critical") == "critical"
+    assert parse_severity("evaluation: high") == "high"
+    assert parse_severity("judgement: high") == "high"
+    assert parse_severity("judgment: critical") == "critical"
+    assert parse_severity("appraisal: high") == "high"
+    assert parse_severity("grading: severe") == "high"
+    assert parse_severity("scoring: high") == "high"
+    assert parse_severity("designation: critical") == "critical"
+    assert parse_severity("label: high") == "high"
+    assert parse_severity("importance: high") == "high"
+    assert parse_severity("significance: critical") == "critical"
+    assert parse_severity("magnitude: high") == "high"
+    assert parse_severity("extent: severe") == "high"
+    assert parse_severity("degree: high") == "high"
+    assert parse_severity("scale: critical") == "critical"
+    assert parse_severity("exposure: high") == "high"
+    assert parse_severity("priority finding: high") is None
+    assert parse_severity("urgency result: high") is None
+    assert parse_severity("confidence evaluation: high") is None
+    assert parse_severity("likelihood magnitude: high") is None
+    assert parse_severity("finding: confirmed") is None
+    assert parse_severity("result: passed") is None
+    assert parse_severity("evaluation: pending") is None
+    assert parse_severity("label: confidential") is None
+    assert parse_severity("importance: urgent") is None
+    assert parse_severity("scale: 9") is None
+    assert parse_severity("degree: bachelor") is None

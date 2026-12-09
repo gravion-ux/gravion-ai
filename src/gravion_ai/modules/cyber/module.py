@@ -721,7 +721,16 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # while a priority/urgency/confidence/likelihood verdict,
 # outcome, conclusion or rank stays its own axis and a
 # label naming no level ("verdict: approved", "outcome:
-# passed", "rank: 3") states none.
+# passed", "rank: 3") states none. The bare finding/result/
+# evaluation/judgement/judgment/appraisal/grading/scoring/
+# designation/label/importance/significance/magnitude/
+# extent/degree/scale/exposure labels state it the same way
+# ("finding: high", "result: critical", "evaluation: high",
+# "magnitude: high" recorded none), while a priority/
+# urgency/confidence/likelihood finding, result, evaluation
+# or magnitude stays its own axis and a label naming no
+# level ("finding: confirmed", "result: passed", "label:
+# confidential", "scale: 9") states none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -729,7 +738,10 @@ _LABEL_LEVEL_RE = re.compile(
     r"|(?<!priority )(?<!urgency )(?<!confidence )"
     r"(?<!likelihood )(?:rating|assessment|level|score|band"
     r"|category|tier|class|verdict|outcome|conclusion"
-    r"|determination|disposition|rank|ranking))"
+    r"|determination|disposition|rank|ranking|finding|result"
+    r"|evaluation|judgement|judgment|appraisal|grading|scoring"
+    r"|designation|label|importance|significance|magnitude"
+    r"|extent|degree|scale|exposure))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

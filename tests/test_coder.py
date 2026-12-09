@@ -656,3 +656,63 @@ def test_return_type_signature_caller_structure_questions_detect_as_explain():
         )
         == TASK_REVIEW
     )
+
+
+def test_algorithm_inheritance_language_questions_detect_as_explain():
+    # Regression: algorithm, data-structure, design-pattern,
+    # language, inheritance, interface, base-case, assumption,
+    # purity and test-coverage questions about supplied code
+    # fell through to generation. No code part named, a
+    # generation opener and a negated form keep their readings.
+    assert detect_task("what algorithm does this code use?") == TASK_EXPLAIN
+    assert (
+        detect_task("what data structure does this function use?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("what design pattern does this code use?") == TASK_EXPLAIN
+    assert detect_task("what is the algorithm used in this code?") == TASK_EXPLAIN
+    assert detect_task("what language is this code written in?") == TASK_EXPLAIN
+    assert detect_task("what does this class inherit from?") == TASK_EXPLAIN
+    assert detect_task("what is the parent class of this class?") == TASK_EXPLAIN
+    assert (
+        detect_task("what interface does this class implement?") == TASK_EXPLAIN
+    )
+    assert detect_task("what assumptions does this code make?") == TASK_EXPLAIN
+    assert (
+        detect_task("what are the preconditions of this function?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("what are the invariants of this class?") == TASK_EXPLAIN
+    assert detect_task("is this function pure?") == TASK_EXPLAIN
+    assert detect_task("is this code recursive?") == TASK_EXPLAIN
+    assert (
+        detect_task("does this function mutate its arguments?") == TASK_EXPLAIN
+    )
+    assert detect_task("how does this loop terminate?") == TASK_EXPLAIN
+    assert detect_task("what is the base case of this function?") == TASK_EXPLAIN
+    assert detect_task("which tests cover this function?") == TASK_EXPLAIN
+    assert detect_task("is this function tested?") == TASK_EXPLAIN
+    assert (
+        detect_task("how many parameters does this function have?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("what triggers this function?") == TASK_EXPLAIN
+    assert detect_task("what algorithm should i use for sorting?") == TASK_GENERATE
+    assert detect_task("what language should i learn?") == TASK_GENERATE
+    assert (
+        detect_task("what language is this document written in?")
+        == TASK_GENERATE
+    )
+    assert detect_task("what design pattern should i use?") == TASK_GENERATE
+    assert detect_task("is this medicine pure?") == TASK_GENERATE
+    assert detect_task("what assumptions does this plan make?") == TASK_GENERATE
+    assert (
+        detect_task("write code that shows what algorithm this code uses")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task(
+            "do not explain what algorithm this code uses, just review this code"
+        )
+        == TASK_REVIEW
+    )

@@ -752,6 +752,81 @@ _EXPLAIN_RES = (
         r"\bwhat exceptions? does (?:this|the)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b[^.?!]*\b(?:raise|throw)\b"
     ),
+    # An algorithm, data-structure, design-pattern, language,
+    # inheritance, interface, base-case, assumption, purity or
+    # test-coverage question asks about supplied code the same
+    # way ("what algorithm does this code use?", "what does
+    # this class inherit from?", "what language is this code
+    # written in?", "is this function pure?"): they fell
+    # through to generation. A code object must be named in
+    # its code sense, so "what algorithm should i use for
+    # sorting?", "what language should i learn?", "what
+    # language is this document written in?" and "is this
+    # medicine pure?" keep their readings, and a generation
+    # opener still wins.
+    re.compile(
+        r"\bwhat (?:algorithm|data structure|design pattern|pattern)"
+        r" does (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\buse\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:algorithm|data structure|"
+        r"design pattern|pattern)\b[^.?!]*\b(?:used|in)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\b(?:what|which) language is (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b[^.?!]*\bwritten in\b"
+    ),
+    re.compile(
+        r"\bwhat does (?:this|the)\b[^.?!]*\bclass\b[^.?!]*"
+        r"\b(?:inherit from|extend|implement)\b"
+    ),
+    re.compile(
+        r"\bwhat (?:interface|interfaces) does (?:this|the)\b"
+        r"[^.?!]*\bclass\b[^.?!]*\bimplement\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:parent|base|super) class\b"
+        r"[^.?!]*\bclass\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the base case\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bhow does (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bterminate\b"
+    ),
+    re.compile(
+        r"\bwhat (?:assumptions|preconditions|invariants) "
+        r"(?:does|do|are)\b[^.?!]*\b(?:"
+        + _CODE_OBJECT + r"|class)\b"
+    ),
+    re.compile(
+        r"\bwhat are the (?:assumptions|preconditions|invariants)\b"
+        r"[^.?!]*\b(?:" + _CODE_OBJECT + r"|class)\b"
+    ),
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:pure|recursive|idempotent|tested)\b"
+    ),
+    re.compile(
+        r"\bdoes (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bmutate\b"
+    ),
+    re.compile(
+        r"\bwhat triggers (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bhow many (?:parameters|arguments) does (?:this|the)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b[^.?!]*\bhave\b"
+    ),
+    re.compile(
+        r"\bwhich tests cover (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
 )
 
 
