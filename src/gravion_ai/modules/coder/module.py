@@ -884,6 +884,57 @@ _EXPLAIN_RES = (
         r"\bwhat(?:'s| is) the (?:worst|best|average) case\b"
         r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
+    # A framework, runtime, licence, platform, compiler,
+    # interpreter, environment, version or optional/default
+    # parameter question asks about supplied code the same way
+    # ("which framework does this code use?", "what runtime
+    # does this code need?", "what license is this code
+    # under?", "what are the optional parameters of this
+    # function?", "which parameters of this function are
+    # optional?", "what is the default value of this
+    # parameter?"): they fell through to generation. A code
+    # object or a named parameter must be present, so "which
+    # framework should i use?", "what license should i pick?",
+    # "which runtime should i install?" and "what are the
+    # optional extras for this trip?" keep their readings, and
+    # a generation opener still wins.
+    re.compile(
+        r"\b(?:which|what) (?:framework|runtime|license|licence|"
+        r"platform|compiler|interpreter|environment|operating "
+        r"system)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\b(?:which|what) version\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:need|require|use|run|target)\b"
+    ),
+    re.compile(
+        r"\bwhat are the optional (?:parameters|arguments)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhich (?:parameters|arguments)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b[^.?!]*\boptional\b"
+    ),
+    re.compile(
+        r"\bwhich (?:parameters|arguments) are optional\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bis (?:this|the) (?:parameter|argument)\b[^.?!]*"
+        r"\boptional\b"
+    ),
+    re.compile(
+        r"\bwhat is the default value of (?:this|the) "
+        r"(?:parameter|argument)\b"
+    ),
+    re.compile(
+        r"\bwhich (?:parameters|arguments) have default "
+        r"values?\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat are the default values?\b[^.?!]*"
+        r"\b(?:parameters|arguments)\b"
+    ),
 )
 
 

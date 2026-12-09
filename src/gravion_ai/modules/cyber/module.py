@@ -739,13 +739,21 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # urgency/confidence/likelihood seriousness, gravity, harm
 # or warning stays its own axis and a label naming no level
 # ("seriousness: confirmed", "gravity: zero", "harm: none",
-# "warning: issued", "incident: closed") states none.
+# "warning: issued", "incident: closed") states none. The
+# bare weight/intensity/effect labels state it the same way
+# ("weight: high", "intensity: critical", "effect: high"
+# recorded none), while sensitivity is its own axis and
+# stays unrecorded — bare ("sensitivity: high") and through
+# a trailing rating/level/weight word ("sensitivity rating:
+# high" recorded high) — as do the priority/urgency/
+# confidence/likelihood axes and labels naming no level
+# ("weight: 9", "weight: heavy").
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
     r"|(?:overall|final)(?:\s+(?:rating|assessment|grade))?"
     r"|(?<!priority )(?<!urgency )(?<!confidence )"
-    r"(?<!likelihood )(?:rating|assessment|level|score|band"
+    r"(?<!likelihood )(?<!sensitivity )(?:rating|assessment|level|score|band"
     r"|category|tier|class|verdict|outcome|conclusion"
     r"|determination|disposition|rank|ranking|finding|result"
     r"|evaluation|judgement|judgment|appraisal|grading|scoring"
@@ -753,7 +761,7 @@ _LABEL_LEVEL_RE = re.compile(
     r"|extent|degree|scale|exposure|seriousness|gravity"
     r"|consequence|harm|damage|hazard|peril|concern|warning"
     r"|alarm|problem|incident|vulnerability|weakness|flaw"
-    r"|defect|fault|menace))"
+    r"|defect|fault|menace|weight|intensity|effect))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

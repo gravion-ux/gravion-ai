@@ -862,3 +862,31 @@ def test_severity_bare_seriousness_gravity_harm_labels():
     assert parse_severity("incident: closed") is None
     assert parse_severity("defect: open") is None
     assert parse_severity("alarm: raised") is None
+
+
+def test_severity_bare_weight_intensity_effect_labels():
+    # Regression: the bare weight/intensity/effect labels
+    # ("weight: high", "intensity: critical", "effect: high")
+    # recorded no severity. Sensitivity is its own axis and
+    # stays unrecorded, bare and through a trailing
+    # rating/level/weight word, as do the priority/urgency/
+    # confidence/likelihood axes and labels naming no level.
+    assert parse_severity("weight: high") == "high"
+    assert parse_severity("weight: critical") == "critical"
+    assert parse_severity("weight: severe") == "high"
+    assert parse_severity("weight: low") == "low"
+    assert parse_severity("weight is high") == "high"
+    assert parse_severity("intensity: critical") == "critical"
+    assert parse_severity("effect: high") == "high"
+    assert parse_severity("sensitivity: high") is None
+    assert parse_severity("sensitivity rating: high") is None
+    assert parse_severity("sensitivity level: high") is None
+    assert parse_severity("sensitivity weight: high") is None
+    assert parse_severity("priority weight: high") is None
+    assert parse_severity("urgency weight: high") is None
+    assert parse_severity("confidence weight: high") is None
+    assert parse_severity("likelihood weight: high") is None
+    assert parse_severity("weight: 9") is None
+    assert parse_severity("weight: heavy") is None
+    assert parse_severity("intensity: bright") is None
+    assert parse_severity("effect: none") is None

@@ -775,3 +775,91 @@ def test_data_state_configuration_questions_detect_as_explain():
         )
         == TASK_REVIEW
     )
+
+
+def test_framework_runtime_license_optional_parameter_questions_detect_as_explain():
+    # Regression: framework, runtime, licence, version and
+    # optional/default parameter questions about supplied code
+    # fell through to generation. No code part named, a
+    # generation opener and a negated form keep their readings.
+    assert detect_task("which framework does this code use?") == TASK_EXPLAIN
+    assert (
+        detect_task("what framework is this code built with?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("which runtime does this script run on?") == TASK_EXPLAIN
+    assert detect_task("what runtime does this code need?") == TASK_EXPLAIN
+    assert detect_task("what license is this code under?") == TASK_EXPLAIN
+    assert detect_task("which license does this module use?") == TASK_EXPLAIN
+    assert detect_task("which licence does this code use?") == TASK_EXPLAIN
+    assert detect_task("which platform does this code target?") == TASK_EXPLAIN
+    assert (
+        detect_task("what operating system does this script run on?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("which compiler does this code use?") == TASK_EXPLAIN
+    assert detect_task("what interpreter does this script need?") == TASK_EXPLAIN
+    assert (
+        detect_task("which environment does this code run in?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("which version of python does this code need?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("what version does this module require?") == TASK_EXPLAIN
+    assert (
+        detect_task("what are the optional parameters of this function?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("which parameters of this function are optional?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("which arguments are optional in this function?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("is this parameter optional in this function?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("what is the default value of this parameter?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("which parameters have default values in this function?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("what are the default values of the parameters?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("which framework should i use?") == TASK_GENERATE
+    assert detect_task("what license should i pick?") == TASK_GENERATE
+    assert detect_task("which runtime should i install?") == TASK_GENERATE
+    assert (
+        detect_task("what are the optional extras for this trip?")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task("what framework is this document about?")
+        == TASK_GENERATE
+    )
+    assert detect_task("what license is this under?") == TASK_GENERATE
+    assert (
+        detect_task("what is the default value of this setting?")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task("write code to check which framework this code uses")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task(
+            "do not explain which framework this code uses, "
+            "just review this code"
+        )
+        == TASK_REVIEW
+    )
