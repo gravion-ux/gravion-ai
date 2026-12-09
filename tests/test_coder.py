@@ -1517,3 +1517,49 @@ def test_endurance_lifespan_hardiness_toughness_enduring_hardy_tough_review():
     assert detect_task("is this code portable?") == TASK_EXPLAIN
     assert detect_task("how durable is this code?") == TASK_REVIEW
     assert detect_task("what is the durability of this code?") == TASK_REVIEW
+
+
+def test_ruggedness_soundness_sturdiness_firmness_rigidity_stiffness_review():
+    # Regression: ruggedness/soundness/sturdiness/firmness/
+    # rigidity/stiffness noun verdicts and how/is rugged,
+    # sound, sturdy, firm, rigid, stiff shapes about
+    # supplied code fell through to generation, while
+    # endurance/toughness already reviewed. No code part
+    # named, a generation opener and a negated form keep
+    # their readings; property questions stay explain.
+    assert detect_task("what is the ruggedness of this code?") == TASK_REVIEW
+    assert detect_task("what's the soundness of this module?") == TASK_REVIEW
+    assert detect_task("what is the sturdiness of this code?") == TASK_REVIEW
+    assert detect_task("what is the firmness of this function?") == TASK_REVIEW
+    assert detect_task("what is the rigidity of this code?") == TASK_REVIEW
+    assert detect_task("what is the stiffness of this module?") == TASK_REVIEW
+    assert detect_task("how rugged is this code?") == TASK_REVIEW
+    assert detect_task("how sound is this module?") == TASK_REVIEW
+    assert detect_task("how sturdy is this code?") == TASK_REVIEW
+    assert detect_task("how firm is this function?") == TASK_REVIEW
+    assert detect_task("how rigid is this code?") == TASK_REVIEW
+    assert detect_task("how stiff is this module?") == TASK_REVIEW
+    assert detect_task("is this code rugged?") == TASK_REVIEW
+    assert detect_task("is this module sound?") == TASK_REVIEW
+    assert detect_task("is this code sturdy?") == TASK_REVIEW
+    assert detect_task("is this function firm?") == TASK_REVIEW
+    assert detect_task("is this code rigid?") == TASK_REVIEW
+    assert detect_task("is this module stiff?") == TASK_REVIEW
+    assert detect_task("what is the ruggedness of this bridge?") == TASK_GENERATE
+    assert detect_task("what is the soundness of this argument?") == TASK_GENERATE
+    assert detect_task("how sturdy is this table?") == TASK_GENERATE
+    assert detect_task("how firm is this mattress?") == TASK_GENERATE
+    assert detect_task("is this board rigid?") == TASK_GENERATE
+    assert detect_task("is this collar stiff?") == TASK_GENERATE
+    assert detect_task("write rugged code") == TASK_GENERATE
+    assert detect_task("write code with high soundness") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check the ruggedness of this code, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert detect_task("what is the endurance of this code?") == TASK_REVIEW

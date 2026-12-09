@@ -597,6 +597,32 @@ _REVIEW_RES = (
         r"hardiness|toughness)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # The ruggedness, soundness, sturdiness, firmness,
+    # rigidity and stiffness nouns ("what is the ruggedness
+    # of this code?", "what is the soundness of this
+    # module?") and the how/is rugged, sound, sturdy, firm,
+    # rigid and stiff shapes ask for the same assessment
+    # review gives: the endurance/toughness spellings already
+    # review, but these fell through to generation. A code
+    # object must be named in its code sense, so "what is
+    # the ruggedness of this bridge?", "how sturdy is this
+    # table?" and "is this board rigid?" keep their
+    # readings, and a generation opener still wins. Property
+    # questions (maintainable, readable, portable) stay
+    # explain.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:rugged|sound|sturdy|firm|rigid|stiff)\b"
+    ),
+    re.compile(
+        r"\bhow (?:rugged|sound|sturdy|firm|rigid|stiff) "
+        r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:ruggedness|soundness|"
+        r"sturdiness|firmness|rigidity|stiffness)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 

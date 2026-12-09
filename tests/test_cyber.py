@@ -1236,3 +1236,36 @@ def test_severity_bare_endurance_lifespan_hardiness_toughness_rigidity_stiffness
     assert parse_severity("firmness: firm") is None
     assert parse_severity("sturdiness: sturdy") is None
     assert parse_severity("sturdiness: 9") is None
+
+
+def test_severity_bare_resilience_robustness_ruggedness_soundness_durability_vigor_vitality_hardness_labels():
+    # Regression: bare resilience/robustness/ruggedness/
+    # soundness/durability/vigor/vitality/hardness labels
+    # recorded no severity. Other axes and labels naming
+    # no level state none.
+    assert parse_severity("resilience: high") == "high"
+    assert parse_severity("robustness: critical") == "critical"
+    assert parse_severity("ruggedness: high") == "high"
+    assert parse_severity("soundness: high") == "high"
+    assert parse_severity("durability: high") == "high"
+    assert parse_severity("vigor: high") == "high"
+    assert parse_severity("vitality: high") == "high"
+    assert parse_severity("hardness: high") == "high"
+    assert parse_severity("resilience: severe") == "high"
+    assert parse_severity("sensitivity resilience: high") is None
+    assert parse_severity("priority robustness: high") is None
+    assert parse_severity("urgency ruggedness: high") is None
+    assert parse_severity("confidence soundness: high") is None
+    assert parse_severity("likelihood durability: high") is None
+    assert parse_severity("sensitivity vigor: high") is None
+    assert parse_severity("priority vitality: high") is None
+    assert parse_severity("urgency hardness: high") is None
+    assert parse_severity("resilience: resilient") is None
+    assert parse_severity("robustness: robust") is None
+    assert parse_severity("ruggedness: rugged") is None
+    assert parse_severity("soundness: sound") is None
+    assert parse_severity("durability: durable") is None
+    assert parse_severity("vigor: vigorous") is None
+    assert parse_severity("vitality: vital") is None
+    assert parse_severity("hardness: hard") is None
+    assert parse_severity("hardness: 9") is None

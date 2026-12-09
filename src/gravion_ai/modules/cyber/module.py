@@ -884,6 +884,17 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # "toughness: tough", "rigidity: rigid", "stiffness:
 # stiff", "firmness: firm", "sturdiness: sturdy") state
 # none.
+# The bare resilience/robustness/ruggedness/soundness/
+# durability/vigor/vitality/hardness labels state it the
+# same way ("resilience: high", "robustness: critical",
+# "durability: high" recorded none): resilience, robustness,
+# ruggedness, soundness and durability name how firmly it
+# is established, as toughness/sturdiness already do, and
+# vigor, vitality and hardness how much force it carries,
+# as strength/potency already do. The sensitivity/priority/
+# urgency/confidence/likelihood axes and labels naming no
+# level ("resilience: resilient", "durability: durable",
+# "hardness: hard") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -911,7 +922,9 @@ _LABEL_LEVEL_RE = re.compile(
     r"|saturation|persistence|duration|abundance|stretch"
     r"|dominance|permanence|longevity|tenacity|solidity"
     r"|endurance|lifespan|hardiness|toughness|rigidity"
-    r"|stiffness|firmness|sturdiness))"
+    r"|stiffness|firmness|sturdiness|resilience|robustness"
+    r"|ruggedness|soundness|durability|vigor|vitality"
+    r"|hardness))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
