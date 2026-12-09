@@ -1334,3 +1334,35 @@ def test_severity_bare_flexibility_elasticity_adaptability_versatility_extensibi
     assert parse_severity("simplicity: simple") is None
     assert parse_severity("complexity: complex") is None
     assert parse_severity("complexity: 9") is None
+
+
+
+def test_severity_bare_clarity_readability_maintainability_testability_portability_reusability_coupling_labels():
+    # Regression: bare clarity/readability/maintainability/
+    # testability/portability/reusability/coupling labels
+    # recorded no severity; they name the extent of the
+    # property, as scope/breadth already do. Other axes and
+    # labels naming no level state none.
+    assert parse_severity("clarity: high") == "high"
+    assert parse_severity("readability: critical") == "critical"
+    assert parse_severity("maintainability: high") == "high"
+    assert parse_severity("testability: high") == "high"
+    assert parse_severity("portability: high") == "high"
+    assert parse_severity("reusability: critical") == "critical"
+    assert parse_severity("coupling: high") == "high"
+    assert parse_severity("coupling: severe") == "high"
+    assert parse_severity("sensitivity clarity: high") is None
+    assert parse_severity("priority readability: high") is None
+    assert parse_severity("urgency maintainability: high") is None
+    assert parse_severity("confidence testability: high") is None
+    assert parse_severity("likelihood portability: high") is None
+    assert parse_severity("sensitivity reusability: high") is None
+    assert parse_severity("priority coupling: high") is None
+    assert parse_severity("clarity: clear") is None
+    assert parse_severity("readability: readable") is None
+    assert parse_severity("maintainability: maintainable") is None
+    assert parse_severity("testability: testable") is None
+    assert parse_severity("portability: portable") is None
+    assert parse_severity("reusability: reusable") is None
+    assert parse_severity("coupling: coupled") is None
+    assert parse_severity("coupling: 9") is None

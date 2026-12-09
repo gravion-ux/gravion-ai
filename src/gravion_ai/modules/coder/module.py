@@ -674,6 +674,28 @@ _REVIEW_RES = (
         r"simplicity)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # The coupling noun ("what is the coupling of this
+    # code?") and the how/is coupled shapes ask for the same
+    # assessment review gives: the modularity/cohesion
+    # spellings already review, but these fell through to
+    # generation. A code object must be named in its code
+    # sense, so "what is the coupling of this furniture?",
+    # "how coupled is this team?" and "is this recipe
+    # coupled?" keep their readings, and a generation opener
+    # still wins. The modular/complex property questions
+    # and the complexity noun stay explain.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bcoupled\b"
+    ),
+    re.compile(
+        r"\bhow coupled "
+        r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the coupling\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 
