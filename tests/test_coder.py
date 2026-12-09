@@ -1206,3 +1206,65 @@ def test_vulnerability_insecurity_questions_detect_as_review():
     assert detect_task("is this code maintainable?") == TASK_EXPLAIN
     assert detect_task("how readable is this code?") == TASK_EXPLAIN
     assert detect_task("is this code secure?") == TASK_REVIEW
+
+
+def test_compatibility_production_ready_questions_detect_as_review():
+    # Regression: compatibility/extensibility/accessibility/
+    # usability/observability and production-ready verdicts
+    # about supplied code, the portability noun, and the
+    # how-thread-safe / how-broken shapes fell through to
+    # generation, while the reliable/secure spellings and the
+    # is-thread-safe / is-broken shapes already reviewed. No
+    # code part named, a generation opener and a negated form
+    # keep their readings; property questions stay explain.
+    assert detect_task("is this code compatible?") == TASK_REVIEW
+    assert detect_task("how compatible is this module?") == TASK_REVIEW
+    assert (
+        detect_task("what is the compatibility of this code?")
+        == TASK_REVIEW
+    )
+    assert detect_task("is this code extensible?") == TASK_REVIEW
+    assert detect_task("how extensible is this code?") == TASK_REVIEW
+    assert (
+        detect_task("what is the extensibility of this code?")
+        == TASK_REVIEW
+    )
+    assert detect_task("is this code accessible?") == TASK_REVIEW
+    assert detect_task("how accessible is this function?") == TASK_REVIEW
+    assert (
+        detect_task("what is the accessibility of this code?")
+        == TASK_REVIEW
+    )
+    assert detect_task("is this code usable?") == TASK_REVIEW
+    assert detect_task("how usable is this code?") == TASK_REVIEW
+    assert detect_task("what is the usability of this code?") == TASK_REVIEW
+    assert detect_task("is this code observable?") == TASK_REVIEW
+    assert detect_task("how observable is this module?") == TASK_REVIEW
+    assert (
+        detect_task("what is the observability of this code?")
+        == TASK_REVIEW
+    )
+    assert detect_task("what is the portability of this code?") == TASK_REVIEW
+    assert detect_task("is this code production ready?") == TASK_REVIEW
+    assert detect_task("is this code production-ready?") == TASK_REVIEW
+    assert detect_task("how production ready is this code?") == TASK_REVIEW
+    assert detect_task("how thread safe is this code?") == TASK_REVIEW
+    assert detect_task("how thread-safe is this code?") == TASK_REVIEW
+    assert detect_task("how broken is this code?") == TASK_REVIEW
+    assert detect_task("how broken is this function?") == TASK_REVIEW
+    assert detect_task("is this car compatible?") == TASK_GENERATE
+    assert detect_task("how accessible is this building?") == TASK_GENERATE
+    assert detect_task("write compatible code") == TASK_GENERATE
+    assert detect_task("write production ready code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check if this code is compatible, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code portable?") == TASK_EXPLAIN
+    assert detect_task("how portable is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code secure?") == TASK_REVIEW

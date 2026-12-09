@@ -438,6 +438,40 @@ _REVIEW_RES = (
         r"exploitability|insecurity)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # A compatibility, extensibility, accessibility,
+    # usability, observability or production-ready verdict
+    # about supplied code asks for the same assessment review
+    # gives ("is this code compatible?", "how extensible is
+    # this code?", "what is the accessibility of this code?",
+    # "is this code production ready?"), as do the portability
+    # noun ("what is the portability of this code?") and the
+    # how-thread-safe / how-broken shapes ("how thread safe
+    # is this code?", "how broken is this function?"): the
+    # reliable/secure spellings and the is-thread-safe /
+    # is-broken shapes already review, but these fell through
+    # to generation. A code object must be named in its code
+    # sense, so "is this car compatible?" and "how accessible
+    # is this building?" keep their readings, and a generation
+    # opener still wins. Property questions (maintainable,
+    # readable, portable) stay explain: they ask what the code
+    # is like, not for the quality verdict.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:compatible|extensible|accessible|"
+        r"usable|observable|production[ -]ready)\b"
+    ),
+    re.compile(
+        r"\bhow (?:compatible|extensible|accessible|usable|"
+        r"observable|production[ -]ready|thread[ -]safe|broken)"
+        r" is (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:compatibility|extensibility|"
+        r"accessibility|usability|observability|portability)"
+        r"\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 

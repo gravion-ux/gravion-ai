@@ -1050,3 +1050,38 @@ def test_severity_bare_footprint_radius_perimeter_area_prevalence_labels():
     assert parse_severity("area: big") is None
     assert parse_severity("prevalence: common") is None
     assert parse_severity("area: 9") is None
+
+
+def test_severity_bare_mass_quantity_amount_surface_frequency_incidence_visibility_labels():
+    # Regression: the bare mass/quantity/amount/surface/
+    # frequency/incidence/visibility labels ("mass: high",
+    # "quantity: critical", "amount: high", "surface: high",
+    # "frequency: high", "incidence: high", "visibility:
+    # high") recorded no severity; mass, quantity, amount and
+    # surface name the extent of the impact, frequency and
+    # incidence how often and widely it occurs, and visibility
+    # its prominence. Sensitivity/priority/urgency/confidence/
+    # likelihood axes and labels naming no level state none.
+    assert parse_severity("mass: high") == "high"
+    assert parse_severity("quantity: critical") == "critical"
+    assert parse_severity("amount: high") == "high"
+    assert parse_severity("surface: high") == "high"
+    assert parse_severity("frequency: high") == "high"
+    assert parse_severity("incidence: high") == "high"
+    assert parse_severity("visibility: high") == "high"
+    assert parse_severity("mass: severe") == "high"
+    assert parse_severity("sensitivity mass: high") is None
+    assert parse_severity("priority quantity: high") is None
+    assert parse_severity("urgency amount: high") is None
+    assert parse_severity("confidence surface: high") is None
+    assert parse_severity("likelihood frequency: high") is None
+    assert parse_severity("sensitivity incidence: high") is None
+    assert parse_severity("priority visibility: high") is None
+    assert parse_severity("mass: large") is None
+    assert parse_severity("quantity: many") is None
+    assert parse_severity("amount: large") is None
+    assert parse_severity("surface: broad") is None
+    assert parse_severity("frequency: often") is None
+    assert parse_severity("incidence: common") is None
+    assert parse_severity("visibility: notable") is None
+    assert parse_severity("amount: 9") is None

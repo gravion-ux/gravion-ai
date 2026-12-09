@@ -804,6 +804,20 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # and labels naming no level ("footprint: large", "radius:
 # wide", "perimeter: broad", "area: big", "prevalence:
 # common") state none.
+# The bare mass/quantity/amount/surface/frequency/incidence/
+# visibility labels state it the same way ("mass: high",
+# "quantity: critical", "amount: high", "surface: high",
+# "frequency: high", "incidence: high", "visibility: high"
+# recorded none): mass, quantity, amount and surface name
+# the extent of the impact, as extent/scale/size/area
+# already do, frequency and incidence name how often and
+# widely it occurs, as prevalence/spread already do, and
+# visibility names its prominence, as prominence/salience
+# already do. The sensitivity/priority/urgency/confidence/
+# likelihood axes and labels naming no level ("mass: large",
+# "quantity: many", "amount: large", "surface: broad",
+# "frequency: often", "incidence: common", "visibility:
+# notable") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -824,7 +838,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|breadth|amplitude|prominence|width|range|volume"
     r"|proportion|dimension|size|span|coverage"
     r"|pervasiveness|influence|footprint|radius|perimeter"
-    r"|area|prevalence))"
+    r"|area|prevalence|mass|quantity|amount|surface"
+    r"|frequency|incidence|visibility))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
