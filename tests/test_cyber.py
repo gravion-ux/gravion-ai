@@ -1470,3 +1470,38 @@ def test_severity_bare_observability_traceability_auditability_recoverability_pe
     assert parse_severity("maturity: mature") is None
     assert parse_severity("quality: good") is None
     assert parse_severity("quality: 9") is None
+
+
+def test_severity_bare_dependability_safety_security_integrity_confidentiality_authenticity_accountability_nonrepudiation_labels():
+    # Regression: bare dependability/safety/security/
+    # integrity/confidentiality/authenticity/
+    # accountability/nonrepudiation labels recorded no
+    # severity; they name the extent of the property,
+    # as scope/breadth already do. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("dependability: high") == "high"
+    assert parse_severity("safety: high") == "high"
+    assert parse_severity("security: critical") == "critical"
+    assert parse_severity("integrity: high") == "high"
+    assert parse_severity("confidentiality: high") == "high"
+    assert parse_severity("authenticity: high") == "high"
+    assert parse_severity("accountability: high") == "high"
+    assert parse_severity("nonrepudiation: critical") == "critical"
+    assert parse_severity("security: severe") == "high"
+    assert parse_severity("sensitivity dependability: high") is None
+    assert parse_severity("priority safety: high") is None
+    assert parse_severity("urgency security: high") is None
+    assert parse_severity("confidence integrity: high") is None
+    assert parse_severity("likelihood confidentiality: high") is None
+    assert parse_severity("sensitivity authenticity: high") is None
+    assert parse_severity("priority accountability: high") is None
+    assert parse_severity("urgency nonrepudiation: high") is None
+    assert parse_severity("dependability: dependable") is None
+    assert parse_severity("safety: safe") is None
+    assert parse_severity("security: secure") is None
+    assert parse_severity("integrity: intact") is None
+    assert parse_severity("confidentiality: confidential") is None
+    assert parse_severity("authenticity: authentic") is None
+    assert parse_severity("accountability: accountable") is None
+    assert parse_severity("nonrepudiation: proven") is None
+    assert parse_severity("security: 9") is None

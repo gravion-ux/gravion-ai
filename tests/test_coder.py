@@ -1810,3 +1810,32 @@ def test_availability_consistency_accuracy_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("what is the precision of this code?") == TASK_REVIEW
+
+
+def test_available_review():
+    # Regression: how/is available shapes about supplied
+    # code fell through to generation, while the
+    # availability noun and how/is consistent already
+    # reviewed. No code part named, a generation opener
+    # and a negated form keep their readings; the
+    # reusable property question and the readability
+    # noun stay explain.
+    assert detect_task("how available is this code?") == TASK_REVIEW
+    assert detect_task("how available is this function?") == TASK_REVIEW
+    assert detect_task("is this code available?") == TASK_REVIEW
+    assert detect_task("is this function available?") == TASK_REVIEW
+    assert detect_task("what is the availability of this code?") == TASK_REVIEW
+    assert detect_task("how available is this water?") == TASK_GENERATE
+    assert detect_task("is this bag available?") == TASK_GENERATE
+    assert detect_task("write available code") == TASK_GENERATE
+    assert detect_task("write code with high availability") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how available this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how consistent is this code?") == TASK_REVIEW
