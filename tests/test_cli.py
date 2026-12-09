@@ -34,7 +34,9 @@ def test_support_command_flow(home, capsys):
     capsys.readouterr()
     assert main(["support", "where", "is", "my", "invoice?"]) == 0
     out = capsys.readouterr().out
-    assert "where is my invoice?" in out
+    # Ungrounded question: plain unknown, never an echo of the customer.
+    assert "You said" not in out
+    assert "won't guess" in out
     # An explicit request for a human escalates without a model answer.
     assert main(["support", "can", "I", "talk", "to", "a", "human"]) == 0
     out = capsys.readouterr().out

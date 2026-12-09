@@ -155,6 +155,19 @@ ESCALATION_RESPONSE = (
     "from here."
 )
 
+# When the model has no confident answer grounded in the company
+# material, the provider falls back to echoing the customer
+# ("[gravion-core] You said: ..."). A support bot must never send
+# that echo: the grounding rules say to state plainly that the
+# answer is not in the material and offer a human instead.
+UNKNOWN_RESPONSE = (
+    "I don't have that information in the material I can answer "
+    "from, so I won't guess. I can hand this over to a human on "
+    "our support team if you'd like."
+)
+
+_ECHO_FALLBACK_RE = re.compile(r"^\[[^\]]+\] You said: ", re.IGNORECASE)
+
 
 _ESCALATION_RE = re.compile(
     r"\b(?:" + "|".join(re.escape(phrase) for phrase in ESCALATION_PHRASES) + r")\b"
@@ -534,4 +547,7 @@ class SupportModule:
             {"role": "system", "content": ctx.system_context + SUPPORT_ADDENDUM},
             {"role": "user", "content": prompt},
         ]
-        return ctx.provider.complete(messages, model=ctx.model)
+        out = ctx.provider.complete(messages, model=ctx.model)
+        if _ECHO_FALLBACK_RE.match(out.strip()):
+            return UNKNOWN_RESPONSE
+        return out

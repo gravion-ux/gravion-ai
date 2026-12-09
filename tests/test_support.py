@@ -50,7 +50,10 @@ def _ctx(provider, model="gravion-core"):
 def test_support_instantiates_and_answers():
     module = default_registry().instantiate("support")
     out = module.run(_ctx(GravionCoreProvider()), "where is my invoice?")
-    assert "where is my invoice?" in out
+    # No company material covers invoices, so the grounding rules
+    # apply: say so plainly instead of echoing the customer.
+    assert "You said" not in out
+    assert "won't guess" in out
 
 
 def test_support_appends_grounding_addendum_and_passes_model():
@@ -293,7 +296,7 @@ def test_identity_questions_and_declined_humans(prompt, expected):
 def test_support_runtime_dev_end_to_end(make_config):
     runtime = GravionRuntime(make_config(mode="development"))
     out = runtime.support("how do I change my plan?")
-    assert "how do I change my plan?" in out
+    assert "won't guess" in out  # ungrounded: plain unknown, no echo
 
 
 def test_support_manifest_signs_and_verifies(issuer, support_module_copy):
@@ -353,7 +356,7 @@ def test_support_production_runs_with_license_and_signed_module(
         registry=_support_registry(support_module_copy),
     )
     out = runtime.support("how do I reset my password?")
-    assert "how do I reset my password?" in out
+    assert "won't guess" in out  # ungrounded: plain unknown, no echo
 
 
 def test_support_production_refuses_tampered_module(
