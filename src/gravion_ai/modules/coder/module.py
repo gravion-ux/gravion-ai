@@ -522,6 +522,30 @@ _REVIEW_RES = (
         r"quality|efficiency)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # The stability, maturity and production-readiness nouns
+    # ("what is the stability of this code?", "what is the
+    # maturity of this module?", "what is the production
+    # readiness of this code?") and the how-stable /
+    # how-mature shapes ("how stable is this code?", "how
+    # mature is this module?") ask for the same assessment
+    # review gives: the is-production-ready and
+    # reliability/robustness spellings already review, but
+    # these fell through to generation. A code object must
+    # be named in its code sense, so "what is the stability
+    # of this bridge?", "how mature is this cheese?" and
+    # "what is the production readiness of this factory?"
+    # keep their readings, and a generation opener still
+    # wins. Property questions (stable, maintainable,
+    # readable, portable) stay explain.
+    re.compile(
+        r"\bhow (?:stable|mature) is (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:stability|maturity|"
+        r"production[ -]readiness)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 

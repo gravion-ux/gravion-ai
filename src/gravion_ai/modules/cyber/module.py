@@ -843,6 +843,19 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # level ("length: long", "height: tall", "girth: wide",
 # "thickness: thick", "recurrence: common", "repetition:
 # often") state none.
+# The bare compactness/saturation/persistence/duration/
+# abundance labels state it the same way ("compactness:
+# high", "saturation: critical", "persistence: high",
+# "duration: high", "abundance: high" recorded none):
+# compactness and saturation name how packed the impact
+# is, as density/concentration already do, persistence
+# and duration how long it lasts, as recurrence already
+# does for how often, and abundance how much of it there
+# is, as quantity/amount already do. The sensitivity/
+# priority/urgency/confidence/likelihood axes and labels
+# naming no level ("compactness: dense", "saturation:
+# full", "persistence: lasting", "duration: long",
+# "abundance: many") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -866,7 +879,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|area|prevalence|mass|quantity|amount|surface"
     r"|frequency|incidence|visibility|heft|bulk|density"
     r"|concentration|occurrence|regularity|length|height"
-    r"|girth|thickness|recurrence|repetition))"
+    r"|girth|thickness|recurrence|repetition|compactness"
+    r"|saturation|persistence|duration|abundance))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

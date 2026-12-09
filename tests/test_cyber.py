@@ -1145,3 +1145,29 @@ def test_severity_bare_length_height_girth_thickness_recurrence_repetition_label
     assert parse_severity("recurrence: common") is None
     assert parse_severity("repetition: often") is None
     assert parse_severity("girth: 9") is None
+
+
+def test_severity_bare_compactness_saturation_persistence_duration_abundance_labels():
+    # Regression: bare compactness/saturation/persistence/
+    # duration/abundance labels recorded no severity;
+    # compactness/saturation name how packed it is,
+    # persistence/duration how long it lasts, abundance
+    # how much there is. Other axes and labels naming no
+    # level state none.
+    assert parse_severity("compactness: high") == "high"
+    assert parse_severity("saturation: critical") == "critical"
+    assert parse_severity("persistence: high") == "high"
+    assert parse_severity("duration: high") == "high"
+    assert parse_severity("abundance: high") == "high"
+    assert parse_severity("persistence: severe") == "high"
+    assert parse_severity("sensitivity compactness: high") is None
+    assert parse_severity("priority saturation: high") is None
+    assert parse_severity("urgency persistence: high") is None
+    assert parse_severity("confidence duration: high") is None
+    assert parse_severity("likelihood abundance: high") is None
+    assert parse_severity("compactness: dense") is None
+    assert parse_severity("saturation: full") is None
+    assert parse_severity("persistence: lasting") is None
+    assert parse_severity("duration: long") is None
+    assert parse_severity("abundance: many") is None
+    assert parse_severity("duration: 9") is None

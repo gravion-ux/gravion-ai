@@ -1386,3 +1386,46 @@ def test_safety_correctness_security_quality_efficiency_valid_idiomatic_review()
     assert detect_task("is this code portable?") == TASK_EXPLAIN
     assert detect_task("is this code safe?") == TASK_REVIEW
     assert detect_task("is this code idiomatic?") == TASK_REVIEW
+
+
+def test_stability_maturity_production_readiness_stable_mature_review():
+    # Regression: stability/maturity/production-readiness
+    # noun verdicts and how-stable/how-mature shapes about
+    # supplied code fell through to generation, while
+    # is-production-ready already reviewed. No code part
+    # named, a generation opener and a negated form keep
+    # their readings; property questions stay explain.
+    assert detect_task("what is the stability of this code?") == TASK_REVIEW
+    assert detect_task("what's the maturity of this module?") == TASK_REVIEW
+    assert (
+        detect_task("what is the production readiness of this code?")
+        == TASK_REVIEW
+    )
+    assert (
+        detect_task("what is the production-readiness of this function?")
+        == TASK_REVIEW
+    )
+    assert detect_task("how stable is this code?") == TASK_REVIEW
+    assert detect_task("how mature is this module?") == TASK_REVIEW
+    assert detect_task("what is the stability of this bridge?") == TASK_GENERATE
+    assert detect_task("what is the maturity of this wine?") == TASK_GENERATE
+    assert (
+        detect_task("what is the production readiness of this factory?")
+        == TASK_GENERATE
+    )
+    assert detect_task("how stable is this table?") == TASK_GENERATE
+    assert detect_task("how mature is this cheese?") == TASK_GENERATE
+    assert detect_task("write stable code") == TASK_GENERATE
+    assert detect_task("write code with high stability") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check the stability of this code, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code stable?") == TASK_EXPLAIN
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code portable?") == TASK_EXPLAIN
+    assert detect_task("is this code production ready?") == TASK_REVIEW
