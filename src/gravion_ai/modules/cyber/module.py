@@ -793,6 +793,17 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # and labels naming no level ("size: large", "span: wide",
 # "coverage: broad", "pervasiveness: widespread",
 # "influence: notable") state none.
+# The bare footprint/radius/perimeter/area/prevalence labels
+# state it the same way ("footprint: high", "radius:
+# critical", "perimeter: high", "area: high", "prevalence:
+# high" recorded none): footprint, radius, perimeter and
+# area name the extent of the impact, as extent/scale/scope/
+# size already do, and prevalence names how widely it is
+# spread, as spread/pervasiveness already do. The
+# sensitivity/priority/urgency/confidence/likelihood axes
+# and labels naming no level ("footprint: large", "radius:
+# wide", "perimeter: broad", "area: big", "prevalence:
+# common") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -812,7 +823,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|virulence|acuity|depth|reach|spread|salience|scope"
     r"|breadth|amplitude|prominence|width|range|volume"
     r"|proportion|dimension|size|span|coverage"
-    r"|pervasiveness|influence))"
+    r"|pervasiveness|influence|footprint|radius|perimeter"
+    r"|area|prevalence))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

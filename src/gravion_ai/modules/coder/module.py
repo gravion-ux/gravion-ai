@@ -410,6 +410,34 @@ _REVIEW_RES = (
         r"resilience|dependability)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # A vulnerability or insecurity verdict about supplied
+    # code asks for the same assessment review gives ("is
+    # this code vulnerable?", "how exploitable is this
+    # module?", "what is the vulnerability of this code?",
+    # "is this code insecure?"): the secure/safe spellings
+    # already review, but their negative counterparts fell
+    # through to generation. A code object must be named in
+    # its code sense, so "is this car vulnerable?" and "how
+    # vulnerable is this bridge?" keep their readings, and a
+    # generation opener still wins. Property questions
+    # (maintainable, readable, testable) stay explain: they
+    # ask what the code is like, not for the security
+    # verdict.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:vulnerable|exploitable|insecure|"
+        r"unsafe)\b"
+    ),
+    re.compile(
+        r"\bhow (?:vulnerable|exploitable|insecure|unsafe)"
+        r" is (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:vulnerability|"
+        r"exploitability|insecurity)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 

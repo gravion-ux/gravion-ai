@@ -1022,3 +1022,31 @@ def test_severity_bare_size_span_coverage_pervasiveness_influence_labels():
     assert parse_severity("pervasiveness: widespread") is None
     assert parse_severity("influence: notable") is None
     assert parse_severity("size: 9") is None
+
+
+def test_severity_bare_footprint_radius_perimeter_area_prevalence_labels():
+    # Regression: the bare footprint/radius/perimeter/area/
+    # prevalence labels ("footprint: high", "radius:
+    # critical", "perimeter: high", "area: high",
+    # "prevalence: high") recorded no severity; footprint,
+    # radius, perimeter and area name the extent of the
+    # impact and prevalence how widely it is spread.
+    # Sensitivity/priority/urgency/confidence/likelihood
+    # axes and labels naming no level state none.
+    assert parse_severity("footprint: high") == "high"
+    assert parse_severity("radius: critical") == "critical"
+    assert parse_severity("perimeter: high") == "high"
+    assert parse_severity("area: high") == "high"
+    assert parse_severity("prevalence: high") == "high"
+    assert parse_severity("footprint: severe") == "high"
+    assert parse_severity("sensitivity footprint: high") is None
+    assert parse_severity("priority radius: high") is None
+    assert parse_severity("urgency perimeter: high") is None
+    assert parse_severity("confidence area: high") is None
+    assert parse_severity("likelihood prevalence: high") is None
+    assert parse_severity("footprint: large") is None
+    assert parse_severity("radius: wide") is None
+    assert parse_severity("perimeter: broad") is None
+    assert parse_severity("area: big") is None
+    assert parse_severity("prevalence: common") is None
+    assert parse_severity("area: 9") is None

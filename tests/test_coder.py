@@ -1164,3 +1164,45 @@ def test_reliability_robustness_questions_detect_as_review():
     assert detect_task("is this code maintainable?") == TASK_EXPLAIN
     assert detect_task("how readable is this code?") == TASK_EXPLAIN
     assert detect_task("is this code secure?") == TASK_REVIEW
+
+
+def test_vulnerability_insecurity_questions_detect_as_review():
+    # Regression: vulnerability and insecurity verdicts about
+    # supplied code fell through to generation, while the
+    # secure/safe spellings already reviewed. No code part
+    # named, a generation opener and a negated form keep
+    # their readings; property questions stay explain.
+    assert detect_task("is this code vulnerable?") == TASK_REVIEW
+    assert detect_task("how vulnerable is this code?") == TASK_REVIEW
+    assert (
+        detect_task("what is the vulnerability of this code?")
+        == TASK_REVIEW
+    )
+    assert detect_task("is this code exploitable?") == TASK_REVIEW
+    assert detect_task("how exploitable is this module?") == TASK_REVIEW
+    assert (
+        detect_task("what is the exploitability of this code?")
+        == TASK_REVIEW
+    )
+    assert detect_task("is this code insecure?") == TASK_REVIEW
+    assert detect_task("how insecure is this code?") == TASK_REVIEW
+    assert (
+        detect_task("what is the insecurity of this code?")
+        == TASK_REVIEW
+    )
+    assert detect_task("is this code unsafe?") == TASK_REVIEW
+    assert detect_task("how unsafe is this function?") == TASK_REVIEW
+    assert detect_task("is this car vulnerable?") == TASK_GENERATE
+    assert detect_task("how vulnerable is this bridge?") == TASK_GENERATE
+    assert detect_task("write vulnerable code") == TASK_GENERATE
+    assert detect_task("write code that is vulnerable") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check if this code is vulnerable, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code secure?") == TASK_REVIEW
