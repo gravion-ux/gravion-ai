@@ -890,3 +890,33 @@ def test_severity_bare_weight_intensity_effect_labels():
     assert parse_severity("weight: heavy") is None
     assert parse_severity("intensity: bright") is None
     assert parse_severity("effect: none") is None
+
+
+def test_severity_bare_potency_strength_lethality_labels():
+    # Regression: the bare potency/strength/force/pressure/
+    # criticalness/dangerousness/harmfulness/destructiveness/
+    # lethality/toxicity/virulence/acuity labels ("potency:
+    # high", "strength: critical", "lethality: high")
+    # recorded no severity. Sensitivity/priority/urgency/
+    # confidence/likelihood axes and labels naming no level
+    # state none.
+    assert parse_severity("potency: high") == "high"
+    assert parse_severity("strength: critical") == "critical"
+    assert parse_severity("force: high") == "high"
+    assert parse_severity("pressure: severe") == "high"
+    assert parse_severity("criticalness: high") == "high"
+    assert parse_severity("dangerousness: high") == "high"
+    assert parse_severity("harmfulness: high") == "high"
+    assert parse_severity("destructiveness: critical") == "critical"
+    assert parse_severity("lethality: high") == "high"
+    assert parse_severity("toxicity: high") == "high"
+    assert parse_severity("virulence: low") == "low"
+    assert parse_severity("acuity: high") == "high"
+    assert parse_severity("sensitivity potency: high") is None
+    assert parse_severity("priority strength: high") is None
+    assert parse_severity("urgency force: high") is None
+    assert parse_severity("confidence lethality: high") is None
+    assert parse_severity("likelihood toxicity: high") is None
+    assert parse_severity("potency: 9") is None
+    assert parse_severity("strength: strong") is None
+    assert parse_severity("acuity: sharp") is None

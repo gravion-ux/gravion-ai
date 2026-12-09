@@ -747,7 +747,14 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # a trailing rating/level/weight word ("sensitivity rating:
 # high" recorded high) — as do the priority/urgency/
 # confidence/likelihood axes and labels naming no level
-# ("weight: 9", "weight: heavy").
+# ("weight: 9", "weight: heavy"). The bare potency/strength/
+# force/pressure/criticalness/dangerousness/harmfulness/
+# destructiveness/lethality/toxicity/virulence/acuity labels
+# state it the same way ("potency: high", "strength:
+# critical", "lethality: high" recorded none), while the
+# sensitivity/priority/urgency/confidence/likelihood axes and
+# labels naming no level ("potency: 9", "strength: strong")
+# state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -761,7 +768,10 @@ _LABEL_LEVEL_RE = re.compile(
     r"|extent|degree|scale|exposure|seriousness|gravity"
     r"|consequence|harm|damage|hazard|peril|concern|warning"
     r"|alarm|problem|incident|vulnerability|weakness|flaw"
-    r"|defect|fault|menace|weight|intensity|effect))"
+    r"|defect|fault|menace|weight|intensity|effect|potency"
+    r"|strength|force|pressure|criticalness|dangerousness"
+    r"|harmfulness|destructiveness|lethality|toxicity"
+    r"|virulence|acuity))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

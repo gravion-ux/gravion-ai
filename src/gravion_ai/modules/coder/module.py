@@ -935,6 +935,61 @@ _EXPLAIN_RES = (
         r"\bwhat are the default values?\b[^.?!]*"
         r"\b(?:parameters|arguments)\b"
     ),
+    # An authorship, history, entry-point, call-graph or
+    # structure question asks about supplied code the same way
+    # ("who wrote this function?", "when was this code last
+    # changed?", "what is the entry point of this code?",
+    # "what functions does this code call?", "what classes
+    # does this file define?", "how is this code
+    # structured?"): they fell through to generation. A code
+    # object must be named in its code sense, so "who wrote
+    # this book?", "what is the entry point of this
+    # building?" and "how is this essay structured?" keep
+    # their readings, and a generation opener still wins.
+    re.compile(
+        r"\bwho (?:wrote|owns|maintains|authored|created) "
+        r"(?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwho last (?:modified|changed|edited|touched) "
+        r"(?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhen was (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:last )?(?:changed|modified|written|created|updated)\b"
+    ),
+    re.compile(
+        r"\bhow old is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:history|entry point|main entry point)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhere does (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:start|begin)\b"
+    ),
+    re.compile(
+        r"\bwhere does execution (?:start|begin)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\b(?:what|which) (?:functions?|methods?|classes|modules?) "
+        r"does (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:call|use|define|contain)\b"
+    ),
+    re.compile(
+        r"\bwhat does (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bcall\b"
+    ),
+    re.compile(
+        r"\b(?:what|which) (?:classes|functions?|methods?) are "
+        r"defined\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bhow is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:structured|organized|organised|laid out)\b"
+    ),
 )
 
 

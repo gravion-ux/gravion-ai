@@ -863,3 +863,58 @@ def test_framework_runtime_license_optional_parameter_questions_detect_as_explai
         )
         == TASK_REVIEW
     )
+
+
+def test_authorship_history_entry_call_graph_structure_questions_detect_as_explain():
+    # Regression: authorship, history, entry-point, call-graph
+    # and structure questions about supplied code fell through
+    # to generation. No code part named, a generation opener
+    # and a negated form keep their readings.
+    assert detect_task("who wrote this function?") == TASK_EXPLAIN
+    assert detect_task("who owns this code?") == TASK_EXPLAIN
+    assert detect_task("who last modified this code?") == TASK_EXPLAIN
+    assert detect_task("when was this code last changed?") == TASK_EXPLAIN
+    assert detect_task("how old is this code?") == TASK_EXPLAIN
+    assert detect_task("what is the history of this file?") == TASK_EXPLAIN
+    assert (
+        detect_task("what is the entry point of this code?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("where does this program start?") == TASK_EXPLAIN
+    assert (
+        detect_task("where does execution start in this code?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("what functions does this code call?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("which functions does this function call?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("what does this function call?") == TASK_EXPLAIN
+    assert detect_task("what classes does this file define?") == TASK_EXPLAIN
+    assert (
+        detect_task("which classes are defined in this module?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("how is this code structured?") == TASK_EXPLAIN
+    assert detect_task("how is this module organized?") == TASK_EXPLAIN
+    assert detect_task("who wrote this book?") == TASK_GENERATE
+    assert (
+        detect_task("what is the entry point of this building?")
+        == TASK_GENERATE
+    )
+    assert detect_task("how is this essay structured?") == TASK_GENERATE
+    assert detect_task("who owns this house?") == TASK_GENERATE
+    assert (
+        detect_task("write code to show who wrote this function")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task(
+            "do not explain who wrote this code, just review this code"
+        )
+        == TASK_REVIEW
+    )
