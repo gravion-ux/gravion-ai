@@ -6,7 +6,7 @@
     "entrypoint": "gravion_ai.modules.chat.module:ChatModule",
     "files": {
       "__init__.py": "b38ee9ed2d486ed9193d8bc0455f68c29c0cdbc006ccf502762be58467127e7b",
-      "module.py": "1e0d6d8f1ecbeb81de02963e797f95cd932377e6f69ff390b4182a02111221fd"
+      "module.py": "a0f117fa2ce6179dfd4ae4e63cbaf64ccb3724d6b39cec2d22271911a507b5f4"
     }
   },
   "signature": "",

@@ -266,6 +266,16 @@ OMNI_RESPONSE = (
     "offline with no API key."
 )
 
+INVESTOR_RESPONSE = (
+    "Gravion is open to investors and acquisition interest. "
+    "It is a modular AI platform built by Priyanshu Kumar "
+    "Thakur: 17 bundled models, 15 modules and a live "
+    "browser demo, with the built-in models running fully "
+    "offline. Interested investors or buyers can reach "
+    "Priyanshu Kumar Thakur through the Gravion demo and "
+    "code pages."
+)
+
 HARDWARE_RESPONSE = (
     "No — Gravion needs no GPU. The built-in models run "
     "fully offline on a normal laptop with no network "
@@ -604,6 +614,12 @@ _PRICE = re.compile(
     r"gravion ka price|gravion ki price|gravion ka daam|"
     r"gravion kitne ka hai|gravion ki keemat)\b"
 )
+_INVESTOR = re.compile(
+    r"\b(?:invest in gravion|investing in gravion|"
+    r"buy gravion|acquire gravion|acquisition of gravion|"
+    r"who owns gravion|gravion owner|owner of gravion|"
+    r"pricing plans|gravion investment)\b"
+)
 _COMPANY = re.compile(
     r"\b(?:use gravion for my company|gravion for my company|"
     r"use gravion in my company|can companies use gravion|"
@@ -807,6 +823,8 @@ def opening_response(prompt: str) -> str | None:
     # price check runs first; every price pattern names
     # a price, cost or pricing ask, so plain about asks
     # still reach the introduction below.
+    if _INVESTOR.search(text) and words <= 8:
+        return INVESTOR_RESPONSE
     if _PRICE.search(text) and words <= 8:
         return PRICE_RESPONSE
     if _ABOUT.search(text) and words <= 8:

@@ -126,3 +126,13 @@ def test_conversational_tasks_stay_with_the_model():
     assert opening_response("write a thank you note") is None
     assert opening_response("translate how are you into hindi") is None
     assert opening_response("thank you for the report, now summarise it") is None
+
+
+def test_investor_questions_answered():
+    for prompt in (
+        "invest in gravion",
+        "can i buy gravion",
+        "who owns gravion",
+        "pricing plans",
+    ):
+        assert "open to investors" in opening_response(prompt)
