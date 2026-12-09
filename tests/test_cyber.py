@@ -1201,3 +1201,38 @@ def test_severity_bare_stretch_dominance_permanence_longevity_tenacity_solidity_
     assert parse_severity("tenacity: strong") is None
     assert parse_severity("solidity: firm") is None
     assert parse_severity("solidity: 9") is None
+
+
+def test_severity_bare_endurance_lifespan_hardiness_toughness_rigidity_stiffness_firmness_sturdiness_labels():
+    # Regression: bare endurance/lifespan/hardiness/
+    # toughness/rigidity/stiffness/firmness/sturdiness labels
+    # recorded no severity; endurance/lifespan/hardiness name
+    # how long it lasts, toughness/rigidity/stiffness/
+    # firmness/sturdiness how firmly it is established.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("endurance: high") == "high"
+    assert parse_severity("lifespan: critical") == "critical"
+    assert parse_severity("hardiness: high") == "high"
+    assert parse_severity("toughness: high") == "high"
+    assert parse_severity("rigidity: high") == "high"
+    assert parse_severity("stiffness: high") == "high"
+    assert parse_severity("firmness: high") == "high"
+    assert parse_severity("sturdiness: high") == "high"
+    assert parse_severity("endurance: severe") == "high"
+    assert parse_severity("sensitivity endurance: high") is None
+    assert parse_severity("priority lifespan: high") is None
+    assert parse_severity("urgency hardiness: high") is None
+    assert parse_severity("confidence toughness: high") is None
+    assert parse_severity("likelihood rigidity: high") is None
+    assert parse_severity("sensitivity stiffness: high") is None
+    assert parse_severity("priority firmness: high") is None
+    assert parse_severity("urgency sturdiness: high") is None
+    assert parse_severity("endurance: lasting") is None
+    assert parse_severity("lifespan: long") is None
+    assert parse_severity("hardiness: hardy") is None
+    assert parse_severity("toughness: tough") is None
+    assert parse_severity("rigidity: rigid") is None
+    assert parse_severity("stiffness: stiff") is None
+    assert parse_severity("firmness: firm") is None
+    assert parse_severity("sturdiness: sturdy") is None
+    assert parse_severity("sturdiness: 9") is None

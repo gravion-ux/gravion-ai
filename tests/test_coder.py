@@ -1472,3 +1472,48 @@ def test_durability_longevity_fault_tolerance_durable_review():
     assert detect_task("how long-lived is this module?") == TASK_REVIEW
     assert detect_task("how fault tolerant is this code?") == TASK_REVIEW
     assert detect_task("is this code fault tolerant?") == TASK_REVIEW
+
+
+def test_endurance_lifespan_hardiness_toughness_enduring_hardy_tough_review():
+    # Regression: endurance/lifespan/hardiness/toughness noun
+    # verdicts, how-enduring/hardy/tough and
+    # is-durable/enduring/hardy/tough shapes about supplied
+    # code fell through to generation, while
+    # durability/longevity and how-durable already reviewed.
+    # No code part named, a generation opener and a negated
+    # form keep their readings; property questions stay
+    # explain.
+    assert detect_task("what is the endurance of this code?") == TASK_REVIEW
+    assert detect_task("what's the lifespan of this module?") == TASK_REVIEW
+    assert detect_task("what is the hardiness of this code?") == TASK_REVIEW
+    assert detect_task("what is the toughness of this function?") == TASK_REVIEW
+    assert detect_task("how enduring is this code?") == TASK_REVIEW
+    assert detect_task("how hardy is this module?") == TASK_REVIEW
+    assert detect_task("how tough is this code?") == TASK_REVIEW
+    assert detect_task("is this code durable?") == TASK_REVIEW
+    assert detect_task("is this code enduring?") == TASK_REVIEW
+    assert detect_task("is this module hardy?") == TASK_REVIEW
+    assert detect_task("is this function tough?") == TASK_REVIEW
+    assert detect_task("what is the endurance of this bridge?") == TASK_GENERATE
+    assert detect_task("what is the lifespan of this tree?") == TASK_GENERATE
+    assert detect_task("what is the hardiness of this plant?") == TASK_GENERATE
+    assert detect_task("what is the toughness of this material?") == TASK_GENERATE
+    assert detect_task("how enduring is this table?") == TASK_GENERATE
+    assert detect_task("how hardy is this plant?") == TASK_GENERATE
+    assert detect_task("how tough is this steak?") == TASK_GENERATE
+    assert detect_task("is this steak tough?") == TASK_GENERATE
+    assert detect_task("write enduring code") == TASK_GENERATE
+    assert detect_task("write code with high endurance") == TASK_GENERATE
+    assert detect_task("write tough code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check the endurance of this code, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code portable?") == TASK_EXPLAIN
+    assert detect_task("how durable is this code?") == TASK_REVIEW
+    assert detect_task("what is the durability of this code?") == TASK_REVIEW

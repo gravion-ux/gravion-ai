@@ -869,6 +869,21 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # wide", "dominance: total", "permanence: lasting",
 # "longevity: long", "tenacity: strong", "solidity: firm")
 # state none.
+# The bare endurance/lifespan/hardiness/toughness/rigidity/
+# stiffness/firmness/sturdiness labels state it the same way
+# ("endurance: high", "lifespan: critical", "hardiness:
+# high", "toughness: high", "rigidity: high", "stiffness:
+# high", "firmness: high", "sturdiness: high" recorded
+# none): endurance, lifespan and hardiness name how long it
+# lasts, as persistence/duration/longevity already do, and
+# toughness, rigidity, stiffness, firmness and sturdiness
+# how firmly it is established, as strength/solidity
+# already do. The sensitivity/priority/urgency/confidence/
+# likelihood axes and labels naming no level ("endurance:
+# lasting", "lifespan: long", "hardiness: hardy",
+# "toughness: tough", "rigidity: rigid", "stiffness:
+# stiff", "firmness: firm", "sturdiness: sturdy") state
+# none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -894,7 +909,9 @@ _LABEL_LEVEL_RE = re.compile(
     r"|concentration|occurrence|regularity|length|height"
     r"|girth|thickness|recurrence|repetition|compactness"
     r"|saturation|persistence|duration|abundance|stretch"
-    r"|dominance|permanence|longevity|tenacity|solidity))"
+    r"|dominance|permanence|longevity|tenacity|solidity"
+    r"|endurance|lifespan|hardiness|toughness|rigidity"
+    r"|stiffness|firmness|sturdiness))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

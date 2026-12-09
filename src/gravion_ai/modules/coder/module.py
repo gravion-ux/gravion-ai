@@ -569,6 +569,34 @@ _REVIEW_RES = (
         r"fault[ -]tolerance)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # The endurance, lifespan, hardiness and toughness nouns
+    # ("what is the endurance of this code?", "what is the
+    # lifespan of this module?", "what is the hardiness of
+    # this code?", "what is the toughness of this function?")
+    # and the how-enduring / how-hardy / how-tough and
+    # is-durable / is-enduring / is-hardy / is-tough shapes
+    # ask for the same assessment review gives: the
+    # durability/longevity and how-durable spellings already
+    # review, but these fell through to generation. A code
+    # object must be named in its code sense, so "what is
+    # the endurance of this bridge?", "how hardy is this
+    # plant?" and "is this steak tough?" keep their
+    # readings, and a generation opener still wins. Property
+    # questions (maintainable, readable, portable) stay
+    # explain.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:durable|enduring|hardy|tough)\b"
+    ),
+    re.compile(
+        r"\bhow (?:enduring|hardy|tough) is (?:this|the)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:endurance|lifespan|"
+        r"hardiness|toughness)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 
