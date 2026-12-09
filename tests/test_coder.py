@@ -615,3 +615,44 @@ def test_role_package_dependency_where_questions_detect_as_explain():
         )
         == TASK_REVIEW
     )
+
+
+def test_return_type_signature_caller_structure_questions_detect_as_explain():
+    # Regression: return-type, signature, structure, caller,
+    # belonging, side-effect and exception questions about
+    # supplied code fell through to generation. No code part
+    # named, a generation opener and a negated form keep
+    # their readings.
+    assert detect_task("what type does this function return?") == TASK_EXPLAIN
+    assert detect_task("what is the return type of this function?") == TASK_EXPLAIN
+    assert detect_task("what is the signature of this function?") == TASK_EXPLAIN
+    assert detect_task("what methods does this class have?") == TASK_EXPLAIN
+    assert detect_task("what are the fields of this class?") == TASK_EXPLAIN
+    assert detect_task("what properties does this object have?") == TASK_EXPLAIN
+    assert detect_task("who calls this function?") == TASK_EXPLAIN
+    assert detect_task("what calls this method?") == TASK_EXPLAIN
+    assert detect_task("which functions call this function?") == TASK_EXPLAIN
+    assert detect_task("what class does this method belong to?") == TASK_EXPLAIN
+    assert detect_task("which module does this function belong to?") == TASK_EXPLAIN
+    assert detect_task("which file is this function in?") == TASK_EXPLAIN
+    assert detect_task("how is this function called?") == TASK_EXPLAIN
+    assert detect_task("what are the side effects of this function?") == TASK_EXPLAIN
+    assert detect_task("what exceptions does this function raise?") == TASK_EXPLAIN
+    assert detect_task("what type of car should i buy?") == TASK_GENERATE
+    assert detect_task("which file should i upload?") == TASK_GENERATE
+    assert detect_task("who calls this meeting?") == TASK_GENERATE
+    assert (
+        detect_task("what are the side effects of this medicine?")
+        == TASK_GENERATE
+    )
+    assert detect_task("what is the signature of this petition?") == TASK_GENERATE
+    assert (
+        detect_task("write code to show what type this function returns")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task(
+            "do not explain what type does this function return, just review this code"
+        )
+        == TASK_REVIEW
+    )

@@ -694,6 +694,64 @@ _EXPLAIN_RES = (
         r"\bwhere does (?:this|the)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b[^.?!]*\bget (?:defined|called|used)\b"
     ),
+    # A return-type, signature, structure, caller, belonging,
+    # side-effect or exception question asks about supplied
+    # code the same way ("what type does this function
+    # return?", "what is the signature of this function?",
+    # "what methods does this class have?", "who calls this
+    # function?", "which file is this function in?", "what
+    # are the side effects of this code?", "what exceptions
+    # does this function raise?"): they fell through to
+    # generation. A code object must be named in its code
+    # sense, so "what type of car should i buy?", "which
+    # file should i upload?", "who calls this meeting?" and
+    # "what are the side effects of this medicine?" keep
+    # their readings, and a generation opener still wins.
+    re.compile(
+        r"\bwhat (?:type|kind)(?: of \w+)? does (?:this|the)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b[^.?!]*\breturn\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:return type|signature)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat (?:fields|methods|properties|attributes) does "
+        r"(?:this|the)\b[^.?!]*\b(?:class|object|module)\b"
+        r"[^.?!]*\bhave\b"
+    ),
+    re.compile(
+        r"\bwhat are the (?:fields|methods|properties|attributes)\b"
+        r"[^.?!]*\b(?:class|object|module)\b"
+    ),
+    re.compile(
+        r"\b(?:who|what) calls (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhich (?:functions?|methods?|classes|modules?) call "
+        r"(?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\b(?:what|which) (?:class|module|file) does (?:this|the)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b[^.?!]*\bbelong to\b"
+    ),
+    re.compile(
+        r"\bwhich file is (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b[^.?!]*\bin\b"
+    ),
+    re.compile(
+        r"\bhow is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bcalled\b"
+    ),
+    re.compile(
+        r"\bwhat are the side effects\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat exceptions? does (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b[^.?!]*\b(?:raise|throw)\b"
+    ),
 )
 
 

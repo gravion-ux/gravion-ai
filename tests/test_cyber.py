@@ -757,3 +757,30 @@ def test_severity_bare_score_band_category_tier_class_labels():
     assert parse_severity("category: confidential") is None
     assert parse_severity("tier: gold") is None
     assert parse_severity("class: a") is None
+
+
+def test_severity_bare_verdict_outcome_conclusion_rank_labels():
+    # Regression: the bare verdict/outcome/conclusion/
+    # determination/disposition/rank/ranking labels
+    # ("verdict: critical", "outcome: high", "conclusion:
+    # critical", "rank: high") recorded no severity.
+    # Priority/urgency/confidence/likelihood axes and labels
+    # naming no level state none.
+    assert parse_severity("verdict: critical") == "critical"
+    assert parse_severity("verdict is severe") == "high"
+    assert parse_severity("outcome: high") == "high"
+    assert parse_severity("conclusion: critical") == "critical"
+    assert parse_severity("determination: high") == "high"
+    assert parse_severity("disposition: severe") == "high"
+    assert parse_severity("rank: high") == "high"
+    assert parse_severity("ranking: low") == "low"
+    assert parse_severity("priority verdict: high") is None
+    assert parse_severity("urgency outcome: high") is None
+    assert parse_severity("confidence conclusion: high") is None
+    assert parse_severity("likelihood determination: high") is None
+    assert parse_severity("priority rank: high") is None
+    assert parse_severity("verdict: approved") is None
+    assert parse_severity("outcome: passed") is None
+    assert parse_severity("conclusion: pending") is None
+    assert parse_severity("rank: 3") is None
+    assert parse_severity("disposition: closed") is None
