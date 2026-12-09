@@ -130,8 +130,8 @@
             "context_window": null,
             "id": "gravion-audio",
             "name": "Gravion Audio",
-            "notes": "Includes local sparse n-gram classifier weights (32,615 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Audio seed corpus (196 examples, 49 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide music briefs and arrangement planning; the music module's local paths remain available offline.",
-            "parameter_count": 32615,
+            "notes": "Includes local sparse n-gram classifier weights (134,950 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Audio seed corpus (392 examples, 88 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key. The trained local weights guide music briefs and arrangement planning; the music module's local paths remain available offline.",
+            "parameter_count": 134950,
             "status": "available",
             "tiers": [
                 "tier-1-complete",
@@ -140,7 +140,7 @@
                 "tier-4-advanced"
             ],
             "weights_artifact": "data/gravion-audio-weights.json",
-            "weights_sha256": "239da9f407b794be9888b1e0d0b4bd97dfc2d4ecd89002b5c0383f279b141a76",
+            "weights_sha256": "c789aa86b598ce2d44de82308936a7b4f7b76b9035dad70b6ffd5cb453a3d339",
             "weights_status": "included"
         },
         {

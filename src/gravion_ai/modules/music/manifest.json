@@ -6,7 +6,7 @@
     "entrypoint": "gravion_ai.modules.music.module:MusicModule",
     "files": {
       "__init__.py": "96d9e8fef55233dfeededa2677f7752f0fb03c5f242abf4451b8d18036f3bc7f",
-      "module.py": "70cad76c79a565c49c3996035b540742ebeb5f93950eb3caf0e62983408f5c38"
+      "module.py": "00a27241d05b46040d04da656b810886f9d9421eac692bf3a4e3d36053641c40"
     }
   },
   "signature": "",

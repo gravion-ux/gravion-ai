@@ -16,7 +16,13 @@ from gravion_ai.modules.music.module import (
     is_playlist_request,
     parse_activity,
     parse_duration,
+    parse_genres,
+    parse_instruments,
     parse_moods,
+    INSTRUMENT_PROFILES,
+    instrument_profiles,
+    parse_production,
+    profile_lines,
     playlist_response,
     track_plan,
 )
@@ -363,3 +369,87 @@ def test_plain_feeling_moods():
     assert parse_moods("calm relaxing tune") == ["calm", "relaxing"]
     assert parse_moods("angry metal song") == ["angry"]
     assert parse_moods("happy but not energetic") == ["happy"]
+
+
+def test_rain_ballad_and_production_moods():
+    # Regression: dreamy/nostalgic/soulful briefs recorded no mood.
+    assert parse_moods("a dreamy nostalgic ballad") == ["dreamy", "nostalgic"]
+    assert parse_moods("a soulful groovy track") == ["soulful", "groovy"]
+    assert parse_moods("mellow melancholic strings") == ["mellow", "melancholic"]
+    assert parse_moods("not dreamy, make it groovy") == ["groovy"]
+
+
+def test_brief_records_genre_instruments_and_production():
+    prompt = (
+        "a dreamy hindi rain ballad with bansuri, piano arpeggio, "
+        "half-time drums and soft reverb, not techno"
+    )
+    assert parse_genres(prompt) == ["ballad"]
+    assert parse_instruments(prompt) == ["bansuri", "piano", "drums"]
+    assert parse_production(prompt) == ["arpeggio", "half-time", "reverb"]
+    brief = build_brief(prompt)
+    assert "Genre: ballad" in brief
+    assert "Instruments: bansuri, piano, drums" in brief
+    assert "Production: arpeggio, half-time, reverb" in brief
+    # Unstated shape adds no invented lines.
+    plain = build_brief("a track for the launch")
+    assert "Genre:" not in plain
+    assert "Instruments:" not in plain
+    assert "Production:" not in plain
+
+
+def test_production_terms_parse_in_request_order():
+    prompt = "draw it in the piano roll, add an oscillator, lfo, filter, delay and mixer automation"
+    assert parse_production(prompt) == [
+        "piano roll", "oscillator", "lfo", "filter", "delay", "mixer", "automation",
+    ]
+    assert parse_genres("a ghazal, not qawwali") == ["ghazal"]
+    assert parse_instruments("tabla and sitar, without drums") == ["tabla", "sitar"]
+
+
+def test_music_runtime_answers_rain_ballad_and_production_briefs(make_config):
+    runtime = GravionRuntime(make_config(mode="development", model="gravion-audio"))
+    out = runtime.music(
+        "plan a hindi rain ballad with soft half time drums and piano arpeggio"
+    )
+    assert "half-time" in out and "arpeggio" in out
+    out = runtime.music("explain how to draw a melody in the piano roll")
+    assert "piano roll" in out
+    out = runtime.music("explain oscillator waveforms in a subtractive synth")
+    assert "sawtooth" in out
+
+
+def test_instrument_profiles_cover_named_instruments():
+    # Every instrument the brief can name carries a full
+    # natural-sound profile: attack, decay, harmonics,
+    # velocity, humanization and space.
+    from gravion_ai.modules.music.module import INSTRUMENTS
+
+    for name in INSTRUMENTS:
+        assert name in INSTRUMENT_PROFILES, name
+        assert len(INSTRUMENT_PROFILES[name]) == 6
+        assert all(INSTRUMENT_PROFILES[name])
+    profiles = instrument_profiles("piano and tabla, without drums")
+    assert [name for name, _ in profiles] == ["piano", "tabla"]
+
+
+def test_brief_and_plan_include_instrument_profiles():
+    brief = build_brief("rain ballad with piano and bansuri")
+    assert "Instrument profiles (natural-sound parameters):" in brief
+    assert "- piano: attack" in brief
+    assert "humanize timing" in brief
+    assert "- bansuri:" in brief
+    plan = track_plan("a track with guitar and drums")
+    assert "Instrument profiles:" in plan
+    assert "- guitar:" in plan and "- drums:" in plan
+    # No instrument named, no profile invented.
+    assert profile_lines("a track for the launch") == []
+    assert "Instrument profiles" not in build_brief("a track for the launch")
+
+
+def test_music_runtime_answers_instrument_profile_briefs(make_config):
+    runtime = GravionRuntime(make_config(mode="development", model="gravion-audio"))
+    out = runtime.music("describe a natural piano sound profile")
+    assert "hammer attack" in out and "velocity layers" in out
+    out = runtime.music("explain instrument profiles for natural sound")
+    assert "attack" in out and "sampled instruments" in out

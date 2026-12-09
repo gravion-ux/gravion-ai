@@ -146,6 +146,43 @@ MOODS = (
     "peaceful",
     "relaxing",
     "angry",
+    # Rain-ballad and production briefs state these moods
+    # ("a dreamy nostalgic ballad", "a soulful groovy
+    # track", "mellow melancholic strings"); none recorded.
+    "dreamy",
+    "nostalgic",
+    "melancholic",
+    "soulful",
+    "groovy",
+    "mellow",
+)
+
+# Genre, instrument and production vocabularies the brief
+# understands, collected like the moods (request order, word
+# boundaries, negation guard) so a brief such as "a Hindi
+# rain ballad, bansuri and piano arpeggio, soft reverb"
+# records its shape instead of handing the model defaults.
+GENRES = (
+    "ballad", "ghazal", "qawwali", "sufi", "bhangra",
+    "hip hop", "trap", "house", "techno", "ambient",
+    "metal", "country", "jazz", "blues", "reggae",
+    "funk", "folk", "pop", "rock", "synthwave",
+    "orchestral", "classical", "raga",
+)
+
+INSTRUMENTS = (
+    "piano", "guitar", "tabla", "sitar", "harmonium",
+    "bansuri", "violin", "cello", "saxophone", "trumpet",
+    "flute", "drums", "bass", "harmonica", "ukulele",
+    "harp", "dhol", "fiddle", "strings", "choir",
+)
+
+PRODUCTION_TERMS = (
+    "arpeggio", "half-time", "piano roll", "step sequencer",
+    "oscillator", "filter", "lfo", "reverb", "delay",
+    "mixer", "sidechain", "automation", "quantize",
+    "swing", "mastering", "sampler", "synth", "midi",
+    "tempo", "eq", "compression",
 )
 
 _DURATION_RE = re.compile(
@@ -304,17 +341,111 @@ def parse_moods(prompt: str) -> list[str]:
     return [mood for _start, mood in sorted(found)]
 
 
+def _parse_terms(prompt: str, terms: tuple[str, ...]) -> list[str]:
+    text = prompt.lower()
+    found = []
+    for term in terms:
+        for match in re.finditer(r"\b" + re.escape(term) + r"\b", text):
+            if not _negated_before(text, match.start()):
+                found.append((match.start(), term))
+                break
+    return [term for _start, term in sorted(found)]
+
+
+def parse_genres(prompt: str) -> list[str]:
+    """Collect the brief's genre words, in request order."""
+    return _parse_terms(prompt, GENRES)
+
+
+def parse_instruments(prompt: str) -> list[str]:
+    """Collect the brief's instrument words, in request order."""
+    return _parse_terms(prompt, INSTRUMENTS)
+
+
+def parse_production(prompt: str) -> list[str]:
+    """Collect production/synth terms, in request order."""
+    return _parse_terms(prompt, PRODUCTION_TERMS)
+
+
+# Instrument profiles: the natural-sound parameters a brief
+# hands to whoever (or whatever) renders the audio. This is a
+# planning/classifier brain, not audio synthesis: the profile
+# states how an instrument should behave -- attack, decay,
+# harmonic content, velocity layers, humanization and space --
+# while sampled instruments remain a separate rendering layer.
+# (attack, decay, harmonics, velocity, humanization, space)
+INSTRUMENT_PROFILES = {
+    "piano": ("fast hammer attack", "long natural decay, pedal resonance", "rich harmonics that darken as the note decays", "wide velocity layers, soft notes mellow and loud notes bright", "timing +/-8ms, velocity +/-10, slight chord spread", "medium hall reverb, pre-delay so the attack stays clear"),
+    "strings": ("slow bowed attack, faster for short notes", "sustained with gentle release", "warm upper harmonics, vibrato widening on long notes", "bow pressure follows velocity, swells instead of steps", "timing +/-15ms per desk, vibrato rate varies", "large hall reverb, ensemble width"),
+    "guitar": ("plucked attack with pick or fingertip noise", "medium decay, muted notes much shorter", "bright harmonics on pluck, mellowing quickly", "velocity changes brightness more than volume", "timing +/-10ms, strums spread across strings", "small room reverb, close and dry for rhythm"),
+    "tabla": ("sharp finger attack, resonant bayan bend", "short decay, ringing dayan edge tones", "pitched harmonic overtones tuned to the tonic", "accent strokes much louder than filler strokes", "timing +/-6ms, accents lean into the beat", "dry close sound, very light room"),
+    "dhol": ("heavy stick attack on the bass skin", "punchy decay with skin resonance", "deep fundamental with bright rim clicks", "strong accents drive the groove", "timing +/-8ms, swing on offbeats", "outdoor space, short bright reverb"),
+    "flute": ("breathy soft attack", "sustained, ends with breath release", "mostly fundamental, gentle second harmonic, breath noise", "velocity adds breath and brightness", "timing +/-12ms, ornament slides between notes", "medium hall, airy tail"),
+    "bansuri": ("breathy soft attack with finger slides", "sustained, gamak ornaments between notes", "pure fundamental with breath noise", "soft dynamics, phrases breathe", "timing +/-12ms, slides and grace notes", "medium hall, airy tail"),
+    "bass": ("round fingered attack", "sustained low decay", "strong fundamental, harmonics kept low", "even velocity, accents on downbeats", "timing +/-5ms locked to kick", "dry and centred, no reverb"),
+    "drums": ("instant stick attack", "kick and snare short, cymbals long", "noise burst plus body resonance", "ghost notes far softer than backbeats", "timing +/-7ms, hats swing, velocity accents", "room reverb on snare, dry kick"),
+    "harmonium": ("reed attack with bellows swell", "sustained while bellows pump", "reedy harmonics, slight chorus from paired reeds", "dynamics follow bellows pressure", "timing +/-15ms, chords breathe", "small hall, warm tail"),
+    "sitar": ("plucked attack with buzzing bridge", "long shimmering decay, sympathetic strings ring", "bright harmonics plus sympathetic resonance", "velocity brightens the buzz", "timing +/-10ms, meend bends between notes", "medium hall, spacious tail"),
+    "violin": ("bowed attack, bite on accents", "sustained, vibrato release", "singing upper harmonics", "bow speed follows phrasing", "timing +/-12ms, vibrato varies", "large hall reverb"),
+    "cello": ("bowed attack, slower in low register", "sustained warm release", "deep fundamental, warm harmonics", "swells under the melody", "timing +/-12ms", "large hall reverb"),
+    "saxophone": ("tongued attack with breath", "sustained, fall-offs at phrase ends", "rich harmonics, growl at high velocity", "velocity adds edge and vibrato", "timing +/-10ms, scoops into notes", "medium hall, plate-style tail"),
+    "trumpet": ("bright tongued attack", "sustained, clean release", "brassy harmonics rising with velocity", "loud notes much brighter", "timing +/-8ms", "large hall reverb"),
+    "harmonica": ("breathy reed attack, bends", "sustained with vibrato", "reedy harmonics, cupped-hand wah", "velocity adds grit", "timing +/-12ms, bends into notes", "small room, slap delay"),
+    "ukulele": ("bright strummed attack", "short cheerful decay", "light harmonics, little low end", "strum accents pattern the groove", "strums spread, timing +/-10ms", "small bright room"),
+    "harp": ("soft plucked attack", "long flowing decay", "glassy harmonics, glissando shimmer", "gentle velocity range", "arpeggios ripple, timing +/-15ms", "large hall, long tail"),
+    "fiddle": ("bowed attack with folk bite", "sustained, droning double stops", "bright harmonics, open-string ring", "accent bowing patterns", "timing +/-10ms, ornaments and slides", "small hall, lively room"),
+    "choir": ("soft consonant attack", "sustained vowel release", "blended harmonics, no single voice stands out", "swells rather than steps", "entries spread +/-25ms per voice", "cathedral-style long reverb"),
+}
+
+
+def instrument_profiles(prompt: str) -> list[tuple[str, tuple[str, ...]]]:
+    """Natural-sound profiles for instruments named in a prompt."""
+    return [
+        (name, INSTRUMENT_PROFILES[name])
+        for name in parse_instruments(prompt)
+        if name in INSTRUMENT_PROFILES
+    ]
+
+
+def profile_lines(prompt: str) -> list[str]:
+    """One compact natural-sound line per named instrument."""
+    labels = ("attack", "decay", "harmonics", "velocity", "humanize", "space")
+    return [
+        f"- {name}: " + "; ".join(
+            f"{label} {value}" for label, value in zip(labels, profile)
+        )
+        for name, profile in instrument_profiles(prompt)
+    ]
+
+
 def build_brief(prompt: str) -> str:
     """Render the structured music brief for a request."""
     duration = parse_duration(prompt)
     moods = parse_moods(prompt)
-    return (
-        "\n\n# Music brief\n"
-        f"Kind: {detect_kind(prompt)}\n"
-        f"Duration: {f'{duration} seconds' if duration else 'model default'}\n"
-        f"Mood: {', '.join(moods) if moods else 'model default'}\n"
-        f"Request: {prompt.strip()}"
-    )
+    lines = [
+        "",
+        "",
+        "# Music brief",
+        f"Kind: {detect_kind(prompt)}",
+        f"Duration: {f'{duration} seconds' if duration else 'model default'}",
+        f"Mood: {', '.join(moods) if moods else 'model default'}",
+    ]
+    # Genre/instrument/production lines appear only when the
+    # request states them; unstated shape stays unstated
+    # rather than recorded as an invented default.
+    for label, terms in (
+        ("Genre", parse_genres(prompt)),
+        ("Instruments", parse_instruments(prompt)),
+        ("Production", parse_production(prompt)),
+    ):
+        if terms:
+            lines.append(f"{label}: {', '.join(terms)}")
+    profiles = profile_lines(prompt)
+    if profiles:
+        lines.append("Instrument profiles (natural-sound parameters):")
+        lines.extend(profiles)
+    lines.append(f"Request: {prompt.strip()}")
+    return "\n".join(lines)
 
 
 # The echo the provider returns when no model has a confident
@@ -472,20 +603,27 @@ def track_plan(prompt: str) -> str:
     duration = parse_duration(prompt)
     dur_text = f"{duration} seconds" if duration else "model default length"
     if kind == KIND_JINGLE:
-        return (
+        plan = (
             f"Jingle plan: {mood_text}, {dur_text}. A short memorable "
             "hook carrying the name or slogan, recognisable in the "
             "first seconds."
         )
-    if kind == KIND_SCORE:
-        return (
+    elif kind == KIND_SCORE:
+        plan = (
             f"Score plan: {mood_text}, {dur_text}. Even and unobtrusive "
             "background music with a clean loop point."
         )
-    return (
-        f"Track plan: {mood_text}, {dur_text}. A standalone track "
-        "with a clear opening, a steady middle, and a clean ending."
-    )
+    else:
+        plan = (
+            f"Track plan: {mood_text}, {dur_text}. A standalone track "
+            "with a clear opening, a steady middle, and a clean ending."
+        )
+    # Named instruments carry their natural-sound profile, so
+    # the plan states how each should behave when rendered.
+    profiles = profile_lines(prompt)
+    if profiles:
+        plan += "\nInstrument profiles:\n" + "\n".join(profiles)
+    return plan
 
 
 class MusicModule:

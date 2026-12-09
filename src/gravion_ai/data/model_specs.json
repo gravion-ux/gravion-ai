@@ -156,25 +156,25 @@
       "architecture_detail": "sparse n-gram embedding + direct linear softmax classifier",
       "base_model": null,
       "base_model_relation": null,
-      "dataset_sha256": "dc739e0551b80bfaf70f3a7fa14d07c029494ae1d6ba9b8d50d9d1342924d0dd",
+      "dataset_sha256": "971467078030fdd41bf0f2ab63a35bdad4888c2bbeb8988a5730109703b829f3",
       "dtype": "int8",
-      "feature_count": 474,
+      "feature_count": 1261,
       "hidden_size": 16,
       "id": "gravion-audio",
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
-      "output_classes": 49,
-      "parameter_count": 32615,
+      "output_classes": 88,
+      "parameter_count": 134950,
       "parameters_by_dtype": {
-        "float32": 1021,
-        "int8": 31594
+        "float32": 2398,
+        "int8": 132552
       },
       "quantization": "symmetric-int8",
-      "spec_digest": "2d9e75545a222110dc5f9baf7346a47b764bfd67a9740e35e775dfd5bfe5eb95",
+      "spec_digest": "b02a5817794f77d18baf4cb3c928d184b14f5aefcae27837c9d2a0d0b36fcd55",
       "trained_from": "data/gravion-audio-seed.jsonl",
       "version": "1.0.0",
-      "vocab_size": 399,
-      "weights_sha256": "239da9f407b794be9888b1e0d0b4bd97dfc2d4ecd89002b5c0383f279b141a76"
+      "vocab_size": 782,
+      "weights_sha256": "c789aa86b598ce2d44de82308936a7b4f7b76b9035dad70b6ffd5cb453a3d339"
     },
     {
       "architecture": "sparse-ngram-linear",
