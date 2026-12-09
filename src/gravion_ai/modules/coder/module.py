@@ -472,6 +472,31 @@ _REVIEW_RES = (
         r"\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # The thread-safety, scalability and cleanliness nouns
+    # ("what is the thread safety of this code?", "what is
+    # the scalability of this function?", "what is the
+    # cleanliness of this module?") and the how-safe /
+    # how-correct shapes ("how safe is this code?", "how
+    # correct is this module?") ask for the same assessment
+    # review gives: the is-thread-safe / is-scalable /
+    # is-clean / is-safe / is-correct spellings already
+    # review, but these fell through to generation. A code
+    # object must be named in its code sense, so "what is
+    # the scalability of this building?", "how safe is this
+    # bridge?" and "how correct is this answer?" keep their
+    # readings, and a generation opener still wins. Property
+    # questions (maintainable, readable, portable) stay
+    # explain: they ask what the code is like, not for the
+    # quality verdict.
+    re.compile(
+        r"\bhow (?:safe|correct) is (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:thread[ -]safety|scalability|"
+        r"cleanliness)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 

@@ -818,6 +818,19 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # "quantity: many", "amount: large", "surface: broad",
 # "frequency: often", "incidence: common", "visibility:
 # notable") state none.
+# The bare heft/bulk/density/concentration/occurrence/
+# regularity labels state it the same way ("heft: high",
+# "bulk: critical", "density: high", "concentration: high",
+# "occurrence: high", "regularity: high" recorded none):
+# heft and bulk name the extent of the impact, as mass/
+# quantity/amount already do, density and concentration
+# how packed it is, as volume/proportion already do, and
+# occurrence and regularity how often it happens, as
+# frequency/incidence already do. The sensitivity/priority/
+# urgency/confidence/likelihood axes and labels naming no
+# level ("heft: heavy", "bulk: large", "density: thick",
+# "concentration: dense", "occurrence: common",
+# "regularity: often") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -839,7 +852,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|proportion|dimension|size|span|coverage"
     r"|pervasiveness|influence|footprint|radius|perimeter"
     r"|area|prevalence|mass|quantity|amount|surface"
-    r"|frequency|incidence|visibility))"
+    r"|frequency|incidence|visibility|heft|bulk|density"
+    r"|concentration|occurrence|regularity))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

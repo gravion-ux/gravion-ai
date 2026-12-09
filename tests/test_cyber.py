@@ -1085,3 +1085,35 @@ def test_severity_bare_mass_quantity_amount_surface_frequency_incidence_visibili
     assert parse_severity("incidence: common") is None
     assert parse_severity("visibility: notable") is None
     assert parse_severity("amount: 9") is None
+
+
+def test_severity_bare_heft_bulk_density_concentration_occurrence_regularity_labels():
+    # Regression: the bare heft/bulk/density/concentration/
+    # occurrence/regularity labels ("heft: high", "bulk:
+    # critical", "density: high", "concentration: high",
+    # "occurrence: high", "regularity: high") recorded no
+    # severity; heft and bulk name the extent of the impact,
+    # density and concentration how packed it is, and
+    # occurrence and regularity how often it happens.
+    # Sensitivity/priority/urgency/confidence/likelihood axes
+    # and labels naming no level state none.
+    assert parse_severity("heft: high") == "high"
+    assert parse_severity("bulk: critical") == "critical"
+    assert parse_severity("density: high") == "high"
+    assert parse_severity("concentration: high") == "high"
+    assert parse_severity("occurrence: high") == "high"
+    assert parse_severity("regularity: high") == "high"
+    assert parse_severity("heft: severe") == "high"
+    assert parse_severity("sensitivity heft: high") is None
+    assert parse_severity("priority bulk: high") is None
+    assert parse_severity("urgency density: high") is None
+    assert parse_severity("confidence concentration: high") is None
+    assert parse_severity("likelihood occurrence: high") is None
+    assert parse_severity("sensitivity regularity: high") is None
+    assert parse_severity("heft: heavy") is None
+    assert parse_severity("bulk: large") is None
+    assert parse_severity("density: thick") is None
+    assert parse_severity("concentration: dense") is None
+    assert parse_severity("occurrence: common") is None
+    assert parse_severity("regularity: often") is None
+    assert parse_severity("bulk: 9") is None

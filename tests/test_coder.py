@@ -1268,3 +1268,71 @@ def test_compatibility_production_ready_questions_detect_as_review():
     assert detect_task("is this code portable?") == TASK_EXPLAIN
     assert detect_task("how portable is this code?") == TASK_EXPLAIN
     assert detect_task("is this code secure?") == TASK_REVIEW
+
+
+def test_thread_safety_scalability_cleanliness_safe_correct_review():
+    # Regression: the thread-safety/scalability/cleanliness
+    # nouns and the how-safe / how-correct shapes about
+    # supplied code fell through to generation, while the
+    # is-thread-safe / is-scalable / is-clean / is-safe /
+    # is-correct spellings already reviewed. No code part
+    # named, a generation opener and a negated form keep
+    # their readings; property questions stay explain.
+    assert (
+        detect_task("what is the thread safety of this code?")
+        == TASK_REVIEW
+    )
+    assert (
+        detect_task("what is the thread-safety of this code?")
+        == TASK_REVIEW
+    )
+    assert (
+        detect_task("what's the thread safety of this module?")
+        == TASK_REVIEW
+    )
+    assert detect_task("what is the scalability of this code?") == TASK_REVIEW
+    assert (
+        detect_task("what is the scalability of this function?")
+        == TASK_REVIEW
+    )
+    assert detect_task("what is the cleanliness of this code?") == TASK_REVIEW
+    assert (
+        detect_task("what is the cleanliness of this module?")
+        == TASK_REVIEW
+    )
+    assert detect_task("how safe is this code?") == TASK_REVIEW
+    assert detect_task("how safe is this function?") == TASK_REVIEW
+    assert detect_task("how correct is this code?") == TASK_REVIEW
+    assert detect_task("how correct is this module?") == TASK_REVIEW
+    assert (
+        detect_task("what is the scalability of this building?")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task("what is the cleanliness of this kitchen?")
+        == TASK_GENERATE
+    )
+    assert detect_task("how safe is this bridge?") == TASK_GENERATE
+    assert detect_task("how correct is this answer?") == TASK_GENERATE
+    assert detect_task("write safe code") == TASK_GENERATE
+    assert detect_task("write correct code") == TASK_GENERATE
+    assert detect_task("write code that is safe") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check if this code is safe, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task(
+            "do not check the scalability of this code, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code portable?") == TASK_EXPLAIN
+    assert detect_task("is this code scalable?") == TASK_REVIEW
+    assert detect_task("is this code safe?") == TASK_REVIEW
