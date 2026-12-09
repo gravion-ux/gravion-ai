@@ -346,6 +346,43 @@ _REVIEW_RES = (
         r"harden|secure|deduplicate)\s+(?:this|it)"
         r"(?=\s*(?:[?.!,;]|$|please\b|for me\b))"
     ),
+    # A performance or best-practices verdict about supplied
+    # code asks for the same assessment review gives ("is
+    # this code fast?", "how performant is this code?", "what
+    # is the performance of this code?", "does this code
+    # follow best practices?", "is this code idiomatic?"):
+    # the speed/efficiency spellings already review, but these
+    # fell through to generation. A code object must be named
+    # in its code sense, so "is this car fast?", "how clean is
+    # this room?" and "does this essay follow conventions?"
+    # keep their readings, and a generation opener still wins.
+    # Property questions (testable, documented, readable)
+    # stay explain: they ask what the code is like, not for
+    # the quality verdict.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:fast|performant|optimized|optimised|"
+        r"scalable|idiomatic|clean)\b"
+    ),
+    re.compile(
+        r"\bhow (?:performant|scalable|clean|optimized|optimised)"
+        r" is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the performance\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\b(?:does|is) (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:follow|following) (?:the )?"
+        r"(?:best practices|coding standards|conventions|"
+        r"style guide)\b"
+    ),
+    re.compile(
+        r"\bwhat (?:best practices|coding standards|conventions)"
+        r" does (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bfollow\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 

@@ -1056,3 +1056,66 @@ def test_testability_documentation_paradigm_questions_detect_as_explain():
         detect_task("what is the test coverage of this code?")
         == TASK_REVIEW
     )
+
+
+def test_performance_best_practices_questions_detect_as_review():
+    # Regression: performance and best-practices verdicts about
+    # supplied code fell through to generation, while the
+    # speed/efficiency spellings already reviewed. No code part
+    # named, a generation opener and a negated form keep their
+    # readings; property questions stay explain.
+    assert detect_task("is this code fast?") == TASK_REVIEW
+    assert detect_task("how performant is this code?") == TASK_REVIEW
+    assert (
+        detect_task("what is the performance of this code?")
+        == TASK_REVIEW
+    )
+    assert (
+        detect_task("does this code follow best practices?")
+        == TASK_REVIEW
+    )
+    assert (
+        detect_task("is this code following best practices?")
+        == TASK_REVIEW
+    )
+    assert (
+        detect_task("does this code follow coding standards?")
+        == TASK_REVIEW
+    )
+    assert detect_task("does this code follow conventions?") == TASK_REVIEW
+    assert (
+        detect_task("does this code follow the style guide?")
+        == TASK_REVIEW
+    )
+    assert (
+        detect_task("what best practices does this code follow?")
+        == TASK_REVIEW
+    )
+    assert detect_task("is this code idiomatic?") == TASK_REVIEW
+    assert detect_task("is this function optimized?") == TASK_REVIEW
+    assert detect_task("is this code scalable?") == TASK_REVIEW
+    assert detect_task("how scalable is this module?") == TASK_REVIEW
+    assert detect_task("is this code clean?") == TASK_REVIEW
+    assert detect_task("how clean is this code?") == TASK_REVIEW
+    assert detect_task("is this car fast?") == TASK_GENERATE
+    assert detect_task("how clean is this room?") == TASK_GENERATE
+    assert (
+        detect_task("does this essay follow conventions?")
+        == TASK_GENERATE
+    )
+    assert detect_task("write fast code") == TASK_GENERATE
+    assert detect_task("write clean code") == TASK_GENERATE
+    assert (
+        detect_task("write code that follows best practices")
+        == TASK_GENERATE
+    )
+    assert (
+        detect_task(
+            "do not check if this code is fast, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code testable?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code secure?") == TASK_REVIEW

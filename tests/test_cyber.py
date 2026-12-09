@@ -969,3 +969,28 @@ def test_severity_bare_scope_breadth_amplitude_prominence_labels():
     assert parse_severity("amplitude: large") is None
     assert parse_severity("prominence: notable") is None
     assert parse_severity("scope: 9") is None
+
+
+def test_severity_bare_width_range_volume_proportion_dimension_labels():
+    # Regression: the bare width/range/volume/proportion/
+    # dimension labels ("width: high", "range: critical",
+    # "volume: high", "proportion: high", "dimension: high")
+    # recorded no severity; they name the extent of the
+    # impact. Sensitivity/priority/urgency/confidence/
+    # likelihood axes and labels naming no level state none.
+    assert parse_severity("width: high") == "high"
+    assert parse_severity("range: critical") == "critical"
+    assert parse_severity("volume: high") == "high"
+    assert parse_severity("proportion: high") == "high"
+    assert parse_severity("dimension: high") == "high"
+    assert parse_severity("width: severe") == "high"
+    assert parse_severity("sensitivity width: high") is None
+    assert parse_severity("priority range: high") is None
+    assert parse_severity("urgency volume: high") is None
+    assert parse_severity("confidence proportion: high") is None
+    assert parse_severity("likelihood dimension: high") is None
+    assert parse_severity("width: wide") is None
+    assert parse_severity("range: broad") is None
+    assert parse_severity("volume: large") is None
+    assert parse_severity("proportion: big") is None
+    assert parse_severity("dimension: 9") is None
