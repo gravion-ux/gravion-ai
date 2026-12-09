@@ -1269,3 +1269,30 @@ def test_severity_bare_resilience_robustness_ruggedness_soundness_durability_vig
     assert parse_severity("vitality: vital") is None
     assert parse_severity("hardness: hard") is None
     assert parse_severity("hardness: 9") is None
+
+
+def test_severity_bare_might_power_energy_momentum_drive_thrust_labels():
+    # Regression: bare might/power/energy/momentum/drive/
+    # thrust labels recorded no severity; they name how much
+    # force it carries, as strength/potency/vigor already do.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("might: high") == "high"
+    assert parse_severity("power: critical") == "critical"
+    assert parse_severity("energy: high") == "high"
+    assert parse_severity("momentum: high") == "high"
+    assert parse_severity("drive: high") == "high"
+    assert parse_severity("thrust: high") == "high"
+    assert parse_severity("power: severe") == "high"
+    assert parse_severity("sensitivity might: high") is None
+    assert parse_severity("priority power: high") is None
+    assert parse_severity("urgency energy: high") is None
+    assert parse_severity("confidence momentum: high") is None
+    assert parse_severity("likelihood drive: high") is None
+    assert parse_severity("sensitivity thrust: high") is None
+    assert parse_severity("might: mighty") is None
+    assert parse_severity("power: powerful") is None
+    assert parse_severity("energy: energetic") is None
+    assert parse_severity("momentum: moving") is None
+    assert parse_severity("drive: driven") is None
+    assert parse_severity("thrust: thrusting") is None
+    assert parse_severity("thrust: 9") is None

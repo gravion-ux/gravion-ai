@@ -623,6 +623,32 @@ _REVIEW_RES = (
         r"sturdiness|firmness|rigidity|stiffness)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # The flexibility, elasticity, adaptability and
+    # versatility nouns ("what is the flexibility of this
+    # code?", "what is the adaptability of this module?")
+    # and the how/is flexible, elastic, adaptable and
+    # versatile shapes ask for the same assessment review
+    # gives: the ruggedness/toughness spellings already
+    # review, but these fell through to generation. A code
+    # object must be named in its code sense, so "what is
+    # the flexibility of this hose?", "how elastic is this
+    # band?" and "is this dancer versatile?" keep their
+    # readings, and a generation opener still wins. Property
+    # questions (maintainable, readable, modular) stay
+    # explain.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:flexible|elastic|adaptable|versatile)\b"
+    ),
+    re.compile(
+        r"\bhow (?:flexible|elastic|adaptable|versatile) "
+        r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:flexibility|elasticity|"
+        r"adaptability|versatility)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 

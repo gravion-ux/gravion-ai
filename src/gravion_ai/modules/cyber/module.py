@@ -895,6 +895,13 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # urgency/confidence/likelihood axes and labels naming no
 # level ("resilience: resilient", "durability: durable",
 # "hardness: hard") state none.
+# The bare might/power/energy/momentum/drive/thrust labels
+# state it the same way ("might: high", "power: critical",
+# "momentum: high" recorded none): they name how much force
+# it carries, as strength/potency/vigor already do. The
+# sensitivity/priority/urgency/confidence/likelihood axes
+# and labels naming no level ("power: powerful",
+# "energy: energetic") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -924,7 +931,7 @@ _LABEL_LEVEL_RE = re.compile(
     r"|endurance|lifespan|hardiness|toughness|rigidity"
     r"|stiffness|firmness|sturdiness|resilience|robustness"
     r"|ruggedness|soundness|durability|vigor|vitality"
-    r"|hardness))"
+    r"|hardness|might|power|energy|momentum|drive|thrust))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

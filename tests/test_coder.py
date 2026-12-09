@@ -1563,3 +1563,43 @@ def test_ruggedness_soundness_sturdiness_firmness_rigidity_stiffness_review():
     assert detect_task("is this code maintainable?") == TASK_EXPLAIN
     assert detect_task("how readable is this code?") == TASK_EXPLAIN
     assert detect_task("what is the endurance of this code?") == TASK_REVIEW
+
+
+def test_flexibility_elasticity_adaptability_versatility_review():
+    # Regression: flexibility/elasticity/adaptability/
+    # versatility noun verdicts and how/is flexible, elastic,
+    # adaptable, versatile shapes about supplied code fell
+    # through to generation, while ruggedness/toughness
+    # already reviewed. No code part named, a generation
+    # opener and a negated form keep their readings;
+    # property questions stay explain.
+    assert detect_task("what is the flexibility of this code?") == TASK_REVIEW
+    assert detect_task("what's the elasticity of this module?") == TASK_REVIEW
+    assert detect_task("what is the adaptability of this code?") == TASK_REVIEW
+    assert detect_task("what is the versatility of this function?") == TASK_REVIEW
+    assert detect_task("how flexible is this code?") == TASK_REVIEW
+    assert detect_task("how elastic is this module?") == TASK_REVIEW
+    assert detect_task("how adaptable is this code?") == TASK_REVIEW
+    assert detect_task("how versatile is this function?") == TASK_REVIEW
+    assert detect_task("is this code flexible?") == TASK_REVIEW
+    assert detect_task("is this module elastic?") == TASK_REVIEW
+    assert detect_task("is this code adaptable?") == TASK_REVIEW
+    assert detect_task("is this function versatile?") == TASK_REVIEW
+    assert detect_task("what is the flexibility of this hose?") == TASK_GENERATE
+    assert detect_task("what is the elasticity of this band?") == TASK_GENERATE
+    assert detect_task("how adaptable is this plant?") == TASK_GENERATE
+    assert detect_task("how versatile is this dancer?") == TASK_GENERATE
+    assert detect_task("is this band elastic?") == TASK_GENERATE
+    assert detect_task("write flexible code") == TASK_GENERATE
+    assert detect_task("write code with high adaptability") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check the flexibility of this code, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code modular?") == TASK_EXPLAIN
+    assert detect_task("what is the ruggedness of this code?") == TASK_REVIEW
