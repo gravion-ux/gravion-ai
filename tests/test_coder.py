@@ -918,3 +918,69 @@ def test_authorship_history_entry_call_graph_structure_questions_detect_as_expla
         )
         == TASK_REVIEW
     )
+
+
+def test_complexity_readability_maintainability_state_questions_detect_as_explain():
+    # Regression: complexity, readability, maintainability and
+    # statefulness questions about supplied code fell through
+    # to generation. No code part named, a generation opener
+    # and a negated form keep their readings; the thread-safety
+    # verdict stays review, as the safe/secure verdict does.
+    assert detect_task("how complex is this function?") == TASK_EXPLAIN
+    assert detect_task("how complicated is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code complex?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert (
+        detect_task("what is the readability of this function?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this function readable?") == TASK_EXPLAIN
+    assert detect_task("how maintainable is this code?") == TASK_EXPLAIN
+    assert (
+        detect_task("what is the maintainability of this module?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("what is the maintainability index of this code?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("what is the cyclomatic complexity of this function?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("how easy is this code to read?") == TASK_EXPLAIN
+    assert detect_task("is this code easy to maintain?") == TASK_EXPLAIN
+    assert detect_task("is this class stateless?") == TASK_EXPLAIN
+    assert detect_task("is this function stateful?") == TASK_EXPLAIN
+    assert detect_task("is this code reentrant?") == TASK_EXPLAIN
+    assert (
+        detect_task("can this function be called from multiple threads?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("does this code use locks?") == TASK_EXPLAIN
+    assert detect_task("does this function share state?") == TASK_EXPLAIN
+    assert detect_task("does this class keep state?") == TASK_EXPLAIN
+    assert detect_task("does this code have side effects?") == TASK_EXPLAIN
+    assert (
+        detect_task("what side effects does this function have?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("how readable is this book?") == TASK_GENERATE
+    assert detect_task("how maintainable is this house?") == TASK_GENERATE
+    assert detect_task("how complex is this recipe?") == TASK_GENERATE
+    assert detect_task("is this medicine stateless?") == TASK_GENERATE
+    assert (
+        detect_task("write code to measure how complex this function is")
+        == TASK_GENERATE
+    )
+    assert detect_task("write a readable function") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not explain how readable this code is, "
+            "just review this code"
+        )
+        == TASK_REVIEW
+    )
+    assert detect_task("is this function thread-safe?") == TASK_REVIEW
+    assert detect_task("make this code more readable") == TASK_REVIEW

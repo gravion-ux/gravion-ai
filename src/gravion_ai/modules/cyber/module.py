@@ -755,6 +755,15 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # sensitivity/priority/urgency/confidence/likelihood axes and
 # labels naming no level ("potency: 9", "strength: strong")
 # state none.
+# The bare depth/reach/spread/salience labels state it the
+# same way ("depth: high", "reach: critical", "spread:
+# high", "salience: high" recorded none): depth, reach and
+# spread name the extent of the impact, as extent/scale/
+# exposure already do, and salience names its significance,
+# as significance/importance already do. The sensitivity/
+# priority/urgency/confidence/likelihood axes and labels
+# naming no level ("depth: deep", "reach: wide", "spread:
+# broad", "salience: prominent") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -771,7 +780,7 @@ _LABEL_LEVEL_RE = re.compile(
     r"|defect|fault|menace|weight|intensity|effect|potency"
     r"|strength|force|pressure|criticalness|dangerousness"
     r"|harmfulness|destructiveness|lethality|toxicity"
-    r"|virulence|acuity))"
+    r"|virulence|acuity|depth|reach|spread|salience))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

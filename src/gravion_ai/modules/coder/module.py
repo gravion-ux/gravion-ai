@@ -990,6 +990,58 @@ _EXPLAIN_RES = (
         r"\bhow is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
         + r"\b[^.?!]*\b(?:structured|organized|organised|laid out)\b"
     ),
+    # A complexity, readability, maintainability or
+    # statefulness question asks about a property of supplied
+    # code the same way ("how complex is this function?",
+    # "how readable is this code?", "what is the
+    # maintainability of this module?", "is this class
+    # stateless?", "can this function be called from multiple
+    # threads?"): they fell through to generation. A code
+    # object must be named in its code sense, so "how readable
+    # is this book?", "how maintainable is this house?" and
+    # "is this medicine stateless?" keep their readings, and a
+    # generation opener still wins. The thread-safety verdict
+    # itself ("is this function thread-safe?") stays review:
+    # it asks the safe/secure correctness verdict the review
+    # patterns already own, unlike these property questions.
+    re.compile(
+        r"\bhow (?:complex|complicated|readable|maintainable) "
+        r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:cyclomatic |time |space )?"
+        r"(?:complexity|readability|maintainability)"
+        r"(?: index)?\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:complex|complicated|readable|"
+        r"maintainable|stateless|stateful|reentrant|"
+        r"re-entrant)\b"
+    ),
+    re.compile(
+        r"\bhow easy is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bto (?:read|maintain|understand)\b"
+    ),
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\beasy to (?:read|maintain|understand)\b"
+    ),
+    re.compile(
+        r"\bcan (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bbe called (?:from multiple threads|"
+        r"concurrently)\b"
+    ),
+    re.compile(
+        r"\bdoes (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:use locks|share state|"
+        r"(?:keep|hold|have) (?:any )?state|"
+        r"have (?:any )?side effects)\b"
+    ),
+    re.compile(
+        r"\bwhat side effects does (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b[^.?!]*\bhave\b"
+    ),
 )
 
 

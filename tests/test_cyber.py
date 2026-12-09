@@ -920,3 +920,27 @@ def test_severity_bare_potency_strength_lethality_labels():
     assert parse_severity("potency: 9") is None
     assert parse_severity("strength: strong") is None
     assert parse_severity("acuity: sharp") is None
+
+
+def test_severity_bare_depth_reach_spread_salience_labels():
+    # Regression: the bare depth/reach/spread/salience labels
+    # ("depth: high", "reach: critical", "spread: high",
+    # "salience: high") recorded no severity; depth/reach/
+    # spread name the extent of the impact and salience its
+    # significance. Sensitivity/priority/urgency/confidence/
+    # likelihood axes and labels naming no level state none.
+    assert parse_severity("depth: high") == "high"
+    assert parse_severity("reach: critical") == "critical"
+    assert parse_severity("spread: high") == "high"
+    assert parse_severity("salience: high") == "high"
+    assert parse_severity("depth: severe") == "high"
+    assert parse_severity("sensitivity depth: high") is None
+    assert parse_severity("priority reach: high") is None
+    assert parse_severity("urgency spread: high") is None
+    assert parse_severity("confidence salience: high") is None
+    assert parse_severity("likelihood depth: high") is None
+    assert parse_severity("depth: deep") is None
+    assert parse_severity("reach: wide") is None
+    assert parse_severity("spread: broad") is None
+    assert parse_severity("salience: prominent") is None
+    assert parse_severity("depth: 9") is None
