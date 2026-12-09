@@ -1429,3 +1429,44 @@ def test_severity_bare_precision_validity_correctness_interoperability_compatibi
     assert parse_severity("usability: usable") is None
     assert parse_severity("accessibility: accessible") is None
     assert parse_severity("precision: 9") is None
+
+
+def test_severity_bare_observability_traceability_auditability_recoverability_performance_throughput_latency_capacity_maturity_quality_labels():
+    # Regression: bare observability/traceability/
+    # auditability/recoverability/performance/throughput/
+    # latency/capacity/maturity/quality labels recorded
+    # no severity; they name the extent of the property,
+    # as scope/breadth already do. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("observability: high") == "high"
+    assert parse_severity("traceability: high") == "high"
+    assert parse_severity("auditability: high") == "high"
+    assert parse_severity("recoverability: critical") == "critical"
+    assert parse_severity("performance: high") == "high"
+    assert parse_severity("throughput: high") == "high"
+    assert parse_severity("latency: high") == "high"
+    assert parse_severity("capacity: high") == "high"
+    assert parse_severity("maturity: critical") == "critical"
+    assert parse_severity("quality: high") == "high"
+    assert parse_severity("observability: severe") == "high"
+    assert parse_severity("sensitivity observability: high") is None
+    assert parse_severity("priority traceability: high") is None
+    assert parse_severity("urgency auditability: high") is None
+    assert parse_severity("confidence recoverability: high") is None
+    assert parse_severity("likelihood performance: high") is None
+    assert parse_severity("sensitivity throughput: high") is None
+    assert parse_severity("priority latency: high") is None
+    assert parse_severity("urgency capacity: high") is None
+    assert parse_severity("confidence maturity: high") is None
+    assert parse_severity("likelihood quality: high") is None
+    assert parse_severity("observability: observable") is None
+    assert parse_severity("traceability: traceable") is None
+    assert parse_severity("auditability: auditable") is None
+    assert parse_severity("recoverability: recoverable") is None
+    assert parse_severity("performance: performant") is None
+    assert parse_severity("throughput: fast") is None
+    assert parse_severity("latency: slow") is None
+    assert parse_severity("capacity: large") is None
+    assert parse_severity("maturity: mature") is None
+    assert parse_severity("quality: good") is None
+    assert parse_severity("quality: 9") is None

@@ -935,6 +935,15 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # sensitivity/priority/urgency/confidence/likelihood axes
 # and labels naming no level ("precision: precise",
 # "validity: valid") state none.
+# The bare observability/traceability/auditability/
+# recoverability/performance/throughput/latency/capacity/
+# maturity/quality labels state it the same way
+# ("observability: high", "recoverability: critical",
+# "quality: high" recorded none): they name the extent
+# of the property, as scope/breadth already do. The
+# sensitivity/priority/urgency/confidence/likelihood axes
+# and labels naming no level ("observability:
+# observable", "maturity: mature") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -972,7 +981,10 @@ _LABEL_LEVEL_RE = re.compile(
     r"|reliability|stability|scalability|efficiency"
     r"|availability|consistency|accuracy|precision"
     r"|validity|correctness|interoperability"
-    r"|compatibility|usability|accessibility))"
+    r"|compatibility|usability|accessibility"
+    r"|observability|traceability|auditability"
+    r"|recoverability|performance|throughput|latency"
+    r"|capacity|maturity|quality))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

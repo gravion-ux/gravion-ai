@@ -1764,3 +1764,49 @@ def test_precision_validity_review():
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("what is the coupling of this code?") == TASK_REVIEW
     assert detect_task("how coupled is this code?") == TASK_REVIEW
+
+
+def test_availability_consistency_accuracy_review():
+    # Regression: availability/consistency/accuracy noun
+    # verdicts and how/is consistent/accurate shapes about
+    # supplied code fell through to generation, while
+    # clarity/precision already reviewed. No code part
+    # named, a generation opener and a negated form keep
+    # their readings; the reusable property question and
+    # the readability noun stay explain.
+    assert detect_task("what is the availability of this code?") == TASK_REVIEW
+    assert detect_task("what's the availability of this module?") == TASK_REVIEW
+    assert detect_task("what is the consistency of this code?") == TASK_REVIEW
+    assert (
+        detect_task("what's the consistency of this function?")
+        == TASK_REVIEW
+    )
+    assert detect_task("what is the accuracy of this code?") == TASK_REVIEW
+    assert detect_task("what's the accuracy of this function?") == TASK_REVIEW
+    assert detect_task("how consistent is this code?") == TASK_REVIEW
+    assert detect_task("is this code consistent?") == TASK_REVIEW
+    assert detect_task("is this function consistent?") == TASK_REVIEW
+    assert detect_task("how accurate is this code?") == TASK_REVIEW
+    assert detect_task("is this code accurate?") == TASK_REVIEW
+    assert detect_task("is this function accurate?") == TASK_REVIEW
+    assert detect_task("what is the availability of this water?") == TASK_GENERATE
+    assert detect_task("what is the consistency of this bag?") == TASK_GENERATE
+    assert detect_task("what is the accuracy of this water?") == TASK_GENERATE
+    assert detect_task("how consistent is this water?") == TASK_GENERATE
+    assert detect_task("is this water consistent?") == TASK_GENERATE
+    assert detect_task("how accurate is this bag?") == TASK_GENERATE
+    assert detect_task("is this bag accurate?") == TASK_GENERATE
+    assert detect_task("write consistent code") == TASK_GENERATE
+    assert detect_task("write code with high availability") == TASK_GENERATE
+    assert detect_task("write code with high consistency") == TASK_GENERATE
+    assert detect_task("write code with high accuracy") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check the consistency of this code, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("what is the precision of this code?") == TASK_REVIEW

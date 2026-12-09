@@ -743,6 +743,32 @@ _REVIEW_RES = (
         r"\bwhat(?:'s| is) the (?:precision|validity)"
         r"\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
+    # The availability, consistency and accuracy nouns
+    # ("what is the availability of this code?", "what is
+    # the consistency of this function?", "what is the
+    # accuracy of this code?") and the how/is consistent
+    # and accurate shapes ask for the same assessment
+    # review gives: the clarity/precision spellings already
+    # review, but these fell through to generation. A code
+    # object must be named in its code sense, so "what is
+    # the consistency of this bag?", "how consistent is
+    # this water?" and "is this bag accurate?" keep their
+    # readings, and a generation opener still wins. The
+    # reusable property question and the readability noun
+    # stay explain.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:consistent|accurate)\b"
+    ),
+    re.compile(
+        r"\bhow (?:consistent|accurate) "
+        r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the "
+        r"(?:availability|consistency|accuracy)"
+        r"\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 
