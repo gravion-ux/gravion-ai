@@ -764,6 +764,16 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # priority/urgency/confidence/likelihood axes and labels
 # naming no level ("depth: deep", "reach: wide", "spread:
 # broad", "salience: prominent") state none.
+# The bare scope/breadth/amplitude/prominence labels state
+# it the same way ("scope: high", "breadth: critical",
+# "amplitude: high", "prominence: high" recorded none):
+# scope, breadth and amplitude name the extent of the
+# impact, as extent/scale/depth/reach/spread already do,
+# and prominence names its significance, as significance/
+# importance/salience already do. The sensitivity/priority/
+# urgency/confidence/likelihood axes and labels naming no
+# level ("scope: wide", "breadth: broad", "amplitude:
+# large", "prominence: notable") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -780,7 +790,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|defect|fault|menace|weight|intensity|effect|potency"
     r"|strength|force|pressure|criticalness|dangerousness"
     r"|harmfulness|destructiveness|lethality|toxicity"
-    r"|virulence|acuity|depth|reach|spread|salience))"
+    r"|virulence|acuity|depth|reach|spread|salience|scope"
+    r"|breadth|amplitude|prominence))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

@@ -1042,6 +1042,57 @@ _EXPLAIN_RES = (
         r"\bwhat side effects does (?:this|the)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b[^.?!]*\bhave\b"
     ),
+    # A testability, documentation, paradigm or modularity
+    # question asks about a property of supplied code the same
+    # way ("is this code testable?", "does this code have
+    # tests?", "is this code documented?", "does this code have
+    # comments?", "is this code object-oriented?", "how modular
+    # is this code?"): they fell through to generation. A code
+    # object must be named in its code sense, so "how testable
+    # is this hypothesis?", "is this book well documented?" and
+    # "how modular is this sofa?" keep their readings, and a
+    # generation opener still wins. The secure/error-handling/
+    # test-coverage verdicts stay review: they ask the
+    # correctness verdict the review patterns already own,
+    # unlike these property questions.
+    re.compile(
+        r"\bhow (?:testable|modular|portable|reusable|"
+        r"well (?:documented|tested)) is (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:testable|documented|well documented|"
+        r"well tested|object-oriented|functional|procedural|"
+        r"imperative|declarative|modular|portable|reusable)\b"
+    ),
+    re.compile(
+        r"\bdoes (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bhave (?:any )?(?:unit )?tests\b"
+    ),
+    re.compile(
+        r"\bdoes (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bhave (?:any )?(?:comments|documentation|"
+        r"docstrings|dependencies)\b"
+    ),
+    re.compile(
+        r"\bare there (?:any )?(?:tests|comments) (?:for|in) "
+        r"(?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat (?:tests|paradigm|pattern) does (?:this|the)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:have|follow|use)\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:testability|documentation)\b"
+        r"[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bdoes (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:use (?:recursion|object-oriented "
+        r"programming)|call itself|depend on anything)\b"
+    ),
 )
 
 

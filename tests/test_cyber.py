@@ -944,3 +944,28 @@ def test_severity_bare_depth_reach_spread_salience_labels():
     assert parse_severity("spread: broad") is None
     assert parse_severity("salience: prominent") is None
     assert parse_severity("depth: 9") is None
+
+
+def test_severity_bare_scope_breadth_amplitude_prominence_labels():
+    # Regression: the bare scope/breadth/amplitude/prominence
+    # labels ("scope: high", "breadth: critical", "amplitude:
+    # high", "prominence: high") recorded no severity; scope,
+    # breadth and amplitude name the extent of the impact and
+    # prominence its significance. Sensitivity/priority/
+    # urgency/confidence/likelihood axes and labels naming no
+    # level state none.
+    assert parse_severity("scope: high") == "high"
+    assert parse_severity("breadth: critical") == "critical"
+    assert parse_severity("amplitude: high") == "high"
+    assert parse_severity("prominence: high") == "high"
+    assert parse_severity("scope: severe") == "high"
+    assert parse_severity("sensitivity scope: high") is None
+    assert parse_severity("priority breadth: high") is None
+    assert parse_severity("urgency amplitude: high") is None
+    assert parse_severity("confidence prominence: high") is None
+    assert parse_severity("likelihood scope: high") is None
+    assert parse_severity("scope: wide") is None
+    assert parse_severity("breadth: broad") is None
+    assert parse_severity("amplitude: large") is None
+    assert parse_severity("prominence: notable") is None
+    assert parse_severity("scope: 9") is None

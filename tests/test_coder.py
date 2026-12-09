@@ -984,3 +984,75 @@ def test_complexity_readability_maintainability_state_questions_detect_as_explai
     )
     assert detect_task("is this function thread-safe?") == TASK_REVIEW
     assert detect_task("make this code more readable") == TASK_REVIEW
+
+
+def test_testability_documentation_paradigm_questions_detect_as_explain():
+    # Regression: testability, documentation, paradigm and
+    # modularity questions about supplied code fell through to
+    # generation. No code part named, a generation opener and a
+    # negated form keep their readings; the secure, error-
+    # handling and test-coverage verdicts stay review.
+    assert detect_task("is this code testable?") == TASK_EXPLAIN
+    assert detect_task("how testable is this function?") == TASK_EXPLAIN
+    assert detect_task("does this code have tests?") == TASK_EXPLAIN
+    assert detect_task("does this module have unit tests?") == TASK_EXPLAIN
+    assert detect_task("are there tests for this code?") == TASK_EXPLAIN
+    assert detect_task("what tests does this code have?") == TASK_EXPLAIN
+    assert detect_task("how well tested is this code?") == TASK_EXPLAIN
+    assert detect_task("what is the testability of this code?") == TASK_EXPLAIN
+    assert detect_task("is this code documented?") == TASK_EXPLAIN
+    assert detect_task("is this code well documented?") == TASK_EXPLAIN
+    assert detect_task("how well documented is this code?") == TASK_EXPLAIN
+    assert detect_task("does this code have comments?") == TASK_EXPLAIN
+    assert detect_task("does this code have docstrings?") == TASK_EXPLAIN
+    assert detect_task("are there comments in this code?") == TASK_EXPLAIN
+    assert (
+        detect_task("what is the documentation of this code?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code object-oriented?") == TASK_EXPLAIN
+    assert detect_task("is this code functional?") == TASK_EXPLAIN
+    assert detect_task("is this code procedural?") == TASK_EXPLAIN
+    assert detect_task("is this code declarative?") == TASK_EXPLAIN
+    assert (
+        detect_task("what paradigm does this code follow?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("what pattern does this class follow?")
+        == TASK_EXPLAIN
+    )
+    assert (
+        detect_task("does this code use object-oriented programming?")
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code modular?") == TASK_EXPLAIN
+    assert detect_task("how modular is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code portable?") == TASK_EXPLAIN
+    assert detect_task("is this function reusable?") == TASK_EXPLAIN
+    assert detect_task("does this code use recursion?") == TASK_EXPLAIN
+    assert detect_task("does this function call itself?") == TASK_EXPLAIN
+    assert detect_task("does this code have dependencies?") == TASK_EXPLAIN
+    assert detect_task("how testable is this hypothesis?") == TASK_GENERATE
+    assert detect_task("is this book well documented?") == TASK_GENERATE
+    assert detect_task("does this essay have docstrings?") == TASK_GENERATE
+    assert detect_task("is this medicine portable?") == TASK_GENERATE
+    assert detect_task("how modular is this sofa?") == TASK_GENERATE
+    assert detect_task("write documented code") == TASK_GENERATE
+    assert detect_task("write a testable function") == TASK_GENERATE
+    assert detect_task("make this code testable") == TASK_GENERATE
+    assert detect_task("add tests to this code") == TASK_GENERATE
+    assert detect_task("document this code") == TASK_REVIEW
+    assert (
+        detect_task(
+            "do not explain whether this code is documented, "
+            "just review this code"
+        )
+        == TASK_REVIEW
+    )
+    assert detect_task("is this code secure?") == TASK_REVIEW
+    assert detect_task("does this code handle errors?") == TASK_REVIEW
+    assert (
+        detect_task("what is the test coverage of this code?")
+        == TASK_REVIEW
+    )
