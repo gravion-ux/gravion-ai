@@ -782,6 +782,17 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # priority/urgency/confidence/likelihood axes and labels
 # naming no level ("width: wide", "range: broad", "volume:
 # large", "proportion: big", "dimension: 9") state none.
+# The bare size/span/coverage/pervasiveness/influence labels
+# state it the same way ("size: high", "span: critical",
+# "coverage: high", "pervasiveness: high", "influence: high"
+# recorded none): size, span, coverage and pervasiveness
+# name the extent of the impact, as extent/scale/scope/
+# breadth already do, and influence names its significance,
+# as significance/importance/salience already do. The
+# sensitivity/priority/urgency/confidence/likelihood axes
+# and labels naming no level ("size: large", "span: wide",
+# "coverage: broad", "pervasiveness: widespread",
+# "influence: notable") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -800,7 +811,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|harmfulness|destructiveness|lethality|toxicity"
     r"|virulence|acuity|depth|reach|spread|salience|scope"
     r"|breadth|amplitude|prominence|width|range|volume"
-    r"|proportion|dimension))"
+    r"|proportion|dimension|size|span|coverage"
+    r"|pervasiveness|influence))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

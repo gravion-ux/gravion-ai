@@ -994,3 +994,31 @@ def test_severity_bare_width_range_volume_proportion_dimension_labels():
     assert parse_severity("volume: large") is None
     assert parse_severity("proportion: big") is None
     assert parse_severity("dimension: 9") is None
+
+
+def test_severity_bare_size_span_coverage_pervasiveness_influence_labels():
+    # Regression: the bare size/span/coverage/pervasiveness/
+    # influence labels ("size: high", "span: critical",
+    # "coverage: high", "pervasiveness: high", "influence:
+    # high") recorded no severity; size, span, coverage and
+    # pervasiveness name the extent of the impact and
+    # influence its significance. Sensitivity/priority/
+    # urgency/confidence/likelihood axes and labels naming
+    # no level state none.
+    assert parse_severity("size: high") == "high"
+    assert parse_severity("span: critical") == "critical"
+    assert parse_severity("coverage: high") == "high"
+    assert parse_severity("pervasiveness: high") == "high"
+    assert parse_severity("influence: high") == "high"
+    assert parse_severity("size: severe") == "high"
+    assert parse_severity("sensitivity size: high") is None
+    assert parse_severity("priority span: high") is None
+    assert parse_severity("urgency coverage: high") is None
+    assert parse_severity("confidence pervasiveness: high") is None
+    assert parse_severity("likelihood influence: high") is None
+    assert parse_severity("size: large") is None
+    assert parse_severity("span: wide") is None
+    assert parse_severity("coverage: broad") is None
+    assert parse_severity("pervasiveness: widespread") is None
+    assert parse_severity("influence: notable") is None
+    assert parse_severity("size: 9") is None

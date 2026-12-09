@@ -383,6 +383,33 @@ _REVIEW_RES = (
         r" does (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
         + r"\b[^.?!]*\bfollow\b"
     ),
+    # A reliability or robustness verdict about supplied code
+    # asks for the same assessment review gives ("is this
+    # code reliable?", "how robust is this module?", "what is
+    # the reliability of this code?", "is this code fault
+    # tolerant?"): the secure/correct/fast spellings already
+    # review, but these fell through to generation. A code
+    # object must be named in its code sense, so "is this car
+    # reliable?" and "how robust is this bridge?" keep their
+    # readings, and a generation opener still wins. Property
+    # questions (maintainable, readable, testable) stay
+    # explain: they ask what the code is like, not for the
+    # quality verdict.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:reliable|robust|resilient|dependable|"
+        r"fault[ -]tolerant)\b"
+    ),
+    re.compile(
+        r"\bhow (?:reliable|robust|resilient|dependable|"
+        r"fault[ -]tolerant) is (?:this|the)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:reliability|robustness|"
+        r"resilience|dependability)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 

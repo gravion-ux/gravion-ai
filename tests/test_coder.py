@@ -1119,3 +1119,48 @@ def test_performance_best_practices_questions_detect_as_review():
     assert detect_task("is this code testable?") == TASK_EXPLAIN
     assert detect_task("how readable is this code?") == TASK_EXPLAIN
     assert detect_task("is this code secure?") == TASK_REVIEW
+
+
+def test_reliability_robustness_questions_detect_as_review():
+    # Regression: reliability and robustness verdicts about
+    # supplied code fell through to generation, while the
+    # secure/correct/fast spellings already reviewed. No code
+    # part named, a generation opener and a negated form keep
+    # their readings; property questions stay explain.
+    assert detect_task("is this code reliable?") == TASK_REVIEW
+    assert detect_task("how reliable is this function?") == TASK_REVIEW
+    assert (
+        detect_task("what is the reliability of this code?")
+        == TASK_REVIEW
+    )
+    assert detect_task("is this code robust?") == TASK_REVIEW
+    assert detect_task("how robust is this module?") == TASK_REVIEW
+    assert (
+        detect_task("what is the robustness of this code?")
+        == TASK_REVIEW
+    )
+    assert detect_task("is this code resilient?") == TASK_REVIEW
+    assert detect_task("how resilient is this code?") == TASK_REVIEW
+    assert (
+        detect_task("what is the resilience of this code?")
+        == TASK_REVIEW
+    )
+    assert detect_task("is this code fault tolerant?") == TASK_REVIEW
+    assert detect_task("is this code fault-tolerant?") == TASK_REVIEW
+    assert detect_task("how fault tolerant is this code?") == TASK_REVIEW
+    assert detect_task("is this code dependable?") == TASK_REVIEW
+    assert detect_task("how dependable is this code?") == TASK_REVIEW
+    assert detect_task("is this car reliable?") == TASK_GENERATE
+    assert detect_task("how robust is this bridge?") == TASK_GENERATE
+    assert detect_task("write reliable code") == TASK_GENERATE
+    assert detect_task("write robust code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check if this code is reliable, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("how readable is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code secure?") == TASK_REVIEW
