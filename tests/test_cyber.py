@@ -1366,3 +1366,34 @@ def test_severity_bare_clarity_readability_maintainability_testability_portabili
     assert parse_severity("reusability: reusable") is None
     assert parse_severity("coupling: coupled") is None
     assert parse_severity("coupling: 9") is None
+
+
+def test_severity_bare_reliability_stability_scalability_efficiency_availability_consistency_accuracy_labels():
+    # Regression: bare reliability/stability/scalability/
+    # efficiency/availability/consistency/accuracy labels
+    # recorded no severity; they name the extent of the
+    # property, as scope/breadth already do. Other axes and
+    # labels naming no level state none.
+    assert parse_severity("reliability: high") == "high"
+    assert parse_severity("stability: critical") == "critical"
+    assert parse_severity("scalability: high") == "high"
+    assert parse_severity("efficiency: high") == "high"
+    assert parse_severity("availability: high") == "high"
+    assert parse_severity("consistency: critical") == "critical"
+    assert parse_severity("accuracy: high") == "high"
+    assert parse_severity("reliability: severe") == "high"
+    assert parse_severity("sensitivity reliability: high") is None
+    assert parse_severity("priority stability: high") is None
+    assert parse_severity("urgency scalability: high") is None
+    assert parse_severity("confidence efficiency: high") is None
+    assert parse_severity("likelihood availability: high") is None
+    assert parse_severity("sensitivity consistency: high") is None
+    assert parse_severity("priority accuracy: high") is None
+    assert parse_severity("reliability: reliable") is None
+    assert parse_severity("stability: stable") is None
+    assert parse_severity("scalability: scalable") is None
+    assert parse_severity("efficiency: efficient") is None
+    assert parse_severity("availability: available") is None
+    assert parse_severity("consistency: consistent") is None
+    assert parse_severity("accuracy: accurate") is None
+    assert parse_severity("accuracy: 9") is None

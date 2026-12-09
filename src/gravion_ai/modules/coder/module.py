@@ -696,6 +696,29 @@ _REVIEW_RES = (
         r"\bwhat(?:'s| is) the coupling\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # The clarity and reusability nouns ("what is the
+    # clarity of this code?", "what is the reusability of
+    # this function?") and the how/is clear shapes ask for
+    # the same assessment review gives: the coupling/
+    # modularity spellings already review, but these fell
+    # through to generation. A code object must be named in
+    # its code sense, so "what is the clarity of this
+    # water?", "how clear is this water?" and "is this bag
+    # clear?" keep their readings, and a generation opener
+    # still wins. The reusable property question and the
+    # readability/maintainability nouns stay explain.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\bclear\b"
+    ),
+    re.compile(
+        r"\bhow clear "
+        r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:clarity|reusability)"
+        r"\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 
