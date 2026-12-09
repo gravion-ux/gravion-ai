@@ -1603,3 +1603,42 @@ def test_flexibility_elasticity_adaptability_versatility_review():
     assert detect_task("how readable is this code?") == TASK_EXPLAIN
     assert detect_task("is this code modular?") == TASK_EXPLAIN
     assert detect_task("what is the ruggedness of this code?") == TASK_REVIEW
+
+
+def test_modularity_cohesion_simplicity_review():
+    # Regression: modularity/cohesion/simplicity noun verdicts
+    # and how/is cohesive, simple shapes about supplied code
+    # fell through to generation, while flexibility/toughness
+    # already reviewed. No code part named, a generation
+    # opener and a negated form keep their readings; the
+    # modular/complex property questions and the complexity
+    # noun stay explain.
+    assert detect_task("what is the modularity of this code?") == TASK_REVIEW
+    assert detect_task("what's the cohesion of this module?") == TASK_REVIEW
+    assert detect_task("what is the simplicity of this code?") == TASK_REVIEW
+    assert detect_task("how cohesive is this code?") == TASK_REVIEW
+    assert detect_task("how simple is this module?") == TASK_REVIEW
+    assert detect_task("is this code cohesive?") == TASK_REVIEW
+    assert detect_task("is this function simple?") == TASK_REVIEW
+    assert detect_task("what is the modularity of this furniture?") == TASK_GENERATE
+    assert detect_task("what is the simplicity of this recipe?") == TASK_GENERATE
+    assert detect_task("how cohesive is this team?") == TASK_GENERATE
+    assert detect_task("how simple is this recipe?") == TASK_GENERATE
+    assert detect_task("is this team cohesive?") == TASK_GENERATE
+    assert detect_task("is this recipe simple?") == TASK_GENERATE
+    assert detect_task("write simple code") == TASK_GENERATE
+    assert detect_task("write code with high modularity") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check the modularity of this code, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code modular?") == TASK_EXPLAIN
+    assert detect_task("how modular is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code complex?") == TASK_EXPLAIN
+    assert detect_task("how complex is this code?") == TASK_EXPLAIN
+    assert detect_task("what is the complexity of this code?") == TASK_EXPLAIN
+    assert detect_task("is this code maintainable?") == TASK_EXPLAIN
+    assert detect_task("what is the flexibility of this code?") == TASK_REVIEW

@@ -902,6 +902,15 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # sensitivity/priority/urgency/confidence/likelihood axes
 # and labels naming no level ("power: powerful",
 # "energy: energetic") state none.
+# The bare flexibility/elasticity/adaptability/versatility/
+# extensibility/modularity/cohesion/simplicity/complexity
+# labels state it the same way ("flexibility: high",
+# "modularity: critical", "complexity: high" recorded
+# none): they name the extent of the property, as
+# scope/breadth already do. The sensitivity/priority/
+# urgency/confidence/likelihood axes and labels naming no
+# level ("flexibility: flexible", "simplicity: simple")
+# state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -931,7 +940,10 @@ _LABEL_LEVEL_RE = re.compile(
     r"|endurance|lifespan|hardiness|toughness|rigidity"
     r"|stiffness|firmness|sturdiness|resilience|robustness"
     r"|ruggedness|soundness|durability|vigor|vitality"
-    r"|hardness|might|power|energy|momentum|drive|thrust))"
+    r"|hardness|might|power|energy|momentum|drive|thrust"
+    r"|flexibility|elasticity|adaptability|versatility"
+    r"|extensibility|modularity|cohesion|simplicity"
+    r"|complexity))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

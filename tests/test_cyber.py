@@ -1296,3 +1296,41 @@ def test_severity_bare_might_power_energy_momentum_drive_thrust_labels():
     assert parse_severity("drive: driven") is None
     assert parse_severity("thrust: thrusting") is None
     assert parse_severity("thrust: 9") is None
+
+
+def test_severity_bare_flexibility_elasticity_adaptability_versatility_extensibility_modularity_cohesion_simplicity_complexity_labels():
+    # Regression: bare flexibility/elasticity/adaptability/
+    # versatility/extensibility/modularity/cohesion/
+    # simplicity/complexity labels recorded no severity; they
+    # name the extent of the property, as scope/breadth
+    # already do. Other axes and labels naming no level
+    # state none.
+    assert parse_severity("flexibility: high") == "high"
+    assert parse_severity("elasticity: critical") == "critical"
+    assert parse_severity("adaptability: high") == "high"
+    assert parse_severity("versatility: high") == "high"
+    assert parse_severity("extensibility: high") == "high"
+    assert parse_severity("modularity: critical") == "critical"
+    assert parse_severity("cohesion: high") == "high"
+    assert parse_severity("simplicity: high") == "high"
+    assert parse_severity("complexity: high") == "high"
+    assert parse_severity("complexity: severe") == "high"
+    assert parse_severity("sensitivity flexibility: high") is None
+    assert parse_severity("priority elasticity: high") is None
+    assert parse_severity("urgency adaptability: high") is None
+    assert parse_severity("confidence versatility: high") is None
+    assert parse_severity("likelihood extensibility: high") is None
+    assert parse_severity("sensitivity modularity: high") is None
+    assert parse_severity("priority cohesion: high") is None
+    assert parse_severity("urgency simplicity: high") is None
+    assert parse_severity("confidence complexity: high") is None
+    assert parse_severity("flexibility: flexible") is None
+    assert parse_severity("elasticity: elastic") is None
+    assert parse_severity("adaptability: adaptable") is None
+    assert parse_severity("versatility: versatile") is None
+    assert parse_severity("extensibility: extensible") is None
+    assert parse_severity("modularity: modular") is None
+    assert parse_severity("cohesion: cohesive") is None
+    assert parse_severity("simplicity: simple") is None
+    assert parse_severity("complexity: complex") is None
+    assert parse_severity("complexity: 9") is None

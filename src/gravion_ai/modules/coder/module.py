@@ -649,6 +649,31 @@ _REVIEW_RES = (
         r"adaptability|versatility)\b[^.?!]*\b"
         + _CODE_OBJECT + r"\b"
     ),
+    # The modularity, cohesion and simplicity nouns ("what
+    # is the modularity of this code?", "what is the cohesion
+    # of this module?") and the how/is cohesive and simple
+    # shapes ask for the same assessment review gives: the
+    # flexibility/toughness spellings already review, but
+    # these fell through to generation. A code object must be
+    # named in its code sense, so "what is the simplicity of
+    # this recipe?", "how cohesive is this team?" and "is
+    # this recipe simple?" keep their readings, and a
+    # generation opener still wins. The modular/complex
+    # property questions and the complexity noun stay
+    # explain.
+    re.compile(
+        r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
+        + r"\b[^.?!]*\b(?:cohesive|simple)\b"
+    ),
+    re.compile(
+        r"\bhow (?:cohesive|simple) "
+        r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is) the (?:modularity|cohesion|"
+        r"simplicity)\b[^.?!]*\b"
+        + _CODE_OBJECT + r"\b"
+    ),
     *_ADD_MAKE_TRANSFORM_RES,
 )
 
