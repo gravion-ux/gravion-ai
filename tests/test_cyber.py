@@ -1741,3 +1741,37 @@ def test_severity_bare_recognition_acceptance_admission_enrollment_registration_
     assert parse_severity("association: associated") is None
     assert parse_severity("recognition: 9") is None
     assert parse_severity("authentication: high") == "high"
+
+
+def test_severity_bare_inclusion_integration_incorporation_unification_consolidation_amalgamation_merger_combination_labels():
+    # Regression: bare inclusion/integration/incorporation/
+    # unification/consolidation/amalgamation/merger/
+    # combination labels recorded no severity; they name
+    # the extent of the property, as scope/breadth already
+    # do. Other axes and labels naming no level state none.
+    assert parse_severity("inclusion: high") == "high"
+    assert parse_severity("integration: high") == "high"
+    assert parse_severity("incorporation: critical") == "critical"
+    assert parse_severity("unification: severe") == "high"
+    assert parse_severity("consolidation: high") == "high"
+    assert parse_severity("amalgamation: high") == "high"
+    assert parse_severity("merger: high") == "high"
+    assert parse_severity("combination: high") == "high"
+    assert parse_severity("sensitivity inclusion: high") is None
+    assert parse_severity("priority integration: high") is None
+    assert parse_severity("urgency incorporation: high") is None
+    assert parse_severity("confidence unification: high") is None
+    assert parse_severity("likelihood consolidation: high") is None
+    assert parse_severity("sensitivity amalgamation: high") is None
+    assert parse_severity("priority merger: high") is None
+    assert parse_severity("urgency combination: high") is None
+    assert parse_severity("inclusion: included") is None
+    assert parse_severity("integration: integrated") is None
+    assert parse_severity("incorporation: incorporated") is None
+    assert parse_severity("unification: unified") is None
+    assert parse_severity("consolidation: consolidated") is None
+    assert parse_severity("amalgamation: amalgamated") is None
+    assert parse_severity("merger: merged") is None
+    assert parse_severity("combination: combined") is None
+    assert parse_severity("inclusion: 9") is None
+    assert parse_severity("recognition: high") == "high"

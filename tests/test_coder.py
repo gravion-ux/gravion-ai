@@ -2121,3 +2121,38 @@ def test_authenticated_identified_verified_validated_attested_certified_accredit
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how entitled is this code?") == TASK_REVIEW
+
+
+def test_recognized_accepted_admitted_enrolled_registered_affiliated_associated_review():
+    # Regression: how/is recognized, accepted, admitted,
+    # enrolled, registered, affiliated and associated shapes
+    # and the recognition, acceptance, admission, enrollment,
+    # registration, membership, affiliation and association
+    # nouns about supplied code fell through to generation,
+    # while authenticated/endorsed already reviewed. No code
+    # part named, a generation opener and a negated form keep
+    # their readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in ("recognized", "accepted", "admitted", "enrolled", "registered", "affiliated", "associated"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in ("recognition", "acceptance", "admission", "enrollment", "registration", "membership", "affiliation", "association"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how recognized is this water?") == TASK_GENERATE
+    assert detect_task("is this bag associated?") == TASK_GENERATE
+    assert detect_task("what is the recognition of this bag?") == TASK_GENERATE
+    assert detect_task("write recognized code") == TASK_GENERATE
+    assert detect_task("write code with high recognition") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how recognized this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how authenticated is this code?") == TASK_REVIEW
