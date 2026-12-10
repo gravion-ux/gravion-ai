@@ -2199,3 +2199,30 @@ def test_severity_bare_kind_type_nature_character_shape_mode_manner_genre_varian
     assert parse_severity("edition: plain") is None
     assert parse_severity("kind: 9") is None
     assert parse_severity("style: high") == "high"
+
+
+def test_severity_bare_species_family_group_set_series_line_labels():
+    # Regression: bare species/family/group/set/series/line
+    # labels recorded no severity; they name the extent of
+    # the property, as scope/breadth already do. Other axes
+    # and labels naming no level state none.
+    assert parse_severity("species: high") == "high"
+    assert parse_severity("family: critical") == "critical"
+    assert parse_severity("group: severe") == "high"
+    assert parse_severity("set: medium") == "medium"
+    assert parse_severity("series: low") == "low"
+    assert parse_severity("line: moderate") == "moderate"
+    assert parse_severity("sensitivity species: high") is None
+    assert parse_severity("priority family: high") is None
+    assert parse_severity("urgency group: high") is None
+    assert parse_severity("confidence set: high") is None
+    assert parse_severity("likelihood series: high") is None
+    assert parse_severity("sensitivity line: high") is None
+    assert parse_severity("species: shown") is None
+    assert parse_severity("family: named") is None
+    assert parse_severity("group: named") is None
+    assert parse_severity("set: plain") is None
+    assert parse_severity("series: plain") is None
+    assert parse_severity("line: plain") is None
+    assert parse_severity("species: 9") is None
+    assert parse_severity("kind: high") == "high"
