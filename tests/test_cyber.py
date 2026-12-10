@@ -1875,3 +1875,37 @@ def test_severity_bare_exchange_transmission_reception_delivery_dispatch_receipt
     assert parse_severity("response: responded") is None
     assert parse_severity("exchange: 9") is None
     assert parse_severity("communication: high") == "high"
+
+def test_severity_bare_outreach_notification_alerting_broadcast_publication_announcement_declaration_statement_labels():
+    # Regression: bare outreach/notification/alerting/
+    # broadcast/publication/announcement/declaration/
+    # statement labels recorded no severity; they name
+    # the extent of the property, as scope/breadth
+    # already do. Other axes and labels naming no level
+    # state none.
+    assert parse_severity("outreach: high") == "high"
+    assert parse_severity("notification: high") == "high"
+    assert parse_severity("alerting: critical") == "critical"
+    assert parse_severity("broadcast: severe") == "high"
+    assert parse_severity("publication: high") == "high"
+    assert parse_severity("announcement: high") == "high"
+    assert parse_severity("declaration: high") == "high"
+    assert parse_severity("statement: high") == "high"
+    assert parse_severity("sensitivity outreach: high") is None
+    assert parse_severity("priority notification: high") is None
+    assert parse_severity("urgency alerting: high") is None
+    assert parse_severity("confidence broadcast: high") is None
+    assert parse_severity("likelihood publication: high") is None
+    assert parse_severity("sensitivity announcement: high") is None
+    assert parse_severity("priority declaration: high") is None
+    assert parse_severity("urgency statement: high") is None
+    assert parse_severity("outreach: outreached") is None
+    assert parse_severity("notification: notified") is None
+    assert parse_severity("alerting: alerted") is None
+    assert parse_severity("broadcast: broadcasted") is None
+    assert parse_severity("publication: published") is None
+    assert parse_severity("announcement: announced") is None
+    assert parse_severity("declaration: declared") is None
+    assert parse_severity("statement: stated") is None
+    assert parse_severity("outreach: 9") is None
+    assert parse_severity("exchange: high") == "high"

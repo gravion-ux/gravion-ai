@@ -2261,3 +2261,38 @@ def test_communicating_connected_contacting_dialoguing_discussing_conversing_cor
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how participating is this code?") == TASK_REVIEW
+
+def test_exchanging_transmitting_receiving_delivering_dispatching_acknowledging_responding_review():
+    # Regression: how/is exchanging, transmitting,
+    # receiving, delivering, dispatching, acknowledging
+    # and responding shapes and the exchange,
+    # transmission, reception, delivery, dispatch,
+    # receipt, acknowledgement and response nouns about
+    # supplied code fell through to generation, while
+    # communicating/messaging already reviewed. No code
+    # part named, a generation opener and a negated form
+    # keep their readings; the reusable property question
+    # and readability noun stay explain.
+    for adj in ("exchanging", "transmitting", "receiving", "delivering", "dispatching", "acknowledging", "responding"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in ("exchange", "transmission", "reception", "delivery", "dispatch", "receipt", "acknowledgement", "response"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how exchanging is this water?") == TASK_GENERATE
+    assert detect_task("is this bag responding?") == TASK_GENERATE
+    assert detect_task("what is the exchange of this bag?") == TASK_GENERATE
+    assert detect_task("write exchanging code") == TASK_GENERATE
+    assert detect_task("write code with high exchange") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how exchanging this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how communicating is this code?") == TASK_REVIEW
