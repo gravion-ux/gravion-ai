@@ -745,13 +745,14 @@ _REVIEW_RES = (
     ),
     # The availability, consistency, accuracy, integrity,
     # confidentiality, authenticity, accountability and
-    # nonrepudiation, privacy, anonymity, transparency and
-    # compliance nouns ("what is the availability of
+    # nonrepudiation, privacy, anonymity, transparency,
+    # compliance, governance and assurance nouns
+    # ("what is the availability of
     # this code?", "what is the integrity of this code?")
     # and the how/is available, consistent, accurate,
     # integral, confidential, authentic, accountable,
-    # private, anonymous, transparent and compliant
-    # shapes ask for the same assessment
+    # private, anonymous, transparent, compliant,
+    # governed and assured shapes ask for the same assessment
     # review gives: the clarity/precision spellings already
     # review, but these fell through to generation. A code
     # object must be named in its code sense, so "what is
@@ -762,15 +763,15 @@ _REVIEW_RES = (
     # stay explain.
     re.compile(
         r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
-        + r"\b[^.?!]*\b(?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant)\b"
+        + r"\b[^.?!]*\b(?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured)\b"
     ),
     re.compile(
-        r"\bhow (?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant) "
+        r"\bhow (?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured) "
         r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
     re.compile(
         r"\bwhat(?:'s| is) the "
-        r"(?:availability|consistency|accuracy|integrity|confidentiality|authenticity|accountability|nonrepudiation|privacy|anonymity|transparency|compliance)"
+        r"(?:availability|consistency|accuracy|integrity|confidentiality|authenticity|accountability|nonrepudiation|privacy|anonymity|transparency|compliance|governance|assurance)"
         r"\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
     *_ADD_MAKE_TRANSFORM_RES,

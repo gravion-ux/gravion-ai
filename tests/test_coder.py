@@ -1913,3 +1913,36 @@ def test_private_anonymous_transparent_compliant_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how integral is this code?") == TASK_REVIEW
+
+
+def test_governed_assured_review():
+    # Regression: how/is governed and assured shapes and
+    # the governance and assurance nouns about supplied
+    # code fell through to generation, while private/
+    # compliant already reviewed. No code part named,
+    # a generation opener and a negated form keep their
+    # readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in ("governed", "assured"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in ("governance", "assurance"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how governed is this water?") == TASK_GENERATE
+    assert detect_task("is this bag assured?") == TASK_GENERATE
+    assert detect_task("what is the governance of this bag?") == TASK_GENERATE
+    assert detect_task("write governed code") == TASK_GENERATE
+    assert detect_task("write code with high governance") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how governed this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how private is this code?") == TASK_REVIEW
