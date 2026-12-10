@@ -1879,3 +1879,37 @@ def test_integral_confidential_authentic_accountable_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how available is this code?") == TASK_REVIEW
+
+
+def test_private_anonymous_transparent_compliant_review():
+    # Regression: how/is private, anonymous, transparent
+    # and compliant shapes and the privacy, anonymity,
+    # transparency and compliance nouns about supplied
+    # code fell through to generation, while integral/
+    # confidential already reviewed. No code part named,
+    # a generation opener and a negated form keep their
+    # readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in ("private", "anonymous", "transparent", "compliant"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in ("privacy", "anonymity", "transparency", "compliance"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how private is this water?") == TASK_GENERATE
+    assert detect_task("is this bag anonymous?") == TASK_GENERATE
+    assert detect_task("what is the privacy of this bag?") == TASK_GENERATE
+    assert detect_task("write private code") == TASK_GENERATE
+    assert detect_task("write code with high privacy") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how private this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how integral is this code?") == TASK_REVIEW

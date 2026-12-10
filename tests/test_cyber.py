@@ -1528,3 +1528,23 @@ def test_severity_bare_privacy_anonymity_transparency_compliance_labels():
     assert parse_severity("compliance: compliant") is None
     assert parse_severity("privacy: 9") is None
     assert parse_severity("security: high") == "high"
+
+
+def test_severity_bare_governance_assurance_labels():
+    # Regression: bare governance/assurance labels
+    # recorded no severity; they name the extent of the
+    # property, as scope/breadth already do. Other axes
+    # and labels naming no level state none.
+    assert parse_severity("governance: high") == "high"
+    assert parse_severity("assurance: high") == "high"
+    assert parse_severity("governance: critical") == "critical"
+    assert parse_severity("assurance: severe") == "high"
+    assert parse_severity("sensitivity governance: high") is None
+    assert parse_severity("priority assurance: high") is None
+    assert parse_severity("urgency governance: high") is None
+    assert parse_severity("confidence assurance: high") is None
+    assert parse_severity("likelihood governance: high") is None
+    assert parse_severity("governance: governed") is None
+    assert parse_severity("assurance: assured") is None
+    assert parse_severity("governance: 9") is None
+    assert parse_severity("privacy: high") == "high"
