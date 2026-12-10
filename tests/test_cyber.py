@@ -1505,3 +1505,26 @@ def test_severity_bare_dependability_safety_security_integrity_confidentiality_a
     assert parse_severity("accountability: accountable") is None
     assert parse_severity("nonrepudiation: proven") is None
     assert parse_severity("security: 9") is None
+
+
+def test_severity_bare_privacy_anonymity_transparency_compliance_labels():
+    # Regression: bare privacy/anonymity/transparency/
+    # compliance labels recorded no severity; they name
+    # the extent of the property, as scope/breadth already
+    # do. Other axes and labels naming no level state none.
+    assert parse_severity("privacy: high") == "high"
+    assert parse_severity("anonymity: high") == "high"
+    assert parse_severity("transparency: critical") == "critical"
+    assert parse_severity("compliance: high") == "high"
+    assert parse_severity("privacy: severe") == "high"
+    assert parse_severity("sensitivity privacy: high") is None
+    assert parse_severity("priority anonymity: high") is None
+    assert parse_severity("urgency transparency: high") is None
+    assert parse_severity("confidence compliance: high") is None
+    assert parse_severity("likelihood privacy: high") is None
+    assert parse_severity("privacy: private") is None
+    assert parse_severity("anonymity: anonymous") is None
+    assert parse_severity("transparency: transparent") is None
+    assert parse_severity("compliance: compliant") is None
+    assert parse_severity("privacy: 9") is None
+    assert parse_severity("security: high") == "high"

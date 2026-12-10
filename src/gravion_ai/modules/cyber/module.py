@@ -953,6 +953,13 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # sensitivity/priority/urgency/confidence/likelihood axes
 # and labels naming no level ("security: secure",
 # "integrity: intact") state none.
+# The bare privacy/anonymity/transparency/compliance
+# labels state it the same way ("privacy: high",
+# "transparency: critical" recorded none): they name the
+# extent of the property, as scope/breadth already do.
+# The sensitivity/priority/urgency/confidence/likelihood
+# axes and labels naming no level ("privacy: private",
+# "compliance: compliant") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -995,7 +1002,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|recoverability|performance|throughput|latency"
     r"|capacity|maturity|quality|dependability|safety"
     r"|security|integrity|confidentiality|authenticity"
-    r"|accountability|nonrepudiation))"
+    r"|accountability|nonrepudiation|privacy|anonymity"
+    r"|transparency|compliance))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

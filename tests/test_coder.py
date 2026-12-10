@@ -1839,3 +1839,43 @@ def test_available_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how consistent is this code?") == TASK_REVIEW
+
+
+def test_integral_confidential_authentic_accountable_review():
+    # Regression: how/is integral, confidential, authentic
+    # and accountable shapes and the integrity,
+    # confidentiality, authenticity, accountability and
+    # nonrepudiation nouns about supplied code fell through
+    # to generation, while availability/consistent already
+    # reviewed. No code part named, a generation opener and
+    # a negated form keep their readings; the reusable
+    # property question and readability noun stay explain.
+    for adj in ("integral", "confidential", "authentic", "accountable"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in (
+        "integrity",
+        "confidentiality",
+        "authenticity",
+        "accountability",
+        "nonrepudiation",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how integral is this water?") == TASK_GENERATE
+    assert detect_task("is this bag confidential?") == TASK_GENERATE
+    assert detect_task("what is the integrity of this bag?") == TASK_GENERATE
+    assert detect_task("write integral code") == TASK_GENERATE
+    assert detect_task("write code with high confidentiality") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how integral this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how available is this code?") == TASK_REVIEW
