@@ -2128,3 +2128,31 @@ def test_severity_bare_template_pattern_draft_labels():
     assert parse_severity("draft: written") is None
     assert parse_severity("template: 9") is None
     assert parse_severity("wireframe: high") == "high"
+
+
+def test_severity_bare_structure_framework_architecture_form_format_style_labels():
+    # Regression: bare structure/framework/architecture/
+    # form/format/style labels recorded no severity; they
+    # name the extent of the property, as scope/breadth
+    # already do. Other axes and labels naming no level
+    # state none.
+    assert parse_severity("structure: high") == "high"
+    assert parse_severity("framework: critical") == "critical"
+    assert parse_severity("architecture: severe") == "high"
+    assert parse_severity("form: medium") == "medium"
+    assert parse_severity("format: low") == "low"
+    assert parse_severity("style: moderate") == "moderate"
+    assert parse_severity("sensitivity structure: high") is None
+    assert parse_severity("priority framework: high") is None
+    assert parse_severity("urgency architecture: high") is None
+    assert parse_severity("confidence form: high") is None
+    assert parse_severity("likelihood format: high") is None
+    assert parse_severity("sensitivity style: high") is None
+    assert parse_severity("structure: shown") is None
+    assert parse_severity("framework: named") is None
+    assert parse_severity("architecture: drawn") is None
+    assert parse_severity("form: filled") is None
+    assert parse_severity("format: plain") is None
+    assert parse_severity("style: plain") is None
+    assert parse_severity("structure: 9") is None
+    assert parse_severity("draft: high") == "high"

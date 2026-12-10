@@ -785,7 +785,18 @@ _REVIEW_RES = (
     # is this code?", "is this function well-modelled?"):
     # drafting, designing and modelling themselves are left
     # out, as they can ask for a draft, design or model of
-    # the code, an explanation, so they stay ambiguous.
+    # the code, an explanation, so they stay ambiguous. The
+    # well-structured, well-written and
+    # well-organized/organised shapes belong here the same
+    # way: structuring, writing and organizing/organising
+    # and the structure, writing and organization/
+    # organisation nouns are left out, as they can ask for
+    # the structure, writing or organization of the code, an
+    # explanation. Well-documented and well-tested are
+    # deliberately excluded in both spellings: the spaced
+    # forms are established explain property questions, so
+    # the pair stays ambiguous rather than flipping to the
+    # quality verdict.
     # ("what is the availability of
     # this code?", "what is the integrity of this code?")
     # and the how/is available, consistent, accurate,
@@ -834,10 +845,10 @@ _REVIEW_RES = (
     # mapping and planning.
     re.compile(
         r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
-        + r"\b[^.?!]*\b(?:well[- ](?:drafted|designed|modelled|modeled)|available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated|included|integrated|incorporated|unified|consolidated|amalgamated|merged|combined|participating|engaged|involved|contributing|collaborating|cooperating|coordinating|interacting|communicating|connected|contacting|dialoguing|discussing|conversing|corresponding|messaging|exchanging|transmitting|receiving|delivering|dispatching|acknowledging|responding|outreaching|notifying|alerting|broadcasting|publishing|announcing|declaring|stating|briefing|reporting|noting|updating|advising|circulating|journaling|logging|recording|archiving|filing|registering|indexing|cataloguing|inventorying|rostering|scheduling|tabulating|charting|graphing|plotting)\b"
+        + r"\b[^.?!]*\b(?:well[- ](?:drafted|designed|modelled|modeled|structured|written|organized|organised)|available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated|included|integrated|incorporated|unified|consolidated|amalgamated|merged|combined|participating|engaged|involved|contributing|collaborating|cooperating|coordinating|interacting|communicating|connected|contacting|dialoguing|discussing|conversing|corresponding|messaging|exchanging|transmitting|receiving|delivering|dispatching|acknowledging|responding|outreaching|notifying|alerting|broadcasting|publishing|announcing|declaring|stating|briefing|reporting|noting|updating|advising|circulating|journaling|logging|recording|archiving|filing|registering|indexing|cataloguing|inventorying|rostering|scheduling|tabulating|charting|graphing|plotting)\b"
     ),
     re.compile(
-        r"\bhow (?:well[- ](?:drafted|designed|modelled|modeled)|available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated|included|integrated|incorporated|unified|consolidated|amalgamated|merged|combined|participating|engaged|involved|contributing|collaborating|cooperating|coordinating|interacting|communicating|connected|contacting|dialoguing|discussing|conversing|corresponding|messaging|exchanging|transmitting|receiving|delivering|dispatching|acknowledging|responding|outreaching|notifying|alerting|broadcasting|publishing|announcing|declaring|stating|briefing|reporting|noting|updating|advising|circulating|journaling|logging|recording|archiving|filing|registering|indexing|cataloguing|inventorying|rostering|scheduling|tabulating|charting|graphing|plotting) "
+        r"\bhow (?:well[- ](?:drafted|designed|modelled|modeled|structured|written|organized|organised)|available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated|included|integrated|incorporated|unified|consolidated|amalgamated|merged|combined|participating|engaged|involved|contributing|collaborating|cooperating|coordinating|interacting|communicating|connected|contacting|dialoguing|discussing|conversing|corresponding|messaging|exchanging|transmitting|receiving|delivering|dispatching|acknowledging|responding|outreaching|notifying|alerting|broadcasting|publishing|announcing|declaring|stating|briefing|reporting|noting|updating|advising|circulating|journaling|logging|recording|archiving|filing|registering|indexing|cataloguing|inventorying|rostering|scheduling|tabulating|charting|graphing|plotting) "
         r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
     re.compile(
