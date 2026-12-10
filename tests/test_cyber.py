@@ -1909,3 +1909,36 @@ def test_severity_bare_outreach_notification_alerting_broadcast_publication_anno
     assert parse_severity("statement: stated") is None
     assert parse_severity("outreach: 9") is None
     assert parse_severity("exchange: high") == "high"
+
+def test_severity_bare_briefing_summary_report_memo_note_update_advisory_bulletin_labels():
+    # Regression: bare briefing/summary/report/memo/
+    # note/update/advisory/bulletin labels recorded no
+    # severity; they name the extent of the property,
+    # as scope/breadth already do. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("briefing: high") == "high"
+    assert parse_severity("summary: high") == "high"
+    assert parse_severity("report: critical") == "critical"
+    assert parse_severity("memo: severe") == "high"
+    assert parse_severity("note: high") == "high"
+    assert parse_severity("update: high") == "high"
+    assert parse_severity("advisory: high") == "high"
+    assert parse_severity("bulletin: high") == "high"
+    assert parse_severity("sensitivity briefing: high") is None
+    assert parse_severity("priority summary: high") is None
+    assert parse_severity("urgency report: high") is None
+    assert parse_severity("confidence memo: high") is None
+    assert parse_severity("likelihood note: high") is None
+    assert parse_severity("sensitivity update: high") is None
+    assert parse_severity("priority advisory: high") is None
+    assert parse_severity("urgency bulletin: high") is None
+    assert parse_severity("briefing: briefed") is None
+    assert parse_severity("summary: summarized") is None
+    assert parse_severity("report: reported") is None
+    assert parse_severity("memo: written") is None
+    assert parse_severity("note: noted") is None
+    assert parse_severity("update: updated") is None
+    assert parse_severity("advisory: advised") is None
+    assert parse_severity("bulletin: issued") is None
+    assert parse_severity("briefing: 9") is None
+    assert parse_severity("outreach: high") == "high"

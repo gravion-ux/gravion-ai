@@ -1057,6 +1057,14 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # priority/urgency/confidence/likelihood axes and labels
 # naming no level ("outreach: outreached", "statement:
 # stated") state none.
+# The bare briefing/summary/report/memo/note/update/
+# advisory/bulletin labels state it the same way
+# ("briefing: high", "bulletin: critical" recorded
+# none): they name the extent of the property, as
+# scope/breadth already do. The sensitivity/priority/
+# urgency/confidence/likelihood axes and labels naming
+# no level ("briefing: briefed", "bulletin: issued")
+# state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1121,7 +1129,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|reception|delivery|dispatch|receipt"
     r"|acknowledgement|response|outreach|notification"
     r"|alerting|broadcast|publication|announcement"
-    r"|declaration|statement))"
+    r"|declaration|statement|briefing|summary|report"
+    r"|memo|note|update|advisory|bulletin))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
