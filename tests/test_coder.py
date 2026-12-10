@@ -2015,3 +2015,38 @@ def test_custodial_guarded_administered_managed_controlled_regulated_adopted_rev
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how stewarded is this code?") == TASK_REVIEW
+
+
+def test_owned_possessed_tenured_held_retained_preserved_safeguarded_protected_review():
+    # Regression: how/is owned, possessed, tenured, held,
+    # retained, preserved, safeguarded and protected shapes
+    # and the ownership, possession, tenure, holding,
+    # retention, preservation, safeguarding and protection
+    # nouns about supplied code fell through to generation,
+    # while custodial/adopted already reviewed. No code part
+    # named, a generation opener and a negated form keep
+    # their readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in ("owned", "possessed", "tenured", "held", "retained", "preserved", "safeguarded", "protected"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in ("ownership", "possession", "tenure", "holding", "retention", "preservation", "safeguarding", "protection"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how owned is this water?") == TASK_GENERATE
+    assert detect_task("is this bag protected?") == TASK_GENERATE
+    assert detect_task("what is the ownership of this bag?") == TASK_GENERATE
+    assert detect_task("write owned code") == TASK_GENERATE
+    assert detect_task("write code with high ownership") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how owned this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how custodial is this code?") == TASK_REVIEW

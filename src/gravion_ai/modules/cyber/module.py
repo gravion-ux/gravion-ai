@@ -991,6 +991,14 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # urgency/confidence/likelihood axes and labels naming
 # no level ("ownership: owned", "protection: protected")
 # state none.
+# The bare entitlement/access/authorization/permission/
+# licensing/approval/consent/sanction labels state it the
+# same way ("entitlement: high", "sanction: critical"
+# recorded none): they name the extent of the property,
+# as scope/breadth already do. The sensitivity/priority/
+# urgency/confidence/likelihood axes and labels naming
+# no level ("entitlement: entitled", "sanction: sanctioned")
+# state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1039,7 +1047,9 @@ _LABEL_LEVEL_RE = re.compile(
     r"|enforcement|custody|guardianship|administration"
     r"|management|control|regulation|policy|ownership"
     r"|possession|tenure|holding|retention|preservation"
-    r"|safeguarding|protection))"
+    r"|safeguarding|protection|entitlement|access"
+    r"|authorization|permission|licensing|approval"
+    r"|consent|sanction))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
