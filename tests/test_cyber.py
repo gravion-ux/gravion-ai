@@ -1573,3 +1573,34 @@ def test_severity_bare_stewardship_oversight_supervision_monitoring_enforcement_
     assert parse_severity("enforcement: enforced") is None
     assert parse_severity("stewardship: 9") is None
     assert parse_severity("governance: high") == "high"
+
+
+def test_severity_bare_custody_guardianship_administration_management_control_regulation_policy_labels():
+    # Regression: bare custody/guardianship/administration/
+    # management/control/regulation/policy labels recorded
+    # no severity; they name the extent of the property, as
+    # scope/breadth already do. Other axes and labels naming
+    # no level state none.
+    assert parse_severity("custody: high") == "high"
+    assert parse_severity("guardianship: high") == "high"
+    assert parse_severity("administration: critical") == "critical"
+    assert parse_severity("management: severe") == "high"
+    assert parse_severity("control: high") == "high"
+    assert parse_severity("regulation: high") == "high"
+    assert parse_severity("policy: high") == "high"
+    assert parse_severity("sensitivity custody: high") is None
+    assert parse_severity("priority guardianship: high") is None
+    assert parse_severity("urgency administration: high") is None
+    assert parse_severity("confidence management: high") is None
+    assert parse_severity("likelihood control: high") is None
+    assert parse_severity("sensitivity regulation: high") is None
+    assert parse_severity("priority policy: high") is None
+    assert parse_severity("custody: custodial") is None
+    assert parse_severity("guardianship: guarded") is None
+    assert parse_severity("administration: administered") is None
+    assert parse_severity("management: managed") is None
+    assert parse_severity("control: controlled") is None
+    assert parse_severity("regulation: regulated") is None
+    assert parse_severity("policy: adopted") is None
+    assert parse_severity("custody: 9") is None
+    assert parse_severity("stewardship: high") == "high"

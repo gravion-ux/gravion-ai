@@ -1946,3 +1946,37 @@ def test_governed_assured_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how private is this code?") == TASK_REVIEW
+
+
+def test_stewarded_overseen_supervised_monitored_enforced_review():
+    # Regression: how/is stewarded, overseen, supervised,
+    # monitored and enforced shapes and the stewardship,
+    # oversight, supervision, monitoring and enforcement
+    # nouns about supplied code fell through to generation,
+    # while governed/assured already reviewed. No code part
+    # named, a generation opener and a negated form keep
+    # their readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in ("stewarded", "overseen", "supervised", "monitored", "enforced"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in ("stewardship", "oversight", "supervision", "monitoring", "enforcement"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how stewarded is this water?") == TASK_GENERATE
+    assert detect_task("is this bag enforced?") == TASK_GENERATE
+    assert detect_task("what is the oversight of this bag?") == TASK_GENERATE
+    assert detect_task("write monitored code") == TASK_GENERATE
+    assert detect_task("write code with high enforcement") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how stewarded this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how governed is this code?") == TASK_REVIEW
