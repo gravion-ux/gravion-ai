@@ -1775,3 +1775,37 @@ def test_severity_bare_inclusion_integration_incorporation_unification_consolida
     assert parse_severity("combination: combined") is None
     assert parse_severity("inclusion: 9") is None
     assert parse_severity("recognition: high") == "high"
+
+
+def test_severity_bare_participation_engagement_involvement_contribution_collaboration_cooperation_coordination_interaction_labels():
+    # Regression: bare participation/engagement/involvement/
+    # contribution/collaboration/cooperation/coordination/
+    # interaction labels recorded no severity; they name
+    # the extent of the property, as scope/breadth already
+    # do. Other axes and labels naming no level state none.
+    assert parse_severity("participation: high") == "high"
+    assert parse_severity("engagement: high") == "high"
+    assert parse_severity("involvement: critical") == "critical"
+    assert parse_severity("contribution: severe") == "high"
+    assert parse_severity("collaboration: high") == "high"
+    assert parse_severity("cooperation: high") == "high"
+    assert parse_severity("coordination: high") == "high"
+    assert parse_severity("interaction: high") == "high"
+    assert parse_severity("sensitivity participation: high") is None
+    assert parse_severity("priority engagement: high") is None
+    assert parse_severity("urgency involvement: high") is None
+    assert parse_severity("confidence contribution: high") is None
+    assert parse_severity("likelihood collaboration: high") is None
+    assert parse_severity("sensitivity cooperation: high") is None
+    assert parse_severity("priority coordination: high") is None
+    assert parse_severity("urgency interaction: high") is None
+    assert parse_severity("participation: participated") is None
+    assert parse_severity("engagement: engaged") is None
+    assert parse_severity("involvement: involved") is None
+    assert parse_severity("contribution: contributed") is None
+    assert parse_severity("collaboration: collaborated") is None
+    assert parse_severity("cooperation: cooperated") is None
+    assert parse_severity("coordination: coordinated") is None
+    assert parse_severity("interaction: interacted") is None
+    assert parse_severity("participation: 9") is None
+    assert parse_severity("inclusion: high") == "high"

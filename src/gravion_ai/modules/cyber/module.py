@@ -1024,6 +1024,15 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # The sensitivity/priority/urgency/confidence/likelihood
 # axes and labels naming no level ("inclusion:
 # included", "combination: combined") state none.
+# The bare participation/engagement/involvement/
+# contribution/collaboration/cooperation/coordination/
+# interaction labels state it the same way
+# ("participation: high", "interaction: critical"
+# recorded none): they name the extent of the property,
+# as scope/breadth already do. The sensitivity/priority/
+# urgency/confidence/likelihood axes and labels naming
+# no level ("participation: participated",
+# "interaction: interacted") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1080,7 +1089,9 @@ _LABEL_LEVEL_RE = re.compile(
     r"|admission|enrollment|registration|membership"
     r"|affiliation|association|inclusion|integration"
     r"|incorporation|unification|consolidation"
-    r"|amalgamation|merger|combination))"
+    r"|amalgamation|merger|combination|participation"
+    r"|engagement|involvement|contribution|collaboration"
+    r"|cooperation|coordination|interaction))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

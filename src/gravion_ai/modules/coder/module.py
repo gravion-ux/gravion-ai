@@ -757,7 +757,9 @@ _REVIEW_RES = (
     # verification, validation, attestation, certification,
     # accreditation, endorsement, recognition, acceptance,
     # admission, enrollment, registration, membership,
-    # affiliation and association nouns
+    # affiliation, association, inclusion, integration,
+    # incorporation, unification, consolidation,
+    # amalgamation, merger and combination nouns
     # ("what is the availability of
     # this code?", "what is the integrity of this code?")
     # and the how/is available, consistent, accurate,
@@ -772,7 +774,9 @@ _REVIEW_RES = (
     # consented, sanctioned, authenticated, identified,
     # verified, validated, attested, certified,
     # accredited, endorsed, recognized, accepted, admitted,
-    # enrolled, registered, affiliated and associated
+    # enrolled, registered, affiliated, associated,
+    # included, integrated, incorporated, unified,
+    # consolidated, amalgamated, merged and combined
     # shapes ask
     # for the same assessment
     # review gives: the clarity/precision spellings already
@@ -785,15 +789,15 @@ _REVIEW_RES = (
     # stay explain.
     re.compile(
         r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
-        + r"\b[^.?!]*\b(?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated)\b"
+        + r"\b[^.?!]*\b(?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated|included|integrated|incorporated|unified|consolidated|amalgamated|merged|combined)\b"
     ),
     re.compile(
-        r"\bhow (?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated) "
+        r"\bhow (?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated|included|integrated|incorporated|unified|consolidated|amalgamated|merged|combined) "
         r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
     re.compile(
         r"\bwhat(?:'s| is) the "
-        r"(?:availability|consistency|accuracy|integrity|confidentiality|authenticity|accountability|nonrepudiation|privacy|anonymity|transparency|compliance|governance|assurance|stewardship|oversight|supervision|monitoring|enforcement|custody|guardianship|administration|management|control|regulation|policy|ownership|possession|tenure|holding|retention|preservation|safeguarding|protection|entitlement|access|authorization|permission|licensing|approval|consent|sanction|authentication|identification|verification|validation|attestation|certification|accreditation|endorsement|recognition|acceptance|admission|enrollment|registration|membership|affiliation|association)"
+        r"(?:availability|consistency|accuracy|integrity|confidentiality|authenticity|accountability|nonrepudiation|privacy|anonymity|transparency|compliance|governance|assurance|stewardship|oversight|supervision|monitoring|enforcement|custody|guardianship|administration|management|control|regulation|policy|ownership|possession|tenure|holding|retention|preservation|safeguarding|protection|entitlement|access|authorization|permission|licensing|approval|consent|sanction|authentication|identification|verification|validation|attestation|certification|accreditation|endorsement|recognition|acceptance|admission|enrollment|registration|membership|affiliation|association|inclusion|integration|incorporation|unification|consolidation|amalgamation|merger|combination)"
         r"\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
     *_ADD_MAKE_TRANSFORM_RES,
