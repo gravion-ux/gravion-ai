@@ -1809,3 +1809,36 @@ def test_severity_bare_participation_engagement_involvement_contribution_collabo
     assert parse_severity("interaction: interacted") is None
     assert parse_severity("participation: 9") is None
     assert parse_severity("inclusion: high") == "high"
+
+def test_severity_bare_communication_connection_contact_dialogue_discussion_conversation_correspondence_messaging_labels():
+    # Regression: bare communication/connection/contact/
+    # dialogue/discussion/conversation/correspondence/
+    # messaging labels recorded no severity; they name
+    # the extent of the property, as scope/breadth already
+    # do. Other axes and labels naming no level state none.
+    assert parse_severity("communication: high") == "high"
+    assert parse_severity("connection: high") == "high"
+    assert parse_severity("contact: critical") == "critical"
+    assert parse_severity("dialogue: severe") == "high"
+    assert parse_severity("discussion: high") == "high"
+    assert parse_severity("conversation: high") == "high"
+    assert parse_severity("correspondence: high") == "high"
+    assert parse_severity("messaging: high") == "high"
+    assert parse_severity("sensitivity communication: high") is None
+    assert parse_severity("priority connection: high") is None
+    assert parse_severity("urgency contact: high") is None
+    assert parse_severity("confidence dialogue: high") is None
+    assert parse_severity("likelihood discussion: high") is None
+    assert parse_severity("sensitivity conversation: high") is None
+    assert parse_severity("priority correspondence: high") is None
+    assert parse_severity("urgency messaging: high") is None
+    assert parse_severity("communication: communicated") is None
+    assert parse_severity("connection: connected") is None
+    assert parse_severity("contact: contacted") is None
+    assert parse_severity("dialogue: dialogued") is None
+    assert parse_severity("discussion: discussed") is None
+    assert parse_severity("conversation: conversed") is None
+    assert parse_severity("correspondence: corresponded") is None
+    assert parse_severity("messaging: messaged") is None
+    assert parse_severity("communication: 9") is None
+    assert parse_severity("participation: high") == "high"

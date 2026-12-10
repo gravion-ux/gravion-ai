@@ -2191,3 +2191,38 @@ def test_included_integrated_incorporated_unified_consolidated_amalgamated_merge
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how recognized is this code?") == TASK_REVIEW
+
+def test_participating_engaged_involved_contributing_collaborating_cooperating_coordinating_interacting_review():
+    # Regression: how/is participating, engaged, involved,
+    # contributing, collaborating, cooperating, coordinating
+    # and interacting shapes and the participation,
+    # engagement, involvement, contribution, collaboration,
+    # cooperation, coordination and interaction nouns about
+    # supplied code fell through to generation, while
+    # included/combined already reviewed. No code part named,
+    # a generation opener and a negated form keep their
+    # readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in ("participating", "engaged", "involved", "contributing", "collaborating", "cooperating", "coordinating", "interacting"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in ("participation", "engagement", "involvement", "contribution", "collaboration", "cooperation", "coordination", "interaction"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how participating is this water?") == TASK_GENERATE
+    assert detect_task("is this bag interacting?") == TASK_GENERATE
+    assert detect_task("what is the participation of this bag?") == TASK_GENERATE
+    assert detect_task("write participating code") == TASK_GENERATE
+    assert detect_task("write code with high participation") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how participating this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how included is this code?") == TASK_REVIEW
