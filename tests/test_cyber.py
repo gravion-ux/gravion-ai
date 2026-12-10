@@ -2107,3 +2107,24 @@ def test_severity_bare_map_plan_scheme_design_model_prototype_mockup_wireframe_l
     assert parse_severity("wireframe: framed") is None
     assert parse_severity("map: 9") is None
     assert parse_severity("diagram: high") == "high"
+
+
+def test_severity_bare_template_pattern_draft_labels():
+    # Regression: bare template/pattern/draft labels
+    # recorded no severity; they name the extent of the
+    # property, as scope/breadth already do. Other axes and
+    # labels naming no level state none.
+    assert parse_severity("template: high") == "high"
+    assert parse_severity("pattern: critical") == "critical"
+    assert parse_severity("draft: severe") == "high"
+    assert parse_severity("sensitivity template: high") is None
+    assert parse_severity("priority pattern: high") is None
+    assert parse_severity("urgency draft: high") is None
+    assert parse_severity("confidence template: high") is None
+    assert parse_severity("likelihood pattern: high") is None
+    assert parse_severity("sensitivity draft: high") is None
+    assert parse_severity("template: shown") is None
+    assert parse_severity("pattern: repeated") is None
+    assert parse_severity("draft: written") is None
+    assert parse_severity("template: 9") is None
+    assert parse_severity("wireframe: high") == "high"

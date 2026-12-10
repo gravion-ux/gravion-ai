@@ -2544,3 +2544,45 @@ def test_graphing_plotting_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how charting is this code?") == TASK_REVIEW
+
+
+def test_well_drafted_designed_modelled_review():
+    # Regression: how/is well-drafted, well-designed and
+    # well-modelled/modeled assessment shapes about supplied
+    # code fell through to generation. Drafting, designing
+    # and modelling themselves, and the template and pattern
+    # nouns, are deliberately left out: they can ask for a
+    # draft, design, model or template of the code, an
+    # explanation, and the pattern question already
+    # explains, so they stay generate/explain and summarizing
+    # stays explain. No code part named, a generation opener
+    # and a negated form keep their readings; the reusable
+    # property question and readability noun stay explain.
+    for adj in (
+        "well-drafted", "well drafted", "well-designed",
+        "well designed", "well-modelled", "well modelled",
+        "well-modeled", "well modeled",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-designed is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-drafted?") == TASK_GENERATE
+    assert detect_task("write well-designed code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-designed this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for adj in ("drafting", "designing", "modelling", "modeling"):
+        assert detect_task(f"how {adj} is this code?") == TASK_GENERATE
+    for noun in ("template", "draft", "design", "model"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("what pattern does this code use?") == TASK_EXPLAIN
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how graphing is this code?") == TASK_REVIEW
