@@ -2074,3 +2074,36 @@ def test_severity_bare_diagram_figure_sketch_drawing_illustration_blueprint_outl
     assert parse_severity("layout: arranged") is None
     assert parse_severity("diagram: 9") is None
     assert parse_severity("schedule: high") == "high"
+
+def test_severity_bare_map_plan_scheme_design_model_prototype_mockup_wireframe_labels():
+    # Regression: bare map/plan/scheme/design/model/
+    # prototype/mockup/wireframe labels recorded no
+    # severity; they name the extent of the property, as
+    # scope/breadth already do. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("map: high") == "high"
+    assert parse_severity("plan: high") == "high"
+    assert parse_severity("scheme: critical") == "critical"
+    assert parse_severity("design: severe") == "high"
+    assert parse_severity("model: high") == "high"
+    assert parse_severity("prototype: high") == "high"
+    assert parse_severity("mockup: high") == "high"
+    assert parse_severity("wireframe: high") == "high"
+    assert parse_severity("sensitivity map: high") is None
+    assert parse_severity("priority plan: high") is None
+    assert parse_severity("urgency scheme: high") is None
+    assert parse_severity("confidence design: high") is None
+    assert parse_severity("likelihood model: high") is None
+    assert parse_severity("sensitivity prototype: high") is None
+    assert parse_severity("priority mockup: high") is None
+    assert parse_severity("urgency wireframe: high") is None
+    assert parse_severity("map: drawn") is None
+    assert parse_severity("plan: drafted") is None
+    assert parse_severity("scheme: devised") is None
+    assert parse_severity("design: sketched") is None
+    assert parse_severity("model: built") is None
+    assert parse_severity("prototype: tested") is None
+    assert parse_severity("mockup: shown") is None
+    assert parse_severity("wireframe: framed") is None
+    assert parse_severity("map: 9") is None
+    assert parse_severity("diagram: high") == "high"

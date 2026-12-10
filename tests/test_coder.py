@@ -2492,3 +2492,55 @@ def test_scheduling_tabulating_charting_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how rostering is this code?") == TASK_REVIEW
+
+def test_graphing_plotting_review():
+    # Regression: how/is graphing and plotting shapes and
+    # the plot noun about supplied code fell through to
+    # generation, while charting and the graph noun already
+    # reviewed. Planning, mapping, diagramming, sketching,
+    # drawing, illustrating and outlining, and the map,
+    # plan, diagram, figure, sketch, drawing, illustration,
+    # blueprint, outline and layout nouns are deliberately
+    # left out: like listing they can ask for a plan,
+    # mapping, diagram, sketch, drawing, illustration,
+    # outline, map, figure, blueprint or layout of the
+    # code, an explanation, so they stay generate and
+    # summarizing stays explain. No code part named, a
+    # generation opener and a negated form keep their
+    # readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in ("graphing", "plotting"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("what is the plot of this code?") == TASK_REVIEW
+    assert detect_task("what's the plot of this function?") == TASK_REVIEW
+    assert detect_task("how graphing is this water?") == TASK_GENERATE
+    assert detect_task("is this bag plotting?") == TASK_GENERATE
+    assert detect_task("what is the plot of this bag?") == TASK_GENERATE
+    assert detect_task("write graphing code") == TASK_GENERATE
+    assert detect_task("write code with high graphing") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how graphing this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for adj in (
+        "planning", "mapping", "diagramming", "sketching",
+        "drawing", "illustrating", "outlining",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_GENERATE
+    for noun in (
+        "map", "plan", "diagram", "figure", "sketch",
+        "drawing", "illustration", "blueprint", "outline",
+        "layout",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how listing is this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how charting is this code?") == TASK_REVIEW

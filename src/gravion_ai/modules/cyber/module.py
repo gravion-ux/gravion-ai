@@ -1093,6 +1093,13 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # already do. The sensitivity/priority/urgency/confidence/
 # likelihood axes and labels naming no level ("diagram:
 # drawn", "layout: arranged") state none.
+# The bare map/plan/scheme/design/model/prototype/mockup/
+# wireframe labels state it the same way ("map: high",
+# "wireframe: critical" recorded none): they name the
+# extent of the property, as scope/breadth already do. The
+# sensitivity/priority/urgency/confidence/likelihood axes
+# and labels naming no level ("map: drawn", "wireframe:
+# framed") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1164,7 +1171,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|directory|listing|roster|schedule|timetable"
     r"|calendar|agenda|itinerary|table|chart|graph"
     r"|diagram|figure|sketch|drawing|illustration"
-    r"|blueprint|outline|layout))"
+    r"|blueprint|outline|layout|map|plan|scheme|design"
+    r"|model|prototype|mockup|wireframe))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
