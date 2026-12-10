@@ -1707,3 +1707,37 @@ def test_severity_bare_authentication_identification_verification_validation_att
     assert parse_severity("endorsement: endorsed") is None
     assert parse_severity("authentication: 9") is None
     assert parse_severity("entitlement: high") == "high"
+
+
+def test_severity_bare_recognition_acceptance_admission_enrollment_registration_membership_affiliation_association_labels():
+    # Regression: bare recognition/acceptance/admission/
+    # enrollment/registration/membership/affiliation/
+    # association labels recorded no severity; they name
+    # the extent of the property, as scope/breadth already
+    # do. Other axes and labels naming no level state none.
+    assert parse_severity("recognition: high") == "high"
+    assert parse_severity("acceptance: high") == "high"
+    assert parse_severity("admission: critical") == "critical"
+    assert parse_severity("enrollment: severe") == "high"
+    assert parse_severity("registration: high") == "high"
+    assert parse_severity("membership: high") == "high"
+    assert parse_severity("affiliation: high") == "high"
+    assert parse_severity("association: high") == "high"
+    assert parse_severity("sensitivity recognition: high") is None
+    assert parse_severity("priority acceptance: high") is None
+    assert parse_severity("urgency admission: high") is None
+    assert parse_severity("confidence enrollment: high") is None
+    assert parse_severity("likelihood registration: high") is None
+    assert parse_severity("sensitivity membership: high") is None
+    assert parse_severity("priority affiliation: high") is None
+    assert parse_severity("urgency association: high") is None
+    assert parse_severity("recognition: recognized") is None
+    assert parse_severity("acceptance: accepted") is None
+    assert parse_severity("admission: admitted") is None
+    assert parse_severity("enrollment: enrolled") is None
+    assert parse_severity("registration: registered") is None
+    assert parse_severity("membership: member") is None
+    assert parse_severity("affiliation: affiliated") is None
+    assert parse_severity("association: associated") is None
+    assert parse_severity("recognition: 9") is None
+    assert parse_severity("authentication: high") == "high"

@@ -1008,6 +1008,14 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # urgency/confidence/likelihood axes and labels naming
 # no level ("authentication: authenticated",
 # "endorsement: endorsed") state none.
+# The bare recognition/acceptance/admission/enrollment/
+# registration/membership/affiliation/association labels
+# state it the same way ("recognition: high",
+# "association: critical" recorded none): they name the
+# extent of the property, as scope/breadth already do.
+# The sensitivity/priority/urgency/confidence/likelihood
+# axes and labels naming no level ("recognition:
+# recognized", "association: associated") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1060,7 +1068,9 @@ _LABEL_LEVEL_RE = re.compile(
     r"|authorization|permission|licensing|approval"
     r"|consent|sanction|authentication|identification"
     r"|verification|validation|attestation|certification"
-    r"|accreditation|endorsement))"
+    r"|accreditation|endorsement|recognition|acceptance"
+    r"|admission|enrollment|registration|membership"
+    r"|affiliation|association))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

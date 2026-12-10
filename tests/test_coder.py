@@ -2085,3 +2085,39 @@ def test_entitled_accessed_authorized_permitted_licensed_approved_consented_sanc
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how owned is this code?") == TASK_REVIEW
+
+
+def test_authenticated_identified_verified_validated_attested_certified_accredited_endorsed_review():
+    # Regression: how/is authenticated, identified, verified,
+    # validated, attested, certified, accredited and endorsed
+    # shapes and the authentication, identification,
+    # verification, validation, attestation, certification,
+    # accreditation and endorsement nouns about supplied code
+    # fell through to generation, while entitled/sanctioned
+    # already reviewed. No code part named, a generation
+    # opener and a negated form keep their readings; the
+    # reusable property question and readability noun stay
+    # explain.
+    for adj in ("authenticated", "identified", "verified", "validated", "attested", "certified", "accredited", "endorsed"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in ("authentication", "identification", "verification", "validation", "attestation", "certification", "accreditation", "endorsement"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how authenticated is this water?") == TASK_GENERATE
+    assert detect_task("is this bag endorsed?") == TASK_GENERATE
+    assert detect_task("what is the authentication of this bag?") == TASK_GENERATE
+    assert detect_task("write authenticated code") == TASK_GENERATE
+    assert detect_task("write code with high authentication") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how authenticated this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how entitled is this code?") == TASK_REVIEW

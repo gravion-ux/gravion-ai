@@ -753,7 +753,9 @@ _REVIEW_RES = (
     # tenure, holding, retention, preservation,
     # safeguarding, protection, entitlement, access,
     # authorization, permission, licensing, approval,
-    # consent and sanction nouns
+    # consent, sanction, authentication, identification,
+    # verification, validation, attestation, certification,
+    # accreditation and endorsement nouns
     # ("what is the availability of
     # this code?", "what is the integrity of this code?")
     # and the how/is available, consistent, accurate,
@@ -765,7 +767,9 @@ _REVIEW_RES = (
     # possessed, tenured, held, retained, preserved,
     # safeguarded, protected, entitled, accessed,
     # authorized, permitted, licensed, approved,
-    # consented and sanctioned shapes ask
+    # consented, sanctioned, authenticated, identified,
+    # verified, validated, attested, certified,
+    # accredited and endorsed shapes ask
     # for the same assessment
     # review gives: the clarity/precision spellings already
     # review, but these fell through to generation. A code
@@ -777,15 +781,15 @@ _REVIEW_RES = (
     # stay explain.
     re.compile(
         r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
-        + r"\b[^.?!]*\b(?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned)\b"
+        + r"\b[^.?!]*\b(?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed)\b"
     ),
     re.compile(
-        r"\bhow (?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned) "
+        r"\bhow (?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed) "
         r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
     re.compile(
         r"\bwhat(?:'s| is) the "
-        r"(?:availability|consistency|accuracy|integrity|confidentiality|authenticity|accountability|nonrepudiation|privacy|anonymity|transparency|compliance|governance|assurance|stewardship|oversight|supervision|monitoring|enforcement|custody|guardianship|administration|management|control|regulation|policy|ownership|possession|tenure|holding|retention|preservation|safeguarding|protection|entitlement|access|authorization|permission|licensing|approval|consent|sanction)"
+        r"(?:availability|consistency|accuracy|integrity|confidentiality|authenticity|accountability|nonrepudiation|privacy|anonymity|transparency|compliance|governance|assurance|stewardship|oversight|supervision|monitoring|enforcement|custody|guardianship|administration|management|control|regulation|policy|ownership|possession|tenure|holding|retention|preservation|safeguarding|protection|entitlement|access|authorization|permission|licensing|approval|consent|sanction|authentication|identification|verification|validation|attestation|certification|accreditation|endorsement)"
         r"\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
     *_ADD_MAKE_TRANSFORM_RES,
