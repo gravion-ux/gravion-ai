@@ -1079,6 +1079,13 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # already do. The sensitivity/priority/urgency/confidence/
 # likelihood axes and labels naming no level ("register:
 # registered", "roster: listed") state none.
+# The bare schedule/timetable/calendar/agenda/itinerary/
+# table/chart/graph labels state it the same way
+# ("schedule: high", "graph: critical" recorded none):
+# they name the extent of the property, as scope/breadth
+# already do. The sensitivity/priority/urgency/confidence/
+# likelihood axes and labels naming no level ("schedule:
+# scheduled", "graph: plotted") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1147,7 +1154,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|memo|note|update|advisory|bulletin|circular"
     r"|newsletter|digest|journal|log|record|archive|file"
     r"|register|ledger|index|catalogue|inventory"
-    r"|directory|listing|roster))"
+    r"|directory|listing|roster|schedule|timetable"
+    r"|calendar|agenda|itinerary|table|chart|graph))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

@@ -2008,3 +2008,36 @@ def test_severity_bare_register_ledger_index_catalogue_inventory_directory_listi
     assert parse_severity("roster: listed") is None
     assert parse_severity("register: 9") is None
     assert parse_severity("circular: high") == "high"
+
+def test_severity_bare_schedule_timetable_calendar_agenda_itinerary_table_chart_graph_labels():
+    # Regression: bare schedule/timetable/calendar/agenda/
+    # itinerary/table/chart/graph labels recorded no
+    # severity; they name the extent of the property, as
+    # scope/breadth already do. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("schedule: high") == "high"
+    assert parse_severity("timetable: high") == "high"
+    assert parse_severity("calendar: critical") == "critical"
+    assert parse_severity("agenda: severe") == "high"
+    assert parse_severity("itinerary: high") == "high"
+    assert parse_severity("table: high") == "high"
+    assert parse_severity("chart: high") == "high"
+    assert parse_severity("graph: high") == "high"
+    assert parse_severity("sensitivity schedule: high") is None
+    assert parse_severity("priority timetable: high") is None
+    assert parse_severity("urgency calendar: high") is None
+    assert parse_severity("confidence agenda: high") is None
+    assert parse_severity("likelihood itinerary: high") is None
+    assert parse_severity("sensitivity table: high") is None
+    assert parse_severity("priority chart: high") is None
+    assert parse_severity("urgency graph: high") is None
+    assert parse_severity("schedule: scheduled") is None
+    assert parse_severity("timetable: timed") is None
+    assert parse_severity("calendar: dated") is None
+    assert parse_severity("agenda: listed") is None
+    assert parse_severity("itinerary: planned") is None
+    assert parse_severity("table: tabulated") is None
+    assert parse_severity("chart: charted") is None
+    assert parse_severity("graph: plotted") is None
+    assert parse_severity("schedule: 9") is None
+    assert parse_severity("register: high") == "high"
