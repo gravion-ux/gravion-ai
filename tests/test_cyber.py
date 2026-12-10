@@ -2041,3 +2041,36 @@ def test_severity_bare_schedule_timetable_calendar_agenda_itinerary_table_chart_
     assert parse_severity("graph: plotted") is None
     assert parse_severity("schedule: 9") is None
     assert parse_severity("register: high") == "high"
+
+def test_severity_bare_diagram_figure_sketch_drawing_illustration_blueprint_outline_layout_labels():
+    # Regression: bare diagram/figure/sketch/drawing/
+    # illustration/blueprint/outline/layout labels recorded
+    # no severity; they name the extent of the property, as
+    # scope/breadth already do. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("diagram: high") == "high"
+    assert parse_severity("figure: high") == "high"
+    assert parse_severity("sketch: critical") == "critical"
+    assert parse_severity("drawing: severe") == "high"
+    assert parse_severity("illustration: high") == "high"
+    assert parse_severity("blueprint: high") == "high"
+    assert parse_severity("outline: high") == "high"
+    assert parse_severity("layout: high") == "high"
+    assert parse_severity("sensitivity diagram: high") is None
+    assert parse_severity("priority figure: high") is None
+    assert parse_severity("urgency sketch: high") is None
+    assert parse_severity("confidence drawing: high") is None
+    assert parse_severity("likelihood illustration: high") is None
+    assert parse_severity("sensitivity blueprint: high") is None
+    assert parse_severity("priority outline: high") is None
+    assert parse_severity("urgency layout: high") is None
+    assert parse_severity("diagram: drawn") is None
+    assert parse_severity("figure: numbered") is None
+    assert parse_severity("sketch: rough") is None
+    assert parse_severity("drawing: sketched") is None
+    assert parse_severity("illustration: shown") is None
+    assert parse_severity("blueprint: drafted") is None
+    assert parse_severity("outline: listed") is None
+    assert parse_severity("layout: arranged") is None
+    assert parse_severity("diagram: 9") is None
+    assert parse_severity("schedule: high") == "high"

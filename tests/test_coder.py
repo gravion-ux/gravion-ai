@@ -2447,3 +2447,48 @@ def test_registering_indexing_cataloguing_inventorying_rostering_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how filing is this code?") == TASK_REVIEW
+
+def test_scheduling_tabulating_charting_review():
+    # Regression: how/is scheduling, tabulating and charting
+    # shapes and the schedule, timetable, calendar, agenda,
+    # itinerary, table, chart and graph nouns about supplied
+    # code fell through to generation, while rostering
+    # already reviewed. Mapping and the map, plan, diagram
+    # and figure nouns are deliberately left out: like
+    # listing they can ask for a mapping, map, plan, diagram
+    # or figure of the code, an explanation, so they stay
+    # generate and summarizing stays explain. No code part
+    # named, a generation opener and a negated form keep
+    # their readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in ("scheduling", "tabulating", "charting"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in (
+        "schedule", "timetable", "calendar", "agenda",
+        "itinerary", "table", "chart", "graph",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how scheduling is this water?") == TASK_GENERATE
+    assert detect_task("is this bag charting?") == TASK_GENERATE
+    assert detect_task("what is the schedule of this bag?") == TASK_GENERATE
+    assert detect_task("write scheduling code") == TASK_GENERATE
+    assert detect_task("write code with high scheduling") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how scheduling this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("how mapping is this code?") == TASK_GENERATE
+    for noun in ("map", "plan", "diagram", "figure"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how listing is this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how rostering is this code?") == TASK_REVIEW
