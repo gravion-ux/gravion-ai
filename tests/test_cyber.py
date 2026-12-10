@@ -1672,3 +1672,38 @@ def test_severity_bare_entitlement_access_authorization_permission_licensing_app
     assert parse_severity("sanction: sanctioned") is None
     assert parse_severity("entitlement: 9") is None
     assert parse_severity("ownership: high") == "high"
+
+
+def test_severity_bare_authentication_identification_verification_validation_attestation_certification_accreditation_endorsement_labels():
+    # Regression: bare authentication/identification/
+    # verification/validation/attestation/certification/
+    # accreditation/endorsement labels recorded no severity;
+    # they name the extent of the property, as scope/breadth
+    # already do. Other axes and labels naming no level
+    # state none.
+    assert parse_severity("authentication: high") == "high"
+    assert parse_severity("identification: high") == "high"
+    assert parse_severity("verification: critical") == "critical"
+    assert parse_severity("validation: severe") == "high"
+    assert parse_severity("attestation: high") == "high"
+    assert parse_severity("certification: high") == "high"
+    assert parse_severity("accreditation: high") == "high"
+    assert parse_severity("endorsement: high") == "high"
+    assert parse_severity("sensitivity authentication: high") is None
+    assert parse_severity("priority identification: high") is None
+    assert parse_severity("urgency verification: high") is None
+    assert parse_severity("confidence validation: high") is None
+    assert parse_severity("likelihood attestation: high") is None
+    assert parse_severity("sensitivity certification: high") is None
+    assert parse_severity("priority accreditation: high") is None
+    assert parse_severity("urgency endorsement: high") is None
+    assert parse_severity("authentication: authenticated") is None
+    assert parse_severity("identification: identified") is None
+    assert parse_severity("verification: verified") is None
+    assert parse_severity("validation: validated") is None
+    assert parse_severity("attestation: attested") is None
+    assert parse_severity("certification: certified") is None
+    assert parse_severity("accreditation: accredited") is None
+    assert parse_severity("endorsement: endorsed") is None
+    assert parse_severity("authentication: 9") is None
+    assert parse_severity("entitlement: high") == "high"

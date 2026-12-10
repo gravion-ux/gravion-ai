@@ -2050,3 +2050,38 @@ def test_owned_possessed_tenured_held_retained_preserved_safeguarded_protected_r
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how custodial is this code?") == TASK_REVIEW
+
+
+def test_entitled_accessed_authorized_permitted_licensed_approved_consented_sanctioned_review():
+    # Regression: how/is entitled, accessed, authorized,
+    # permitted, licensed, approved, consented and sanctioned
+    # shapes and the entitlement, access, authorization,
+    # permission, licensing, approval, consent and sanction
+    # nouns about supplied code fell through to generation,
+    # while owned/protected already reviewed. No code part
+    # named, a generation opener and a negated form keep
+    # their readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in ("entitled", "accessed", "authorized", "permitted", "licensed", "approved", "consented", "sanctioned"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in ("entitlement", "access", "authorization", "permission", "licensing", "approval", "consent", "sanction"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how entitled is this water?") == TASK_GENERATE
+    assert detect_task("is this bag sanctioned?") == TASK_GENERATE
+    assert detect_task("what is the entitlement of this bag?") == TASK_GENERATE
+    assert detect_task("write entitled code") == TASK_GENERATE
+    assert detect_task("write code with high entitlement") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how entitled this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how owned is this code?") == TASK_REVIEW
