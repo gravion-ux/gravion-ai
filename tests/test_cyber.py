@@ -1975,3 +1975,36 @@ def test_severity_bare_circular_newsletter_digest_journal_log_record_archive_fil
     assert parse_severity("file: filed") is None
     assert parse_severity("circular: 9") is None
     assert parse_severity("briefing: high") == "high"
+
+def test_severity_bare_register_ledger_index_catalogue_inventory_directory_listing_roster_labels():
+    # Regression: bare register/ledger/index/catalogue/
+    # inventory/directory/listing/roster labels recorded
+    # no severity; they name the extent of the property,
+    # as scope/breadth already do. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("register: high") == "high"
+    assert parse_severity("ledger: high") == "high"
+    assert parse_severity("index: critical") == "critical"
+    assert parse_severity("catalogue: severe") == "high"
+    assert parse_severity("inventory: high") == "high"
+    assert parse_severity("directory: high") == "high"
+    assert parse_severity("listing: high") == "high"
+    assert parse_severity("roster: high") == "high"
+    assert parse_severity("sensitivity register: high") is None
+    assert parse_severity("priority ledger: high") is None
+    assert parse_severity("urgency index: high") is None
+    assert parse_severity("confidence catalogue: high") is None
+    assert parse_severity("likelihood inventory: high") is None
+    assert parse_severity("sensitivity directory: high") is None
+    assert parse_severity("priority listing: high") is None
+    assert parse_severity("urgency roster: high") is None
+    assert parse_severity("register: registered") is None
+    assert parse_severity("ledger: kept") is None
+    assert parse_severity("index: indexed") is None
+    assert parse_severity("catalogue: catalogued") is None
+    assert parse_severity("inventory: counted") is None
+    assert parse_severity("directory: listed") is None
+    assert parse_severity("listing: listed") is None
+    assert parse_severity("roster: listed") is None
+    assert parse_severity("register: 9") is None
+    assert parse_severity("circular: high") == "high"

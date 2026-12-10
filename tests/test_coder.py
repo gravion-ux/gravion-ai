@@ -2366,3 +2366,43 @@ def test_briefing_reporting_noting_updating_advising_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how outreaching is this code?") == TASK_REVIEW
+
+def test_circulating_journaling_logging_recording_archiving_filing_review():
+    # Regression: how/is circulating, journaling, logging,
+    # recording, archiving and filing shapes and the
+    # circular, newsletter, digest, journal, log, record,
+    # archive and file nouns about supplied code fell
+    # through to generation, while briefing/advising
+    # already reviewed. Digesting is deliberately left
+    # out: like summarizing it can ask for a digest of
+    # the code, an explanation, so it stays generate in
+    # the how/is shape and summarizing stays explain.
+    # No code part named, a generation opener and a
+    # negated form keep their readings; the reusable
+    # property question and readability noun stay explain.
+    for adj in ("circulating", "journaling", "logging", "recording", "archiving", "filing"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in ("circular", "newsletter", "digest", "journal", "log", "record", "archive", "file"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how circulating is this water?") == TASK_GENERATE
+    assert detect_task("is this bag filing?") == TASK_GENERATE
+    assert detect_task("what is the circular of this bag?") == TASK_GENERATE
+    assert detect_task("write circulating code") == TASK_GENERATE
+    assert detect_task("write code with high circulating") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how circulating this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("how digesting is this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("what logging does this code do?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how briefing is this code?") == TASK_REVIEW

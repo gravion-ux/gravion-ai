@@ -1072,6 +1072,13 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # sensitivity/priority/urgency/confidence/likelihood axes
 # and labels naming no level ("circular: circulated",
 # "file: filed") state none.
+# The bare register/ledger/index/catalogue/inventory/
+# directory/listing/roster labels state it the same way
+# ("register: high", "roster: critical" recorded none):
+# they name the extent of the property, as scope/breadth
+# already do. The sensitivity/priority/urgency/confidence/
+# likelihood axes and labels naming no level ("register:
+# registered", "roster: listed") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1138,7 +1145,9 @@ _LABEL_LEVEL_RE = re.compile(
     r"|alerting|broadcast|publication|announcement"
     r"|declaration|statement|briefing|summary|report"
     r"|memo|note|update|advisory|bulletin|circular"
-    r"|newsletter|digest|journal|log|record|archive|file))"
+    r"|newsletter|digest|journal|log|record|archive|file"
+    r"|register|ledger|index|catalogue|inventory"
+    r"|directory|listing|roster))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

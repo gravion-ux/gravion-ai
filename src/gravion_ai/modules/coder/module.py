@@ -768,7 +768,9 @@ _REVIEW_RES = (
     # acknowledgement, response, outreach, notification,
     # alerting, broadcast, publication, announcement,
     # declaration, statement, briefing, summary, report,
-    # memo, note, update, advisory and bulletin nouns
+    # memo, note, update, advisory, bulletin, circular,
+    # newsletter, digest, journal, log, record, archive
+    # and file nouns
     # ("what is the availability of
     # this code?", "what is the integrity of this code?")
     # and the how/is available, consistent, accurate,
@@ -794,7 +796,10 @@ _REVIEW_RES = (
     # dispatching, acknowledging, responding, outreaching,
     # notifying, alerting, broadcasting, publishing,
     # announcing, declaring, stating, briefing, reporting,
-    # noting, updating and advising
+    # noting, updating, advising, circulating, journaling,
+    # logging, recording, archiving and filing (digesting
+    # is left out: like summarizing it can ask for a digest
+    # of the code, an explanation, so it stays ambiguous)
     # shapes ask
     # for the same assessment
     # review gives: the clarity/precision spellings already
@@ -804,18 +809,18 @@ _REVIEW_RES = (
     # this water?" and "is this bag available?" keep their
     # readings, and a generation opener still wins. The
     # reusable property question and the readability noun
-    # stay explain, as does summarizing.
+    # stay explain, as do summarizing and digesting.
     re.compile(
         r"\bis (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT
-        + r"\b[^.?!]*\b(?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated|included|integrated|incorporated|unified|consolidated|amalgamated|merged|combined|participating|engaged|involved|contributing|collaborating|cooperating|coordinating|interacting|communicating|connected|contacting|dialoguing|discussing|conversing|corresponding|messaging|exchanging|transmitting|receiving|delivering|dispatching|acknowledging|responding|outreaching|notifying|alerting|broadcasting|publishing|announcing|declaring|stating|briefing|reporting|noting|updating|advising)\b"
+        + r"\b[^.?!]*\b(?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated|included|integrated|incorporated|unified|consolidated|amalgamated|merged|combined|participating|engaged|involved|contributing|collaborating|cooperating|coordinating|interacting|communicating|connected|contacting|dialoguing|discussing|conversing|corresponding|messaging|exchanging|transmitting|receiving|delivering|dispatching|acknowledging|responding|outreaching|notifying|alerting|broadcasting|publishing|announcing|declaring|stating|briefing|reporting|noting|updating|advising|circulating|journaling|logging|recording|archiving|filing)\b"
     ),
     re.compile(
-        r"\bhow (?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated|included|integrated|incorporated|unified|consolidated|amalgamated|merged|combined|participating|engaged|involved|contributing|collaborating|cooperating|coordinating|interacting|communicating|connected|contacting|dialoguing|discussing|conversing|corresponding|messaging|exchanging|transmitting|receiving|delivering|dispatching|acknowledging|responding|outreaching|notifying|alerting|broadcasting|publishing|announcing|declaring|stating|briefing|reporting|noting|updating|advising) "
+        r"\bhow (?:available|consistent|accurate|integral|confidential|authentic|accountable|private|anonymous|transparent|compliant|governed|assured|stewarded|overseen|supervised|monitored|enforced|custodial|guarded|administered|managed|controlled|regulated|adopted|owned|possessed|tenured|held|retained|preserved|safeguarded|protected|entitled|accessed|authorized|permitted|licensed|approved|consented|sanctioned|authenticated|identified|verified|validated|attested|certified|accredited|endorsed|recognized|accepted|admitted|enrolled|registered|affiliated|associated|included|integrated|incorporated|unified|consolidated|amalgamated|merged|combined|participating|engaged|involved|contributing|collaborating|cooperating|coordinating|interacting|communicating|connected|contacting|dialoguing|discussing|conversing|corresponding|messaging|exchanging|transmitting|receiving|delivering|dispatching|acknowledging|responding|outreaching|notifying|alerting|broadcasting|publishing|announcing|declaring|stating|briefing|reporting|noting|updating|advising|circulating|journaling|logging|recording|archiving|filing) "
         r"is (?:this|the)\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
     re.compile(
         r"\bwhat(?:'s| is) the "
-        r"(?:availability|consistency|accuracy|integrity|confidentiality|authenticity|accountability|nonrepudiation|privacy|anonymity|transparency|compliance|governance|assurance|stewardship|oversight|supervision|monitoring|enforcement|custody|guardianship|administration|management|control|regulation|policy|ownership|possession|tenure|holding|retention|preservation|safeguarding|protection|entitlement|access|authorization|permission|licensing|approval|consent|sanction|authentication|identification|verification|validation|attestation|certification|accreditation|endorsement|recognition|acceptance|admission|enrollment|registration|membership|affiliation|association|inclusion|integration|incorporation|unification|consolidation|amalgamation|merger|combination|participation|engagement|involvement|contribution|collaboration|cooperation|coordination|interaction|communication|connection|contact|dialogue|discussion|conversation|correspondence|messaging|exchange|transmission|reception|delivery|dispatch|receipt|acknowledgement|response|outreach|notification|alerting|broadcast|publication|announcement|declaration|statement|briefing|summary|report|memo|note|update|advisory|bulletin)"
+        r"(?:availability|consistency|accuracy|integrity|confidentiality|authenticity|accountability|nonrepudiation|privacy|anonymity|transparency|compliance|governance|assurance|stewardship|oversight|supervision|monitoring|enforcement|custody|guardianship|administration|management|control|regulation|policy|ownership|possession|tenure|holding|retention|preservation|safeguarding|protection|entitlement|access|authorization|permission|licensing|approval|consent|sanction|authentication|identification|verification|validation|attestation|certification|accreditation|endorsement|recognition|acceptance|admission|enrollment|registration|membership|affiliation|association|inclusion|integration|incorporation|unification|consolidation|amalgamation|merger|combination|participation|engagement|involvement|contribution|collaboration|cooperation|coordination|interaction|communication|connection|contact|dialogue|discussion|conversation|correspondence|messaging|exchange|transmission|reception|delivery|dispatch|receipt|acknowledgement|response|outreach|notification|alerting|broadcast|publication|announcement|declaration|statement|briefing|summary|report|memo|note|update|advisory|bulletin|circular|newsletter|digest|journal|log|record|archive|file)"
         r"\b[^.?!]*\b" + _CODE_OBJECT + r"\b"
     ),
     *_ADD_MAKE_TRANSFORM_RES,
