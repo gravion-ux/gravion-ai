@@ -2226,3 +2226,30 @@ def test_severity_bare_species_family_group_set_series_line_labels():
     assert parse_severity("line: plain") is None
     assert parse_severity("species: 9") is None
     assert parse_severity("kind: high") == "high"
+
+
+def test_severity_bare_breed_strain_clan_tribe_branch_stock_labels():
+    # Regression: bare breed/strain/clan/tribe/branch/stock
+    # labels recorded no severity; they name the extent of
+    # the property, as scope/breadth already do. Other axes
+    # and labels naming no level state none.
+    assert parse_severity("breed: high") == "high"
+    assert parse_severity("strain: critical") == "critical"
+    assert parse_severity("clan: severe") == "high"
+    assert parse_severity("tribe: medium") == "medium"
+    assert parse_severity("branch: low") == "low"
+    assert parse_severity("stock: moderate") == "moderate"
+    assert parse_severity("sensitivity breed: high") is None
+    assert parse_severity("priority strain: high") is None
+    assert parse_severity("urgency clan: high") is None
+    assert parse_severity("confidence tribe: high") is None
+    assert parse_severity("likelihood branch: high") is None
+    assert parse_severity("sensitivity stock: high") is None
+    assert parse_severity("breed: shown") is None
+    assert parse_severity("strain: named") is None
+    assert parse_severity("clan: named") is None
+    assert parse_severity("tribe: plain") is None
+    assert parse_severity("branch: plain") is None
+    assert parse_severity("stock: plain") is None
+    assert parse_severity("breed: 9") is None
+    assert parse_severity("species: high") == "high"
