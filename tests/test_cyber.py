@@ -1942,3 +1942,36 @@ def test_severity_bare_briefing_summary_report_memo_note_update_advisory_bulleti
     assert parse_severity("bulletin: issued") is None
     assert parse_severity("briefing: 9") is None
     assert parse_severity("outreach: high") == "high"
+
+def test_severity_bare_circular_newsletter_digest_journal_log_record_archive_file_labels():
+    # Regression: bare circular/newsletter/digest/journal/
+    # log/record/archive/file labels recorded no severity;
+    # they name the extent of the property, as scope/breadth
+    # already do. Other axes and labels naming no level
+    # state none.
+    assert parse_severity("circular: high") == "high"
+    assert parse_severity("newsletter: high") == "high"
+    assert parse_severity("digest: critical") == "critical"
+    assert parse_severity("journal: severe") == "high"
+    assert parse_severity("log: high") == "high"
+    assert parse_severity("record: high") == "high"
+    assert parse_severity("archive: high") == "high"
+    assert parse_severity("file: high") == "high"
+    assert parse_severity("sensitivity circular: high") is None
+    assert parse_severity("priority newsletter: high") is None
+    assert parse_severity("urgency digest: high") is None
+    assert parse_severity("confidence journal: high") is None
+    assert parse_severity("likelihood log: high") is None
+    assert parse_severity("sensitivity record: high") is None
+    assert parse_severity("priority archive: high") is None
+    assert parse_severity("urgency file: high") is None
+    assert parse_severity("circular: circulated") is None
+    assert parse_severity("newsletter: sent") is None
+    assert parse_severity("digest: digested") is None
+    assert parse_severity("journal: written") is None
+    assert parse_severity("log: logged") is None
+    assert parse_severity("record: recorded") is None
+    assert parse_severity("archive: archived") is None
+    assert parse_severity("file: filed") is None
+    assert parse_severity("circular: 9") is None
+    assert parse_severity("briefing: high") == "high"

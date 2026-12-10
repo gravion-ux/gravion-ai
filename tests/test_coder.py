@@ -2331,3 +2331,38 @@ def test_outreaching_notifying_alerting_broadcasting_publishing_announcing_decla
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how exchanging is this code?") == TASK_REVIEW
+
+def test_briefing_reporting_noting_updating_advising_review():
+    # Regression: how/is briefing, reporting, noting,
+    # updating and advising shapes and the briefing,
+    # summary, report, memo, note, update, advisory and
+    # bulletin nouns about supplied code fell through to
+    # generation, while outreaching/stating already
+    # reviewed. No code part named, a generation opener
+    # and a negated form keep their readings; summarizing,
+    # the reusable property question and readability noun
+    # stay explain.
+    for adj in ("briefing", "reporting", "noting", "updating", "advising"):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    for noun in ("briefing", "summary", "report", "memo", "note", "update", "advisory", "bulletin"):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_REVIEW
+        assert detect_task(f"what's the {noun} of this function?") == TASK_REVIEW
+    assert detect_task("how briefing is this water?") == TASK_GENERATE
+    assert detect_task("is this bag advising?") == TASK_GENERATE
+    assert detect_task("what is the briefing of this bag?") == TASK_GENERATE
+    assert detect_task("write briefing code") == TASK_GENERATE
+    assert detect_task("write code with high briefing") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how briefing this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how outreaching is this code?") == TASK_REVIEW

@@ -1065,6 +1065,13 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # urgency/confidence/likelihood axes and labels naming
 # no level ("briefing: briefed", "bulletin: issued")
 # state none.
+# The bare circular/newsletter/digest/journal/log/record/
+# archive/file labels state it the same way ("circular:
+# high", "file: critical" recorded none): they name the
+# extent of the property, as scope/breadth already do. The
+# sensitivity/priority/urgency/confidence/likelihood axes
+# and labels naming no level ("circular: circulated",
+# "file: filed") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1130,7 +1137,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|acknowledgement|response|outreach|notification"
     r"|alerting|broadcast|publication|announcement"
     r"|declaration|statement|briefing|summary|report"
-    r"|memo|note|update|advisory|bulletin))"
+    r"|memo|note|update|advisory|bulletin|circular"
+    r"|newsletter|digest|journal|log|record|archive|file))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
