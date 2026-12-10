@@ -2156,3 +2156,46 @@ def test_severity_bare_structure_framework_architecture_form_format_style_labels
     assert parse_severity("style: plain") is None
     assert parse_severity("structure: 9") is None
     assert parse_severity("draft: high") == "high"
+
+
+def test_severity_bare_kind_type_nature_character_shape_mode_manner_genre_variant_version_edition_labels():
+    # Regression: bare kind/type/nature/character/shape/mode/
+    # manner/genre/variant/version/edition labels recorded no
+    # severity; they name the extent of the property, as
+    # scope/breadth already do. Other axes and labels naming
+    # no level state none.
+    assert parse_severity("kind: high") == "high"
+    assert parse_severity("type: critical") == "critical"
+    assert parse_severity("nature: severe") == "high"
+    assert parse_severity("character: medium") == "medium"
+    assert parse_severity("shape: low") == "low"
+    assert parse_severity("mode: moderate") == "moderate"
+    assert parse_severity("manner: high") == "high"
+    assert parse_severity("genre: critical") == "critical"
+    assert parse_severity("variant: medium") == "medium"
+    assert parse_severity("version: low") == "low"
+    assert parse_severity("edition: moderate") == "moderate"
+    assert parse_severity("sensitivity kind: high") is None
+    assert parse_severity("priority type: high") is None
+    assert parse_severity("urgency nature: high") is None
+    assert parse_severity("confidence character: high") is None
+    assert parse_severity("likelihood shape: high") is None
+    assert parse_severity("sensitivity mode: high") is None
+    assert parse_severity("priority manner: high") is None
+    assert parse_severity("urgency genre: high") is None
+    assert parse_severity("confidence variant: high") is None
+    assert parse_severity("likelihood version: high") is None
+    assert parse_severity("sensitivity edition: high") is None
+    assert parse_severity("kind: shown") is None
+    assert parse_severity("type: named") is None
+    assert parse_severity("nature: drawn") is None
+    assert parse_severity("character: plain") is None
+    assert parse_severity("shape: plain") is None
+    assert parse_severity("mode: plain") is None
+    assert parse_severity("manner: plain") is None
+    assert parse_severity("genre: named") is None
+    assert parse_severity("variant: named") is None
+    assert parse_severity("version: plain") is None
+    assert parse_severity("edition: plain") is None
+    assert parse_severity("kind: 9") is None
+    assert parse_severity("style: high") == "high"

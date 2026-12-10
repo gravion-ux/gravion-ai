@@ -1113,6 +1113,13 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # sensitivity/priority/urgency/confidence/likelihood axes
 # and labels naming no level ("structure: shown", "style:
 # plain") state none.
+# The bare kind/type/nature/character/shape/mode/manner/
+# genre/variant/version/edition labels state it the same
+# way ("kind: high", "edition: critical" recorded none):
+# they name the extent of the property, as scope/breadth
+# already do. The sensitivity/priority/urgency/confidence/
+# likelihood axes and labels naming no level ("kind:
+# shown", "edition: plain") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1187,7 +1194,8 @@ _LABEL_LEVEL_RE = re.compile(
     r"|blueprint|outline|layout|map|plan|scheme|design"
     r"|model|prototype|mockup|wireframe|template|pattern"
     r"|draft|structure|framework|architecture|form"
-    r"|format|style))"
+    r"|format|style|kind|type|nature|character|shape"
+    r"|mode|manner|genre|variant|version|edition))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

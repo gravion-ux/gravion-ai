@@ -2637,3 +2637,63 @@ def test_well_structured_written_organized_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-designed is this code?") == TASK_REVIEW
+
+
+def test_well_maintained_commented_factored_abstracted_encapsulated_architected_engineered_crafted_built_formed_review():
+    # Regression: how/is well-maintained, well-commented,
+    # well-factored, well-abstracted, well-encapsulated,
+    # well-architected, well-engineered, well-crafted,
+    # well-built and well-formed assessment shapes about
+    # supplied code fell through to generation. Their gerunds
+    # and nouns are deliberately left out: they can ask for
+    # that aspect of the code, an explanation, so they stay
+    # generate (commenting/comment already review on their
+    # own). Well-optimized/optimised is excluded: the bare
+    # optimized/optimised assessment already reviews in the
+    # is-form while the how-form generates, so the pair stays
+    # ambiguous. No code part named, a generation opener and
+    # a negated form keep their readings; the reusable
+    # property question and readability noun stay explain.
+    for adj in (
+        "well-maintained", "well maintained", "well-commented",
+        "well commented", "well-factored", "well factored",
+        "well-abstracted", "well abstracted",
+        "well-encapsulated", "well encapsulated",
+        "well-architected", "well architected",
+        "well-engineered", "well engineered", "well-crafted",
+        "well crafted", "well-built", "well built",
+        "well-formed", "well formed",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-maintained is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-built?") == TASK_GENERATE
+    assert detect_task("write well-maintained code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-maintained this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for adj in (
+        "maintaining", "factoring", "abstracting",
+        "encapsulating", "architecting", "engineering",
+        "crafting", "building", "forming",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_GENERATE
+    for noun in (
+        "maintenance", "factor", "abstraction", "encapsulation",
+        "architecture", "engineering", "craft", "build", "form",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    for adj in ("well-optimized", "well optimized",
+                "well-optimised", "well optimised"):
+        assert detect_task(f"how {adj} is this code?") == TASK_GENERATE
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-structured is this code?") == TASK_REVIEW
