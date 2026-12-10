@@ -1604,3 +1604,37 @@ def test_severity_bare_custody_guardianship_administration_management_control_re
     assert parse_severity("policy: adopted") is None
     assert parse_severity("custody: 9") is None
     assert parse_severity("stewardship: high") == "high"
+
+
+def test_severity_bare_ownership_possession_tenure_holding_retention_preservation_safeguarding_protection_labels():
+    # Regression: bare ownership/possession/tenure/holding/
+    # retention/preservation/safeguarding/protection labels
+    # recorded no severity; they name the extent of the
+    # property, as scope/breadth already do. Other axes and
+    # labels naming no level state none.
+    assert parse_severity("ownership: high") == "high"
+    assert parse_severity("possession: high") == "high"
+    assert parse_severity("tenure: critical") == "critical"
+    assert parse_severity("holding: severe") == "high"
+    assert parse_severity("retention: high") == "high"
+    assert parse_severity("preservation: high") == "high"
+    assert parse_severity("safeguarding: high") == "high"
+    assert parse_severity("protection: high") == "high"
+    assert parse_severity("sensitivity ownership: high") is None
+    assert parse_severity("priority possession: high") is None
+    assert parse_severity("urgency tenure: high") is None
+    assert parse_severity("confidence holding: high") is None
+    assert parse_severity("likelihood retention: high") is None
+    assert parse_severity("sensitivity preservation: high") is None
+    assert parse_severity("priority safeguarding: high") is None
+    assert parse_severity("urgency protection: high") is None
+    assert parse_severity("ownership: owned") is None
+    assert parse_severity("possession: possessed") is None
+    assert parse_severity("tenure: tenured") is None
+    assert parse_severity("holding: held") is None
+    assert parse_severity("retention: retained") is None
+    assert parse_severity("preservation: preserved") is None
+    assert parse_severity("safeguarding: safeguarded") is None
+    assert parse_severity("protection: protected") is None
+    assert parse_severity("ownership: 9") is None
+    assert parse_severity("custody: high") == "high"

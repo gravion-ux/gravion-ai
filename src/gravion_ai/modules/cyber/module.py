@@ -983,6 +983,14 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # urgency/confidence/likelihood axes and labels naming
 # no level ("custody: custodial", "policy: adopted")
 # state none.
+# The bare ownership/possession/tenure/holding/retention/
+# preservation/safeguarding/protection labels state it the
+# same way ("ownership: high", "protection: critical"
+# recorded none): they name the extent of the property,
+# as scope/breadth already do. The sensitivity/priority/
+# urgency/confidence/likelihood axes and labels naming
+# no level ("ownership: owned", "protection: protected")
+# state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1029,7 +1037,9 @@ _LABEL_LEVEL_RE = re.compile(
     r"|transparency|compliance|governance|assurance"
     r"|stewardship|oversight|supervision|monitoring"
     r"|enforcement|custody|guardianship|administration"
-    r"|management|control|regulation|policy))"
+    r"|management|control|regulation|policy|ownership"
+    r"|possession|tenure|holding|retention|preservation"
+    r"|safeguarding|protection))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
