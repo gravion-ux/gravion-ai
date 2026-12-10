@@ -1842,3 +1842,36 @@ def test_severity_bare_communication_connection_contact_dialogue_discussion_conv
     assert parse_severity("messaging: messaged") is None
     assert parse_severity("communication: 9") is None
     assert parse_severity("participation: high") == "high"
+
+def test_severity_bare_exchange_transmission_reception_delivery_dispatch_receipt_acknowledgement_response_labels():
+    # Regression: bare exchange/transmission/reception/
+    # delivery/dispatch/receipt/acknowledgement/response
+    # labels recorded no severity; they name the extent
+    # of the property, as scope/breadth already do. Other
+    # axes and labels naming no level state none.
+    assert parse_severity("exchange: high") == "high"
+    assert parse_severity("transmission: high") == "high"
+    assert parse_severity("reception: critical") == "critical"
+    assert parse_severity("delivery: severe") == "high"
+    assert parse_severity("dispatch: high") == "high"
+    assert parse_severity("receipt: high") == "high"
+    assert parse_severity("acknowledgement: high") == "high"
+    assert parse_severity("response: high") == "high"
+    assert parse_severity("sensitivity exchange: high") is None
+    assert parse_severity("priority transmission: high") is None
+    assert parse_severity("urgency reception: high") is None
+    assert parse_severity("confidence delivery: high") is None
+    assert parse_severity("likelihood dispatch: high") is None
+    assert parse_severity("sensitivity receipt: high") is None
+    assert parse_severity("priority acknowledgement: high") is None
+    assert parse_severity("urgency response: high") is None
+    assert parse_severity("exchange: exchanged") is None
+    assert parse_severity("transmission: transmitted") is None
+    assert parse_severity("reception: received") is None
+    assert parse_severity("delivery: delivered") is None
+    assert parse_severity("dispatch: dispatched") is None
+    assert parse_severity("receipt: received") is None
+    assert parse_severity("acknowledgement: acknowledged") is None
+    assert parse_severity("response: responded") is None
+    assert parse_severity("exchange: 9") is None
+    assert parse_severity("communication: high") == "high"
