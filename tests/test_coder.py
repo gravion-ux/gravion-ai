@@ -3692,3 +3692,50 @@ def test_well_accelerated_parallelized_vectorized_memoized_threaded_multithreade
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-staged is this code?") == TASK_REVIEW
+
+
+def test_well_encrypted_sanitized_fortified_review():
+    # Regression: how/is well-encrypted, well-sanitized
+    # and well-fortified assessment shapes about supplied
+    # code fell through to generation. Probing showed no
+    # ambiguous split: every how/is form generated, and
+    # their gerunds (encrypting, sanitizing, fortifying)
+    # and nouns (encryption, sanitization/sanitisation,
+    # fortification) are deliberately left out: they can
+    # ask for that aspect of the code, an explanation,
+    # so they stay generate. No code part named, a
+    # generation opener and a negated form keep their
+    # readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in (
+        "well-encrypted", "well encrypted",
+        "well-sanitized", "well sanitized",
+        "well-fortified", "well fortified",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-encrypted is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-fortified?") == TASK_GENERATE
+    assert detect_task("write well-sanitized code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-encrypted this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "encrypting", "sanitizing", "fortifying",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "encryption", "sanitization", "sanitisation",
+        "fortification",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-pipelined is this code?") == TASK_REVIEW

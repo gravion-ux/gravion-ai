@@ -2875,3 +2875,43 @@ def test_severity_bare_film_sheet_coat_layer_veneer_skin_membrane_veil_shroud_la
     assert parse_severity("shroud: 9") is None
     assert parse_severity("alley: high") == "high"
     assert parse_severity("hole: high") == "high"
+
+
+def test_severity_bare_cup_bowl_jar_pot_vessel_flask_bottle_crate_box_case_labels():
+    # Regression: bare cup/bowl/jar/pot/vessel/flask/
+    # bottle/crate/box/case labels recorded no
+    # severity; they name a container holding the
+    # whole, the extent of the property, as fragment
+    # and portion already do. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("cup: high") == "high"
+    assert parse_severity("bowl: critical") == "critical"
+    assert parse_severity("jar: severe") == "high"
+    assert parse_severity("pot: medium") == "medium"
+    assert parse_severity("vessel: low") == "low"
+    assert parse_severity("flask: moderate") == "moderate"
+    assert parse_severity("bottle: high") == "high"
+    assert parse_severity("crate: critical") == "critical"
+    assert parse_severity("box: severe") == "high"
+    assert parse_severity("case: high") == "high"
+    assert parse_severity("sensitivity cup: high") is None
+    assert parse_severity("priority bowl: high") is None
+    assert parse_severity("urgency jar: high") is None
+    assert parse_severity("confidence pot: high") is None
+    assert parse_severity("likelihood vessel: high") is None
+    assert parse_severity("sensitivity case: high") is None
+    assert parse_severity("cup: shown") is None
+    assert parse_severity("bowl: named") is None
+    assert parse_severity("jar: plain") is None
+    assert parse_severity("pot: shown") is None
+    assert parse_severity("vessel: plain") is None
+    assert parse_severity("flask: shown") is None
+    assert parse_severity("bottle: plain") is None
+    assert parse_severity("crate: shown") is None
+    assert parse_severity("box: plain") is None
+    assert parse_severity("case: shown") is None
+    assert parse_severity("cup: 9") is None
+    assert parse_severity("box: 9") is None
+    assert parse_severity("case: 9") is None
+    assert parse_severity("film: high") == "high"
+    assert parse_severity("shroud: high") == "high"
