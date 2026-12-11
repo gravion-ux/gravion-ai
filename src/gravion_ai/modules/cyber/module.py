@@ -1145,6 +1145,13 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # as scope/breadth already do. The sensitivity/priority/
 # urgency/confidence/likelihood axes and labels naming
 # no level ("sort: shown", "genus: plain") state none.
+# The bare division/section/segment labels state it
+# the same way ("division: high", "segment: critical"
+# recorded none): they name the extent of the property,
+# as scope/breadth already do. The sensitivity/priority/
+# urgency/confidence/likelihood axes and labels naming
+# no level ("division: shown", "segment: plain") state
+# none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1222,7 +1229,7 @@ _LABEL_LEVEL_RE = re.compile(
     r"|format|style|kind|type|nature|character|shape"
     r"|mode|manner|genre|variant|version|edition"
     r"|species|family|group|set|series|line|breed|strain"
-    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus))"
+    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus|division|section|segment))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

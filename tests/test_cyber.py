@@ -2308,3 +2308,30 @@ def test_severity_bare_sort_variety_subtype_genus_labels():
     assert parse_severity("variety: plain") is None
     assert parse_severity("sort: 9") is None
     assert parse_severity("race: high") == "high"
+
+
+def test_severity_bare_division_section_segment_labels():
+    # Regression: bare division/section/segment labels
+    # recorded no severity; they name the extent of the
+    # property, as scope/breadth already do. Other axes
+    # and labels naming no level state none.
+    assert parse_severity("division: high") == "high"
+    assert parse_severity("section: critical") == "critical"
+    assert parse_severity("segment: severe") == "high"
+    assert parse_severity("division: medium") == "medium"
+    assert parse_severity("section: low") == "low"
+    assert parse_severity("segment: moderate") == "moderate"
+    assert parse_severity("sensitivity division: high") is None
+    assert parse_severity("priority section: high") is None
+    assert parse_severity("urgency segment: high") is None
+    assert parse_severity("confidence division: high") is None
+    assert parse_severity("likelihood section: high") is None
+    assert parse_severity("sensitivity segment: high") is None
+    assert parse_severity("division: shown") is None
+    assert parse_severity("section: named") is None
+    assert parse_severity("segment: named") is None
+    assert parse_severity("division: plain") is None
+    assert parse_severity("section: plain") is None
+    assert parse_severity("segment: plain") is None
+    assert parse_severity("division: 9") is None
+    assert parse_severity("sort: high") == "high"
