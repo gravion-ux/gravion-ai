@@ -3549,3 +3549,67 @@ def test_well_measured_weighted_reckoned_counted_gauged_appraised_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-justified is this code?") == TASK_REVIEW
+
+
+def test_well_paced_synchronized_orchestrated_choreographed_staged_review():
+    # Regression: how/is well-paced, well-synchronized,
+    # well-orchestrated, well-choreographed and
+    # well-staged assessment shapes about supplied code
+    # fell through to generation. Probing showed no
+    # ambiguous split: every how/is form generated,
+    # unlike the excluded well-tested and
+    # well-documented pairs (is-form already explains
+    # while how-form generates), the well-secured,
+    # well-reviewed, well-audited, well-checked,
+    # well-inspected and well-examined pairs (gerunds
+    # already review) and the well-coordinated pair
+    # probed this run (its gerund, coordinating, and
+    # noun, coordination, already review). Their
+    # gerunds (pacing, synchronizing, orchestrating,
+    # choreographing, staging) and nouns (pace,
+    # synchronization, orchestration, choreography,
+    # staging) are deliberately left out: they can ask
+    # for that aspect of the code, an explanation, so
+    # they stay generate. No code part named, a
+    # generation opener and a negated form keep their
+    # readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in (
+        "well-paced", "well paced",
+        "well-synchronized", "well synchronized",
+        "well-orchestrated", "well orchestrated",
+        "well-choreographed", "well choreographed",
+        "well-staged", "well staged",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-coordinated is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-coordinated?") == TASK_GENERATE
+    assert detect_task("how well-paced is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-staged?") == TASK_GENERATE
+    assert detect_task("write well-choreographed code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-orchestrated this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "pacing", "synchronizing", "orchestrating",
+        "choreographing", "staging",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "pace", "synchronization", "orchestration",
+        "choreography", "staging",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how coordinating is this code?") == TASK_REVIEW
+    assert detect_task("what is the coordination of this code?") == TASK_REVIEW
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-appraised is this code?") == TASK_REVIEW

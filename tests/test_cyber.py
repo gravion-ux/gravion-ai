@@ -2798,3 +2798,42 @@ def test_severity_bare_gap_crack_crevice_slit_slot_vent_chink_fissure_rift_apert
     assert parse_severity("aperture: 9") is None
     assert parse_severity("whisper: high") == "high"
     assert parse_severity("hint: high") == "high"
+
+
+def test_severity_bare_alley_lane_corridor_passage_channel_duct_shaft_tunnel_bore_hole_labels():
+    # Regression: bare alley/lane/corridor/passage/
+    # channel/duct/shaft/tunnel/bore/hole labels
+    # recorded no severity; they name a narrow passage
+    # in the whole, the extent of the property, as
+    # fragment and portion already do. Other axes and
+    # labels naming no level state none.
+    assert parse_severity("alley: high") == "high"
+    assert parse_severity("lane: critical") == "critical"
+    assert parse_severity("corridor: severe") == "high"
+    assert parse_severity("passage: medium") == "medium"
+    assert parse_severity("channel: low") == "low"
+    assert parse_severity("duct: moderate") == "moderate"
+    assert parse_severity("shaft: high") == "high"
+    assert parse_severity("tunnel: critical") == "critical"
+    assert parse_severity("bore: severe") == "high"
+    assert parse_severity("hole: medium") == "medium"
+    assert parse_severity("sensitivity alley: high") is None
+    assert parse_severity("priority lane: high") is None
+    assert parse_severity("urgency duct: high") is None
+    assert parse_severity("confidence shaft: high") is None
+    assert parse_severity("likelihood hole: high") is None
+    assert parse_severity("sensitivity tunnel: high") is None
+    assert parse_severity("alley: shown") is None
+    assert parse_severity("corridor: named") is None
+    assert parse_severity("duct: plain") is None
+    assert parse_severity("tunnel: shown") is None
+    assert parse_severity("hole: plain") is None
+    assert parse_severity("lane: shown") is None
+    assert parse_severity("channel: plain") is None
+    assert parse_severity("shaft: plain") is None
+    assert parse_severity("bore: plain") is None
+    assert parse_severity("passage: 9") is None
+    assert parse_severity("duct: 9") is None
+    assert parse_severity("hole: 9") is None
+    assert parse_severity("gap: high") == "high"
+    assert parse_severity("aperture: high") == "high"
