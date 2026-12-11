@@ -3489,3 +3489,63 @@ def test_well_conceived_founded_justified_substantiated_evidenced_deliberated_we
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-thought is this code?") == TASK_REVIEW
+
+
+def test_well_measured_weighted_reckoned_counted_gauged_appraised_review():
+    # Regression: how/is well-measured, well-weighted,
+    # well-reckoned, well-counted, well-gauged and
+    # well-appraised assessment shapes about supplied
+    # code fell through to generation. Probing showed
+    # no ambiguous split: every how/is form generated,
+    # unlike the excluded well-tested and
+    # well-documented pairs (is-form already explains
+    # while how-form generates), the well-secured,
+    # well-reviewed, well-audited, well-checked,
+    # well-inspected and well-examined pairs (gerunds
+    # already review) and the well-received pair probed
+    # earlier (its gerund, receiving, already reviews).
+    # Their gerunds (measuring, weighing, reckoning,
+    # counting, gauging, appraising) and nouns (measure,
+    # weight, reckoning, count, gauge, appraisal) are
+    # deliberately left out: they can ask for that
+    # aspect of the code, an explanation, so they stay
+    # generate. No code part named, a generation opener
+    # and a negated form keep their readings; the
+    # reusable property question and readability noun
+    # stay explain.
+    for adj in (
+        "well-measured", "well measured",
+        "well-weighted", "well weighted",
+        "well-reckoned", "well reckoned",
+        "well-counted", "well counted",
+        "well-gauged", "well gauged",
+        "well-appraised", "well appraised",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-measured is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-appraised?") == TASK_GENERATE
+    assert detect_task("write well-counted code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-gauged this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "measuring", "weighing", "reckoning",
+        "counting", "gauging", "appraising",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "measure", "weight", "reckoning",
+        "count", "gauge", "appraisal",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-justified is this code?") == TASK_REVIEW

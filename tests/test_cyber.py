@@ -2759,3 +2759,42 @@ def test_severity_bare_whisper_murmur_rustle_hush_sigh_mumble_mutter_groan_insta
     assert parse_severity("hint: 9") is None
     assert parse_severity("dab: high") == "high"
     assert parse_severity("blot: high") == "high"
+
+
+def test_severity_bare_gap_crack_crevice_slit_slot_vent_chink_fissure_rift_aperture_labels():
+    # Regression: bare gap/crack/crevice/slit/slot/vent/
+    # chink/fissure/rift/aperture labels recorded no
+    # severity; they name a small opening in the whole,
+    # the extent of the property, as fragment and
+    # portion already do. Other axes and labels naming
+    # no level state none.
+    assert parse_severity("gap: high") == "high"
+    assert parse_severity("crack: critical") == "critical"
+    assert parse_severity("crevice: severe") == "high"
+    assert parse_severity("slit: medium") == "medium"
+    assert parse_severity("slot: low") == "low"
+    assert parse_severity("vent: moderate") == "moderate"
+    assert parse_severity("chink: high") == "high"
+    assert parse_severity("fissure: critical") == "critical"
+    assert parse_severity("rift: severe") == "high"
+    assert parse_severity("aperture: medium") == "medium"
+    assert parse_severity("sensitivity gap: high") is None
+    assert parse_severity("priority crack: high") is None
+    assert parse_severity("urgency vent: high") is None
+    assert parse_severity("confidence slit: high") is None
+    assert parse_severity("likelihood aperture: high") is None
+    assert parse_severity("sensitivity fissure: high") is None
+    assert parse_severity("gap: shown") is None
+    assert parse_severity("crack: named") is None
+    assert parse_severity("vent: plain") is None
+    assert parse_severity("rift: shown") is None
+    assert parse_severity("aperture: plain") is None
+    assert parse_severity("slot: shown") is None
+    assert parse_severity("chink: plain") is None
+    assert parse_severity("crevice: plain") is None
+    assert parse_severity("slit: plain") is None
+    assert parse_severity("gap: 9") is None
+    assert parse_severity("vent: 9") is None
+    assert parse_severity("aperture: 9") is None
+    assert parse_severity("whisper: high") == "high"
+    assert parse_severity("hint: high") == "high"
