@@ -2582,3 +2582,61 @@ def test_severity_bare_shard_sliver_splinter_flake_chip_shaving_paring_sawdust_m
     assert parse_severity("handful: 9") is None
     assert parse_severity("crumb: high") == "high"
     assert parse_severity("stack: high") == "high"
+
+
+def test_severity_bare_sip_gulp_swallow_swig_draught_bite_nibble_taste_sample_dot_fleck_spot_freckle_glimmer_gleam_glint_spark_flash_remnant_residue_leftover_vestige_relic_remains_remainder_rest_labels():
+    # Regression: bare sip/gulp/swallow/swig/draught/
+    # bite/nibble/taste/sample, dot/fleck/spot/freckle/
+    # glimmer/gleam/glint/spark/flash and remnant/
+    # residue/leftover/vestige/relic/remains/remainder/
+    # rest labels recorded no severity; they name a small
+    # consumed share, a tiny visible speck or glint, or
+    # a small remaining part of the whole, the extent of
+    # the property, as portion and fragment already do.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("sip: high") == "high"
+    assert parse_severity("gulp: critical") == "critical"
+    assert parse_severity("swallow: severe") == "high"
+    assert parse_severity("swig: medium") == "medium"
+    assert parse_severity("draught: low") == "low"
+    assert parse_severity("bite: moderate") == "moderate"
+    assert parse_severity("nibble: high") == "high"
+    assert parse_severity("taste: critical") == "critical"
+    assert parse_severity("sample: severe") == "high"
+    assert parse_severity("dot: high") == "high"
+    assert parse_severity("fleck: critical") == "critical"
+    assert parse_severity("spot: severe") == "high"
+    assert parse_severity("freckle: medium") == "medium"
+    assert parse_severity("glimmer: low") == "low"
+    assert parse_severity("gleam: moderate") == "moderate"
+    assert parse_severity("glint: high") == "high"
+    assert parse_severity("spark: critical") == "critical"
+    assert parse_severity("flash: severe") == "high"
+    assert parse_severity("remnant: high") == "high"
+    assert parse_severity("residue: critical") == "critical"
+    assert parse_severity("leftover: severe") == "high"
+    assert parse_severity("vestige: medium") == "medium"
+    assert parse_severity("relic: low") == "low"
+    assert parse_severity("remains: moderate") == "moderate"
+    assert parse_severity("remainder: high") == "high"
+    assert parse_severity("rest: critical") == "critical"
+    assert parse_severity("sensitivity sip: high") is None
+    assert parse_severity("priority dot: high") is None
+    assert parse_severity("urgency remnant: high") is None
+    assert parse_severity("confidence sample: high") is None
+    assert parse_severity("likelihood flash: high") is None
+    assert parse_severity("sensitivity gulp: high") is None
+    assert parse_severity("sip: shown") is None
+    assert parse_severity("dot: named") is None
+    assert parse_severity("flash: plain") is None
+    assert parse_severity("remnant: shown") is None
+    assert parse_severity("taste: plain") is None
+    assert parse_severity("rest: shown") is None
+    assert parse_severity("sample: plain") is None
+    assert parse_severity("gleam: plain") is None
+    assert parse_severity("relic: plain") is None
+    assert parse_severity("sip: 9") is None
+    assert parse_severity("dot: 9") is None
+    assert parse_severity("remnant: 9") is None
+    assert parse_severity("shard: high") == "high"
+    assert parse_severity("crumb: high") == "high"

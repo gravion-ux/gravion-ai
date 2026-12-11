@@ -1221,7 +1221,24 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # portion already does. The sensitivity/priority/
 # urgency/confidence/likelihood axes and labels
 # naming no level ("shard: shown", "handful: plain")
-# state none.
+# state none. The bare sip/gulp/swallow/swig/draught/
+# bite/nibble/taste/sample labels state it the same
+# way ("sip: high", "sample: critical" recorded none):
+# they name a small consumed share of the whole, the
+# extent of the property, as portion already does.
+# The bare dot/fleck/spot/freckle/glimmer/gleam/glint/
+# spark/flash labels state it the same way ("dot:
+# high", "flash: critical" recorded none): they name
+# a tiny visible speck or glint of the whole, the
+# extent of the property, as fragment already does.
+# The bare remnant/residue/leftover/vestige/relic/
+# remains/remainder/rest labels state it the same way
+# ("remnant: high", "rest: critical" recorded none):
+# they name a small remaining part of the whole, the
+# extent of the property, as fragment already does.
+# The sensitivity/priority/urgency/confidence/
+# likelihood axes and labels naming no level ("sip:
+# shown", "dot: plain", "remnant: shown") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1299,7 +1316,7 @@ _LABEL_LEVEL_RE = re.compile(
     r"|format|style|kind|type|nature|character|shape"
     r"|mode|manner|genre|variant|version|edition"
     r"|species|family|group|set|series|line|breed|strain"
-    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus|division|section|segment|portion|part|piece|fragment|fraction|percentage|percent|ratio|rate|dose|serving|ration|allowance|bit|morsel|scrap|shred|snippet|lump|slice|share|quota|stake|component|element|unit|module|block|chunk|crumb|grain|speck|drop|dash|pinch|trace|nugget|granule|pellet|bead|wedge|hunk|clump|cluster|batch|lot|bunch|bundle|heap|pile|stack|smidgen|iota|atom|particle|molecule|shard|sliver|splinter|flake|chip|shaving|paring|sawdust|mote|jot|whit|tittle|scintilla|modicum|trifle|soupcon|handful|fistful|mouthful|spoonful|cupful|helping|dribble|trickle|droplet|driblet))"
+    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus|division|section|segment|portion|part|piece|fragment|fraction|percentage|percent|ratio|rate|dose|serving|ration|allowance|bit|morsel|scrap|shred|snippet|lump|slice|share|quota|stake|component|element|unit|module|block|chunk|crumb|grain|speck|drop|dash|pinch|trace|nugget|granule|pellet|bead|wedge|hunk|clump|cluster|batch|lot|bunch|bundle|heap|pile|stack|smidgen|iota|atom|particle|molecule|shard|sliver|splinter|flake|chip|shaving|paring|sawdust|mote|jot|whit|tittle|scintilla|modicum|trifle|soupcon|handful|fistful|mouthful|spoonful|cupful|helping|dribble|trickle|droplet|driblet|sip|gulp|swallow|swig|draught|bite|nibble|taste|sample|dot|fleck|spot|freckle|glimmer|gleam|glint|spark|flash|remnant|residue|leftover|vestige|relic|remains|remainder|rest))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

@@ -3249,3 +3249,61 @@ def test_well_planned_rounded_thought_out_behaved_curated_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-streamlined is this code?") == TASK_REVIEW
+
+
+def test_well_reasoned_argued_supported_grounded_established_review():
+    # Regression: how/is well-reasoned, well-argued,
+    # well-supported, well-grounded and well-established
+    # assessment shapes about supplied code fell through
+    # to generation. Probing showed no ambiguous split:
+    # every how/is form generated, unlike the excluded
+    # well-tested and well-documented pairs (is-form
+    # already explains while how-form generates), the
+    # well-secured, well-reviewed, well-audited,
+    # well-checked, well-inspected and well-examined
+    # pairs (gerunds already review) and the
+    # well-received pair probed this run (its gerund,
+    # receiving, already reviews). Their gerunds
+    # (reasoning, arguing, supporting, grounding,
+    # establishing) and nouns (reason, argument,
+    # support, ground, establishment) are deliberately
+    # left out: they can ask for that aspect of the
+    # code, an explanation, so they stay generate. No
+    # code part named, a generation opener and a negated
+    # form keep their readings; the reusable property
+    # question and readability noun stay explain.
+    for adj in (
+        "well-reasoned", "well reasoned",
+        "well-argued", "well argued",
+        "well-supported", "well supported",
+        "well-grounded", "well grounded",
+        "well-established", "well established",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-reasoned is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-established?") == TASK_GENERATE
+    assert detect_task("write well-argued code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-reasoned this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "reasoning", "arguing", "supporting", "grounding",
+        "establishing",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "reason", "argument", "support", "ground",
+        "establishment",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-planned is this code?") == TASK_REVIEW
