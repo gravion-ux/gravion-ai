@@ -2253,3 +2253,31 @@ def test_severity_bare_breed_strain_clan_tribe_branch_stock_labels():
     assert parse_severity("stock: plain") is None
     assert parse_severity("breed: 9") is None
     assert parse_severity("species: high") == "high"
+
+
+def test_severity_bare_race_lineage_pedigree_ancestry_descent_heritage_labels():
+    # Regression: bare race/lineage/pedigree/ancestry/
+    # descent/heritage labels recorded no severity; they
+    # name the extent of the property, as scope/breadth
+    # already do. Other axes and labels naming no level
+    # state none.
+    assert parse_severity("race: high") == "high"
+    assert parse_severity("lineage: critical") == "critical"
+    assert parse_severity("pedigree: severe") == "high"
+    assert parse_severity("ancestry: medium") == "medium"
+    assert parse_severity("descent: low") == "low"
+    assert parse_severity("heritage: moderate") == "moderate"
+    assert parse_severity("sensitivity race: high") is None
+    assert parse_severity("priority lineage: high") is None
+    assert parse_severity("urgency pedigree: high") is None
+    assert parse_severity("confidence ancestry: high") is None
+    assert parse_severity("likelihood descent: high") is None
+    assert parse_severity("sensitivity heritage: high") is None
+    assert parse_severity("race: shown") is None
+    assert parse_severity("lineage: named") is None
+    assert parse_severity("pedigree: named") is None
+    assert parse_severity("ancestry: plain") is None
+    assert parse_severity("descent: plain") is None
+    assert parse_severity("heritage: plain") is None
+    assert parse_severity("race: 9") is None
+    assert parse_severity("breed: high") == "high"

@@ -2809,3 +2809,57 @@ def test_well_named_ordered_placed_positioned_aligned_matched_suited_fitted_comp
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-tuned is this code?") == TASK_REVIEW
+
+
+def test_well_grouped_arranged_classed_sorted_categorized_clustered_divided_segmented_review():
+    # Regression: how/is well-grouped, well-arranged,
+    # well-classed, well-sorted, well-categorized/
+    # categorised, well-clustered, well-divided and
+    # well-segmented assessment shapes about supplied
+    # code fell through to generation. Probing showed no
+    # ambiguous split: every how/is form generated, unlike
+    # the excluded well-optimized/optimised pair. Their
+    # gerunds and nouns are deliberately left out: they can
+    # ask for that aspect of the code, an explanation, so
+    # they stay generate. No code part named, a generation
+    # opener and a negated form keep their readings; the
+    # reusable property question and readability noun stay
+    # explain.
+    for adj in (
+        "well-grouped", "well grouped", "well-arranged",
+        "well arranged", "well-classed", "well classed",
+        "well-sorted", "well sorted", "well-categorized",
+        "well categorized", "well-categorised",
+        "well categorised", "well-clustered",
+        "well clustered", "well-divided", "well divided",
+        "well-segmented", "well segmented",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-grouped is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-arranged?") == TASK_GENERATE
+    assert detect_task("write well-grouped code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-grouped this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for adj in (
+        "grouping", "arranging", "classing", "sorting",
+        "categorizing", "categorising", "clustering",
+        "dividing", "segmenting",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_GENERATE
+    for noun in (
+        "group", "arrangement", "class", "sort", "category",
+        "cluster", "division", "segment",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-named is this code?") == TASK_REVIEW
