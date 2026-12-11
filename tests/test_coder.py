@@ -3194,3 +3194,58 @@ def test_well_streamlined_labelled_covered_sequenced_honed_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-polished is this code?") == TASK_REVIEW
+
+
+def test_well_planned_rounded_thought_out_behaved_curated_review():
+    # Regression: how/is well-planned, well-rounded,
+    # well-thought-out, well-behaved and well-curated
+    # assessment shapes about supplied code fell through
+    # to generation. Probing showed no ambiguous split:
+    # every how/is form generated, unlike the excluded
+    # well-tested and well-documented pairs (is-form
+    # already explains while how-form generates) and
+    # the well-secured, well-reviewed, well-audited,
+    # well-checked, well-inspected and well-examined
+    # pairs (gerunds already review). Their gerunds
+    # (planning, rounding, thinking, behaving,
+    # curating) and nouns (plan, roundness, thought,
+    # behaviour, curation) are deliberately left out:
+    # they can ask for that aspect of the code, an
+    # explanation, so they stay generate. No code part
+    # named, a generation opener and a negated form keep
+    # their readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in (
+        "well-planned", "well planned",
+        "well-rounded", "well rounded",
+        "well-thought-out", "well thought-out",
+        "well-behaved", "well behaved",
+        "well-curated", "well curated",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-planned is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-curated?") == TASK_GENERATE
+    assert detect_task("write well-rounded code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-planned this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "planning", "rounding", "thinking", "behaving",
+        "curating",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "plan", "roundness", "thought", "behaviour", "curation",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-streamlined is this code?") == TASK_REVIEW

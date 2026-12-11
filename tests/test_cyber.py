@@ -2524,3 +2524,61 @@ def test_severity_bare_crumb_grain_speck_drop_dash_pinch_trace_nugget_granule_pe
     assert parse_severity("stack: 9") is None
     assert parse_severity("slice: high") == "high"
     assert parse_severity("chunk: high") == "high"
+
+
+def test_severity_bare_shard_sliver_splinter_flake_chip_shaving_paring_sawdust_mote_jot_whit_tittle_scintilla_modicum_trifle_soupcon_handful_fistful_mouthful_spoonful_cupful_helping_dribble_trickle_droplet_driblet_labels():
+    # Regression: bare shard/sliver/splinter/flake/chip/
+    # shaving/paring/sawdust, mote/jot/whit/tittle/
+    # scintilla/modicum/trifle/soupcon and handful/
+    # fistful/mouthful/spoonful/cupful/helping/dribble/
+    # trickle/droplet/driblet labels recorded no
+    # severity; they name a tiny fragment, a minute
+    # amount or a small measured share of the whole,
+    # the extent of the property, as fragment and
+    # portion already do. Other axes and labels naming
+    # no level state none.
+    assert parse_severity("shard: high") == "high"
+    assert parse_severity("sliver: critical") == "critical"
+    assert parse_severity("splinter: severe") == "high"
+    assert parse_severity("flake: medium") == "medium"
+    assert parse_severity("chip: low") == "low"
+    assert parse_severity("shaving: moderate") == "moderate"
+    assert parse_severity("paring: high") == "high"
+    assert parse_severity("sawdust: critical") == "critical"
+    assert parse_severity("mote: high") == "high"
+    assert parse_severity("jot: critical") == "critical"
+    assert parse_severity("whit: severe") == "high"
+    assert parse_severity("tittle: medium") == "medium"
+    assert parse_severity("scintilla: low") == "low"
+    assert parse_severity("modicum: moderate") == "moderate"
+    assert parse_severity("trifle: high") == "high"
+    assert parse_severity("soupcon: critical") == "critical"
+    assert parse_severity("handful: high") == "high"
+    assert parse_severity("fistful: critical") == "critical"
+    assert parse_severity("mouthful: severe") == "high"
+    assert parse_severity("spoonful: medium") == "medium"
+    assert parse_severity("cupful: low") == "low"
+    assert parse_severity("helping: moderate") == "moderate"
+    assert parse_severity("dribble: high") == "high"
+    assert parse_severity("trickle: critical") == "critical"
+    assert parse_severity("droplet: severe") == "high"
+    assert parse_severity("driblet: low") == "low"
+    assert parse_severity("sensitivity shard: high") is None
+    assert parse_severity("priority mote: high") is None
+    assert parse_severity("urgency handful: high") is None
+    assert parse_severity("confidence droplet: high") is None
+    assert parse_severity("likelihood soupcon: high") is None
+    assert parse_severity("sensitivity sliver: high") is None
+    assert parse_severity("shard: shown") is None
+    assert parse_severity("sliver: named") is None
+    assert parse_severity("flake: plain") is None
+    assert parse_severity("mote: shown") is None
+    assert parse_severity("jot: plain") is None
+    assert parse_severity("handful: shown") is None
+    assert parse_severity("spoonful: plain") is None
+    assert parse_severity("dribble: plain") is None
+    assert parse_severity("droplet: plain") is None
+    assert parse_severity("shard: 9") is None
+    assert parse_severity("handful: 9") is None
+    assert parse_severity("crumb: high") == "high"
+    assert parse_severity("stack: high") == "high"
