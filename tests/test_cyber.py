@@ -2281,3 +2281,30 @@ def test_severity_bare_race_lineage_pedigree_ancestry_descent_heritage_labels():
     assert parse_severity("heritage: plain") is None
     assert parse_severity("race: 9") is None
     assert parse_severity("breed: high") == "high"
+
+
+def test_severity_bare_sort_variety_subtype_genus_labels():
+    # Regression: bare sort/variety/subtype/genus labels
+    # recorded no severity; they name the extent of the
+    # property, as scope/breadth already do. Other axes
+    # and labels naming no level state none.
+    assert parse_severity("sort: high") == "high"
+    assert parse_severity("variety: critical") == "critical"
+    assert parse_severity("subtype: severe") == "high"
+    assert parse_severity("genus: medium") == "medium"
+    assert parse_severity("sort: low") == "low"
+    assert parse_severity("variety: moderate") == "moderate"
+    assert parse_severity("sensitivity sort: high") is None
+    assert parse_severity("priority variety: high") is None
+    assert parse_severity("urgency subtype: high") is None
+    assert parse_severity("confidence genus: high") is None
+    assert parse_severity("likelihood sort: high") is None
+    assert parse_severity("sensitivity genus: high") is None
+    assert parse_severity("sort: shown") is None
+    assert parse_severity("variety: named") is None
+    assert parse_severity("subtype: named") is None
+    assert parse_severity("genus: plain") is None
+    assert parse_severity("sort: plain") is None
+    assert parse_severity("variety: plain") is None
+    assert parse_severity("sort: 9") is None
+    assert parse_severity("race: high") == "high"

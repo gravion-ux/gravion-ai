@@ -2863,3 +2863,48 @@ def test_well_grouped_arranged_classed_sorted_categorized_clustered_divided_segm
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-named is this code?") == TASK_REVIEW
+
+
+def test_well_batched_partitioned_apportioned_review():
+    # Regression: how/is well-batched, well-partitioned
+    # and well-apportioned assessment shapes about supplied
+    # code fell through to generation. Probing showed no
+    # ambiguous split: every how/is form generated, unlike
+    # the excluded well-optimized/optimised pair. Their
+    # gerunds and nouns are deliberately left out: they can
+    # ask for that aspect of the code, an explanation, so
+    # they stay generate. No code part named, a generation
+    # opener and a negated form keep their readings; the
+    # reusable property question and readability noun stay
+    # explain.
+    for adj in (
+        "well-batched", "well batched",
+        "well-partitioned", "well partitioned",
+        "well-apportioned", "well apportioned",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-batched is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-partitioned?") == TASK_GENERATE
+    assert detect_task("write well-apportioned code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-batched this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for adj in (
+        "batching", "partitioning", "apportioning",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_GENERATE
+    for noun in (
+        "batch", "partition", "apportionment",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-grouped is this code?") == TASK_REVIEW
