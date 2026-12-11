@@ -1159,6 +1159,13 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # already do. The sensitivity/priority/urgency/
 # confidence/likelihood axes and labels naming no level
 # ("portion: shown", "fraction: plain") state none.
+# The bare percentage/percent/ratio/rate labels state
+# it the same way ("percentage: high", "ratio: critical"
+# recorded none): they name the proportion of the whole,
+# the extent of the property, as fraction already does.
+# The sensitivity/priority/urgency/confidence/
+# likelihood axes and labels naming no level
+# ("percentage: shown", "rate: plain") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1236,7 +1243,7 @@ _LABEL_LEVEL_RE = re.compile(
     r"|format|style|kind|type|nature|character|shape"
     r"|mode|manner|genre|variant|version|edition"
     r"|species|family|group|set|series|line|breed|strain"
-    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus|division|section|segment|portion|part|piece|fragment|fraction))"
+    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus|division|section|segment|portion|part|piece|fragment|fraction|percentage|percent|ratio|rate))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

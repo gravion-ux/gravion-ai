@@ -2997,3 +2997,51 @@ def test_well_proportioned_scaled_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-allocated is this code?") == TASK_REVIEW
+
+
+def test_well_decoupled_modularized_review():
+    # Regression: how/is well-decoupled and
+    # well-modularized/well-modularised assessment shapes
+    # about supplied code fell through to generation.
+    # Probing showed no ambiguous split: every how/is
+    # form generated, unlike the excluded
+    # well-optimized/optimised pair, and the also-clean
+    # well-tested/well-documented pairs were excluded
+    # for their how/is split. Their gerunds are
+    # deliberately left out: they can ask for that aspect
+    # of the code, an explanation, so they stay generate.
+    # The modularity noun already reads review, so it
+    # keeps that reading; the decoupling noun stays
+    # generate. No code part named, a generation opener
+    # and a negated form keep their readings; the
+    # reusable property question and readability noun stay
+    # explain.
+    for adj in (
+        "well-decoupled", "well decoupled",
+        "well-modularized", "well modularized",
+        "well-modularised", "well modularised",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-decoupled is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-modularized?") == TASK_GENERATE
+    assert detect_task("write well-decoupled code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-decoupled this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "decoupling", "modularizing",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    assert detect_task("what is the decoupling of this code?") == TASK_GENERATE
+    assert detect_task("what is the modularity of this code?") == TASK_REVIEW
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-proportioned is this code?") == TASK_REVIEW

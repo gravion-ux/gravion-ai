@@ -2362,3 +2362,29 @@ def test_severity_bare_portion_part_piece_fragment_fraction_labels():
     assert parse_severity("fraction: plain") is None
     assert parse_severity("portion: 9") is None
     assert parse_severity("division: high") == "high"
+
+
+def test_severity_bare_percentage_percent_ratio_rate_labels():
+    # Regression: bare percentage/percent/ratio/rate
+    # labels recorded no severity; they name the
+    # proportion of the whole, the extent of the
+    # property, as fraction already does. Other axes
+    # and labels naming no level state none.
+    assert parse_severity("percentage: high") == "high"
+    assert parse_severity("percent: critical") == "critical"
+    assert parse_severity("ratio: severe") == "high"
+    assert parse_severity("rate: medium") == "medium"
+    assert parse_severity("percentage: low") == "low"
+    assert parse_severity("ratio: moderate") == "moderate"
+    assert parse_severity("sensitivity percentage: high") is None
+    assert parse_severity("priority percent: high") is None
+    assert parse_severity("urgency ratio: high") is None
+    assert parse_severity("confidence rate: high") is None
+    assert parse_severity("likelihood percentage: high") is None
+    assert parse_severity("sensitivity ratio: high") is None
+    assert parse_severity("percentage: shown") is None
+    assert parse_severity("percent: named") is None
+    assert parse_severity("ratio: plain") is None
+    assert parse_severity("rate: plain") is None
+    assert parse_severity("percentage: 9") is None
+    assert parse_severity("fraction: high") == "high"
