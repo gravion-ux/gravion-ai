@@ -3613,3 +3613,82 @@ def test_well_paced_synchronized_orchestrated_choreographed_staged_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-appraised is this code?") == TASK_REVIEW
+
+
+def test_well_accelerated_parallelized_vectorized_memoized_threaded_multithreaded_concurrent_pipelined_review():
+    # Regression: how/is well-accelerated,
+    # well-parallelized, well-vectorized, well-memoized,
+    # well-threaded, well-multithreaded, well-concurrent
+    # and well-pipelined assessment shapes about supplied
+    # code fell through to generation. Probing showed no
+    # ambiguous split: every how/is form generated,
+    # unlike the excluded well-optimized pair (its
+    # is-form and gerund, optimizing, already review),
+    # well-cached (its is-form already explains),
+    # well-hardened (its gerund and noun, hardening,
+    # already review), well-annotated (its gerund,
+    # annotating, already reviews), well-explained
+    # (its gerund, explaining, already explains) and
+    # well-verified (its is-form and noun, verification,
+    # already review). Their gerunds (accelerating,
+    # parallelizing, vectorizing, memoizing, threading,
+    # multithreading, pipelining) and nouns
+    # (acceleration, parallelization, vectorization,
+    # memoization, threading, multithreading,
+    # concurrency, pipelining) are deliberately left
+    # out: they can ask for that aspect of the code, an
+    # explanation, so they stay generate. Well-concurrent
+    # has no distinct gerund, so its noun (concurrency)
+    # is the checked form. No code part named, a
+    # generation opener and a negated form keep their
+    # readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in (
+        "well-accelerated", "well accelerated",
+        "well-parallelized", "well parallelized",
+        "well-vectorized", "well vectorized",
+        "well-memoized", "well memoized",
+        "well-threaded", "well threaded",
+        "well-multithreaded", "well multithreaded",
+        "well-concurrent", "well concurrent",
+        "well-pipelined", "well pipelined",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("is this code well-optimized?") == TASK_REVIEW
+    assert detect_task("how optimizing is this code?") == TASK_REVIEW
+    assert detect_task("is this code well-cached?") == TASK_EXPLAIN
+    assert detect_task("how hardening is this code?") == TASK_REVIEW
+    assert detect_task("what is the hardening of this code?") == TASK_REVIEW
+    assert detect_task("how annotating is this code?") == TASK_REVIEW
+    assert detect_task("how explaining is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code well-verified?") == TASK_REVIEW
+    assert detect_task("what is the verification of this code?") == TASK_REVIEW
+    assert detect_task("how well-accelerated is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-pipelined?") == TASK_GENERATE
+    assert detect_task("write well-vectorized code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-memoized this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "accelerating", "parallelizing", "vectorizing",
+        "memoizing", "threading", "multithreading",
+        "pipelining",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "acceleration", "parallelization", "vectorization",
+        "memoization", "threading", "multithreading",
+        "concurrency", "pipelining",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-staged is this code?") == TASK_REVIEW

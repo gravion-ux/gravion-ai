@@ -1282,11 +1282,17 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # it the same way ("alley: high", "hole: critical"
 # recorded none): they name a narrow passage in
 # the whole, the extent of the property, as
+# fragment already does. The bare film/sheet/coat/
+# layer/veneer/skin/membrane/veil/shroud labels
+# state it the same way ("film: high", "shroud:
+# critical" recorded none): they name a thin layer
+# of the whole, the extent of the property, as
 # fragment already does. The
 # sensitivity/priority/urgency/confidence/
 # likelihood axes and labels naming no level
 # ("whisper: shown", "instant: plain", "hint:
-# shown", "gap: shown", "alley: shown") state none.
+# shown", "gap: shown", "alley: shown", "film:
+# shown") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1364,7 +1370,7 @@ _LABEL_LEVEL_RE = re.compile(
     r"|format|style|kind|type|nature|character|shape"
     r"|mode|manner|genre|variant|version|edition"
     r"|species|family|group|set|series|line|breed|strain"
-    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus|division|section|segment|portion|part|piece|fragment|fraction|percentage|percent|ratio|rate|dose|serving|ration|allowance|bit|morsel|scrap|shred|snippet|lump|slice|share|quota|stake|component|element|unit|module|block|chunk|crumb|grain|speck|drop|dash|pinch|trace|nugget|granule|pellet|bead|wedge|hunk|clump|cluster|batch|lot|bunch|bundle|heap|pile|stack|smidgen|iota|atom|particle|molecule|shard|sliver|splinter|flake|chip|shaving|paring|sawdust|mote|jot|whit|tittle|scintilla|modicum|trifle|soupcon|handful|fistful|mouthful|spoonful|cupful|helping|dribble|trickle|droplet|driblet|sip|gulp|swallow|swig|draught|bite|nibble|taste|sample|dot|fleck|spot|freckle|glimmer|gleam|glint|spark|flash|remnant|residue|leftover|vestige|relic|remains|remainder|rest|dab|dollop|blob|glob|gob|clod|wad|tuft|wisp|whiff|sniff|puff|waft|scent|aroma|odor|odour|breath|blot|smudge|smear|streak|stain|blemish|mark|scratch|nick|whisper|murmur|rustle|hush|sigh|mumble|mutter|groan|instant|moment|blink|jiffy|flicker|flutter|twinkle|heartbeat|hint|tinge|touch|shade|suggestion|inkling|hunch|suspicion|glimpse|glance|peek|peep|gap|crack|crevice|slit|slot|vent|chink|fissure|rift|aperture|alley|lane|corridor|passage|channel|duct|shaft|tunnel|bore|hole))"
+    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus|division|section|segment|portion|part|piece|fragment|fraction|percentage|percent|ratio|rate|dose|serving|ration|allowance|bit|morsel|scrap|shred|snippet|lump|slice|share|quota|stake|component|element|unit|module|block|chunk|crumb|grain|speck|drop|dash|pinch|trace|nugget|granule|pellet|bead|wedge|hunk|clump|cluster|batch|lot|bunch|bundle|heap|pile|stack|smidgen|iota|atom|particle|molecule|shard|sliver|splinter|flake|chip|shaving|paring|sawdust|mote|jot|whit|tittle|scintilla|modicum|trifle|soupcon|handful|fistful|mouthful|spoonful|cupful|helping|dribble|trickle|droplet|driblet|sip|gulp|swallow|swig|draught|bite|nibble|taste|sample|dot|fleck|spot|freckle|glimmer|gleam|glint|spark|flash|remnant|residue|leftover|vestige|relic|remains|remainder|rest|dab|dollop|blob|glob|gob|clod|wad|tuft|wisp|whiff|sniff|puff|waft|scent|aroma|odor|odour|breath|blot|smudge|smear|streak|stain|blemish|mark|scratch|nick|whisper|murmur|rustle|hush|sigh|mumble|mutter|groan|instant|moment|blink|jiffy|flicker|flutter|twinkle|heartbeat|hint|tinge|touch|shade|suggestion|inkling|hunch|suspicion|glimpse|glance|peek|peep|gap|crack|crevice|slit|slot|vent|chink|fissure|rift|aperture|alley|lane|corridor|passage|channel|duct|shaft|tunnel|bore|hole|film|sheet|coat|layer|veneer|skin|membrane|veil|shroud))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

@@ -2837,3 +2837,41 @@ def test_severity_bare_alley_lane_corridor_passage_channel_duct_shaft_tunnel_bor
     assert parse_severity("hole: 9") is None
     assert parse_severity("gap: high") == "high"
     assert parse_severity("aperture: high") == "high"
+
+
+def test_severity_bare_film_sheet_coat_layer_veneer_skin_membrane_veil_shroud_labels():
+    # Regression: bare film/sheet/coat/layer/veneer/
+    # skin/membrane/veil/shroud labels recorded no
+    # severity; they name a thin layer of the whole,
+    # the extent of the property, as fragment and
+    # portion already do. Other axes and labels naming
+    # no level state none.
+    assert parse_severity("film: high") == "high"
+    assert parse_severity("sheet: critical") == "critical"
+    assert parse_severity("coat: severe") == "high"
+    assert parse_severity("layer: medium") == "medium"
+    assert parse_severity("veneer: low") == "low"
+    assert parse_severity("skin: moderate") == "moderate"
+    assert parse_severity("membrane: high") == "high"
+    assert parse_severity("veil: critical") == "critical"
+    assert parse_severity("shroud: severe") == "high"
+    assert parse_severity("sensitivity film: high") is None
+    assert parse_severity("priority sheet: high") is None
+    assert parse_severity("urgency coat: high") is None
+    assert parse_severity("confidence layer: high") is None
+    assert parse_severity("likelihood veneer: high") is None
+    assert parse_severity("sensitivity shroud: high") is None
+    assert parse_severity("film: shown") is None
+    assert parse_severity("sheet: named") is None
+    assert parse_severity("coat: plain") is None
+    assert parse_severity("layer: shown") is None
+    assert parse_severity("veneer: plain") is None
+    assert parse_severity("skin: shown") is None
+    assert parse_severity("membrane: plain") is None
+    assert parse_severity("veil: shown") is None
+    assert parse_severity("shroud: plain") is None
+    assert parse_severity("film: 9") is None
+    assert parse_severity("layer: 9") is None
+    assert parse_severity("shroud: 9") is None
+    assert parse_severity("alley: high") == "high"
+    assert parse_severity("hole: high") == "high"
