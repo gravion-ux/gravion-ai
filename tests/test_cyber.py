@@ -2388,3 +2388,42 @@ def test_severity_bare_percentage_percent_ratio_rate_labels():
     assert parse_severity("rate: plain") is None
     assert parse_severity("percentage: 9") is None
     assert parse_severity("fraction: high") == "high"
+
+
+def test_severity_bare_dose_serving_ration_allowance_bit_morsel_scrap_shred_snippet_lump_labels():
+    # Regression: bare dose/serving/ration/allowance
+    # and bit/morsel/scrap/shred/snippet/lump labels
+    # recorded no severity; they name a measured share
+    # and a small part of the whole, the extent of the
+    # property, as portion/fragment already do. Other
+    # axes and labels naming no level state none.
+    assert parse_severity("dose: high") == "high"
+    assert parse_severity("serving: critical") == "critical"
+    assert parse_severity("ration: severe") == "high"
+    assert parse_severity("allowance: medium") == "medium"
+    assert parse_severity("bit: high") == "high"
+    assert parse_severity("morsel: critical") == "critical"
+    assert parse_severity("scrap: severe") == "high"
+    assert parse_severity("shred: medium") == "medium"
+    assert parse_severity("snippet: low") == "low"
+    assert parse_severity("lump: moderate") == "moderate"
+    assert parse_severity("sensitivity dose: high") is None
+    assert parse_severity("priority serving: high") is None
+    assert parse_severity("urgency ration: high") is None
+    assert parse_severity("confidence allowance: high") is None
+    assert parse_severity("likelihood bit: high") is None
+    assert parse_severity("sensitivity morsel: high") is None
+    assert parse_severity("dose: shown") is None
+    assert parse_severity("serving: named") is None
+    assert parse_severity("ration: plain") is None
+    assert parse_severity("allowance: plain") is None
+    assert parse_severity("bit: shown") is None
+    assert parse_severity("morsel: plain") is None
+    assert parse_severity("scrap: plain") is None
+    assert parse_severity("shred: plain") is None
+    assert parse_severity("snippet: plain") is None
+    assert parse_severity("lump: plain") is None
+    assert parse_severity("dose: 9") is None
+    assert parse_severity("bit: 9") is None
+    assert parse_severity("percentage: high") == "high"
+    assert parse_severity("fraction: high") == "high"
