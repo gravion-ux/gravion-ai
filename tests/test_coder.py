@@ -3386,3 +3386,106 @@ def test_well_thought_chosen_considered_informed_judged_proven_regarded_timed_me
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-reasoned is this code?") == TASK_REVIEW
+
+
+def test_well_conceived_founded_justified_substantiated_evidenced_deliberated_weighed_intentioned_motivated_aimed_defended_targeted_focused_focussed_articulated_expressed_presented_illustrated_demonstrated_phrased_worded_shaped_review():
+    # Regression: how/is well-conceived, well-founded,
+    # well-justified, well-substantiated, well-evidenced,
+    # well-deliberated, well-weighed, well-intentioned,
+    # well-motivated, well-aimed, well-defended,
+    # well-targeted, well-focused/focussed,
+    # well-articulated, well-expressed, well-presented,
+    # well-illustrated, well-demonstrated, well-phrased,
+    # well-worded and well-shaped assessment shapes
+    # about supplied code fell through to generation.
+    # Probing showed no ambiguous split: every how/is
+    # form generated, unlike the excluded well-tested
+    # and well-documented pairs (is-form already
+    # explains while how-form generates), the
+    # well-secured, well-reviewed, well-audited,
+    # well-checked, well-inspected and well-examined
+    # pairs (gerunds already review) and the
+    # well-received pair probed earlier (its gerund,
+    # receiving, already reviews). Excluded this run:
+    # well-described, whose gerund (describing)
+    # already explains, and well-purposed, whose noun
+    # (purpose) already explains, so both pairs stay
+    # ambiguous rather than flipping. Their gerunds
+    # (conceiving, founding, justifying,
+    # substantiating, evidencing, deliberating,
+    # weighing, intending, motivating, aiming,
+    # defending, targeting, focusing, articulating,
+    # expressing, presenting, illustrating,
+    # demonstrating, phrasing, wording, shaping) and
+    # nouns (conception, foundation, justification,
+    # substantiation, evidence, deliberation, weight,
+    # intention, motivation, aim, defence, target,
+    # focus, articulation, expression, presentation,
+    # illustration, demonstration, phrasing, wording,
+    # shape) are deliberately left out: they can ask
+    # for that aspect of the code, an explanation, so
+    # they stay generate. No code part named, a
+    # generation opener and a negated form keep their
+    # readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in (
+        "well-conceived", "well conceived",
+        "well-founded", "well founded",
+        "well-justified", "well justified",
+        "well-substantiated", "well substantiated",
+        "well-evidenced", "well evidenced",
+        "well-deliberated", "well deliberated",
+        "well-weighed", "well weighed",
+        "well-intentioned", "well intentioned",
+        "well-motivated", "well motivated",
+        "well-aimed", "well aimed",
+        "well-defended", "well defended",
+        "well-targeted", "well targeted",
+        "well-focused", "well focused",
+        "well-focussed", "well focussed",
+        "well-articulated", "well articulated",
+        "well-expressed", "well expressed",
+        "well-presented", "well presented",
+        "well-illustrated", "well illustrated",
+        "well-demonstrated", "well demonstrated",
+        "well-phrased", "well phrased",
+        "well-worded", "well worded",
+        "well-shaped", "well shaped",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-justified is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-shaped?") == TASK_GENERATE
+    assert detect_task("write well-founded code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-conceived this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "conceiving", "founding", "justifying",
+        "substantiating", "evidencing", "deliberating",
+        "weighing", "intending", "motivating", "aiming",
+        "defending", "targeting", "focusing",
+        "articulating", "expressing", "presenting",
+        "illustrating", "demonstrating", "phrasing",
+        "wording", "shaping",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "conception", "foundation", "justification",
+        "substantiation", "evidence", "deliberation",
+        "weight", "intention", "motivation", "aim",
+        "defence", "target", "focus", "articulation",
+        "expression", "presentation", "illustration",
+        "demonstration", "phrasing", "wording", "shape",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-thought is this code?") == TASK_REVIEW

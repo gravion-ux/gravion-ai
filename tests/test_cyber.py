@@ -2698,3 +2698,64 @@ def test_severity_bare_dab_dollop_blob_glob_gob_clod_wad_tuft_wisp_whiff_sniff_p
     assert parse_severity("blot: 9") is None
     assert parse_severity("sip: high") == "high"
     assert parse_severity("crumb: high") == "high"
+
+
+def test_severity_bare_whisper_murmur_rustle_hush_sigh_mumble_mutter_groan_instant_moment_blink_jiffy_flicker_flutter_twinkle_heartbeat_hint_tinge_touch_shade_suggestion_inkling_hunch_suspicion_glimpse_glance_peek_peep_labels():
+    # Regression: bare whisper/murmur/rustle/hush/sigh/
+    # mumble/mutter/groan, instant/moment/blink/jiffy/
+    # flicker/flutter/twinkle/heartbeat and hint/tinge/
+    # touch/shade/suggestion/inkling/hunch/suspicion/
+    # glimpse/glance/peek/peep labels recorded no
+    # severity; they name a faint sound, a brief
+    # moment, or a faint hint of the whole, the extent
+    # of the property, as fragment and portion already
+    # do. Other axes and labels naming no level state
+    # none.
+    assert parse_severity("whisper: high") == "high"
+    assert parse_severity("murmur: critical") == "critical"
+    assert parse_severity("rustle: severe") == "high"
+    assert parse_severity("hush: medium") == "medium"
+    assert parse_severity("sigh: low") == "low"
+    assert parse_severity("mumble: moderate") == "moderate"
+    assert parse_severity("mutter: high") == "high"
+    assert parse_severity("groan: critical") == "critical"
+    assert parse_severity("instant: high") == "high"
+    assert parse_severity("moment: critical") == "critical"
+    assert parse_severity("blink: severe") == "high"
+    assert parse_severity("jiffy: medium") == "medium"
+    assert parse_severity("flicker: low") == "low"
+    assert parse_severity("flutter: moderate") == "moderate"
+    assert parse_severity("twinkle: high") == "high"
+    assert parse_severity("heartbeat: critical") == "critical"
+    assert parse_severity("hint: high") == "high"
+    assert parse_severity("tinge: critical") == "critical"
+    assert parse_severity("touch: severe") == "high"
+    assert parse_severity("shade: medium") == "medium"
+    assert parse_severity("suggestion: low") == "low"
+    assert parse_severity("inkling: moderate") == "moderate"
+    assert parse_severity("hunch: high") == "high"
+    assert parse_severity("suspicion: critical") == "critical"
+    assert parse_severity("glimpse: severe") == "high"
+    assert parse_severity("glance: medium") == "medium"
+    assert parse_severity("peek: low") == "low"
+    assert parse_severity("peep: moderate") == "moderate"
+    assert parse_severity("sensitivity whisper: high") is None
+    assert parse_severity("priority instant: high") is None
+    assert parse_severity("urgency hint: high") is None
+    assert parse_severity("confidence murmur: high") is None
+    assert parse_severity("likelihood moment: high") is None
+    assert parse_severity("sensitivity rustle: high") is None
+    assert parse_severity("whisper: shown") is None
+    assert parse_severity("instant: named") is None
+    assert parse_severity("hint: plain") is None
+    assert parse_severity("groan: shown") is None
+    assert parse_severity("heartbeat: plain") is None
+    assert parse_severity("peep: shown") is None
+    assert parse_severity("murmur: plain") is None
+    assert parse_severity("moment: plain") is None
+    assert parse_severity("touch: plain") is None
+    assert parse_severity("whisper: 9") is None
+    assert parse_severity("instant: 9") is None
+    assert parse_severity("hint: 9") is None
+    assert parse_severity("dab: high") == "high"
+    assert parse_severity("blot: high") == "high"
