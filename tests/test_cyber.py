@@ -2427,3 +2427,42 @@ def test_severity_bare_dose_serving_ration_allowance_bit_morsel_scrap_shred_snip
     assert parse_severity("bit: 9") is None
     assert parse_severity("percentage: high") == "high"
     assert parse_severity("fraction: high") == "high"
+
+
+def test_severity_bare_slice_share_quota_stake_component_element_unit_module_block_chunk_labels():
+    # Regression: bare slice/share/quota/stake and
+    # component/element/unit/module/block/chunk labels
+    # recorded no severity; they name a measured share
+    # and a part of the whole, the extent of the
+    # property, as portion/fragment already do. Other
+    # axes and labels naming no level state none.
+    assert parse_severity("slice: high") == "high"
+    assert parse_severity("share: critical") == "critical"
+    assert parse_severity("quota: severe") == "high"
+    assert parse_severity("stake: medium") == "medium"
+    assert parse_severity("component: high") == "high"
+    assert parse_severity("element: critical") == "critical"
+    assert parse_severity("unit: severe") == "high"
+    assert parse_severity("module: medium") == "medium"
+    assert parse_severity("block: low") == "low"
+    assert parse_severity("chunk: moderate") == "moderate"
+    assert parse_severity("sensitivity slice: high") is None
+    assert parse_severity("priority share: high") is None
+    assert parse_severity("urgency quota: high") is None
+    assert parse_severity("confidence stake: high") is None
+    assert parse_severity("likelihood component: high") is None
+    assert parse_severity("sensitivity chunk: high") is None
+    assert parse_severity("slice: shown") is None
+    assert parse_severity("share: named") is None
+    assert parse_severity("quota: plain") is None
+    assert parse_severity("stake: plain") is None
+    assert parse_severity("component: shown") is None
+    assert parse_severity("element: plain") is None
+    assert parse_severity("unit: plain") is None
+    assert parse_severity("module: plain") is None
+    assert parse_severity("block: plain") is None
+    assert parse_severity("chunk: plain") is None
+    assert parse_severity("slice: 9") is None
+    assert parse_severity("chunk: 9") is None
+    assert parse_severity("dose: high") == "high"
+    assert parse_severity("bit: high") == "high"

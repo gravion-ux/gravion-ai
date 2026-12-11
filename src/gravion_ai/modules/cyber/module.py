@@ -1177,6 +1177,18 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # already does. The sensitivity/priority/urgency/
 # confidence/likelihood axes and labels naming no level
 # ("dose: shown", "bit: plain") state none.
+# The bare slice/share/quota/stake labels state it
+# the same way ("slice: high", "stake: critical"
+# recorded none): they name a measured share of the
+# whole, the extent of the property, as portion
+# already does. The bare component/element/unit/
+# module/block/chunk labels state it the same way
+# ("component: high", "chunk: critical" recorded
+# none): they name a part of the whole, the extent
+# of the property, as fragment already does. The
+# sensitivity/priority/urgency/confidence/likelihood
+# axes and labels naming no level ("slice: shown",
+# "chunk: plain") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1254,7 +1266,7 @@ _LABEL_LEVEL_RE = re.compile(
     r"|format|style|kind|type|nature|character|shape"
     r"|mode|manner|genre|variant|version|edition"
     r"|species|family|group|set|series|line|breed|strain"
-    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus|division|section|segment|portion|part|piece|fragment|fraction|percentage|percent|ratio|rate|dose|serving|ration|allowance|bit|morsel|scrap|shred|snippet|lump))"
+    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus|division|section|segment|portion|part|piece|fragment|fraction|percentage|percent|ratio|rate|dose|serving|ration|allowance|bit|morsel|scrap|shred|snippet|lump|slice|share|quota|stake|component|element|unit|module|block|chunk))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"
