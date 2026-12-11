@@ -2335,3 +2335,30 @@ def test_severity_bare_division_section_segment_labels():
     assert parse_severity("segment: plain") is None
     assert parse_severity("division: 9") is None
     assert parse_severity("sort: high") == "high"
+
+
+def test_severity_bare_portion_part_piece_fragment_fraction_labels():
+    # Regression: bare portion/part/piece/fragment/
+    # fraction labels recorded no severity; they name a
+    # part of the whole, the extent of the property, as
+    # scope/breadth already do. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("portion: high") == "high"
+    assert parse_severity("part: critical") == "critical"
+    assert parse_severity("piece: severe") == "high"
+    assert parse_severity("fragment: medium") == "medium"
+    assert parse_severity("fraction: low") == "low"
+    assert parse_severity("portion: moderate") == "moderate"
+    assert parse_severity("sensitivity portion: high") is None
+    assert parse_severity("priority part: high") is None
+    assert parse_severity("urgency piece: high") is None
+    assert parse_severity("confidence fragment: high") is None
+    assert parse_severity("likelihood fraction: high") is None
+    assert parse_severity("sensitivity part: high") is None
+    assert parse_severity("portion: shown") is None
+    assert parse_severity("part: named") is None
+    assert parse_severity("piece: named") is None
+    assert parse_severity("fragment: plain") is None
+    assert parse_severity("fraction: plain") is None
+    assert parse_severity("portion: 9") is None
+    assert parse_severity("division: high") == "high"
