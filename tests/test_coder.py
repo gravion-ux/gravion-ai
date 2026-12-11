@@ -3307,3 +3307,82 @@ def test_well_reasoned_argued_supported_grounded_established_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-planned is this code?") == TASK_REVIEW
+
+
+def test_well_thought_chosen_considered_informed_judged_proven_regarded_timed_meant_run_known_executed_implemented_constructed_review():
+    # Regression: how/is well-thought, well-chosen,
+    # well-considered, well-informed, well-judged,
+    # well-proven, well-regarded, well-timed, well-meant,
+    # well-run, well-known, well-executed,
+    # well-implemented and well-constructed assessment
+    # shapes about supplied code fell through to
+    # generation. Probing showed no ambiguous split:
+    # every how/is form generated, unlike the excluded
+    # well-tested and well-documented pairs (is-form
+    # already explains while how-form generates), the
+    # well-secured, well-reviewed, well-audited,
+    # well-checked, well-inspected and well-examined
+    # pairs (gerunds already review) and the
+    # well-received pair probed earlier (its gerund,
+    # receiving, already reviews). Their gerunds
+    # (thinking, choosing, considering, informing,
+    # judging, proving, regarding, timing, meaning,
+    # running, knowing, executing, implementing,
+    # constructing) and nouns (thought, choice,
+    # consideration, information, judgement, proof,
+    # regard, timing, meaning, run, knowledge,
+    # execution, implementation, construction) are
+    # deliberately left out: they can ask for that
+    # aspect of the code, an explanation, so they stay
+    # generate. No code part named, a generation opener
+    # and a negated form keep their readings; the
+    # reusable property question and readability noun
+    # stay explain.
+    for adj in (
+        "well-thought", "well thought",
+        "well-chosen", "well chosen",
+        "well-considered", "well considered",
+        "well-informed", "well informed",
+        "well-judged", "well judged",
+        "well-proven", "well proven",
+        "well-regarded", "well regarded",
+        "well-timed", "well timed",
+        "well-meant", "well meant",
+        "well-run", "well run",
+        "well-known", "well known",
+        "well-executed", "well executed",
+        "well-implemented", "well implemented",
+        "well-constructed", "well constructed",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-thought is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-known?") == TASK_GENERATE
+    assert detect_task("write well-chosen code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-considered this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "thinking", "choosing", "considering", "informing",
+        "judging", "proving", "regarding", "timing",
+        "meaning", "running", "knowing", "executing",
+        "implementing", "constructing",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "thought", "choice", "consideration", "information",
+        "judgement", "proof", "regard", "timing", "meaning",
+        "run", "knowledge", "execution", "implementation",
+        "construction",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-reasoned is this code?") == TASK_REVIEW

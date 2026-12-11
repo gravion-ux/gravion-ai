@@ -2640,3 +2640,61 @@ def test_severity_bare_sip_gulp_swallow_swig_draught_bite_nibble_taste_sample_do
     assert parse_severity("remnant: 9") is None
     assert parse_severity("shard: high") == "high"
     assert parse_severity("crumb: high") == "high"
+
+
+def test_severity_bare_dab_dollop_blob_glob_gob_clod_wad_tuft_wisp_whiff_sniff_puff_waft_scent_aroma_odor_odour_breath_blot_smudge_smear_streak_stain_blemish_mark_scratch_nick_labels():
+    # Regression: bare dab/dollop/blob/glob/gob/clod/
+    # wad/tuft/wisp, whiff/sniff/puff/waft/scent/aroma/
+    # odor/odour/breath and blot/smudge/smear/streak/
+    # stain/blemish/mark/scratch/nick labels recorded no
+    # severity; they name a small lump or dab, a faint
+    # trace, or a tiny mark of the whole, the extent of
+    # the property, as fragment and portion already do.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("dab: high") == "high"
+    assert parse_severity("dollop: critical") == "critical"
+    assert parse_severity("blob: severe") == "high"
+    assert parse_severity("glob: medium") == "medium"
+    assert parse_severity("gob: low") == "low"
+    assert parse_severity("clod: moderate") == "moderate"
+    assert parse_severity("wad: high") == "high"
+    assert parse_severity("tuft: critical") == "critical"
+    assert parse_severity("wisp: severe") == "high"
+    assert parse_severity("whiff: high") == "high"
+    assert parse_severity("sniff: critical") == "critical"
+    assert parse_severity("puff: severe") == "high"
+    assert parse_severity("waft: medium") == "medium"
+    assert parse_severity("scent: low") == "low"
+    assert parse_severity("aroma: moderate") == "moderate"
+    assert parse_severity("odor: high") == "high"
+    assert parse_severity("odour: critical") == "critical"
+    assert parse_severity("breath: severe") == "high"
+    assert parse_severity("blot: high") == "high"
+    assert parse_severity("smudge: critical") == "critical"
+    assert parse_severity("smear: severe") == "high"
+    assert parse_severity("streak: medium") == "medium"
+    assert parse_severity("stain: low") == "low"
+    assert parse_severity("blemish: moderate") == "moderate"
+    assert parse_severity("mark: high") == "high"
+    assert parse_severity("scratch: critical") == "critical"
+    assert parse_severity("nick: severe") == "high"
+    assert parse_severity("sensitivity dab: high") is None
+    assert parse_severity("priority whiff: high") is None
+    assert parse_severity("urgency blot: high") is None
+    assert parse_severity("confidence blob: high") is None
+    assert parse_severity("likelihood wisp: high") is None
+    assert parse_severity("sensitivity puff: high") is None
+    assert parse_severity("dab: shown") is None
+    assert parse_severity("whiff: named") is None
+    assert parse_severity("blot: plain") is None
+    assert parse_severity("glob: shown") is None
+    assert parse_severity("scent: plain") is None
+    assert parse_severity("mark: shown") is None
+    assert parse_severity("tuft: plain") is None
+    assert parse_severity("aroma: plain") is None
+    assert parse_severity("nick: plain") is None
+    assert parse_severity("dab: 9") is None
+    assert parse_severity("whiff: 9") is None
+    assert parse_severity("blot: 9") is None
+    assert parse_severity("sip: high") == "high"
+    assert parse_severity("crumb: high") == "high"
