@@ -1189,6 +1189,23 @@ _WORD_LEVEL = "(" + "|".join(_WORD_LEVELS) + ")"
 # sensitivity/priority/urgency/confidence/likelihood
 # axes and labels naming no level ("slice: shown",
 # "chunk: plain") state none.
+# The bare crumb/grain/speck/drop/dash/pinch/trace/
+# nugget/granule/pellet/bead labels state it the same
+# way ("crumb: high", "bead: critical" recorded
+# none): they name a tiny part of the whole, the extent
+# of the property, as fragment already does. The bare
+# wedge/hunk/clump/cluster/batch/lot/bunch/bundle/heap/
+# pile/stack labels state it the same way ("wedge:
+# high", "stack: critical" recorded none): they
+# name a gathered part of the whole, the extent of the
+# property, as fragment already does. The bare smidgen/
+# iota/atom/particle/molecule labels state it the same
+# way ("smidgen: high", "molecule: critical"
+# recorded none): they name a minute part of the whole,
+# the extent of the property, as fragment already does.
+# The sensitivity/priority/urgency/confidence/
+# likelihood axes and labels naming no level ("crumb:
+# shown", "stack: plain") state none.
 _LABEL_LEVEL_RE = re.compile(
     r"\b(?:(?:impact|risk|criticality|threat|danger)"
     r"(?:\s+(?:level|rating|grade))?|classification|grade"
@@ -1266,7 +1283,7 @@ _LABEL_LEVEL_RE = re.compile(
     r"|format|style|kind|type|nature|character|shape"
     r"|mode|manner|genre|variant|version|edition"
     r"|species|family|group|set|series|line|breed|strain"
-    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus|division|section|segment|portion|part|piece|fragment|fraction|percentage|percent|ratio|rate|dose|serving|ration|allowance|bit|morsel|scrap|shred|snippet|lump|slice|share|quota|stake|component|element|unit|module|block|chunk))"
+    r"|clan|tribe|branch|stock|race|lineage|pedigree|ancestry|descent|heritage|sort|variety|subtype|genus|division|section|segment|portion|part|piece|fragment|fraction|percentage|percent|ratio|rate|dose|serving|ration|allowance|bit|morsel|scrap|shred|snippet|lump|slice|share|quota|stake|component|element|unit|module|block|chunk|crumb|grain|speck|drop|dash|pinch|trace|nugget|granule|pellet|bead|wedge|hunk|clump|cluster|batch|lot|bunch|bundle|heap|pile|stack|smidgen|iota|atom|particle|molecule))"
     r"\s*(?:is|:|=)?\s*"
     + _INTENSIFIER
     + r"(critical|high|medium|moderate|low|"

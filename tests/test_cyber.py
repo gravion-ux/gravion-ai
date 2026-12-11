@@ -2466,3 +2466,61 @@ def test_severity_bare_slice_share_quota_stake_component_element_unit_module_blo
     assert parse_severity("chunk: 9") is None
     assert parse_severity("dose: high") == "high"
     assert parse_severity("bit: high") == "high"
+
+
+def test_severity_bare_crumb_grain_speck_drop_dash_pinch_trace_nugget_granule_pellet_bead_wedge_hunk_clump_cluster_batch_lot_bunch_bundle_heap_pile_stack_smidgen_iota_atom_particle_molecule_labels():
+    # Regression: bare crumb/grain/speck/drop/dash/pinch/
+    # trace/nugget/granule/pellet/bead, wedge/hunk/clump/
+    # cluster/batch/lot/bunch/bundle/heap/pile/stack and
+    # smidgen/iota/atom/particle/molecule labels recorded
+    # no severity; they name a tiny, gathered or minute
+    # part of the whole, the extent of the property, as
+    # fragment already does. Other axes and labels naming
+    # no level state none.
+    assert parse_severity("crumb: high") == "high"
+    assert parse_severity("grain: critical") == "critical"
+    assert parse_severity("speck: severe") == "high"
+    assert parse_severity("drop: medium") == "medium"
+    assert parse_severity("dash: low") == "low"
+    assert parse_severity("pinch: moderate") == "moderate"
+    assert parse_severity("trace: high") == "high"
+    assert parse_severity("nugget: critical") == "critical"
+    assert parse_severity("granule: severe") == "high"
+    assert parse_severity("pellet: medium") == "medium"
+    assert parse_severity("bead: low") == "low"
+    assert parse_severity("wedge: high") == "high"
+    assert parse_severity("hunk: critical") == "critical"
+    assert parse_severity("clump: severe") == "high"
+    assert parse_severity("cluster: medium") == "medium"
+    assert parse_severity("batch: low") == "low"
+    assert parse_severity("lot: moderate") == "moderate"
+    assert parse_severity("bunch: high") == "high"
+    assert parse_severity("bundle: critical") == "critical"
+    assert parse_severity("heap: severe") == "high"
+    assert parse_severity("pile: medium") == "medium"
+    assert parse_severity("stack: low") == "low"
+    assert parse_severity("smidgen: high") == "high"
+    assert parse_severity("iota: critical") == "critical"
+    assert parse_severity("atom: severe") == "high"
+    assert parse_severity("particle: medium") == "medium"
+    assert parse_severity("molecule: low") == "low"
+    assert parse_severity("sensitivity crumb: high") is None
+    assert parse_severity("priority grain: high") is None
+    assert parse_severity("urgency wedge: high") is None
+    assert parse_severity("confidence stack: high") is None
+    assert parse_severity("likelihood molecule: high") is None
+    assert parse_severity("sensitivity smidgen: high") is None
+    assert parse_severity("crumb: shown") is None
+    assert parse_severity("grain: named") is None
+    assert parse_severity("drop: plain") is None
+    assert parse_severity("trace: plain") is None
+    assert parse_severity("wedge: shown") is None
+    assert parse_severity("cluster: plain") is None
+    assert parse_severity("stack: plain") is None
+    assert parse_severity("smidgen: shown") is None
+    assert parse_severity("atom: plain") is None
+    assert parse_severity("molecule: plain") is None
+    assert parse_severity("crumb: 9") is None
+    assert parse_severity("stack: 9") is None
+    assert parse_severity("slice: high") == "high"
+    assert parse_severity("chunk: high") == "high"
