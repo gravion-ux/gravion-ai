@@ -3534,3 +3534,64 @@ def test_severity_bare_glacier_volcano_island_peninsula_bay_gulf_harbor_beach_co
     assert parse_severity("fen: 9") is None
     assert parse_severity("canyon: high") == "high"
     assert parse_severity("meadow: high") == "high"
+
+
+def test_severity_bare_atoll_reef_lagoon_fjord_inlet_strait_delta_estuary_headland_cape_point_plain_plateau_basin_crater_mesa_butte_gorge_ravine_bluff_labels():
+
+    # Regression: bare
+    # atoll/reef/lagoon/fjord/inlet/strait/delta/estuary/headland/cape/point/plain/plateau/basin/crater/mesa/butte/gorge/ravine/bluff
+    # labels recorded no severity; they name coastal, water
+    # or land ground of the whole, the extent of the
+    # property, as fragment already does. Other axes and
+    # labels naming no level state none.
+    assert parse_severity("atoll: high") == "high"
+    assert parse_severity("reef: critical") == "critical"
+    assert parse_severity("lagoon: severe") == "high"
+    assert parse_severity("fjord: medium") == "medium"
+    assert parse_severity("inlet: low") == "low"
+    assert parse_severity("strait: moderate") == "moderate"
+    assert parse_severity("delta: high") == "high"
+    assert parse_severity("estuary: critical") == "critical"
+    assert parse_severity("headland: severe") == "high"
+    assert parse_severity("cape: medium") == "medium"
+    assert parse_severity("point: low") == "low"
+    assert parse_severity("plain: moderate") == "moderate"
+    assert parse_severity("plateau: high") == "high"
+    assert parse_severity("basin: critical") == "critical"
+    assert parse_severity("crater: severe") == "high"
+    assert parse_severity("mesa: medium") == "medium"
+    assert parse_severity("butte: low") == "low"
+    assert parse_severity("gorge: moderate") == "moderate"
+    assert parse_severity("ravine: high") == "high"
+    assert parse_severity("bluff: critical") == "critical"
+    assert parse_severity("sensitivity atoll: high") is None
+    assert parse_severity("priority fjord: high") is None
+    assert parse_severity("urgency delta: high") is None
+    assert parse_severity("confidence cape: high") is None
+    assert parse_severity("likelihood plateau: high") is None
+    assert parse_severity("sensitivity bluff: high") is None
+    assert parse_severity("atoll: shown") is None
+    assert parse_severity("reef: named") is None
+    assert parse_severity("lagoon: plain") is None
+    assert parse_severity("fjord: shown") is None
+    assert parse_severity("inlet: named") is None
+    assert parse_severity("strait: plain") is None
+    assert parse_severity("delta: shown") is None
+    assert parse_severity("estuary: named") is None
+    assert parse_severity("headland: plain") is None
+    assert parse_severity("cape: shown") is None
+    assert parse_severity("point: named") is None
+    assert parse_severity("plain: plain") is None
+    assert parse_severity("plateau: shown") is None
+    assert parse_severity("basin: named") is None
+    assert parse_severity("crater: plain") is None
+    assert parse_severity("mesa: shown") is None
+    assert parse_severity("butte: named") is None
+    assert parse_severity("gorge: plain") is None
+    assert parse_severity("ravine: shown") is None
+    assert parse_severity("bluff: named") is None
+    assert parse_severity("atoll: 9") is None
+    assert parse_severity("point: 9") is None
+    assert parse_severity("bluff: 9") is None
+    assert parse_severity("glacier: high") == "high"
+    assert parse_severity("fen: high") == "high"
