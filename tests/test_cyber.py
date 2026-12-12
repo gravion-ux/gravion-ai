@@ -3477,3 +3477,60 @@ def test_severity_bare_orchard_vineyard_pasture_prairie_desert_forest_jungle_swa
     assert parse_severity("canyon: 9") is None
     assert parse_severity("meadow: high") == "high"
     assert parse_severity("scaffold: high") == "high"
+
+
+def test_severity_bare_glacier_volcano_island_peninsula_bay_gulf_harbor_beach_coast_shore_dune_oasis_tundra_steppe_savanna_wetland_bog_fen_labels():
+
+    # Regression: bare
+    # glacier/volcano/island/peninsula/bay/gulf/harbor/beach/coast/shore/dune/oasis/tundra/steppe/savanna/wetland/bog/fen
+    # labels recorded no severity; they name ice, land or
+    # water ground of the whole, the extent of the
+    # property, as fragment already does. Other axes and
+    # labels naming no level state none.
+    assert parse_severity("glacier: high") == "high"
+    assert parse_severity("volcano: critical") == "critical"
+    assert parse_severity("island: severe") == "high"
+    assert parse_severity("peninsula: medium") == "medium"
+    assert parse_severity("bay: low") == "low"
+    assert parse_severity("gulf: moderate") == "moderate"
+    assert parse_severity("harbor: high") == "high"
+    assert parse_severity("beach: critical") == "critical"
+    assert parse_severity("coast: severe") == "high"
+    assert parse_severity("shore: medium") == "medium"
+    assert parse_severity("dune: low") == "low"
+    assert parse_severity("oasis: moderate") == "moderate"
+    assert parse_severity("tundra: high") == "high"
+    assert parse_severity("steppe: critical") == "critical"
+    assert parse_severity("savanna: severe") == "high"
+    assert parse_severity("wetland: medium") == "medium"
+    assert parse_severity("bog: low") == "low"
+    assert parse_severity("fen: moderate") == "moderate"
+    assert parse_severity("sensitivity glacier: high") is None
+    assert parse_severity("priority island: high") is None
+    assert parse_severity("urgency harbor: high") is None
+    assert parse_severity("confidence shore: high") is None
+    assert parse_severity("likelihood tundra: high") is None
+    assert parse_severity("sensitivity fen: high") is None
+    assert parse_severity("glacier: shown") is None
+    assert parse_severity("volcano: named") is None
+    assert parse_severity("island: plain") is None
+    assert parse_severity("peninsula: shown") is None
+    assert parse_severity("bay: named") is None
+    assert parse_severity("gulf: plain") is None
+    assert parse_severity("harbor: shown") is None
+    assert parse_severity("beach: named") is None
+    assert parse_severity("coast: plain") is None
+    assert parse_severity("shore: shown") is None
+    assert parse_severity("dune: named") is None
+    assert parse_severity("oasis: plain") is None
+    assert parse_severity("tundra: shown") is None
+    assert parse_severity("steppe: named") is None
+    assert parse_severity("savanna: plain") is None
+    assert parse_severity("wetland: shown") is None
+    assert parse_severity("bog: named") is None
+    assert parse_severity("fen: plain") is None
+    assert parse_severity("glacier: 9") is None
+    assert parse_severity("harbor: 9") is None
+    assert parse_severity("fen: 9") is None
+    assert parse_severity("canyon: high") == "high"
+    assert parse_severity("meadow: high") == "high"
