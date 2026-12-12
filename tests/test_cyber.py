@@ -3083,3 +3083,49 @@ def test_severity_bare_stone_rock_pebble_boulder_cliff_crag_peak_summit_ridge_sl
     assert parse_severity("slope: 9") is None
     assert parse_severity("corner: high") == "high"
     assert parse_severity("edge: high") == "high"
+
+
+def test_severity_bare_incline_gradient_pitch_angle_curve_arc_bend_loop_knot_tie_strap_belt_ribbon_labels():
+    # Regression: bare incline/gradient/pitch/angle/curve/
+    # arc/bend/loop/knot/tie/strap/belt/ribbon labels
+    # recorded no severity; they name a slope, curve or
+    # fastening of the whole, the extent of the property,
+    # as fragment already does. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("incline: high") == "high"
+    assert parse_severity("gradient: critical") == "critical"
+    assert parse_severity("pitch: severe") == "high"
+    assert parse_severity("angle: medium") == "medium"
+    assert parse_severity("curve: low") == "low"
+    assert parse_severity("arc: moderate") == "moderate"
+    assert parse_severity("bend: high") == "high"
+    assert parse_severity("loop: critical") == "critical"
+    assert parse_severity("knot: severe") == "high"
+    assert parse_severity("tie: medium") == "medium"
+    assert parse_severity("strap: low") == "low"
+    assert parse_severity("belt: moderate") == "moderate"
+    assert parse_severity("ribbon: high") == "high"
+    assert parse_severity("sensitivity incline: high") is None
+    assert parse_severity("priority gradient: high") is None
+    assert parse_severity("urgency pitch: high") is None
+    assert parse_severity("confidence angle: high") is None
+    assert parse_severity("likelihood curve: high") is None
+    assert parse_severity("sensitivity ribbon: high") is None
+    assert parse_severity("incline: shown") is None
+    assert parse_severity("gradient: named") is None
+    assert parse_severity("pitch: plain") is None
+    assert parse_severity("angle: shown") is None
+    assert parse_severity("curve: named") is None
+    assert parse_severity("arc: plain") is None
+    assert parse_severity("bend: shown") is None
+    assert parse_severity("loop: named") is None
+    assert parse_severity("knot: plain") is None
+    assert parse_severity("tie: shown") is None
+    assert parse_severity("strap: named") is None
+    assert parse_severity("belt: plain") is None
+    assert parse_severity("ribbon: shown") is None
+    assert parse_severity("incline: 9") is None
+    assert parse_severity("angle: 9") is None
+    assert parse_severity("ribbon: 9") is None
+    assert parse_severity("stone: high") == "high"
+    assert parse_severity("corner: high") == "high"
