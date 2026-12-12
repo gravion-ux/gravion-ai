@@ -4189,3 +4189,92 @@ def test_well_hosted_served_routed_forwarded_redirected_warmed_primed_rotated_re
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-snapshotted is this code?") == TASK_REVIEW
+
+
+def test_well_drained_flushed_compacted_vacuumed_cooled_heated_frozen_thawed_shipped_stored_warehoused_flagged_marked_stamped_sealed_dated_booked_reserved_review():
+    # Regression: how/is well-drained, well-flushed,
+    # well-compacted, well-vacuumed, well-cooled,
+    # well-heated, well-frozen, well-thawed,
+    # well-shipped, well-stored, well-warehoused,
+    # well-flagged, well-marked, well-stamped,
+    # well-sealed, well-dated, well-booked and
+    # well-reserved assessment shapes about supplied
+    # code fell through to generation. Probing showed
+    # no ambiguous split: every how/is form generated,
+    # and their gerunds and nouns are deliberately left
+    # out: they can ask for that aspect of the code, an
+    # explanation, so they stay generate. Excluded this
+    # run: well-indexed, well-delivered,
+    # well-inventoried, well-checked, well-reported and
+    # well-scheduled, whose gerunds and nouns already
+    # review; well-analyzed and well-inspected, whose
+    # gerunds already review; and well-signed, whose
+    # noun (signature) already explains. well-cached
+    # and well-coordinated stay excluded, re-probed
+    # this run. No code part named, a generation opener
+    # and a negated form keep their readings; the
+    # reusable property question and readability noun
+    # stay explain.
+    for adj in (
+        "well-drained", "well drained",
+        "well-flushed", "well flushed",
+        "well-compacted", "well compacted",
+        "well-vacuumed", "well vacuumed",
+        "well-cooled", "well cooled",
+        "well-heated", "well heated",
+        "well-frozen", "well frozen",
+        "well-thawed", "well thawed",
+        "well-shipped", "well shipped",
+        "well-stored", "well stored",
+        "well-warehoused", "well warehoused",
+        "well-flagged", "well flagged",
+        "well-marked", "well marked",
+        "well-stamped", "well stamped",
+        "well-sealed", "well sealed",
+        "well-dated", "well dated",
+        "well-booked", "well booked",
+        "well-reserved", "well reserved",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-drained is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-reserved?") == TASK_GENERATE
+    assert detect_task("write well-shipped code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-sealed this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "draining", "flushing", "compacting", "vacuuming", "cooling", "heating", "freezing", "thawing", "shipping", "storing", "warehousing", "flagging", "marking", "stamping", "sealing", "dating", "booking", "reserving",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "drainage", "flush", "compaction", "vacuum", "cooling", "heating", "freeze", "thaw", "shipment", "storage", "warehousing", "flag", "mark", "stamp", "seal", "date", "booking", "reservation",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how indexing is this code?") == TASK_REVIEW
+    assert detect_task("what is the index of this code?") == TASK_REVIEW
+    assert detect_task("how analyzing is this code?") == TASK_REVIEW
+    assert detect_task("how delivering is this code?") == TASK_REVIEW
+    assert detect_task("how inventorying is this code?") == TASK_REVIEW
+    assert detect_task("how inspecting is this code?") == TASK_REVIEW
+    assert detect_task("how checking is this code?") == TASK_REVIEW
+    assert detect_task("how reporting is this code?") == TASK_REVIEW
+    assert detect_task("how scheduling is this code?") == TASK_REVIEW
+    assert detect_task("what is the signature of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-indexed is this code?") == TASK_GENERATE
+    assert detect_task("how well-signed is this code?") == TASK_GENERATE
+    assert detect_task("how well-cached is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-cached?") == TASK_EXPLAIN
+    assert detect_task("how coordinating is this code?") == TASK_REVIEW
+    assert detect_task("what is the coordination of this code?") == TASK_REVIEW
+    assert detect_task("how well-coordinated is this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-hosted is this code?") == TASK_REVIEW

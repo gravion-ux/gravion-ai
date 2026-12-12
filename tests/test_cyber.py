@@ -3190,3 +3190,60 @@ def test_severity_bare_cord_rope_string_thread_wire_cable_chain_link_ring_hoop_c
     assert parse_severity("panel: 9") is None
     assert parse_severity("ribbon: high") == "high"
     assert parse_severity("stone: high") == "high"
+
+
+def test_severity_bare_post_pole_pillar_column_tower_wall_fence_gate_door_window_roof_floor_stair_ramp_bridge_arch_dome_vault_labels():
+    # Regression: bare post/pole/pillar/column/tower/
+    # wall/fence/gate/door/window/roof/floor/stair/
+    # ramp/bridge/arch/dome/vault labels recorded no
+    # severity; they name a post, wall or roofed part
+    # of the whole, the extent of the property, as
+    # fragment already does. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("post: high") == "high"
+    assert parse_severity("pole: critical") == "critical"
+    assert parse_severity("pillar: severe") == "high"
+    assert parse_severity("column: medium") == "medium"
+    assert parse_severity("tower: low") == "low"
+    assert parse_severity("wall: moderate") == "moderate"
+    assert parse_severity("fence: high") == "high"
+    assert parse_severity("gate: critical") == "critical"
+    assert parse_severity("door: severe") == "high"
+    assert parse_severity("window: medium") == "medium"
+    assert parse_severity("roof: low") == "low"
+    assert parse_severity("floor: moderate") == "moderate"
+    assert parse_severity("stair: high") == "high"
+    assert parse_severity("ramp: critical") == "critical"
+    assert parse_severity("bridge: severe") == "high"
+    assert parse_severity("arch: medium") == "medium"
+    assert parse_severity("dome: low") == "low"
+    assert parse_severity("vault: moderate") == "moderate"
+    assert parse_severity("sensitivity post: high") is None
+    assert parse_severity("priority column: high") is None
+    assert parse_severity("urgency fence: high") is None
+    assert parse_severity("confidence window: high") is None
+    assert parse_severity("likelihood stair: high") is None
+    assert parse_severity("sensitivity vault: high") is None
+    assert parse_severity("post: shown") is None
+    assert parse_severity("pole: named") is None
+    assert parse_severity("pillar: plain") is None
+    assert parse_severity("column: shown") is None
+    assert parse_severity("tower: named") is None
+    assert parse_severity("wall: plain") is None
+    assert parse_severity("fence: shown") is None
+    assert parse_severity("gate: named") is None
+    assert parse_severity("door: plain") is None
+    assert parse_severity("window: shown") is None
+    assert parse_severity("roof: named") is None
+    assert parse_severity("floor: plain") is None
+    assert parse_severity("stair: shown") is None
+    assert parse_severity("ramp: named") is None
+    assert parse_severity("bridge: plain") is None
+    assert parse_severity("arch: shown") is None
+    assert parse_severity("dome: named") is None
+    assert parse_severity("vault: plain") is None
+    assert parse_severity("post: 9") is None
+    assert parse_severity("roof: 9") is None
+    assert parse_severity("vault: 9") is None
+    assert parse_severity("panel: high") == "high"
+    assert parse_severity("cord: high") == "high"
