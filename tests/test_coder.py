@@ -3969,3 +3969,81 @@ def test_well_traced_metered_sampled_paginated_retried_checkpointed_versioned_mi
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-compact is this code?") == TASK_REVIEW
+
+
+def test_well_patched_refactored_restored_recovered_backed_up_rolled_back_feature_flagged_rate_limited_load_balanced_canaried_failover_ready_backed_off_review():
+    # Regression: how/is well-patched, well-refactored,
+    # well-restored, well-recovered, well-backed-up,
+    # well-rolled-back, well-feature-flagged,
+    # well-rate-limited, well-load-balanced,
+    # well-canaried, well-failover-ready and
+    # well-backed-off assessment shapes about supplied
+    # code fell through to generation. Probing showed
+    # no ambiguous split: every how/is form generated,
+    # and their gerunds (patching, refactoring,
+    # restoring, recovering, backing-up, rolling-back,
+    # feature-flagging, rate-limiting, load-balancing,
+    # canarying, failovering, backing-off) and nouns
+    # (patching, refactoring, restoration, recovery,
+    # backup, rollback, feature-flagging,
+    # rate-limiting, load-balancing, canary, failover,
+    # backoff) are deliberately left out: they can ask
+    # for that aspect of the code, an explanation, so
+    # they stay generate. well-coordinated stays
+    # excluded, re-probed this run: its gerund
+    # (coordinating) and noun (coordination) already
+    # review. No code part named, a generation opener
+    # and a negated form keep their readings; the
+    # reusable property question and readability noun
+    # stay explain.
+    for adj in (
+        "well-patched", "well patched",
+        "well-refactored", "well refactored",
+        "well-restored", "well restored",
+        "well-recovered", "well recovered",
+        "well-backed-up", "well backed-up",
+        "well-rolled-back", "well rolled-back",
+        "well-feature-flagged", "well feature-flagged",
+        "well-rate-limited", "well rate-limited",
+        "well-load-balanced", "well load-balanced",
+        "well-canaried", "well canaried",
+        "well-failover-ready", "well failover-ready",
+        "well-backed-off", "well backed-off",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-patched is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-backed-off?") == TASK_GENERATE
+    assert detect_task("write well-refactored code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-restored this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "patching", "refactoring", "restoring",
+        "recovering", "backing-up", "rolling-back",
+        "feature-flagging", "rate-limiting",
+        "load-balancing", "canarying", "failovering",
+        "backing-off",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "patching", "refactoring", "restoration",
+        "recovery", "backup", "rollback",
+        "feature-flagging", "rate-limiting",
+        "load-balancing", "canary", "failover",
+        "backoff",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how coordinating is this code?") == TASK_REVIEW
+    assert detect_task("what is the coordination of this code?") == TASK_REVIEW
+    assert detect_task("how well-coordinated is this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-traced is this code?") == TASK_REVIEW

@@ -3043,3 +3043,43 @@ def test_severity_bare_corner_tip_top_bottom_base_foot_head_tail_root_stem_trunk
     assert parse_severity("seed: 9") is None
     assert parse_severity("edge: high") == "high"
     assert parse_severity("cover: high") == "high"
+
+
+def test_severity_bare_stone_rock_pebble_boulder_cliff_crag_peak_summit_ridge_slope_labels():
+    # Regression: bare stone/rock/pebble/boulder/cliff/
+    # crag/peak/summit/ridge/slope labels recorded no
+    # severity; they name a rock mass or raised ground,
+    # the extent of the property, as fragment already
+    # does. Other axes and labels naming no level
+    # state none.
+    assert parse_severity("stone: high") == "high"
+    assert parse_severity("rock: critical") == "critical"
+    assert parse_severity("pebble: severe") == "high"
+    assert parse_severity("boulder: medium") == "medium"
+    assert parse_severity("cliff: low") == "low"
+    assert parse_severity("crag: moderate") == "moderate"
+    assert parse_severity("peak: high") == "high"
+    assert parse_severity("summit: critical") == "critical"
+    assert parse_severity("ridge: severe") == "high"
+    assert parse_severity("slope: medium") == "medium"
+    assert parse_severity("sensitivity stone: high") is None
+    assert parse_severity("priority rock: high") is None
+    assert parse_severity("urgency pebble: high") is None
+    assert parse_severity("confidence boulder: high") is None
+    assert parse_severity("likelihood cliff: high") is None
+    assert parse_severity("sensitivity slope: high") is None
+    assert parse_severity("stone: shown") is None
+    assert parse_severity("rock: named") is None
+    assert parse_severity("pebble: plain") is None
+    assert parse_severity("boulder: shown") is None
+    assert parse_severity("cliff: plain") is None
+    assert parse_severity("crag: shown") is None
+    assert parse_severity("peak: plain") is None
+    assert parse_severity("summit: shown") is None
+    assert parse_severity("ridge: plain") is None
+    assert parse_severity("slope: shown") is None
+    assert parse_severity("stone: 9") is None
+    assert parse_severity("cliff: 9") is None
+    assert parse_severity("slope: 9") is None
+    assert parse_severity("corner: high") == "high"
+    assert parse_severity("edge: high") == "high"
