@@ -3956,3 +3956,62 @@ def test_severity_bare_meander_levee_crevasse_splay_pointbar_thalweg_riffle_pool
     assert parse_severity("escarpment: 9") is None
     assert parse_severity("corrie: high") == "high"
     assert parse_severity("oxbow: high") == "high"
+
+def test_severity_bare_cuesta_hogback_monadnock_inselberg_tor_kopje_pinnacle_spire_nunatak_horn_fjell_fell_pike_scar_brow_shoulder_spur_rib_gully_draw_labels():
+
+    # Regression: bare
+    # cuesta/hogback/monadnock/inselberg/tor/kopje/pinnacle/spire/nunatak/horn/fjell/fell/pike/scar/brow/shoulder/spur/rib/gully/draw
+    # labels recorded no severity; they name ridge, peak or slope ground
+    # of the whole, the extent of the property, as fragment already does.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("cuesta: high") == "high"
+    assert parse_severity("hogback: critical") == "critical"
+    assert parse_severity("monadnock: severe") == "high"
+    assert parse_severity("inselberg: medium") == "medium"
+    assert parse_severity("tor: low") == "low"
+    assert parse_severity("kopje: moderate") == "moderate"
+    assert parse_severity("pinnacle: high") == "high"
+    assert parse_severity("spire: critical") == "critical"
+    assert parse_severity("nunatak: severe") == "high"
+    assert parse_severity("horn: medium") == "medium"
+    assert parse_severity("fjell: low") == "low"
+    assert parse_severity("fell: moderate") == "moderate"
+    assert parse_severity("pike: high") == "high"
+    assert parse_severity("scar: critical") == "critical"
+    assert parse_severity("brow: severe") == "high"
+    assert parse_severity("shoulder: medium") == "medium"
+    assert parse_severity("spur: low") == "low"
+    assert parse_severity("rib: moderate") == "moderate"
+    assert parse_severity("gully: high") == "high"
+    assert parse_severity("draw: critical") == "critical"
+    assert parse_severity("sensitivity cuesta: high") is None
+    assert parse_severity("priority inselberg: high") is None
+    assert parse_severity("urgency kopje: high") is None
+    assert parse_severity("confidence nunatak: high") is None
+    assert parse_severity("likelihood fjell: high") is None
+    assert parse_severity("sensitivity draw: high") is None
+    assert parse_severity("cuesta: shown") is None
+    assert parse_severity("hogback: named") is None
+    assert parse_severity("monadnock: plain") is None
+    assert parse_severity("inselberg: shown") is None
+    assert parse_severity("tor: named") is None
+    assert parse_severity("kopje: plain") is None
+    assert parse_severity("pinnacle: shown") is None
+    assert parse_severity("spire: named") is None
+    assert parse_severity("nunatak: plain") is None
+    assert parse_severity("horn: shown") is None
+    assert parse_severity("fjell: named") is None
+    assert parse_severity("fell: plain") is None
+    assert parse_severity("pike: shown") is None
+    assert parse_severity("scar: named") is None
+    assert parse_severity("brow: plain") is None
+    assert parse_severity("shoulder: shown") is None
+    assert parse_severity("spur: named") is None
+    assert parse_severity("rib: plain") is None
+    assert parse_severity("gully: shown") is None
+    assert parse_severity("draw: named") is None
+    assert parse_severity("cuesta: 9") is None
+    assert parse_severity("nunatak: 9") is None
+    assert parse_severity("draw: 9") is None
+    assert parse_severity("meander: high") == "high"
+    assert parse_severity("escarpment: high") == "high"

@@ -5453,3 +5453,104 @@ def test_well_bolted_hinged_latched_locked_chained_shackled_padlocked_barred_gat
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-hemmed is this code?") == TASK_REVIEW
+
+def test_well_paved_cobbled_gravelled_mortared_grouted_caulked_wired_plumbed_vented_ducted_piped_cabled_socketed_switched_fused_earthed_bonded_anchored_braced_propped_review():
+    # Regression: how/is well-paved, well-cobbled, well-
+    # gravelled, well-mortared, well-grouted, well-caulked,
+    # well-wired, well-plumbed, well-vented, well-ducted, well-
+    # piped, well-cabled, well-socketed, well-switched, well-
+    # fused, well-earthed, well-bonded, well-anchored, well-
+    # braced and well-propped assessment shapes about supplied
+    # code fell through to generation. Probing showed no
+    # ambiguous split: every how/is form generated, and their
+    # gerunds and nouns are deliberately left out: they can ask
+    # for that aspect of the code, an explanation, so they stay
+    # generate. Excluded, re-probed: well-glazed already
+    # reviews; well-drained already reviews and well-slow-
+    # cooked, whose gerund already reviews; well-hardened and
+    # well-stiffened (gerund/noun already review in part);
+    # well-polished, well-seeded and well-folded already
+    # review; well-audited and well-exchanged, whose gerunds
+    # and nouns already review; well-certified, well-licensed,
+    # well-permitted, well-authorized, well-approved and well-
+    # accepted stay split-excluded (how-form generates, is-form
+    # already reviews); well-cached and well-coordinated stay
+    # excluded; well-dyed, well-bleached, well-ironed, well-
+    # pressed, well-patched, well-carved and well-sealed
+    # already review. No code part named, a generation opener
+    # and a negated form keep their readings; the reusable
+    # property question and readability noun stay explain.
+    for adj in (
+        "well-paved", "well paved",
+        "well-cobbled", "well cobbled",
+        "well-gravelled", "well gravelled",
+        "well-mortared", "well mortared",
+        "well-grouted", "well grouted",
+        "well-caulked", "well caulked",
+        "well-wired", "well wired",
+        "well-plumbed", "well plumbed",
+        "well-vented", "well vented",
+        "well-ducted", "well ducted",
+        "well-piped", "well piped",
+        "well-cabled", "well cabled",
+        "well-socketed", "well socketed",
+        "well-switched", "well switched",
+        "well-fused", "well fused",
+        "well-earthed", "well earthed",
+        "well-bonded", "well bonded",
+        "well-anchored", "well anchored",
+        "well-braced", "well braced",
+        "well-propped", "well propped",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-paved is this fabric?") == TASK_GENERATE
+    assert detect_task("is this shoe well-propped?") == TASK_GENERATE
+    assert detect_task("write well-wired code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-paved this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        'paving', 'cobbling', 'gravelling', 'mortaring', 'grouting', 'caulking', 'wiring', 'plumbing', 'venting', 'ducting', 'piping', 'cabling', 'socketing', 'switching', 'fusing', 'earthing', 'bonding', 'anchoring', 'bracing', 'propping',
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        'pave', 'cobble', 'gravel', 'mortar', 'grout', 'caulk', 'wire', 'plumb', 'vent', 'duct', 'pipe', 'cable', 'socket', 'switch', 'fuse', 'earth', 'bond', 'anchor', 'brace', 'prop',
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how well-glazed is this code?") == TASK_REVIEW
+    assert detect_task("how well-drained is this code?") == TASK_REVIEW
+    assert detect_task("how well-slow-cooked is this code?") == TASK_GENERATE
+    assert detect_task("how slow-cooking is this code?") == TASK_REVIEW
+    assert detect_task("how well-hardened is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-hardened?") == TASK_GENERATE
+    assert detect_task("how hardening is this code?") == TASK_REVIEW
+    assert detect_task("what is the hardness of this code?") == TASK_GENERATE
+    assert detect_task("how well-stiffened is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-stiffened?") == TASK_GENERATE
+    assert detect_task("how stiffening is this code?") == TASK_GENERATE
+    assert detect_task("what is the stiffness of this code?") == TASK_REVIEW
+    assert detect_task("how well-polished is this code?") == TASK_REVIEW
+    assert detect_task("how well-seeded is this code?") == TASK_REVIEW
+    assert detect_task("how well-folded is this code?") == TASK_REVIEW
+    assert detect_task("how auditing is this code?") == TASK_REVIEW
+    assert detect_task("what is the audit of this code?") == TASK_REVIEW
+    assert detect_task("how well-audited is this code?") == TASK_GENERATE
+    for adj in ("certified", "licensed", "permitted", "authorized", "approved", "accepted"):
+        assert detect_task(f"how well-{adj} is this code?") == TASK_GENERATE
+        assert detect_task(f"is this code well-{adj}?") == TASK_REVIEW
+    assert detect_task("how well-cached is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-cached?") == TASK_EXPLAIN
+    assert detect_task("how well-coordinated is this code?") == TASK_GENERATE
+    for adj in ("dyed", "bleached", "ironed", "pressed", "patched", "carved", "sealed"):
+        assert detect_task(f"how well-{adj} is this code?") == TASK_REVIEW
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-bricked is this code?") == TASK_REVIEW
