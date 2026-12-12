@@ -3247,3 +3247,62 @@ def test_severity_bare_post_pole_pillar_column_tower_wall_fence_gate_door_window
     assert parse_severity("vault: 9") is None
     assert parse_severity("panel: high") == "high"
     assert parse_severity("cord: high") == "high"
+
+
+def test_severity_bare_room_hall_chamber_cave_cavern_cellar_attic_basement_porch_patio_deck_terrace_balcony_ledge_shelf_rack_stand_frame_scaffold_labels():
+    # Regression: bare room/hall/chamber/cave/cavern/
+    # cellar/attic/basement/porch/patio/deck/terrace/
+    # balcony/ledge/shelf/rack/stand/frame/scaffold
+    # labels recorded no severity; they name a room,
+    # outdoor part or supporting part of the whole, the
+    # extent of the property, as fragment already does.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("room: high") == "high"
+    assert parse_severity("hall: critical") == "critical"
+    assert parse_severity("chamber: severe") == "high"
+    assert parse_severity("cave: medium") == "medium"
+    assert parse_severity("cavern: low") == "low"
+    assert parse_severity("cellar: moderate") == "moderate"
+    assert parse_severity("attic: high") == "high"
+    assert parse_severity("basement: critical") == "critical"
+    assert parse_severity("porch: severe") == "high"
+    assert parse_severity("patio: medium") == "medium"
+    assert parse_severity("deck: low") == "low"
+    assert parse_severity("terrace: moderate") == "moderate"
+    assert parse_severity("balcony: high") == "high"
+    assert parse_severity("ledge: critical") == "critical"
+    assert parse_severity("shelf: severe") == "high"
+    assert parse_severity("rack: medium") == "medium"
+    assert parse_severity("stand: low") == "low"
+    assert parse_severity("frame: moderate") == "moderate"
+    assert parse_severity("scaffold: high") == "high"
+    assert parse_severity("sensitivity room: high") is None
+    assert parse_severity("priority chamber: high") is None
+    assert parse_severity("urgency basement: high") is None
+    assert parse_severity("confidence terrace: high") is None
+    assert parse_severity("likelihood rack: high") is None
+    assert parse_severity("sensitivity scaffold: high") is None
+    assert parse_severity("room: shown") is None
+    assert parse_severity("hall: named") is None
+    assert parse_severity("chamber: plain") is None
+    assert parse_severity("cave: shown") is None
+    assert parse_severity("cavern: named") is None
+    assert parse_severity("cellar: plain") is None
+    assert parse_severity("attic: shown") is None
+    assert parse_severity("basement: named") is None
+    assert parse_severity("porch: plain") is None
+    assert parse_severity("patio: shown") is None
+    assert parse_severity("deck: named") is None
+    assert parse_severity("terrace: plain") is None
+    assert parse_severity("balcony: shown") is None
+    assert parse_severity("ledge: named") is None
+    assert parse_severity("shelf: plain") is None
+    assert parse_severity("rack: shown") is None
+    assert parse_severity("stand: named") is None
+    assert parse_severity("frame: plain") is None
+    assert parse_severity("scaffold: shown") is None
+    assert parse_severity("room: 9") is None
+    assert parse_severity("deck: 9") is None
+    assert parse_severity("scaffold: 9") is None
+    assert parse_severity("vault: high") == "high"
+    assert parse_severity("post: high") == "high"
