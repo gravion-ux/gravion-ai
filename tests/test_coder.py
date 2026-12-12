@@ -3797,3 +3797,92 @@ def test_well_automated_generalized_specialized_normalized_parameterized_review(
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-encrypted is this code?") == TASK_REVIEW
+
+
+def test_well_compact_debounced_throttled_profiled_benchmarked_instrumented_queued_buffered_sharded_replicated_pooled_prioritized_compressed_minified_bundled_tree_shaken_lazy_loaded_prefetched_review():
+    # Regression: how/is well-compact, well-debounced,
+    # well-throttled, well-profiled, well-benchmarked,
+    # well-instrumented, well-queued, well-buffered,
+    # well-sharded, well-replicated, well-pooled,
+    # well-prioritized, well-compressed, well-minified,
+    # well-bundled, well-tree-shaken, well-lazy-loaded
+    # and well-prefetched assessment shapes about
+    # supplied code fell through to generation.
+    # Probing showed no ambiguous split: every how/is
+    # form generated, and their gerunds (compacting,
+    # debouncing, throttling, profiling, benchmarking,
+    # instrumenting, queueing, buffering, sharding,
+    # replicating, pooling, prioritizing, compressing,
+    # minifying, bundling, tree-shaking, lazy-loading,
+    # prefetching) and nouns (compactness, debounce,
+    # throttle, profiling, benchmark, instrumentation,
+    # queue, buffer, sharding, replication, pool,
+    # priority, compression, minification, bundle,
+    # tree-shaking, lazy-loading, prefetch) are
+    # deliberately left out: they can ask for that
+    # aspect of the code, an explanation, so they stay
+    # generate. well-coordinated stays excluded,
+    # re-probed this run: its gerund (coordinating)
+    # and noun (coordination) already review. No code
+    # part named, a generation opener and a negated
+    # form keep their readings; the reusable property
+    # question and readability noun stay explain.
+    for adj in (
+        "well-compact", "well compact",
+        "well-debounced", "well debounced",
+        "well-throttled", "well throttled",
+        "well-profiled", "well profiled",
+        "well-benchmarked", "well benchmarked",
+        "well-instrumented", "well instrumented",
+        "well-queued", "well queued",
+        "well-buffered", "well buffered",
+        "well-sharded", "well sharded",
+        "well-replicated", "well replicated",
+        "well-pooled", "well pooled",
+        "well-prioritized", "well prioritized",
+        "well-compressed", "well compressed",
+        "well-minified", "well minified",
+        "well-bundled", "well bundled",
+        "well-tree-shaken", "well tree-shaken",
+        "well-lazy-loaded", "well lazy-loaded",
+        "well-prefetched", "well prefetched",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-compact is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-prefetched?") == TASK_GENERATE
+    assert detect_task("write well-bundled code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-compressed this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "compacting", "debouncing", "throttling",
+        "profiling", "benchmarking", "instrumenting",
+        "queueing", "buffering", "sharding",
+        "replicating", "pooling", "prioritizing",
+        "compressing", "minifying", "bundling",
+        "tree-shaking", "lazy-loading", "prefetching",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "compactness", "debounce", "throttle",
+        "profiling", "benchmark", "instrumentation",
+        "queue", "buffer", "sharding", "replication",
+        "pool", "priority", "compression",
+        "minification", "bundle", "tree-shaking",
+        "lazy-loading", "prefetch",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how coordinating is this code?") == TASK_REVIEW
+    assert detect_task("what is the coordination of this code?") == TASK_REVIEW
+    assert detect_task("how well-coordinated is this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-automated is this code?") == TASK_REVIEW

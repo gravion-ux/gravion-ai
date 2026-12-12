@@ -2957,5 +2957,41 @@ def test_severity_bare_cover_wrapper_wrapping_blanket_sheath_sleeve_casing_envel
     assert parse_severity("cap: 9") is None
     assert parse_severity("cup: high") == "high"
     assert parse_severity("film: high") == "high"
-    assert parse_severity("edge: high") is None
-    assert parse_severity("border: high") is None
+
+
+def test_severity_bare_edge_rim_brim_verge_margin_border_fringe_hem_seam_labels():
+    # Regression: bare edge/rim/brim/verge/margin/
+    # border/fringe/hem/seam labels recorded no
+    # severity; they name the edge or border of the
+    # whole, the extent of the property, as fragment
+    # already does. Other axes and labels naming no
+    # level state none.
+    assert parse_severity("edge: high") == "high"
+    assert parse_severity("rim: critical") == "critical"
+    assert parse_severity("brim: severe") == "high"
+    assert parse_severity("verge: medium") == "medium"
+    assert parse_severity("margin: low") == "low"
+    assert parse_severity("border: moderate") == "moderate"
+    assert parse_severity("fringe: high") == "high"
+    assert parse_severity("hem: critical") == "critical"
+    assert parse_severity("seam: severe") == "high"
+    assert parse_severity("sensitivity edge: high") is None
+    assert parse_severity("priority rim: high") is None
+    assert parse_severity("urgency verge: high") is None
+    assert parse_severity("confidence margin: high") is None
+    assert parse_severity("likelihood border: high") is None
+    assert parse_severity("sensitivity seam: high") is None
+    assert parse_severity("edge: shown") is None
+    assert parse_severity("rim: named") is None
+    assert parse_severity("brim: plain") is None
+    assert parse_severity("verge: shown") is None
+    assert parse_severity("margin: plain") is None
+    assert parse_severity("border: shown") is None
+    assert parse_severity("fringe: plain") is None
+    assert parse_severity("hem: shown") is None
+    assert parse_severity("seam: plain") is None
+    assert parse_severity("edge: 9") is None
+    assert parse_severity("border: 9") is None
+    assert parse_severity("seam: 9") is None
+    assert parse_severity("cover: high") == "high"
+    assert parse_severity("cup: high") == "high"
