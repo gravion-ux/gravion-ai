@@ -4380,3 +4380,65 @@ def test_severity_bare_windcrust_depthhoar_surfacehoar_superimposedice_iceout_le
     assert parse_severity("snowdevil: 9") is None
     assert parse_severity("iceblink: high") == "high"
     assert parse_severity("suncrust: high") == "high"
+
+
+def test_severity_bare_groundblizzard_whiteout_blizzard_snowdrift_windslab_slushflow_snowpack_firnline_snowline_iceline_thundersnow_graupel_snowmelt_meltwater_snowbank_driftice_shoreice_landice_seaice_lakeice_labels():
+
+    # Regression: bare
+    # groundblizzard/whiteout/blizzard/snowdrift/windslab/slushflow/snowpack/firnline/snowline/iceline/thundersnow/graupel/snowmelt/meltwater/snowbank/driftice/shoreice/landice/seaice/lakeice
+    # labels recorded no severity; they name ice or frozen ground of
+    # the whole, the extent of the property, as fragment already
+    # does.
+    assert parse_severity("groundblizzard: high") == "high"
+    assert parse_severity("whiteout: critical") == "critical"
+    assert parse_severity("blizzard: severe") == "high"
+    assert parse_severity("snowdrift: medium") == "medium"
+    assert parse_severity("windslab: low") == "low"
+    assert parse_severity("slushflow: moderate") == "moderate"
+    assert parse_severity("snowpack: high") == "high"
+    assert parse_severity("firnline: critical") == "critical"
+    assert parse_severity("snowline: severe") == "high"
+    assert parse_severity("iceline: medium") == "medium"
+    assert parse_severity("thundersnow: low") == "low"
+    assert parse_severity("graupel: moderate") == "moderate"
+    assert parse_severity("snowmelt: high") == "high"
+    assert parse_severity("meltwater: critical") == "critical"
+    assert parse_severity("snowbank: severe") == "high"
+    assert parse_severity("driftice: medium") == "medium"
+    assert parse_severity("shoreice: low") == "low"
+    assert parse_severity("landice: moderate") == "moderate"
+    assert parse_severity("seaice: high") == "high"
+    assert parse_severity("lakeice: critical") == "critical"
+
+    # Other axes and labels naming no level state none.
+    assert parse_severity("sensitivity groundblizzard: high") is None
+    assert parse_severity("priority snowpack: high") is None
+    assert parse_severity("urgency graupel: high") is None
+    assert parse_severity("confidence meltwater: high") is None
+    assert parse_severity("likelihood seaice: high") is None
+    assert parse_severity("sensitivity lakeice: high") is None
+    assert parse_severity("groundblizzard: shown") is None
+    assert parse_severity("whiteout: named") is None
+    assert parse_severity("blizzard: plain") is None
+    assert parse_severity("snowdrift: shown") is None
+    assert parse_severity("windslab: named") is None
+    assert parse_severity("slushflow: plain") is None
+    assert parse_severity("snowpack: shown") is None
+    assert parse_severity("firnline: named") is None
+    assert parse_severity("snowline: plain") is None
+    assert parse_severity("iceline: shown") is None
+    assert parse_severity("thundersnow: named") is None
+    assert parse_severity("graupel: plain") is None
+    assert parse_severity("snowmelt: shown") is None
+    assert parse_severity("meltwater: named") is None
+    assert parse_severity("snowbank: plain") is None
+    assert parse_severity("driftice: shown") is None
+    assert parse_severity("shoreice: named") is None
+    assert parse_severity("landice: plain") is None
+    assert parse_severity("seaice: shown") is None
+    assert parse_severity("lakeice: named") is None
+    assert parse_severity("groundblizzard: 9") is None
+    assert parse_severity("snowpack: 9") is None
+    assert parse_severity("lakeice: 9") is None
+    assert parse_severity("windcrust: high") == "high"
+    assert parse_severity("snowdevil: high") == "high"
