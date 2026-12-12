@@ -3838,3 +3838,62 @@ def test_severity_bare_cwm_tarn_lochan_burn_beck_rill_rivulet_brook_streamlet_pr
     assert parse_severity("gravelbar: 9") is None
     assert parse_severity("undertow: high") == "high"
     assert parse_severity("notch: high") == "high"
+
+def test_severity_bare_corrie_kettle_drumlin_esker_kame_moraine_outwash_alluvium_colluvium_loess_erg_hamada_reg_serir_wadi_oued_nullah_khor_billabong_oxbow_labels():
+
+    # Regression: bare
+    # corrie/kettle/drumlin/esker/kame/moraine/outwash/alluvium/colluvium/loess/erg/hamada/reg/serir/wadi/oued/nullah/khor/billabong/oxbow
+    # labels recorded no severity; they name glacial, desert or water ground
+    # of the whole, the extent of the property, as fragment already does.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("corrie: high") == "high"
+    assert parse_severity("kettle: critical") == "critical"
+    assert parse_severity("drumlin: severe") == "high"
+    assert parse_severity("esker: medium") == "medium"
+    assert parse_severity("kame: low") == "low"
+    assert parse_severity("moraine: moderate") == "moderate"
+    assert parse_severity("outwash: high") == "high"
+    assert parse_severity("alluvium: critical") == "critical"
+    assert parse_severity("colluvium: severe") == "high"
+    assert parse_severity("loess: medium") == "medium"
+    assert parse_severity("erg: low") == "low"
+    assert parse_severity("hamada: moderate") == "moderate"
+    assert parse_severity("reg: high") == "high"
+    assert parse_severity("serir: critical") == "critical"
+    assert parse_severity("wadi: severe") == "high"
+    assert parse_severity("oued: medium") == "medium"
+    assert parse_severity("nullah: low") == "low"
+    assert parse_severity("khor: moderate") == "moderate"
+    assert parse_severity("billabong: high") == "high"
+    assert parse_severity("oxbow: critical") == "critical"
+    assert parse_severity("sensitivity corrie: high") is None
+    assert parse_severity("priority drumlin: high") is None
+    assert parse_severity("urgency outwash: high") is None
+    assert parse_severity("confidence loess: high") is None
+    assert parse_severity("likelihood serir: high") is None
+    assert parse_severity("sensitivity oxbow: high") is None
+    assert parse_severity("corrie: shown") is None
+    assert parse_severity("kettle: named") is None
+    assert parse_severity("drumlin: plain") is None
+    assert parse_severity("esker: shown") is None
+    assert parse_severity("kame: named") is None
+    assert parse_severity("moraine: plain") is None
+    assert parse_severity("outwash: shown") is None
+    assert parse_severity("alluvium: named") is None
+    assert parse_severity("colluvium: plain") is None
+    assert parse_severity("loess: shown") is None
+    assert parse_severity("erg: named") is None
+    assert parse_severity("hamada: plain") is None
+    assert parse_severity("reg: shown") is None
+    assert parse_severity("serir: named") is None
+    assert parse_severity("wadi: plain") is None
+    assert parse_severity("oued: shown") is None
+    assert parse_severity("nullah: named") is None
+    assert parse_severity("khor: plain") is None
+    assert parse_severity("billabong: shown") is None
+    assert parse_severity("oxbow: named") is None
+    assert parse_severity("corrie: 9") is None
+    assert parse_severity("erg: 9") is None
+    assert parse_severity("oxbow: 9") is None
+    assert parse_severity("cwm: high") == "high"
+    assert parse_severity("gravelbar: high") == "high"
