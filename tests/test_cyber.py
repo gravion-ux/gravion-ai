@@ -4015,3 +4015,63 @@ def test_severity_bare_cuesta_hogback_monadnock_inselberg_tor_kopje_pinnacle_spi
     assert parse_severity("draw: 9") is None
     assert parse_severity("meander: high") == "high"
     assert parse_severity("escarpment: high") == "high"
+
+
+def test_severity_bare_cenote_pingo_palsa_foreland_ness_mull_loch_firth_sound_bight_cove_strath_dale_dene_clough_gill_slack_carr_moss_serac_labels():
+
+    # Regression: bare
+    # cenote/pingo/palsa/foreland/ness/mull/loch/firth/sound/bight/cove/strath/dale/dene/clough/gill/slack/carr/moss/serac
+    # labels recorded no severity; they name hollow, shore or
+    # valley ground of the whole, the extent of the property, as fragment already does.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("cenote: high") == "high"
+    assert parse_severity("pingo: critical") == "critical"
+    assert parse_severity("palsa: severe") == "high"
+    assert parse_severity("foreland: medium") == "medium"
+    assert parse_severity("ness: low") == "low"
+    assert parse_severity("mull: moderate") == "moderate"
+    assert parse_severity("loch: high") == "high"
+    assert parse_severity("firth: critical") == "critical"
+    assert parse_severity("sound: severe") == "high"
+    assert parse_severity("bight: medium") == "medium"
+    assert parse_severity("cove: low") == "low"
+    assert parse_severity("strath: moderate") == "moderate"
+    assert parse_severity("dale: high") == "high"
+    assert parse_severity("dene: critical") == "critical"
+    assert parse_severity("clough: severe") == "high"
+    assert parse_severity("gill: medium") == "medium"
+    assert parse_severity("slack: low") == "low"
+    assert parse_severity("carr: moderate") == "moderate"
+    assert parse_severity("moss: high") == "high"
+    assert parse_severity("serac: critical") == "critical"
+    assert parse_severity("sensitivity cenote: high") is None
+    assert parse_severity("priority foreland: high") is None
+    assert parse_severity("urgency loch: high") is None
+    assert parse_severity("confidence cove: high") is None
+    assert parse_severity("likelihood dale: high") is None
+    assert parse_severity("sensitivity serac: high") is None
+    assert parse_severity("cenote: shown") is None
+    assert parse_severity("pingo: named") is None
+    assert parse_severity("palsa: plain") is None
+    assert parse_severity("foreland: shown") is None
+    assert parse_severity("ness: named") is None
+    assert parse_severity("mull: plain") is None
+    assert parse_severity("loch: shown") is None
+    assert parse_severity("firth: named") is None
+    assert parse_severity("sound: plain") is None
+    assert parse_severity("bight: shown") is None
+    assert parse_severity("cove: named") is None
+    assert parse_severity("strath: plain") is None
+    assert parse_severity("dale: shown") is None
+    assert parse_severity("dene: named") is None
+    assert parse_severity("clough: plain") is None
+    assert parse_severity("gill: shown") is None
+    assert parse_severity("slack: named") is None
+    assert parse_severity("carr: plain") is None
+    assert parse_severity("moss: shown") is None
+    assert parse_severity("serac: named") is None
+    assert parse_severity("cenote: 9") is None
+    assert parse_severity("cove: 9") is None
+    assert parse_severity("serac: 9") is None
+    assert parse_severity("cuesta: high") == "high"
+    assert parse_severity("draw: high") == "high"
