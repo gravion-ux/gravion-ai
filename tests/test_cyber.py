@@ -3364,3 +3364,58 @@ def test_severity_bare_truss_girder_joist_rafter_stud_lath_shingle_siding_gutter
     assert parse_severity("landing: 9") is None
     assert parse_severity("scaffold: high") == "high"
     assert parse_severity("room: high") == "high"
+
+
+def test_severity_bare_foyer_lobby_vestibule_closet_pantry_laundry_garage_driveway_sidewalk_curb_plaza_courtyard_garden_yard_lawn_field_meadow_labels():
+    # Regression: bare
+    # foyer/lobby/vestibule/closet/pantry/laundry/garage/driveway/sidewalk/curb/plaza/courtyard/garden/yard/lawn/field/meadow
+    # labels recorded no severity; they name an entrance,
+    # storage or utility room, or outdoor ground of the
+    # whole, the extent of the property, as fragment
+    # already does. Other axes and labels naming no level
+    # state none.
+    assert parse_severity("foyer: high") == "high"
+    assert parse_severity("lobby: critical") == "critical"
+    assert parse_severity("vestibule: severe") == "high"
+    assert parse_severity("closet: medium") == "medium"
+    assert parse_severity("pantry: low") == "low"
+    assert parse_severity("laundry: moderate") == "moderate"
+    assert parse_severity("garage: high") == "high"
+    assert parse_severity("driveway: critical") == "critical"
+    assert parse_severity("sidewalk: severe") == "high"
+    assert parse_severity("curb: medium") == "medium"
+    assert parse_severity("plaza: low") == "low"
+    assert parse_severity("courtyard: moderate") == "moderate"
+    assert parse_severity("garden: high") == "high"
+    assert parse_severity("yard: critical") == "critical"
+    assert parse_severity("lawn: severe") == "high"
+    assert parse_severity("field: medium") == "medium"
+    assert parse_severity("meadow: low") == "low"
+    assert parse_severity("sensitivity foyer: high") is None
+    assert parse_severity("priority closet: high") is None
+    assert parse_severity("urgency garage: high") is None
+    assert parse_severity("confidence plaza: high") is None
+    assert parse_severity("likelihood garden: high") is None
+    assert parse_severity("sensitivity meadow: high") is None
+    assert parse_severity("foyer: shown") is None
+    assert parse_severity("lobby: named") is None
+    assert parse_severity("vestibule: plain") is None
+    assert parse_severity("closet: shown") is None
+    assert parse_severity("pantry: named") is None
+    assert parse_severity("laundry: plain") is None
+    assert parse_severity("garage: shown") is None
+    assert parse_severity("driveway: named") is None
+    assert parse_severity("sidewalk: plain") is None
+    assert parse_severity("curb: shown") is None
+    assert parse_severity("plaza: named") is None
+    assert parse_severity("courtyard: plain") is None
+    assert parse_severity("garden: shown") is None
+    assert parse_severity("yard: named") is None
+    assert parse_severity("lawn: plain") is None
+    assert parse_severity("field: shown") is None
+    assert parse_severity("meadow: named") is None
+    assert parse_severity("foyer: 9") is None
+    assert parse_severity("garage: 9") is None
+    assert parse_severity("meadow: 9") is None
+    assert parse_severity("landing: high") == "high"
+    assert parse_severity("scaffold: high") == "high"
