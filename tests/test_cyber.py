@@ -2915,3 +2915,47 @@ def test_severity_bare_cup_bowl_jar_pot_vessel_flask_bottle_crate_box_case_label
     assert parse_severity("case: 9") is None
     assert parse_severity("film: high") == "high"
     assert parse_severity("shroud: high") == "high"
+
+
+def test_severity_bare_cover_wrapper_wrapping_blanket_sheath_sleeve_casing_envelope_hood_lid_cap_labels():
+    # Regression: bare cover/wrapper/wrapping/blanket/
+    # sheath/sleeve/casing/envelope/hood/lid/cap labels
+    # recorded no severity; they name a cover or
+    # wrapping over the whole, the extent of the
+    # property, as fragment and portion already do.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("cover: high") == "high"
+    assert parse_severity("wrapper: critical") == "critical"
+    assert parse_severity("wrapping: severe") == "high"
+    assert parse_severity("blanket: medium") == "medium"
+    assert parse_severity("sheath: low") == "low"
+    assert parse_severity("sleeve: moderate") == "moderate"
+    assert parse_severity("casing: high") == "high"
+    assert parse_severity("envelope: critical") == "critical"
+    assert parse_severity("hood: severe") == "high"
+    assert parse_severity("lid: high") == "high"
+    assert parse_severity("cap: critical") == "critical"
+    assert parse_severity("sensitivity cover: high") is None
+    assert parse_severity("priority wrapper: high") is None
+    assert parse_severity("urgency wrapping: high") is None
+    assert parse_severity("confidence blanket: high") is None
+    assert parse_severity("likelihood sheath: high") is None
+    assert parse_severity("sensitivity cap: high") is None
+    assert parse_severity("cover: shown") is None
+    assert parse_severity("wrapper: named") is None
+    assert parse_severity("wrapping: plain") is None
+    assert parse_severity("blanket: shown") is None
+    assert parse_severity("sheath: plain") is None
+    assert parse_severity("sleeve: shown") is None
+    assert parse_severity("casing: plain") is None
+    assert parse_severity("envelope: shown") is None
+    assert parse_severity("hood: plain") is None
+    assert parse_severity("lid: shown") is None
+    assert parse_severity("cap: plain") is None
+    assert parse_severity("cover: 9") is None
+    assert parse_severity("lid: 9") is None
+    assert parse_severity("cap: 9") is None
+    assert parse_severity("cup: high") == "high"
+    assert parse_severity("film: high") == "high"
+    assert parse_severity("edge: high") is None
+    assert parse_severity("border: high") is None

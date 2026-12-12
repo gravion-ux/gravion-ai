@@ -3739,3 +3739,61 @@ def test_well_encrypted_sanitized_fortified_review():
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-pipelined is this code?") == TASK_REVIEW
+
+
+def test_well_automated_generalized_specialized_normalized_parameterized_review():
+    # Regression: how/is well-automated, well-generalized,
+    # well-specialized, well-normalized and
+    # well-parameterized assessment shapes about supplied
+    # code fell through to generation. Probing showed no
+    # ambiguous split: every how/is form generated, and
+    # their gerunds (automating, generalizing,
+    # specializing, normalizing, parameterizing) and
+    # nouns (automation, generalization, specialization,
+    # normalization, parameterization) are deliberately
+    # left out: they can ask for that aspect of the code,
+    # an explanation, so they stay generate.
+    # well-coordinated stays excluded, re-probed this
+    # run: its gerund (coordinating) and noun
+    # (coordination) already review. No code part named,
+    # a generation opener and a negated form keep their
+    # readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in (
+        "well-automated", "well automated",
+        "well-generalized", "well generalized",
+        "well-specialized", "well specialized",
+        "well-normalized", "well normalized",
+        "well-parameterized", "well parameterized",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-automated is this water?") == TASK_GENERATE
+    assert detect_task("is this bag well-normalized?") == TASK_GENERATE
+    assert detect_task("write well-parameterized code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-generalized this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        "automating", "generalizing", "specializing",
+        "normalizing", "parameterizing",
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        "automation", "generalization", "specialization",
+        "normalization", "parameterization",
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how coordinating is this code?") == TASK_REVIEW
+    assert detect_task("what is the coordination of this code?") == TASK_REVIEW
+    assert detect_task("how well-coordinated is this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-encrypted is this code?") == TASK_REVIEW
