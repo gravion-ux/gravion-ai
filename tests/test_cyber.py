@@ -4256,3 +4256,65 @@ def test_severity_bare_fastice_brashice_greaseice_nilas_pancakeice_frazil_shuga_
     assert parse_severity("fluting: 9") is None
     assert parse_severity("floe: high") == "high"
     assert parse_severity("thermokarst: high") == "high"
+
+
+def test_severity_bare_iceblink_watersky_polynya_flawlead_shorelead_stamukha_hummock_pressureridge_icejam_breakup_freezeup_candling_rottenice_whiteice_blueice_blackice_snowice_slushice_icecrust_suncrust_labels():
+
+    # Regression: bare
+    # iceblink/watersky/polynya/flawlead/shorelead/stamukha/hummock/pressureridge/icejam/breakup/freezeup/candling/rottenice/whiteice/blueice/blackice/snowice/slushice/icecrust/suncrust
+    # labels recorded no severity; they name ice or frozen ground of
+    # the whole, the extent of the property, as fragment already
+    # does.
+    assert parse_severity("iceblink: high") == "high"
+    assert parse_severity("watersky: critical") == "critical"
+    assert parse_severity("polynya: severe") == "high"
+    assert parse_severity("flawlead: medium") == "medium"
+    assert parse_severity("shorelead: low") == "low"
+    assert parse_severity("stamukha: moderate") == "moderate"
+    assert parse_severity("hummock: high") == "high"
+    assert parse_severity("pressureridge: critical") == "critical"
+    assert parse_severity("icejam: severe") == "high"
+    assert parse_severity("breakup: medium") == "medium"
+    assert parse_severity("freezeup: low") == "low"
+    assert parse_severity("candling: moderate") == "moderate"
+    assert parse_severity("rottenice: high") == "high"
+    assert parse_severity("whiteice: critical") == "critical"
+    assert parse_severity("blueice: severe") == "high"
+    assert parse_severity("blackice: medium") == "medium"
+    assert parse_severity("snowice: low") == "low"
+    assert parse_severity("slushice: moderate") == "moderate"
+    assert parse_severity("icecrust: high") == "high"
+    assert parse_severity("suncrust: critical") == "critical"
+
+    # Other axes and labels naming no level state none.
+    assert parse_severity("sensitivity iceblink: high") is None
+    assert parse_severity("priority freezeup: high") is None
+    assert parse_severity("urgency blackice: high") is None
+    assert parse_severity("confidence stamukha: high") is None
+    assert parse_severity("likelihood slushice: high") is None
+    assert parse_severity("sensitivity suncrust: high") is None
+    assert parse_severity("iceblink: shown") is None
+    assert parse_severity("watersky: named") is None
+    assert parse_severity("polynya: plain") is None
+    assert parse_severity("flawlead: shown") is None
+    assert parse_severity("shorelead: named") is None
+    assert parse_severity("stamukha: plain") is None
+    assert parse_severity("hummock: shown") is None
+    assert parse_severity("pressureridge: named") is None
+    assert parse_severity("icejam: plain") is None
+    assert parse_severity("breakup: shown") is None
+    assert parse_severity("freezeup: named") is None
+    assert parse_severity("candling: plain") is None
+    assert parse_severity("rottenice: shown") is None
+    assert parse_severity("whiteice: named") is None
+    assert parse_severity("blueice: plain") is None
+    assert parse_severity("blackice: shown") is None
+    assert parse_severity("snowice: named") is None
+    assert parse_severity("slushice: plain") is None
+    assert parse_severity("icecrust: shown") is None
+    assert parse_severity("suncrust: named") is None
+    assert parse_severity("iceblink: 9") is None
+    assert parse_severity("candling: 9") is None
+    assert parse_severity("suncrust: 9") is None
+    assert parse_severity("fastice: high") == "high"
+    assert parse_severity("fluting: high") == "high"
