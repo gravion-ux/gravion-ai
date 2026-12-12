@@ -4592,3 +4592,101 @@ def test_well_mopped_dusted_swept_rinsed_soaked_shined_brightened_whitened_darke
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
     assert detect_task("how well-cleaned is this code?") == TASK_REVIEW
+
+
+def test_well_cut_sliced_diced_chopped_minced_ground_grated_shredded_peeled_cored_hulled_shelled_cracked_crushed_mashed_blended_whisked_beaten_stirred_mixed_kneaded_rolled_stretched_review():
+    # Regression: how/is well-cut, well-sliced, well-diced, well-chopped, well-minced, well-ground, well-grated, well-shredded, well-peeled, well-cored, well-hulled, well-shelled, well-cracked, well-crushed, well-mashed, well-blended, well-whisked, well-beaten, well-stirred, well-mixed, well-kneaded, well-rolled
+    # and well-stretched assessment shapes about supplied
+    # code fell through to generation. Probing showed no
+    # ambiguous split: every how/is form generated, and
+    # their gerunds and nouns are deliberately left out:
+    # they can ask for that aspect of the code, an
+    # explanation, so they stay generate. Excluded this
+    # run: well-hardened (gerund hardening already
+    # reviews) and well-stiffened (noun stiffness already
+    # reviews); well-polished, well-seeded and well-folded
+    # already review; well-audited and well-exchanged,
+    # whose gerunds and nouns already review;
+    # well-certified, well-licensed, well-permitted,
+    # well-authorized, well-approved and well-accepted
+    # stay split-excluded (how-form generates, is-form
+    # already reviews); well-cached and well-coordinated
+    # stay excluded, re-probed. No code part named, a
+    # generation opener and a negated form keep their
+    # readings; the reusable property question and
+    # readability noun stay explain.
+    for adj in (
+        "well-cut", "well cut",
+        "well-sliced", "well sliced",
+        "well-diced", "well diced",
+        "well-chopped", "well chopped",
+        "well-minced", "well minced",
+        "well-ground", "well ground",
+        "well-grated", "well grated",
+        "well-shredded", "well shredded",
+        "well-peeled", "well peeled",
+        "well-cored", "well cored",
+        "well-hulled", "well hulled",
+        "well-shelled", "well shelled",
+        "well-cracked", "well cracked",
+        "well-crushed", "well crushed",
+        "well-mashed", "well mashed",
+        "well-blended", "well blended",
+        "well-whisked", "well whisked",
+        "well-beaten", "well beaten",
+        "well-stirred", "well stirred",
+        "well-mixed", "well mixed",
+        "well-kneaded", "well kneaded",
+        "well-rolled", "well rolled",
+        "well-stretched", "well stretched",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-cut is this board?") == TASK_GENERATE
+    assert detect_task("is this soup well-mixed?") == TASK_GENERATE
+    assert detect_task("write well-mixed code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-cut this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    for gerund in (
+        'cutting', 'slicing', 'dicing', 'chopping', 'mincing', 'grinding', 'grating', 'shredding',
+        'peeling', 'coring', 'hulling', 'shelling', 'cracking', 'crushing', 'mashing', 'blending',
+        'whisking', 'beating', 'stirring', 'mixing', 'kneading', 'rolling', 'stretching',
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        'cut', 'slice', 'dice', 'chop', 'mince', 'grind', 'grate', 'shred',
+        'peel', 'core', 'hull', 'shell', 'crack', 'crush', 'mash', 'blend',
+        'whisk', 'beat', 'stir', 'mix', 'knead', 'roll', 'stretch',
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how well-hardened is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-hardened?") == TASK_GENERATE
+    assert detect_task("how hardening is this code?") == TASK_REVIEW
+    assert detect_task("what is the hardness of this code?") == TASK_GENERATE
+    assert detect_task("how well-stiffened is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-stiffened?") == TASK_GENERATE
+    assert detect_task("how stiffening is this code?") == TASK_GENERATE
+    assert detect_task("what is the stiffness of this code?") == TASK_REVIEW
+    assert detect_task("how well-polished is this code?") == TASK_REVIEW
+    assert detect_task("how well-seeded is this code?") == TASK_REVIEW
+    assert detect_task("how well-folded is this code?") == TASK_REVIEW
+    assert detect_task("how auditing is this code?") == TASK_REVIEW
+    assert detect_task("what is the audit of this code?") == TASK_REVIEW
+    assert detect_task("how well-audited is this code?") == TASK_GENERATE
+    for adj in ("certified", "licensed", "permitted", "authorized", "approved", "accepted"):
+        assert detect_task(f"how well-{adj} is this code?") == TASK_GENERATE
+        assert detect_task(f"is this code well-{adj}?") == TASK_REVIEW
+    assert detect_task("how well-cached is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-cached?") == TASK_EXPLAIN
+    assert detect_task("how well-coordinated is this code?") == TASK_GENERATE
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-mopped is this code?") == TASK_REVIEW

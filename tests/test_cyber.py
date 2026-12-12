@@ -3419,3 +3419,61 @@ def test_severity_bare_foyer_lobby_vestibule_closet_pantry_laundry_garage_drivew
     assert parse_severity("meadow: 9") is None
     assert parse_severity("landing: high") == "high"
     assert parse_severity("scaffold: high") == "high"
+
+
+def test_severity_bare_orchard_vineyard_pasture_prairie_desert_forest_jungle_swamp_marsh_pond_lake_river_stream_creek_waterfall_cliffside_hillside_valley_canyon_labels():
+    # Regression: bare
+    # orchard/vineyard/pasture/prairie/desert/forest/jungle/swamp/marsh/pond/lake/river/stream/creek/waterfall/cliffside/hillside/valley/canyon
+    # labels recorded no severity; they name cultivated,
+    # wild or water ground of the whole, the extent of
+    # the property, as fragment already does. Other axes
+    # and labels naming no level state none.
+    assert parse_severity("orchard: high") == "high"
+    assert parse_severity("vineyard: critical") == "critical"
+    assert parse_severity("pasture: severe") == "high"
+    assert parse_severity("prairie: medium") == "medium"
+    assert parse_severity("desert: low") == "low"
+    assert parse_severity("forest: moderate") == "moderate"
+    assert parse_severity("jungle: high") == "high"
+    assert parse_severity("swamp: critical") == "critical"
+    assert parse_severity("marsh: severe") == "high"
+    assert parse_severity("pond: medium") == "medium"
+    assert parse_severity("lake: low") == "low"
+    assert parse_severity("river: moderate") == "moderate"
+    assert parse_severity("stream: high") == "high"
+    assert parse_severity("creek: critical") == "critical"
+    assert parse_severity("waterfall: severe") == "high"
+    assert parse_severity("cliffside: medium") == "medium"
+    assert parse_severity("hillside: low") == "low"
+    assert parse_severity("valley: moderate") == "moderate"
+    assert parse_severity("canyon: high") == "high"
+    assert parse_severity("sensitivity orchard: high") is None
+    assert parse_severity("priority pasture: high") is None
+    assert parse_severity("urgency forest: high") is None
+    assert parse_severity("confidence pond: high") is None
+    assert parse_severity("likelihood river: high") is None
+    assert parse_severity("sensitivity canyon: high") is None
+    assert parse_severity("orchard: shown") is None
+    assert parse_severity("vineyard: named") is None
+    assert parse_severity("pasture: plain") is None
+    assert parse_severity("prairie: shown") is None
+    assert parse_severity("desert: named") is None
+    assert parse_severity("forest: plain") is None
+    assert parse_severity("jungle: shown") is None
+    assert parse_severity("swamp: named") is None
+    assert parse_severity("marsh: plain") is None
+    assert parse_severity("pond: shown") is None
+    assert parse_severity("lake: named") is None
+    assert parse_severity("river: plain") is None
+    assert parse_severity("stream: shown") is None
+    assert parse_severity("creek: named") is None
+    assert parse_severity("waterfall: plain") is None
+    assert parse_severity("cliffside: shown") is None
+    assert parse_severity("hillside: named") is None
+    assert parse_severity("valley: plain") is None
+    assert parse_severity("canyon: shown") is None
+    assert parse_severity("orchard: 9") is None
+    assert parse_severity("forest: 9") is None
+    assert parse_severity("canyon: 9") is None
+    assert parse_severity("meadow: high") == "high"
+    assert parse_severity("scaffold: high") == "high"
