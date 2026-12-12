@@ -3129,3 +3129,64 @@ def test_severity_bare_incline_gradient_pitch_angle_curve_arc_bend_loop_knot_tie
     assert parse_severity("ribbon: 9") is None
     assert parse_severity("stone: high") == "high"
     assert parse_severity("corner: high") == "high"
+
+
+def test_severity_bare_cord_rope_string_thread_wire_cable_chain_link_ring_hoop_circle_disc_plate_slab_tile_brick_beam_plank_board_panel_labels():
+    # Regression: bare cord/rope/string/thread/wire/
+    # cable/chain/link/ring/hoop/circle/disc/plate/slab/
+    # tile/brick/beam/plank/board/panel labels recorded
+    # no severity; they name a cord, ring or flat piece
+    # of the whole, the extent of the property, as
+    # fragment already does. Other axes and labels
+    # naming no level state none.
+    assert parse_severity("cord: high") == "high"
+    assert parse_severity("rope: critical") == "critical"
+    assert parse_severity("string: severe") == "high"
+    assert parse_severity("thread: medium") == "medium"
+    assert parse_severity("wire: low") == "low"
+    assert parse_severity("cable: moderate") == "moderate"
+    assert parse_severity("chain: high") == "high"
+    assert parse_severity("link: critical") == "critical"
+    assert parse_severity("ring: severe") == "high"
+    assert parse_severity("hoop: medium") == "medium"
+    assert parse_severity("circle: low") == "low"
+    assert parse_severity("disc: moderate") == "moderate"
+    assert parse_severity("plate: high") == "high"
+    assert parse_severity("slab: critical") == "critical"
+    assert parse_severity("tile: severe") == "high"
+    assert parse_severity("brick: medium") == "medium"
+    assert parse_severity("beam: low") == "low"
+    assert parse_severity("plank: moderate") == "moderate"
+    assert parse_severity("board: high") == "high"
+    assert parse_severity("panel: critical") == "critical"
+    assert parse_severity("sensitivity cord: high") is None
+    assert parse_severity("priority rope: high") is None
+    assert parse_severity("urgency string: high") is None
+    assert parse_severity("confidence thread: high") is None
+    assert parse_severity("likelihood wire: high") is None
+    assert parse_severity("sensitivity panel: high") is None
+    assert parse_severity("cord: shown") is None
+    assert parse_severity("rope: named") is None
+    assert parse_severity("string: plain") is None
+    assert parse_severity("thread: shown") is None
+    assert parse_severity("wire: named") is None
+    assert parse_severity("cable: plain") is None
+    assert parse_severity("chain: shown") is None
+    assert parse_severity("link: named") is None
+    assert parse_severity("ring: plain") is None
+    assert parse_severity("hoop: shown") is None
+    assert parse_severity("circle: named") is None
+    assert parse_severity("disc: plain") is None
+    assert parse_severity("plate: shown") is None
+    assert parse_severity("slab: named") is None
+    assert parse_severity("tile: plain") is None
+    assert parse_severity("brick: shown") is None
+    assert parse_severity("beam: named") is None
+    assert parse_severity("plank: plain") is None
+    assert parse_severity("board: shown") is None
+    assert parse_severity("panel: named") is None
+    assert parse_severity("cord: 9") is None
+    assert parse_severity("circle: 9") is None
+    assert parse_severity("panel: 9") is None
+    assert parse_severity("ribbon: high") == "high"
+    assert parse_severity("stone: high") == "high"
