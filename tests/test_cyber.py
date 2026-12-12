@@ -2995,3 +2995,51 @@ def test_severity_bare_edge_rim_brim_verge_margin_border_fringe_hem_seam_labels(
     assert parse_severity("seam: 9") is None
     assert parse_severity("cover: high") == "high"
     assert parse_severity("cup: high") == "high"
+
+
+def test_severity_bare_corner_tip_top_bottom_base_foot_head_tail_root_stem_trunk_leaf_petal_seed_labels():
+    # Regression: bare corner/tip/top/bottom/base/foot/
+    # head/tail/root/stem/trunk/leaf/petal/seed labels
+    # recorded no severity; they name a part or
+    # extremity of the whole, the extent of the
+    # property, as fragment already does. Other axes
+    # and labels naming no level state none.
+    assert parse_severity("corner: high") == "high"
+    assert parse_severity("tip: critical") == "critical"
+    assert parse_severity("top: severe") == "high"
+    assert parse_severity("bottom: medium") == "medium"
+    assert parse_severity("base: low") == "low"
+    assert parse_severity("foot: moderate") == "moderate"
+    assert parse_severity("head: high") == "high"
+    assert parse_severity("tail: critical") == "critical"
+    assert parse_severity("root: severe") == "high"
+    assert parse_severity("stem: medium") == "medium"
+    assert parse_severity("trunk: low") == "low"
+    assert parse_severity("leaf: moderate") == "moderate"
+    assert parse_severity("petal: high") == "high"
+    assert parse_severity("seed: critical") == "critical"
+    assert parse_severity("sensitivity corner: high") is None
+    assert parse_severity("priority tip: high") is None
+    assert parse_severity("urgency top: high") is None
+    assert parse_severity("confidence bottom: high") is None
+    assert parse_severity("likelihood base: high") is None
+    assert parse_severity("sensitivity seed: high") is None
+    assert parse_severity("corner: shown") is None
+    assert parse_severity("tip: named") is None
+    assert parse_severity("top: plain") is None
+    assert parse_severity("bottom: shown") is None
+    assert parse_severity("base: plain") is None
+    assert parse_severity("foot: shown") is None
+    assert parse_severity("head: plain") is None
+    assert parse_severity("tail: shown") is None
+    assert parse_severity("root: plain") is None
+    assert parse_severity("stem: shown") is None
+    assert parse_severity("trunk: plain") is None
+    assert parse_severity("leaf: shown") is None
+    assert parse_severity("petal: plain") is None
+    assert parse_severity("seed: shown") is None
+    assert parse_severity("corner: 9") is None
+    assert parse_severity("base: 9") is None
+    assert parse_severity("seed: 9") is None
+    assert parse_severity("edge: high") == "high"
+    assert parse_severity("cover: high") == "high"
