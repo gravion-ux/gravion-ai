@@ -3897,3 +3897,62 @@ def test_severity_bare_corrie_kettle_drumlin_esker_kame_moraine_outwash_alluvium
     assert parse_severity("oxbow: 9") is None
     assert parse_severity("cwm: high") == "high"
     assert parse_severity("gravelbar: high") == "high"
+
+def test_severity_bare_meander_levee_crevasse_splay_pointbar_thalweg_riffle_pool_ford_rapids_cascade_cataract_plungepool_pothole_narrows_defile_chasm_abyss_precipice_escarpment_labels():
+
+    # Regression: bare
+    # meander/levee/crevasse/splay/pointbar/thalweg/riffle/pool/ford/rapids/cascade/cataract/plungepool/pothole/narrows/defile/chasm/abyss/precipice/escarpment
+    # labels recorded no severity; they name river, falls or cliff ground
+    # of the whole, the extent of the property, as fragment already does.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("meander: high") == "high"
+    assert parse_severity("levee: critical") == "critical"
+    assert parse_severity("crevasse: severe") == "high"
+    assert parse_severity("splay: medium") == "medium"
+    assert parse_severity("pointbar: low") == "low"
+    assert parse_severity("thalweg: moderate") == "moderate"
+    assert parse_severity("riffle: high") == "high"
+    assert parse_severity("pool: critical") == "critical"
+    assert parse_severity("ford: severe") == "high"
+    assert parse_severity("rapids: medium") == "medium"
+    assert parse_severity("cascade: low") == "low"
+    assert parse_severity("cataract: moderate") == "moderate"
+    assert parse_severity("plungepool: high") == "high"
+    assert parse_severity("pothole: critical") == "critical"
+    assert parse_severity("narrows: severe") == "high"
+    assert parse_severity("defile: medium") == "medium"
+    assert parse_severity("chasm: low") == "low"
+    assert parse_severity("abyss: moderate") == "moderate"
+    assert parse_severity("precipice: high") == "high"
+    assert parse_severity("escarpment: critical") == "critical"
+    assert parse_severity("sensitivity meander: high") is None
+    assert parse_severity("priority pointbar: high") is None
+    assert parse_severity("urgency ford: high") is None
+    assert parse_severity("confidence plungepool: high") is None
+    assert parse_severity("likelihood chasm: high") is None
+    assert parse_severity("sensitivity escarpment: high") is None
+    assert parse_severity("meander: shown") is None
+    assert parse_severity("levee: named") is None
+    assert parse_severity("crevasse: plain") is None
+    assert parse_severity("splay: shown") is None
+    assert parse_severity("pointbar: named") is None
+    assert parse_severity("thalweg: plain") is None
+    assert parse_severity("riffle: shown") is None
+    assert parse_severity("pool: named") is None
+    assert parse_severity("ford: plain") is None
+    assert parse_severity("rapids: shown") is None
+    assert parse_severity("cascade: named") is None
+    assert parse_severity("cataract: plain") is None
+    assert parse_severity("plungepool: shown") is None
+    assert parse_severity("pothole: named") is None
+    assert parse_severity("narrows: plain") is None
+    assert parse_severity("defile: shown") is None
+    assert parse_severity("chasm: named") is None
+    assert parse_severity("abyss: plain") is None
+    assert parse_severity("precipice: shown") is None
+    assert parse_severity("escarpment: named") is None
+    assert parse_severity("meander: 9") is None
+    assert parse_severity("cascade: 9") is None
+    assert parse_severity("escarpment: 9") is None
+    assert parse_severity("corrie: high") == "high"
+    assert parse_severity("oxbow: high") == "high"
