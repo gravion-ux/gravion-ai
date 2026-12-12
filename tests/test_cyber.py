@@ -4075,3 +4075,63 @@ def test_severity_bare_cenote_pingo_palsa_foreland_ness_mull_loch_firth_sound_bi
     assert parse_severity("serac: 9") is None
     assert parse_severity("cuesta: high") == "high"
     assert parse_severity("draw: high") == "high"
+
+
+def test_severity_bare_moulin_ogive_bergschrund_randkluft_salient_cusp_swale_slough_bayou_estero_doline_polje_uvala_karst_outcrop_bedrock_scree_talus_firn_neve_labels():
+
+    # Regression: bare
+    # moulin/ogive/bergschrund/randkluft/salient/cusp/swale/slough/bayou/estero/doline/polje/uvala/karst/outcrop/bedrock/scree/talus/firn/neve
+    # labels recorded no severity; they name ice, karst or rock
+    # ground of the whole, the extent of the property, as fragment already does.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("moulin: high") == "high"
+    assert parse_severity("ogive: critical") == "critical"
+    assert parse_severity("bergschrund: severe") == "high"
+    assert parse_severity("randkluft: medium") == "medium"
+    assert parse_severity("salient: low") == "low"
+    assert parse_severity("cusp: moderate") == "moderate"
+    assert parse_severity("swale: high") == "high"
+    assert parse_severity("slough: critical") == "critical"
+    assert parse_severity("bayou: severe") == "high"
+    assert parse_severity("estero: medium") == "medium"
+    assert parse_severity("doline: low") == "low"
+    assert parse_severity("polje: moderate") == "moderate"
+    assert parse_severity("uvala: high") == "high"
+    assert parse_severity("karst: critical") == "critical"
+    assert parse_severity("outcrop: severe") == "high"
+    assert parse_severity("bedrock: medium") == "medium"
+    assert parse_severity("scree: low") == "low"
+    assert parse_severity("talus: moderate") == "moderate"
+    assert parse_severity("firn: high") == "high"
+    assert parse_severity("neve: critical") == "critical"
+    assert parse_severity("sensitivity moulin: high") is None
+    assert parse_severity("priority salient: high") is None
+    assert parse_severity("urgency bayou: high") is None
+    assert parse_severity("confidence karst: high") is None
+    assert parse_severity("likelihood scree: high") is None
+    assert parse_severity("sensitivity neve: high") is None
+    assert parse_severity("moulin: shown") is None
+    assert parse_severity("ogive: named") is None
+    assert parse_severity("bergschrund: plain") is None
+    assert parse_severity("randkluft: shown") is None
+    assert parse_severity("salient: named") is None
+    assert parse_severity("cusp: plain") is None
+    assert parse_severity("swale: shown") is None
+    assert parse_severity("slough: named") is None
+    assert parse_severity("bayou: plain") is None
+    assert parse_severity("estero: shown") is None
+    assert parse_severity("doline: named") is None
+    assert parse_severity("polje: plain") is None
+    assert parse_severity("uvala: shown") is None
+    assert parse_severity("karst: named") is None
+    assert parse_severity("outcrop: plain") is None
+    assert parse_severity("bedrock: shown") is None
+    assert parse_severity("scree: named") is None
+    assert parse_severity("talus: plain") is None
+    assert parse_severity("firn: shown") is None
+    assert parse_severity("neve: named") is None
+    assert parse_severity("moulin: 9") is None
+    assert parse_severity("karst: 9") is None
+    assert parse_severity("neve: 9") is None
+    assert parse_severity("cenote: high") == "high"
+    assert parse_severity("serac: high") == "high"
