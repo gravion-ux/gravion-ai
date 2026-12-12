@@ -3656,3 +3656,64 @@ def test_severity_bare_mountain_foothill_highland_lowland_upland_downs_moor_heat
     assert parse_severity("backwater: 9") is None
     assert parse_severity("atoll: high") == "high"
     assert parse_severity("bluff: high") == "high"
+
+def test_severity_bare_shoreline_seashore_lakeshore_riverbank_streambank_floodplain_saltmarsh_mudflat_sandbar_sandbank_icefield_snowfield_snowcap_icecap_permafrost_quicksand_sinkhole_landslide_avalanche_whirlpool_labels():
+
+    # Regression: bare
+    # shoreline/seashore/lakeshore/riverbank/streambank/floodplain/saltmarsh/mudflat/sandbar/sandbank/icefield/snowfield/snowcap/icecap/permafrost/quicksand/sinkhole/landslide/avalanche/whirlpool
+    # labels recorded no severity; they name shore, bank, ice
+    # or water ground of the whole, the extent of the
+    # property, as fragment already does. Other axes and
+    # labels naming no level state none.
+    assert parse_severity("shoreline: high") == "high"
+    assert parse_severity("seashore: critical") == "critical"
+    assert parse_severity("lakeshore: severe") == "high"
+    assert parse_severity("riverbank: medium") == "medium"
+    assert parse_severity("streambank: low") == "low"
+    assert parse_severity("floodplain: moderate") == "moderate"
+    assert parse_severity("saltmarsh: high") == "high"
+    assert parse_severity("mudflat: critical") == "critical"
+    assert parse_severity("sandbar: severe") == "high"
+    assert parse_severity("sandbank: medium") == "medium"
+    assert parse_severity("icefield: low") == "low"
+    assert parse_severity("snowfield: moderate") == "moderate"
+    assert parse_severity("snowcap: high") == "high"
+    assert parse_severity("icecap: critical") == "critical"
+    assert parse_severity("permafrost: severe") == "high"
+    assert parse_severity("quicksand: medium") == "medium"
+    assert parse_severity("sinkhole: low") == "low"
+    assert parse_severity("landslide: moderate") == "moderate"
+    assert parse_severity("avalanche: high") == "high"
+    assert parse_severity("whirlpool: critical") == "critical"
+    assert parse_severity("sensitivity shoreline: high") is None
+    assert parse_severity("priority mudflat: high") is None
+    assert parse_severity("urgency sandbar: high") is None
+    assert parse_severity("confidence icefield: high") is None
+    assert parse_severity("likelihood snowcap: high") is None
+    assert parse_severity("sensitivity whirlpool: high") is None
+    assert parse_severity("shoreline: shown") is None
+    assert parse_severity("seashore: named") is None
+    assert parse_severity("lakeshore: plain") is None
+    assert parse_severity("riverbank: shown") is None
+    assert parse_severity("streambank: named") is None
+    assert parse_severity("floodplain: plain") is None
+    assert parse_severity("saltmarsh: shown") is None
+    assert parse_severity("mudflat: named") is None
+    assert parse_severity("sandbar: plain") is None
+    assert parse_severity("sandbank: shown") is None
+    assert parse_severity("icefield: named") is None
+    assert parse_severity("snowfield: plain") is None
+    assert parse_severity("snowcap: shown") is None
+    assert parse_severity("icecap: named") is None
+    assert parse_severity("permafrost: plain") is None
+    assert parse_severity("quicksand: shown") is None
+    assert parse_severity("sinkhole: named") is None
+    assert parse_severity("landslide: plain") is None
+    assert parse_severity("avalanche: shown") is None
+    assert parse_severity("whirlpool: named") is None
+    assert parse_severity("shoreline: 9") is None
+    assert parse_severity("sandbank: 9") is None
+    assert parse_severity("whirlpool: 9") is None
+    assert parse_severity("mountain: high") == "high"
+    assert parse_severity("backwater: high") == "high"
+
