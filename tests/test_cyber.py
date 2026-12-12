@@ -3777,3 +3777,64 @@ def test_severity_bare_undertow_riptide_backwash_tidepool_saltpan_playa_arroyo_g
     assert parse_severity("notch: 9") is None
     assert parse_severity("shoreline: high") == "high"
     assert parse_severity("whirlpool: high") == "high"
+
+
+def test_severity_bare_cwm_tarn_lochan_burn_beck_rill_rivulet_brook_streamlet_promontory_isthmus_tombolo_spit_shoal_reefbank_kelpbed_tideflat_mudbank_sandspit_gravelbar_labels():
+
+    # Regression: bare
+    # cwm/tarn/lochan/burn/beck/rill/rivulet/brook/streamlet/promontory/isthmus/tombolo/spit/shoal/reefbank/kelpbed/tideflat/mudbank/sandspit/gravelbar
+    # labels recorded no severity; they name stream, shore
+    # or bank ground of the whole, the extent of the
+    # property, as fragment already does. Other axes and
+    # labels naming no level state none.
+    assert parse_severity("cwm: high") == "high"
+    assert parse_severity("tarn: critical") == "critical"
+    assert parse_severity("lochan: severe") == "high"
+    assert parse_severity("burn: medium") == "medium"
+    assert parse_severity("beck: low") == "low"
+    assert parse_severity("rill: moderate") == "moderate"
+    assert parse_severity("rivulet: high") == "high"
+    assert parse_severity("brook: critical") == "critical"
+    assert parse_severity("streamlet: severe") == "high"
+    assert parse_severity("promontory: medium") == "medium"
+    assert parse_severity("isthmus: low") == "low"
+    assert parse_severity("tombolo: moderate") == "moderate"
+    assert parse_severity("spit: high") == "high"
+    assert parse_severity("shoal: critical") == "critical"
+    assert parse_severity("reefbank: severe") == "high"
+    assert parse_severity("kelpbed: medium") == "medium"
+    assert parse_severity("tideflat: low") == "low"
+    assert parse_severity("mudbank: moderate") == "moderate"
+    assert parse_severity("sandspit: high") == "high"
+    assert parse_severity("gravelbar: critical") == "critical"
+    assert parse_severity("sensitivity cwm: high") is None
+    assert parse_severity("priority lochan: high") is None
+    assert parse_severity("urgency rivulet: high") is None
+    assert parse_severity("confidence promontory: high") is None
+    assert parse_severity("likelihood shoal: high") is None
+    assert parse_severity("sensitivity gravelbar: high") is None
+    assert parse_severity("cwm: shown") is None
+    assert parse_severity("tarn: named") is None
+    assert parse_severity("lochan: plain") is None
+    assert parse_severity("burn: shown") is None
+    assert parse_severity("beck: named") is None
+    assert parse_severity("rill: plain") is None
+    assert parse_severity("rivulet: shown") is None
+    assert parse_severity("brook: named") is None
+    assert parse_severity("streamlet: plain") is None
+    assert parse_severity("promontory: shown") is None
+    assert parse_severity("isthmus: named") is None
+    assert parse_severity("tombolo: plain") is None
+    assert parse_severity("spit: shown") is None
+    assert parse_severity("shoal: named") is None
+    assert parse_severity("reefbank: plain") is None
+    assert parse_severity("kelpbed: shown") is None
+    assert parse_severity("tideflat: named") is None
+    assert parse_severity("mudbank: plain") is None
+    assert parse_severity("sandspit: shown") is None
+    assert parse_severity("gravelbar: named") is None
+    assert parse_severity("cwm: 9") is None
+    assert parse_severity("tombolo: 9") is None
+    assert parse_severity("gravelbar: 9") is None
+    assert parse_severity("undertow: high") == "high"
+    assert parse_severity("notch: high") == "high"
