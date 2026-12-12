@@ -4318,3 +4318,65 @@ def test_severity_bare_iceblink_watersky_polynya_flawlead_shorelead_stamukha_hum
     assert parse_severity("suncrust: 9") is None
     assert parse_severity("fastice: high") == "high"
     assert parse_severity("fluting: high") == "high"
+
+
+def test_severity_bare_windcrust_depthhoar_surfacehoar_superimposedice_iceout_leadwater_frostflower_iceflower_snowflower_rimeice_glazeice_hoarfrost_verglas_blackfrost_whitefrost_frostsmoke_steamfog_icefog_diamondust_snowdevil_labels():
+
+    # Regression: bare
+    # windcrust/depthhoar/surfacehoar/superimposedice/iceout/leadwater/frostflower/iceflower/snowflower/rimeice/glazeice/hoarfrost/verglas/blackfrost/whitefrost/frostsmoke/steamfog/icefog/diamondust/snowdevil
+    # labels recorded no severity; they name ice or frozen ground of
+    # the whole, the extent of the property, as fragment already
+    # does.
+    assert parse_severity("windcrust: high") == "high"
+    assert parse_severity("depthhoar: critical") == "critical"
+    assert parse_severity("surfacehoar: severe") == "high"
+    assert parse_severity("superimposedice: medium") == "medium"
+    assert parse_severity("iceout: low") == "low"
+    assert parse_severity("leadwater: moderate") == "moderate"
+    assert parse_severity("frostflower: high") == "high"
+    assert parse_severity("iceflower: critical") == "critical"
+    assert parse_severity("snowflower: severe") == "high"
+    assert parse_severity("rimeice: medium") == "medium"
+    assert parse_severity("glazeice: low") == "low"
+    assert parse_severity("hoarfrost: moderate") == "moderate"
+    assert parse_severity("verglas: high") == "high"
+    assert parse_severity("blackfrost: critical") == "critical"
+    assert parse_severity("whitefrost: severe") == "high"
+    assert parse_severity("frostsmoke: medium") == "medium"
+    assert parse_severity("steamfog: low") == "low"
+    assert parse_severity("icefog: moderate") == "moderate"
+    assert parse_severity("diamondust: high") == "high"
+    assert parse_severity("snowdevil: critical") == "critical"
+
+    # Other axes and labels naming no level state none.
+    assert parse_severity("sensitivity windcrust: high") is None
+    assert parse_severity("priority glazeice: high") is None
+    assert parse_severity("urgency verglas: high") is None
+    assert parse_severity("confidence leadwater: high") is None
+    assert parse_severity("likelihood icefog: high") is None
+    assert parse_severity("sensitivity snowdevil: high") is None
+    assert parse_severity("windcrust: shown") is None
+    assert parse_severity("depthhoar: named") is None
+    assert parse_severity("surfacehoar: plain") is None
+    assert parse_severity("superimposedice: shown") is None
+    assert parse_severity("iceout: named") is None
+    assert parse_severity("leadwater: plain") is None
+    assert parse_severity("frostflower: shown") is None
+    assert parse_severity("iceflower: named") is None
+    assert parse_severity("snowflower: plain") is None
+    assert parse_severity("rimeice: shown") is None
+    assert parse_severity("glazeice: named") is None
+    assert parse_severity("hoarfrost: plain") is None
+    assert parse_severity("verglas: shown") is None
+    assert parse_severity("blackfrost: named") is None
+    assert parse_severity("whitefrost: plain") is None
+    assert parse_severity("frostsmoke: shown") is None
+    assert parse_severity("steamfog: named") is None
+    assert parse_severity("icefog: plain") is None
+    assert parse_severity("diamondust: shown") is None
+    assert parse_severity("snowdevil: named") is None
+    assert parse_severity("windcrust: 9") is None
+    assert parse_severity("glazeice: 9") is None
+    assert parse_severity("snowdevil: 9") is None
+    assert parse_severity("iceblink: high") == "high"
+    assert parse_severity("suncrust: high") == "high"
