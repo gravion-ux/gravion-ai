@@ -4195,3 +4195,64 @@ def test_severity_bare_floe_iceberg_berg_growler_packice_glacieret_icefall_triml
     assert parse_severity("thermokarst: 9") is None
     assert parse_severity("moulin: high") == "high"
     assert parse_severity("neve: high") == "high"
+
+
+def test_severity_bare_fastice_brashice_greaseice_nilas_pancakeice_frazil_shuga_bergybit_icefoot_iceshelf_icefront_sastrugi_penitentes_terminus_snout_talik_lithalsa_frostmound_whaleback_fluting_labels():
+
+    # Regression: bare
+    # fastice/brashice/greaseice/nilas/pancakeice/frazil/shuga/bergybit/icefoot/iceshelf/icefront/sastrugi/penitentes/terminus/snout/talik/lithalsa/frostmound/whaleback/fluting
+    # labels recorded no severity; they name ice or frozen
+    # ground of the whole, the extent of the property, as fragment already does.
+    assert parse_severity("fastice: high") == "high"
+    assert parse_severity("brashice: critical") == "critical"
+    assert parse_severity("greaseice: severe") == "high"
+    assert parse_severity("nilas: medium") == "medium"
+    assert parse_severity("pancakeice: low") == "low"
+    assert parse_severity("frazil: moderate") == "moderate"
+    assert parse_severity("shuga: high") == "high"
+    assert parse_severity("bergybit: critical") == "critical"
+    assert parse_severity("icefoot: severe") == "high"
+    assert parse_severity("iceshelf: medium") == "medium"
+    assert parse_severity("icefront: low") == "low"
+    assert parse_severity("sastrugi: moderate") == "moderate"
+    assert parse_severity("penitentes: high") == "high"
+    assert parse_severity("terminus: critical") == "critical"
+    assert parse_severity("snout: severe") == "high"
+    assert parse_severity("talik: medium") == "medium"
+    assert parse_severity("lithalsa: low") == "low"
+    assert parse_severity("frostmound: moderate") == "moderate"
+    assert parse_severity("whaleback: high") == "high"
+    assert parse_severity("fluting: critical") == "critical"
+
+    # Other axes and labels naming no level state none.
+    assert parse_severity("sensitivity fastice: high") is None
+    assert parse_severity("priority pancakeice: high") is None
+    assert parse_severity("urgency icefoot: high") is None
+    assert parse_severity("confidence penitentes: high") is None
+    assert parse_severity("likelihood lithalsa: high") is None
+    assert parse_severity("sensitivity fluting: high") is None
+    assert parse_severity("fastice: shown") is None
+    assert parse_severity("brashice: named") is None
+    assert parse_severity("greaseice: plain") is None
+    assert parse_severity("nilas: shown") is None
+    assert parse_severity("pancakeice: named") is None
+    assert parse_severity("frazil: plain") is None
+    assert parse_severity("shuga: shown") is None
+    assert parse_severity("bergybit: named") is None
+    assert parse_severity("icefoot: plain") is None
+    assert parse_severity("iceshelf: shown") is None
+    assert parse_severity("icefront: named") is None
+    assert parse_severity("sastrugi: plain") is None
+    assert parse_severity("penitentes: shown") is None
+    assert parse_severity("terminus: named") is None
+    assert parse_severity("snout: plain") is None
+    assert parse_severity("talik: shown") is None
+    assert parse_severity("lithalsa: named") is None
+    assert parse_severity("frostmound: plain") is None
+    assert parse_severity("whaleback: shown") is None
+    assert parse_severity("fluting: named") is None
+    assert parse_severity("fastice: 9") is None
+    assert parse_severity("icefront: 9") is None
+    assert parse_severity("fluting: 9") is None
+    assert parse_severity("floe: high") == "high"
+    assert parse_severity("thermokarst: high") == "high"
