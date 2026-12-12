@@ -3306,3 +3306,61 @@ def test_severity_bare_room_hall_chamber_cave_cavern_cellar_attic_basement_porch
     assert parse_severity("scaffold: 9") is None
     assert parse_severity("vault: high") == "high"
     assert parse_severity("post: high") == "high"
+
+
+def test_severity_bare_truss_girder_joist_rafter_stud_lath_shingle_siding_gutter_chimney_hearth_mantel_kitchen_bathroom_bedroom_hallway_stairwell_landing_labels():
+    # Regression: bare truss/girder/joist/rafter/stud/lath/s
+    # hingle/siding/gutter/chimney/hearth/mantel/kitchen/bat
+    # hroom/bedroom/hallway/stairwell/landing labels
+    # recorded no severity; they name a structural member,
+    # roof or wall part, fireplace part or room of the
+    # whole, the extent of the property, as fragment already
+    # does. Other axes and labels naming no level state
+    # none.
+    assert parse_severity("truss: high") == "high"
+    assert parse_severity("girder: critical") == "critical"
+    assert parse_severity("joist: severe") == "high"
+    assert parse_severity("rafter: medium") == "medium"
+    assert parse_severity("stud: low") == "low"
+    assert parse_severity("lath: moderate") == "moderate"
+    assert parse_severity("shingle: high") == "high"
+    assert parse_severity("siding: critical") == "critical"
+    assert parse_severity("gutter: severe") == "high"
+    assert parse_severity("chimney: medium") == "medium"
+    assert parse_severity("hearth: low") == "low"
+    assert parse_severity("mantel: moderate") == "moderate"
+    assert parse_severity("kitchen: high") == "high"
+    assert parse_severity("bathroom: critical") == "critical"
+    assert parse_severity("bedroom: severe") == "high"
+    assert parse_severity("hallway: medium") == "medium"
+    assert parse_severity("stairwell: low") == "low"
+    assert parse_severity("landing: moderate") == "moderate"
+    assert parse_severity("sensitivity truss: high") is None
+    assert parse_severity("priority joist: high") is None
+    assert parse_severity("urgency gutter: high") is None
+    assert parse_severity("confidence chimney: high") is None
+    assert parse_severity("likelihood kitchen: high") is None
+    assert parse_severity("sensitivity landing: high") is None
+    assert parse_severity("truss: shown") is None
+    assert parse_severity("girder: named") is None
+    assert parse_severity("joist: plain") is None
+    assert parse_severity("rafter: shown") is None
+    assert parse_severity("stud: named") is None
+    assert parse_severity("lath: plain") is None
+    assert parse_severity("shingle: shown") is None
+    assert parse_severity("siding: named") is None
+    assert parse_severity("gutter: plain") is None
+    assert parse_severity("chimney: shown") is None
+    assert parse_severity("hearth: named") is None
+    assert parse_severity("mantel: plain") is None
+    assert parse_severity("kitchen: shown") is None
+    assert parse_severity("bathroom: named") is None
+    assert parse_severity("bedroom: plain") is None
+    assert parse_severity("hallway: shown") is None
+    assert parse_severity("stairwell: named") is None
+    assert parse_severity("landing: plain") is None
+    assert parse_severity("truss: 9") is None
+    assert parse_severity("gutter: 9") is None
+    assert parse_severity("landing: 9") is None
+    assert parse_severity("scaffold: high") == "high"
+    assert parse_severity("room: high") == "high"
