@@ -3595,3 +3595,64 @@ def test_severity_bare_atoll_reef_lagoon_fjord_inlet_strait_delta_estuary_headla
     assert parse_severity("bluff: 9") is None
     assert parse_severity("glacier: high") == "high"
     assert parse_severity("fen: high") == "high"
+
+
+def test_severity_bare_mountain_foothill_highland_lowland_upland_downs_moor_heath_scrubland_bushland_woodland_grove_thicket_copse_hedgerow_marshland_grassland_badlands_headwaters_backwater_labels():
+
+    # Regression: bare
+    # mountain/foothill/highland/lowland/upland/downs/moor/heath/scrubland/bushland/woodland/grove/thicket/copse/hedgerow/marshland/grassland/badlands/headwaters/backwater
+    # labels recorded no severity; they name land or water
+    # ground of the whole, the extent of the property, as
+    # fragment already does. Other axes and labels naming no
+    # level state none.
+    assert parse_severity("mountain: high") == "high"
+    assert parse_severity("foothill: critical") == "critical"
+    assert parse_severity("highland: severe") == "high"
+    assert parse_severity("lowland: medium") == "medium"
+    assert parse_severity("upland: low") == "low"
+    assert parse_severity("downs: moderate") == "moderate"
+    assert parse_severity("moor: high") == "high"
+    assert parse_severity("heath: critical") == "critical"
+    assert parse_severity("scrubland: severe") == "high"
+    assert parse_severity("bushland: medium") == "medium"
+    assert parse_severity("woodland: low") == "low"
+    assert parse_severity("grove: moderate") == "moderate"
+    assert parse_severity("thicket: high") == "high"
+    assert parse_severity("copse: critical") == "critical"
+    assert parse_severity("hedgerow: severe") == "high"
+    assert parse_severity("marshland: medium") == "medium"
+    assert parse_severity("grassland: low") == "low"
+    assert parse_severity("badlands: moderate") == "moderate"
+    assert parse_severity("headwaters: high") == "high"
+    assert parse_severity("backwater: critical") == "critical"
+    assert parse_severity("sensitivity mountain: high") is None
+    assert parse_severity("priority moor: high") is None
+    assert parse_severity("urgency woodland: high") is None
+    assert parse_severity("confidence grove: high") is None
+    assert parse_severity("likelihood grassland: high") is None
+    assert parse_severity("sensitivity backwater: high") is None
+    assert parse_severity("mountain: shown") is None
+    assert parse_severity("foothill: named") is None
+    assert parse_severity("highland: plain") is None
+    assert parse_severity("lowland: shown") is None
+    assert parse_severity("upland: named") is None
+    assert parse_severity("downs: plain") is None
+    assert parse_severity("moor: shown") is None
+    assert parse_severity("heath: named") is None
+    assert parse_severity("scrubland: plain") is None
+    assert parse_severity("bushland: shown") is None
+    assert parse_severity("woodland: named") is None
+    assert parse_severity("grove: plain") is None
+    assert parse_severity("thicket: shown") is None
+    assert parse_severity("copse: named") is None
+    assert parse_severity("hedgerow: plain") is None
+    assert parse_severity("marshland: shown") is None
+    assert parse_severity("grassland: named") is None
+    assert parse_severity("badlands: plain") is None
+    assert parse_severity("headwaters: shown") is None
+    assert parse_severity("backwater: named") is None
+    assert parse_severity("mountain: 9") is None
+    assert parse_severity("downs: 9") is None
+    assert parse_severity("backwater: 9") is None
+    assert parse_severity("atoll: high") == "high"
+    assert parse_severity("bluff: high") == "high"
