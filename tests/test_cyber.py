@@ -4135,3 +4135,63 @@ def test_severity_bare_moulin_ogive_bergschrund_randkluft_salient_cusp_swale_slo
     assert parse_severity("neve: 9") is None
     assert parse_severity("cenote: high") == "high"
     assert parse_severity("serac: high") == "high"
+
+
+def test_severity_bare_floe_iceberg_berg_growler_packice_glacieret_icefall_trimline_erratic_striae_chattermark_kettlepond_meltpond_cryoconite_snowbridge_icewedge_frostheave_solifluction_gelifluction_thermokarst_labels():
+
+    # Regression: bare
+    # floe/iceberg/berg/growler/packice/glacieret/icefall/trimline/erratic/striae/chattermark/kettlepond/meltpond/cryoconite/snowbridge/icewedge/frostheave/solifluction/gelifluction/thermokarst
+    # labels recorded no severity; they name ice or frozen
+    # ground of the whole, the extent of the property, as fragment already does.
+    # Other axes and labels naming no level state none.
+    assert parse_severity("floe: high") == "high"
+    assert parse_severity("iceberg: critical") == "critical"
+    assert parse_severity("berg: severe") == "high"
+    assert parse_severity("growler: medium") == "medium"
+    assert parse_severity("packice: low") == "low"
+    assert parse_severity("glacieret: moderate") == "moderate"
+    assert parse_severity("icefall: high") == "high"
+    assert parse_severity("trimline: critical") == "critical"
+    assert parse_severity("erratic: severe") == "high"
+    assert parse_severity("striae: medium") == "medium"
+    assert parse_severity("chattermark: low") == "low"
+    assert parse_severity("kettlepond: moderate") == "moderate"
+    assert parse_severity("meltpond: high") == "high"
+    assert parse_severity("cryoconite: critical") == "critical"
+    assert parse_severity("snowbridge: severe") == "high"
+    assert parse_severity("icewedge: medium") == "medium"
+    assert parse_severity("frostheave: low") == "low"
+    assert parse_severity("solifluction: moderate") == "moderate"
+    assert parse_severity("gelifluction: high") == "high"
+    assert parse_severity("thermokarst: critical") == "critical"
+    assert parse_severity("sensitivity floe: high") is None
+    assert parse_severity("priority packice: high") is None
+    assert parse_severity("urgency erratic: high") is None
+    assert parse_severity("confidence meltpond: high") is None
+    assert parse_severity("likelihood frostheave: high") is None
+    assert parse_severity("sensitivity thermokarst: high") is None
+    assert parse_severity("floe: shown") is None
+    assert parse_severity("iceberg: named") is None
+    assert parse_severity("berg: plain") is None
+    assert parse_severity("growler: shown") is None
+    assert parse_severity("packice: named") is None
+    assert parse_severity("glacieret: plain") is None
+    assert parse_severity("icefall: shown") is None
+    assert parse_severity("trimline: named") is None
+    assert parse_severity("erratic: plain") is None
+    assert parse_severity("striae: shown") is None
+    assert parse_severity("chattermark: named") is None
+    assert parse_severity("kettlepond: plain") is None
+    assert parse_severity("meltpond: shown") is None
+    assert parse_severity("cryoconite: named") is None
+    assert parse_severity("snowbridge: plain") is None
+    assert parse_severity("icewedge: shown") is None
+    assert parse_severity("frostheave: named") is None
+    assert parse_severity("solifluction: plain") is None
+    assert parse_severity("gelifluction: shown") is None
+    assert parse_severity("thermokarst: named") is None
+    assert parse_severity("floe: 9") is None
+    assert parse_severity("chattermark: 9") is None
+    assert parse_severity("thermokarst: 9") is None
+    assert parse_severity("moulin: high") == "high"
+    assert parse_severity("neve: high") == "high"
