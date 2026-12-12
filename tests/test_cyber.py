@@ -3717,3 +3717,63 @@ def test_severity_bare_shoreline_seashore_lakeshore_riverbank_streambank_floodpl
     assert parse_severity("mountain: high") == "high"
     assert parse_severity("backwater: high") == "high"
 
+
+def test_severity_bare_undertow_riptide_backwash_tidepool_saltpan_playa_arroyo_gulch_coulee_hollow_dell_glen_vale_combe_cirque_arete_col_saddle_pass_notch_labels():
+
+    # Regression: bare
+    # undertow/riptide/backwash/tidepool/saltpan/playa/arroyo/gulch/coulee/hollow/dell/glen/vale/combe/cirque/arete/col/saddle/pass/notch
+    # labels recorded no severity; they name water, valley
+    # or pass ground of the whole, the extent of the
+    # property, as fragment already does. Other axes and
+    # labels naming no level state none.
+    assert parse_severity("undertow: high") == "high"
+    assert parse_severity("riptide: critical") == "critical"
+    assert parse_severity("backwash: severe") == "high"
+    assert parse_severity("tidepool: medium") == "medium"
+    assert parse_severity("saltpan: low") == "low"
+    assert parse_severity("playa: moderate") == "moderate"
+    assert parse_severity("arroyo: high") == "high"
+    assert parse_severity("gulch: critical") == "critical"
+    assert parse_severity("coulee: severe") == "high"
+    assert parse_severity("hollow: medium") == "medium"
+    assert parse_severity("dell: low") == "low"
+    assert parse_severity("glen: moderate") == "moderate"
+    assert parse_severity("vale: high") == "high"
+    assert parse_severity("combe: critical") == "critical"
+    assert parse_severity("cirque: severe") == "high"
+    assert parse_severity("arete: medium") == "medium"
+    assert parse_severity("col: low") == "low"
+    assert parse_severity("saddle: moderate") == "moderate"
+    assert parse_severity("pass: high") == "high"
+    assert parse_severity("notch: critical") == "critical"
+    assert parse_severity("sensitivity undertow: high") is None
+    assert parse_severity("priority tidepool: high") is None
+    assert parse_severity("urgency playa: high") is None
+    assert parse_severity("confidence hollow: high") is None
+    assert parse_severity("likelihood combe: high") is None
+    assert parse_severity("sensitivity notch: high") is None
+    assert parse_severity("undertow: shown") is None
+    assert parse_severity("riptide: named") is None
+    assert parse_severity("backwash: plain") is None
+    assert parse_severity("tidepool: shown") is None
+    assert parse_severity("saltpan: named") is None
+    assert parse_severity("playa: plain") is None
+    assert parse_severity("arroyo: shown") is None
+    assert parse_severity("gulch: named") is None
+    assert parse_severity("coulee: plain") is None
+    assert parse_severity("hollow: shown") is None
+    assert parse_severity("dell: named") is None
+    assert parse_severity("glen: plain") is None
+    assert parse_severity("vale: shown") is None
+    assert parse_severity("combe: named") is None
+    assert parse_severity("cirque: plain") is None
+    assert parse_severity("arete: shown") is None
+    assert parse_severity("col: named") is None
+    assert parse_severity("saddle: plain") is None
+    assert parse_severity("pass: shown") is None
+    assert parse_severity("notch: named") is None
+    assert parse_severity("undertow: 9") is None
+    assert parse_severity("saltpan: 9") is None
+    assert parse_severity("notch: 9") is None
+    assert parse_severity("shoreline: high") == "high"
+    assert parse_severity("whirlpool: high") == "high"
