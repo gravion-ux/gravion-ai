@@ -199,7 +199,6 @@ _PROGRESSION = [0, 4, 5, 3]
 
 def _melody(rng: random.Random, bars: int = 8) -> list[int]:
     """One synthetic melody: motif + variation + cadence, eighth notes."""
-    steps_per_bar = 8
     motif_len = 8
     degree = rng.choice([0, 2, 4, 7])
     motif: list[int] = []
