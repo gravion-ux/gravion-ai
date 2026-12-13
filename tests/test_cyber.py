@@ -4504,3 +4504,65 @@ def test_severity_bare_riverice_glacierice_snowcover_icecover_hailstorm_sleet_ic
     assert parse_severity("snowgrain: 9") is None
     assert parse_severity("groundblizzard: high") == "high"
     assert parse_severity("lakeice: high") == "high"
+
+
+def test_severity_bare_icegrain_firngrain_depthrime_surfacerime_icepellet_freezingrain_freezingdrizzle_hailshower_snowshower_snowburst_frostbite_icemelt_snowdepth_icedepth_snowwater_meltseason_snowseason_iceage_glacialice_packedsnow_labels():
+
+    # Regression: bare
+    # icegrain/firngrain/depthrime/surfacerime/icepellet/freezingrain/freezingdrizzle/hailshower/snowshower/snowburst/frostbite/icemelt/snowdepth/icedepth/snowwater/meltseason/snowseason/iceage/glacialice/packedsnow
+    # labels recorded no severity; they name ice or frozen ground of
+    # the whole, the extent of the property, as fragment already
+    # does.
+    assert parse_severity("icegrain: high") == "high"
+    assert parse_severity("firngrain: critical") == "critical"
+    assert parse_severity("depthrime: severe") == "high"
+    assert parse_severity("surfacerime: medium") == "medium"
+    assert parse_severity("icepellet: low") == "low"
+    assert parse_severity("freezingrain: moderate") == "moderate"
+    assert parse_severity("freezingdrizzle: high") == "high"
+    assert parse_severity("hailshower: critical") == "critical"
+    assert parse_severity("snowshower: severe") == "high"
+    assert parse_severity("snowburst: medium") == "medium"
+    assert parse_severity("frostbite: low") == "low"
+    assert parse_severity("icemelt: moderate") == "moderate"
+    assert parse_severity("snowdepth: high") == "high"
+    assert parse_severity("icedepth: critical") == "critical"
+    assert parse_severity("snowwater: severe") == "high"
+    assert parse_severity("meltseason: medium") == "medium"
+    assert parse_severity("snowseason: low") == "low"
+    assert parse_severity("iceage: moderate") == "moderate"
+    assert parse_severity("glacialice: high") == "high"
+    assert parse_severity("packedsnow: critical") == "critical"
+
+    # Other axes and labels naming no level state none.
+    assert parse_severity("sensitivity icegrain: high") is None
+    assert parse_severity("priority hailshower: high") is None
+    assert parse_severity("urgency snowdepth: high") is None
+    assert parse_severity("confidence iceage: high") is None
+    assert parse_severity("likelihood glacialice: high") is None
+    assert parse_severity("sensitivity packedsnow: high") is None
+    assert parse_severity("icegrain: shown") is None
+    assert parse_severity("firngrain: named") is None
+    assert parse_severity("depthrime: plain") is None
+    assert parse_severity("surfacerime: shown") is None
+    assert parse_severity("icepellet: named") is None
+    assert parse_severity("freezingrain: plain") is None
+    assert parse_severity("freezingdrizzle: shown") is None
+    assert parse_severity("hailshower: named") is None
+    assert parse_severity("snowshower: plain") is None
+    assert parse_severity("snowburst: shown") is None
+    assert parse_severity("frostbite: named") is None
+    assert parse_severity("icemelt: plain") is None
+    assert parse_severity("snowdepth: shown") is None
+    assert parse_severity("icedepth: named") is None
+    assert parse_severity("snowwater: plain") is None
+    assert parse_severity("meltseason: shown") is None
+    assert parse_severity("snowseason: named") is None
+    assert parse_severity("iceage: plain") is None
+    assert parse_severity("glacialice: shown") is None
+    assert parse_severity("packedsnow: named") is None
+    assert parse_severity("icegrain: 9") is None
+    assert parse_severity("hailshower: 9") is None
+    assert parse_severity("packedsnow: 9") is None
+    assert parse_severity("riverice: high") == "high"
+    assert parse_severity("snowgrain: high") == "high"
