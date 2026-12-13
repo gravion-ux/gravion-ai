@@ -7416,3 +7416,99 @@ def test_chickenhoused_larkhoused_wrenhoused_dovehoused_swanhoused_cranehoused_s
     assert detect_task("how well-terraced is this code?") == TASK_REVIEW
     assert detect_task("how well-curtained is this code?") == TASK_REVIEW
     assert detect_task("how well-warehoused is this code?") == TASK_REVIEW
+
+
+def test_buffalohoused_bisonhoused_yakhoused_llamahoused_alpacahoused_donkeyhoused_mulehoused_horsehoused_camelhoused_reindeerhoused_caribouhoused_elkhoused_antelopehoused_gazellehoused_impalahoused_wildebeesthoused_springbockhoused_oryxhoused_kuduhoused_elandhoused_review():
+    # Regression: how/is well-buffalohoused, well-bisonhoused, well-yakhoused, well-llamahoused, well-alpacahoused, well-donkeyhoused, well-mulehoused, well-horsehoused, well-camelhoused, well-reindeerhoused, well-caribouhoused, well-elkhoused, well-antelopehoused, well-gazellehoused, well-impalahoused, well-wildebeesthoused, well-springbockhoused, well-oryxhoused, well-kuduhoused, well-elandhoused assessment
+    # shapes about supplied code fell through to generation. Probing
+    # showed no ambiguous split: every how/is form generated. No
+    # code part named, a generation opener and a negated form keep
+    # their readings; the reusable property question and readability
+    # noun stay explain.
+    for adj in (
+        "well-buffalohoused", "well buffalohoused",
+        "well-bisonhoused", "well bisonhoused",
+        "well-yakhoused", "well yakhoused",
+        "well-llamahoused", "well llamahoused",
+        "well-alpacahoused", "well alpacahoused",
+        "well-donkeyhoused", "well donkeyhoused",
+        "well-mulehoused", "well mulehoused",
+        "well-horsehoused", "well horsehoused",
+        "well-camelhoused", "well camelhoused",
+        "well-reindeerhoused", "well reindeerhoused",
+        "well-caribouhoused", "well caribouhoused",
+        "well-elkhoused", "well elkhoused",
+        "well-antelopehoused", "well antelopehoused",
+        "well-gazellehoused", "well gazellehoused",
+        "well-impalahoused", "well impalahoused",
+        "well-wildebeesthoused", "well wildebeesthoused",
+        "well-springbockhoused", "well springbockhoused",
+        "well-oryxhoused", "well oryxhoused",
+        "well-kuduhoused", "well kuduhoused",
+        "well-elandhoused", "well elandhoused",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-buffalohoused is this fabric?") == TASK_GENERATE
+    assert detect_task("is this shoe well-elandhoused?") == TASK_GENERATE
+    assert detect_task("write well-bisonhoused code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-buffalohoused this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("what is the readability of this code?") == TASK_EXPLAIN
+    assert detect_task("how well-moosehoused is this code?") == TASK_REVIEW
+
+    # Their gerunds and nouns are deliberately left out: they can
+    # ask for that aspect of the code, an explanation, so they stay
+    # generate.
+    for gerund in (
+        'buffalohousing', 'bisonhousing', 'yakhousing', 'llamahousing', 'alpacahousing', 'donkeyhousing', 'mulehousing', 'horsehousing', 'camelhousing', 'reindeerhousing', 'caribouhousing', 'elkhousing', 'antelopehousing', 'gazellehousing', 'impalahousing', 'wildebeesthousing', 'springbockhousing', 'oryxhousing', 'kuduhousing', 'elandhousing',
+    ):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in (
+        'buffalohouse', 'bisonhouse', 'yakhouse', 'llamahouse', 'alpacahouse', 'donkeyhouse', 'mulehouse', 'horsehouse', 'camelhouse', 'reindeerhouse', 'caribouhouse', 'elkhouse', 'antelopehouse', 'gazellehouse', 'impalahouse', 'wildebeesthouse', 'springbockhouse', 'oryxhouse', 'kuduhouse', 'elandhouse',
+    ):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how well-glazed is this code?") == TASK_REVIEW
+    assert detect_task("how well-drained is this code?") == TASK_REVIEW
+    assert detect_task("how well-slow-cooked is this code?") == TASK_GENERATE
+    assert detect_task("how slow-cooking is this code?") == TASK_REVIEW
+    assert detect_task("how well-hardened is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-hardened?") == TASK_GENERATE
+    assert detect_task("how hardening is this code?") == TASK_REVIEW
+    assert detect_task("what is the hardness of this code?") == TASK_GENERATE
+    assert detect_task("how well-stiffened is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-stiffened?") == TASK_GENERATE
+    assert detect_task("how stiffening is this code?") == TASK_GENERATE
+    assert detect_task("what is the stiffness of this code?") == TASK_REVIEW
+    assert detect_task("how well-polished is this code?") == TASK_REVIEW
+    assert detect_task("how well-seeded is this code?") == TASK_REVIEW
+    assert detect_task("how well-folded is this code?") == TASK_REVIEW
+    assert detect_task("how auditing is this code?") == TASK_REVIEW
+    assert detect_task("what is the audit of this code?") == TASK_REVIEW
+    assert detect_task("how well-audited is this code?") == TASK_GENERATE
+    assert detect_task("how exchanging is this code?") == TASK_REVIEW
+    assert detect_task("what is the exchange of this code?") == TASK_REVIEW
+    assert detect_task("how well-exchanged is this code?") == TASK_GENERATE
+    for adj in ("certified", "licensed", "permitted", "authorized", "approved", "accepted"):
+        assert detect_task(f"how well-{adj} is this code?") == TASK_GENERATE
+        assert detect_task(f"is this code well-{adj}?") == TASK_REVIEW
+    assert detect_task("how well-cached is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-cached?") == TASK_EXPLAIN
+    assert detect_task("how well-coordinated is this code?") == TASK_GENERATE
+    for adj in ("dyed", "bleached", "ironed", "pressed", "patched", "carved", "sealed"):
+        assert detect_task(f"how well-{adj} is this code?") == TASK_REVIEW
+    assert detect_task("how well-scaffolded is this code?") == TASK_REVIEW
+    assert detect_task("how well-rugged is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-rugged?") == TASK_REVIEW
+    assert detect_task("how well-terraced is this code?") == TASK_REVIEW
+    assert detect_task("how well-curtained is this code?") == TASK_REVIEW
+    assert detect_task("how well-warehoused is this code?") == TASK_REVIEW
