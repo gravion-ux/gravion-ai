@@ -43,11 +43,21 @@ QUANTIZATIONS = frozenset(
 
 # Architecture slugs. The artifact records the architecture in prose;
 # the slug is the stable name a registry can key on.
-ARCHITECTURES = frozenset({"sparse-ngram-linear"})
+ARCHITECTURES = frozenset({
+    "sparse-ngram-linear",
+    "conditional-latent-decoder",
+    "recurrent-melody",
+})
 
 ARCHITECTURE_DETAILS = {
     "sparse-ngram-linear": (
         "sparse n-gram embedding + direct linear softmax classifier"
+    ),
+    "conditional-latent-decoder": (
+        "conditional latent decoder (tiny, CPU-trained)"
+    ),
+    "recurrent-melody": (
+        "recurrent melody model (tiny, CPU-trained)"
     ),
 }
 
@@ -247,6 +257,121 @@ def _parameters_by_dtype(
     return by_dtype
 
 
+def _generative_provenance(artifact: Mapping[str, object]) -> tuple[str, str]:
+    trained_from = artifact.get("trained_from")
+    if isinstance(trained_from, Mapping):
+        source = trained_from.get("source") or ""
+        digest = trained_from.get("dataset_sha256") or ""
+        return (source if isinstance(source, str) else "",
+                digest if isinstance(digest, str) else "")
+    return "", ""
+
+
+def _derive_generative_spec(
+    artifact: Mapping[str, object],
+    declared: Mapping[str, object],
+    model_id: str,
+    detail: str,
+) -> ModelSpec:
+    """Measure a tiny generative artifact (image decoder / melody model).
+
+    Matrices are stored as int8 rows with a float scale; biases and
+    scales are float32. Shapes come from the artifact meta block and
+    are cross-checked against the stored matrices.
+    """
+    weights = artifact.get("weights")
+    meta = artifact.get("meta")
+    if not isinstance(weights, Mapping) or not weights:
+        raise CatalogError(f"{model_id}: generative weights are missing")
+    if not isinstance(meta, Mapping) or not meta:
+        raise CatalogError(f"{model_id}: generative meta is missing")
+
+    int8_count = 0
+    float_count = 0
+    for name, value in weights.items():
+        if isinstance(value, list) and value and isinstance(value[0], list):
+            int8_count += sum(len(row) for row in value)
+        elif isinstance(value, list):
+            float_count += sum(1 for v in value if _is_number(v))
+        elif _is_number(value):
+            float_count += 1
+    by_dtype = {"int8": int8_count, "float32": float_count}
+    parameter_count = int8_count + float_count
+    stored_count = artifact.get("parameter_count")
+    if stored_count != parameter_count:
+        raise CatalogError(
+            f"{model_id}: parameter_count does not match the stored weights "
+            f"({stored_count!r} != {parameter_count})"
+        )
+
+    hidden = meta.get("hidden")
+    if not isinstance(hidden, int) or hidden <= 0:
+        raise CatalogError(f"{model_id}: generative meta has no hidden size")
+    if model_id == "gravion-canvas":
+        palettes = meta.get("palettes") or []
+        edge = meta.get("image_edge") or 0
+        vocab_size = len(palettes)
+        feature_count = int(meta.get("latent") or 0) + vocab_size
+        output_classes = int(edge) * int(edge) * 3
+    else:
+        vocab_size = int(meta.get("vocab") or 0)
+        feature_count = int(meta.get("embedding") or 0)
+        output_classes = vocab_size
+    if vocab_size <= 0 or feature_count <= 0 or output_classes <= 0:
+        raise CatalogError(f"{model_id}: generative meta shapes are incomplete")
+
+    license_id = declared.get("license")
+    if not isinstance(license_id, str) or license_id not in LICENSES:
+        raise CatalogError(
+            f"{model_id}: license must be one of {sorted(LICENSES)}, "
+            f"got {license_id!r}"
+        )
+    license_link = declared.get("license_link", "")
+    if not isinstance(license_link, str):
+        raise CatalogError(f"{model_id}: license_link must be a string")
+    version = declared.get("version")
+    if not isinstance(version, str) or not VERSION_RE.match(version):
+        raise CatalogError(
+            f"{model_id}: version must be a MAJOR.MINOR.PATCH string, got {version!r}"
+        )
+    base_model = declared.get("base_model")
+    relation = declared.get("base_model_relation")
+    if base_model is not None:
+        raise CatalogError(
+            f"{model_id}: generative models are trained from scratch, "
+            "base_model must be null"
+        )
+    if relation is not None:
+        raise CatalogError(f"{model_id}: base_model_relation requires a base_model")
+
+    weights_sha256 = artifact.get("weights_sha256", "")
+    if not isinstance(weights_sha256, str):
+        weights_sha256 = ""
+    spec = ModelSpec(
+        id=model_id,
+        parameter_count=parameter_count,
+        architecture=architecture_slug(detail),
+        architecture_detail=detail,
+        hidden_size=hidden,
+        vocab_size=vocab_size,
+        feature_count=feature_count,
+        output_classes=output_classes,
+        dtype="int8",
+        quantization="symmetric-int8",
+        parameters_by_dtype=by_dtype,
+        license=license_id,
+        license_link=license_link,
+        version=version,
+        base_model=None,
+        base_model_relation=None,
+        trained_from=_generative_provenance(artifact)[0],
+        dataset_sha256=_generative_provenance(artifact)[1],
+        weights_sha256=weights_sha256,
+        spec_digest="",
+    )
+    return replace(spec, spec_digest=spec_digest(spec))
+
+
 def derive_spec(
     artifact: Mapping[str, object], declared: Mapping[str, object] | None = None
 ) -> ModelSpec:
@@ -267,6 +392,9 @@ def derive_spec(
     detail = artifact.get("architecture")
     if not isinstance(detail, str) or not detail:
         raise CatalogError(f"{model_id}: weights artifact has no architecture")
+
+    if artifact.get("format") == "gravion-generative-v1":
+        return _derive_generative_spec(artifact, declared, model_id, detail)
 
     dim = artifact.get("dim")
     features = artifact.get("features")

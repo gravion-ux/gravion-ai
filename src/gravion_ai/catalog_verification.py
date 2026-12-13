@@ -22,7 +22,13 @@ from pathlib import Path
 
 from .canonical import sha256_file
 from .catalog import CAPABILITIES, ModelCatalog, ModelEntry
-from .core_model import LOCAL_MODEL_IDS, bundled_seed_path, count_parameters, load_bundled_model
+from .core_model import (
+    GENERATIVE_MODEL_IDS,
+    LOCAL_MODEL_IDS,
+    bundled_seed_path,
+    count_parameters,
+    load_bundled_model,
+)
 from .providers import GravionCoreProvider
 from .registry import ModuleContext, ModuleRegistry, ModuleStatus, default_registry
 from .tiers import TIERS
@@ -212,6 +218,32 @@ def _verify_model(
         )
     if artifact.get("weights_sha256") != entry.weights_sha256:
         issues.append(_issue(entry.id, "weights_sha256", "catalog weights hash does not match artifact"))
+
+    if entry.id in GENERATIVE_MODEL_IDS:
+        # Tiny generative models have no seed corpus or text provider;
+        # verify by sampling bounded output from the stored weights.
+        if run_smoke:
+            try:
+                from .generative import compose_melody, generate_thumbnail
+
+                if entry.id == "gravion-canvas":
+                    output_length = len(
+                        generate_thumbnail("sunset", seed=1, size=64).tobytes())
+                else:
+                    output_length = len(compose_melody(steps=16, seed=1))
+                if output_length <= 0:
+                    issues.append(
+                        _issue(entry.id, "smoke", "generative smoke output is empty"))
+            except Exception as exc:  # noqa: BLE001
+                issues.append(
+                    _issue(entry.id, "smoke", f"generative smoke failed: {exc}"))
+        return ModelVerification(
+            model_id=entry.id,
+            ok=not issues,
+            parameter_count=entry.parameter_count,
+            output_length=output_length,
+            issues=tuple(issues),
+        )
 
     try:
         model = load_bundled_model(entry.id)

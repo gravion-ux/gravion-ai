@@ -352,6 +352,46 @@
             "weights_artifact": "data/gravion-docqa-weights.json",
             "weights_sha256": "a58a2eeb1934caed2bd47f4e6c2bb5b1731ad19e44fe8c3d43ee415b4aa2c50e",
             "weights_status": "included"
+        },
+        {
+            "capabilities": [
+                "image"
+            ],
+            "context_window": null,
+            "id": "gravion-canvas",
+            "name": "Gravion Canvas",
+            "notes": "Includes a tiny conditional latent decoder (102,274 parameters counted from stored quantized weights) trained on CPU only from Gravion-owned procedural scenes (2,400 examples, 8 palettes). It paints small abstract palette scenes offline with no network and no API key; the procedural renderer remains the high-resolution image path.",
+            "parameter_count": 102274,
+            "status": "available",
+            "tiers": [
+                "tier-1-complete",
+                "tier-2-basic",
+                "tier-3-intermediate",
+                "tier-4-advanced"
+            ],
+            "weights_artifact": "data/gravion-canvas-weights.json",
+            "weights_sha256": "65127418ae67bef5d303b5eed8d30732c5fdbc7fc86358ea04bf3c57a7542997",
+            "weights_status": "included"
+        },
+        {
+            "capabilities": [
+                "music"
+            ],
+            "context_window": null,
+            "id": "gravion-melody",
+            "name": "Gravion Melody",
+            "notes": "Includes a tiny recurrent melody model (10,340 parameters counted from stored quantized weights) trained on CPU only from Gravion-owned synthetic scale/chord melody patterns (600 examples). It composes short diatonic melodies offline, rendered locally to WAV/MIDI, with no network and no API key.",
+            "parameter_count": 10340,
+            "status": "available",
+            "tiers": [
+                "tier-1-complete",
+                "tier-2-basic",
+                "tier-3-intermediate",
+                "tier-4-advanced"
+            ],
+            "weights_artifact": "data/gravion-melody-weights.json",
+            "weights_sha256": "16736b55af5b3ff31622aec7e7b9f10c7fca50628f241fee3d1c43984e528e3b",
+            "weights_status": "included"
         }
     ],
     "version": 1

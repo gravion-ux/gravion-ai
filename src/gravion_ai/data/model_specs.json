@@ -425,6 +425,56 @@
       "version": "1.0.0",
       "vocab_size": 322,
       "weights_sha256": "a58a2eeb1934caed2bd47f4e6c2bb5b1731ad19e44fe8c3d43ee415b4aa2c50e"
+    },
+    {
+      "architecture": "conditional-latent-decoder",
+      "architecture_detail": "conditional latent decoder (tiny, CPU-trained)",
+      "base_model": null,
+      "base_model_relation": null,
+      "dataset_sha256": "0b9c9315e95f7551c44d059cd5a821d8a7902d4596baffe57624c0e7eb26c497",
+      "dtype": "int8",
+      "feature_count": 24,
+      "hidden_size": 128,
+      "id": "gravion-canvas",
+      "license": "MIT",
+      "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
+      "output_classes": 768,
+      "parameter_count": 102274,
+      "parameters_by_dtype": {
+        "float32": 898,
+        "int8": 101376
+      },
+      "quantization": "symmetric-int8",
+      "spec_digest": "69fda07a54bc03ff3af33d15246d8a35df2564611ff9689015021392fcd3b684",
+      "trained_from": "Gravion-owned synthetic data (tools/train_generative.py)",
+      "version": "1.0.0",
+      "vocab_size": 8,
+      "weights_sha256": "65127418ae67bef5d303b5eed8d30732c5fdbc7fc86358ea04bf3c57a7542997"
+    },
+    {
+      "architecture": "recurrent-melody",
+      "architecture_detail": "recurrent melody model (tiny, CPU-trained)",
+      "base_model": null,
+      "base_model_relation": null,
+      "dataset_sha256": "07291a627f2b5629f48d15a7300c365c8a4fc8fe20eceb129f98e2cea39976bb",
+      "dtype": "int8",
+      "feature_count": 16,
+      "hidden_size": 48,
+      "id": "gravion-melody",
+      "license": "MIT",
+      "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
+      "output_classes": 15,
+      "parameter_count": 10340,
+      "parameters_by_dtype": {
+        "float32": 164,
+        "int8": 10176
+      },
+      "quantization": "symmetric-int8",
+      "spec_digest": "fb375cd76f6c28b2ea085b604ecd65cc92a87ff347d8770c8e8280a16c0949c0",
+      "trained_from": "Gravion-owned synthetic data (tools/train_generative.py)",
+      "version": "1.0.0",
+      "vocab_size": 15,
+      "weights_sha256": "16736b55af5b3ff31622aec7e7b9f10c7fca50628f241fee3d1c43984e528e3b"
     }
   ],
   "version": 1

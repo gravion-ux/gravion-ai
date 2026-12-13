@@ -295,6 +295,26 @@ class ImageModule:
             result.save(output_path)
         return result
 
+    def generate_neural(self, prompt: str, seed: int | None = None,
+                        size: int = 512, output_path=None):
+        """Sample the tiny trained image model locally (no provider).
+
+        The prompt selects the palette; the model paints a small
+        abstract palette scene, upscaled smoothly. Deterministic
+        for a given prompt + seed. Returns the PIL Image; when
+        output_path is given the PNG is also written there.
+        """
+        from ...generative import generate_thumbnail
+        from .generator import detect_palette
+
+        if not prompt or not prompt.strip():
+            raise ValueError("prompt must not be empty")
+        image = generate_thumbnail(detect_palette(prompt), seed=seed,
+                                   size=size)
+        if output_path is not None:
+            image.save(output_path)
+        return image
+
     def run(self, ctx: ModuleContext, prompt: str) -> str:
         guidance = MODE_GUIDANCE[detect_mode(prompt)]
         messages = [

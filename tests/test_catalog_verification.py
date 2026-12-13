@@ -43,9 +43,9 @@ def test_bundled_catalog_verifies_models_and_modules():
     report = verify_catalog()
 
     assert report.ok is True
-    assert len(report.models) == 17
+    assert len(report.models) == 19
     assert len(report.modules) == 15
-    assert len(report.verified_model_ids) == 17
+    assert len(report.verified_model_ids) == 19
     assert len(report.verified_module_names) == 15
     assert all(model.output_length > 0 for model in report.models)
     assert all(module.output_length > 0 for module in report.modules)

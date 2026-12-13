@@ -252,7 +252,7 @@ PRIVACY_RESPONSE = (
 )
 
 MODELS_COUNT_RESPONSE = (
-    "Gravion bundles 17 models: Gravion Core and Gravion "
+    "Gravion bundles 19 models: Gravion Core and Gravion "
     "Omni, plus specialists such as Gravion Code, Gravion "
     "Shield, Gravion Agent, Gravion Builder, Gravion Chat "
     "and Gravion Support, each with its own bundled weights."
@@ -269,7 +269,7 @@ OMNI_RESPONSE = (
 INVESTOR_RESPONSE = (
     "Gravion is open to investors and acquisition interest. "
     "It is a modular AI platform built by Priyanshu Kumar "
-    "Thakur: 17 bundled models, 15 modules and a live "
+    "Thakur: 19 bundled models, 15 modules and a live "
     "browser demo, with the built-in models running fully "
     "offline. Interested investors or buyers can reach "
     "Priyanshu Kumar Thakur through the Gravion demo and "

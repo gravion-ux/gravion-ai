@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from gravion_ai.catalog import ModelCatalog  # noqa: E402
-from gravion_ai.core_model import load_bundled_model  # noqa: E402
+from gravion_ai.core_model import GENERATIVE_MODEL_IDS, load_bundled_model  # noqa: E402
+from gravion_ai.generative import compose_melody, generate_thumbnail  # noqa: E402
 from gravion_ai.providers import GravionCoreProvider  # noqa: E402
 from gravion_ai.registry import ModuleContext, default_registry  # noqa: E402
 
@@ -68,6 +69,25 @@ def main() -> int:
         try:
             got = catalog.get(entry.id)
             assert got is not None and got.id == entry.id, "catalog get failed"
+            if entry.id in GENERATIVE_MODEL_IDS:
+                # Tiny generative models: sample bounded output and
+                # verify catalog count/hash against stored weights.
+                import json as _json
+
+                from gravion_ai.core_model import _weights_sha256, count_parameters
+
+                wpath = ROOT / "src" / "gravion_ai" / entry.weights_artifact
+                artifact = _json.loads(wpath.read_text(encoding="utf-8"))
+                assert count_parameters(artifact) == entry.parameter_count
+                assert _weights_sha256(artifact) == entry.weights_sha256
+                if entry.id == "gravion-canvas":
+                    out_len = len(generate_thumbnail(
+                        "sunset", seed=1, size=64).tobytes())
+                else:
+                    out_len = len(compose_melody(steps=16, seed=1))
+                assert out_len > 0
+                print(f"PASS model {entry.id} params={entry.parameter_count} out_len={out_len}")
+                continue
             # weights artifact + sha + param count computed from stored weights
             if entry.weights_included:
                 assert entry.weights_artifact, "missing weights_artifact"

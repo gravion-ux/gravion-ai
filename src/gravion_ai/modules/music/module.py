@@ -630,6 +630,39 @@ class MusicModule:
     def __init__(self, manifest: ModuleManifest):
         self.manifest = manifest
 
+    def compose_local(self, prompt: str, seed: int | None = None,
+                      steps: int = 64, tempo: int = 112,
+                      output_path=None, midi_path=None) -> dict:
+        """Compose a short melody with the tiny trained music model.
+
+        Mood words in the prompt pick the root note; the model
+        samples a diatonic melody over a chord loop. Deterministic
+        for a given prompt + seed. Returns the token melody and
+        note list; WAV/MIDI files are written when paths are given.
+        """
+        from ...generative import compose_melody, melody_notes
+        from ...generative import render_wav, write_midi
+
+        if not prompt or not prompt.strip():
+            raise ValueError("prompt must not be empty")
+        moods = parse_moods(prompt)
+        root = 57 if any(m in ("sad", "dark", "calm") for m in moods) else 60
+        melody = compose_melody(steps=steps, seed=seed)
+        result = {
+            "melody": melody,
+            "notes": melody_notes(melody, root=root),
+            "root": root,
+            "tempo": tempo,
+            "moods": moods,
+        }
+        if output_path is not None:
+            result["wav"] = str(render_wav(melody, output_path,
+                                           tempo=tempo, root=root))
+        if midi_path is not None:
+            result["midi"] = str(write_midi(melody, midi_path,
+                                            tempo=tempo, root=root))
+        return result
+
     def run(self, ctx: ModuleContext, prompt: str) -> str:
         planned = playlist_response(prompt)
         if planned is not None:

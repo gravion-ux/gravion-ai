@@ -60,8 +60,14 @@ SPECIALIST_MODEL_IDS = (
     "gravion-docqa",
     "gravion-omni",
 )
-LOCAL_MODEL_IDS = (CORE_MODEL_ID, *SPECIALIST_MODEL_IDS)
+GENERATIVE_MODEL_IDS = (
+    "gravion-canvas",
+    "gravion-melody",
+)
+LOCAL_MODEL_IDS = (CORE_MODEL_ID, *SPECIALIST_MODEL_IDS,
+                   *GENERATIVE_MODEL_IDS)
 CORE_MODEL_FORMAT = "gravion-core-local-v3"
+GENERATIVE_MODEL_FORMAT = "gravion-generative-v1"
 LEGACY_V2_MODEL_FORMAT = "gravion-core-local-v2"
 LEGACY_MODEL_FORMAT = "gravion-core-local-v1"
 CORE_ARCHITECTURE = "sparse n-gram embedding + direct linear softmax classifier"
@@ -205,6 +211,19 @@ def _transition_parameter_count(artifact: Mapping[str, object]) -> int:
     return total
 
 
+def _numeric_leaf_count(value: object, _depth: int = 0) -> int:
+    """Count numeric leaves in a nested weights structure (bounded)."""
+    if _depth > 8:
+        return 0
+    if _is_number(value):
+        return 1
+    if isinstance(value, Mapping):
+        return sum(_numeric_leaf_count(v, _depth + 1) for v in value.values())
+    if isinstance(value, (list, tuple)):
+        return sum(_numeric_leaf_count(v, _depth + 1) for v in value)
+    return 0
+
+
 def count_parameters(artifact: Mapping[str, object]) -> int:
     """Count numeric weights stored in a Gravion Core artifact.
 
@@ -216,6 +235,11 @@ def count_parameters(artifact: Mapping[str, object]) -> int:
     biases, and transition weights. Class strings, prompts, hashes,
     and metadata are not counted.
     """
+
+    if artifact.get("format") == GENERATIVE_MODEL_FORMAT:
+        # Tiny generative artifacts store every parameter as a numeric
+        # leaf under "weights" (quantized matrices, scales, biases).
+        return _numeric_leaf_count(artifact.get("weights", {}))
 
     if artifact.get("format") == CORE_MODEL_FORMAT:
         features = artifact.get("features")
@@ -261,6 +285,11 @@ def count_parameters(artifact: Mapping[str, object]) -> int:
 
 
 def _weights_payload(artifact: Mapping[str, object]) -> dict[str, object]:
+    if artifact.get("format") == GENERATIVE_MODEL_FORMAT:
+        return {
+            "architecture": artifact.get("architecture", ""),
+            "weights": artifact.get("weights", {}),
+        }
     if artifact.get("format") == CORE_MODEL_FORMAT:
         return {
             "features": artifact.get("features", []),
