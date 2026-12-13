@@ -4749,3 +4749,63 @@ def test_severity_bare_frostmist_rainmist_fogbank_mistbank_hailmist_sleetmist_fr
     assert parse_severity("icespell: 9") is None
     assert parse_severity("icehaze: high") == "high"
     assert parse_severity("hailfront: high") == "high"
+
+
+def test_severity_bare_sleetfront_rainfront_fogfront_mistfront_thunderfront_stormfront_windfront_heatfront_warmspell_hotspell_rainspell_stormspell_windspell_thunderspell_coldsnap_heatsnap_warmsnap_hotsnap_rainsnap_stormsnap_labels():
+
+    # Regression: bare sleetfront/rainfront/fogfront/mistfront/thunderfront/stormfront/windfront/heatfront/warmspell/hotspell/rainspell/stormspell/windspell/thunderspell/coldsnap/heatsnap/warmsnap/hotsnap/rainsnap/stormsnap labels recorded no
+    # severity; they name ice or frozen ground of the whole, the
+    # extent of the property, as fragment already does.
+    assert parse_severity("sleetfront: high") == "high"
+    assert parse_severity("rainfront: critical") == "critical"
+    assert parse_severity("fogfront: severe") == "high"
+    assert parse_severity("mistfront: medium") == "medium"
+    assert parse_severity("thunderfront: low") == "low"
+    assert parse_severity("stormfront: moderate") == "moderate"
+    assert parse_severity("windfront: high") == "high"
+    assert parse_severity("heatfront: critical") == "critical"
+    assert parse_severity("warmspell: severe") == "high"
+    assert parse_severity("hotspell: medium") == "medium"
+    assert parse_severity("rainspell: low") == "low"
+    assert parse_severity("stormspell: moderate") == "moderate"
+    assert parse_severity("windspell: high") == "high"
+    assert parse_severity("thunderspell: critical") == "critical"
+    assert parse_severity("coldsnap: severe") == "high"
+    assert parse_severity("heatsnap: medium") == "medium"
+    assert parse_severity("warmsnap: low") == "low"
+    assert parse_severity("hotsnap: moderate") == "moderate"
+    assert parse_severity("rainsnap: high") == "high"
+    assert parse_severity("stormsnap: critical") == "critical"
+
+    # Other axes and labels naming no level state none.
+    assert parse_severity("sensitivity sleetfront: high") is None
+    assert parse_severity("priority windfront: high") is None
+    assert parse_severity("urgency windspell: high") is None
+    assert parse_severity("confidence stormsnap: high") is None
+    assert parse_severity("likelihood thunderspell: high") is None
+    assert parse_severity("sensitivity warmspell: high") is None
+    assert parse_severity("sleetfront: shown") is None
+    assert parse_severity("rainfront: named") is None
+    assert parse_severity("fogfront: plain") is None
+    assert parse_severity("mistfront: shown") is None
+    assert parse_severity("thunderfront: named") is None
+    assert parse_severity("stormfront: plain") is None
+    assert parse_severity("windfront: shown") is None
+    assert parse_severity("heatfront: named") is None
+    assert parse_severity("warmspell: plain") is None
+    assert parse_severity("hotspell: shown") is None
+    assert parse_severity("rainspell: named") is None
+    assert parse_severity("stormspell: plain") is None
+    assert parse_severity("windspell: shown") is None
+    assert parse_severity("thunderspell: named") is None
+    assert parse_severity("coldsnap: plain") is None
+    assert parse_severity("heatsnap: shown") is None
+    assert parse_severity("warmsnap: named") is None
+    assert parse_severity("hotsnap: plain") is None
+    assert parse_severity("rainsnap: shown") is None
+    assert parse_severity("stormsnap: named") is None
+    assert parse_severity("sleetfront: 9") is None
+    assert parse_severity("windfront: 9") is None
+    assert parse_severity("stormsnap: 9") is None
+    assert parse_severity("frostmist: high") == "high"
+    assert parse_severity("icespell: high") == "high"
