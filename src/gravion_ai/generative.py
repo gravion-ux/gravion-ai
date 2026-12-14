@@ -78,9 +78,133 @@ def _dequantize_rows(rows: list, scales: list) -> list[list[float]]:
             for row, scale in zip(rows, scales)]
 
 
+def _conv_image_weights(artifact: dict) -> tuple[dict, dict]:
+    """Decode the convolutional (depthwise-separable) Canvas weights."""
+    w = artifact["weights"]
+    meta = artifact["meta"]
+    # conv_fc / conv_film are stored [out][in]; _matvec wants [in][out].
+    fc_rows = _dequantize_rows(w["conv_fc"], w["conv_fc_scales"])
+    decoded = {"arch": "conv-separable-v1",
+               "fc": [list(col) for col in zip(*fc_rows)],
+               "fc_bias": [float(v) for v in w["conv_fc_bias"]],
+               "stages": []}
+    for i in range(len(meta["channels"]) - 1):
+        decoded["stages"].append((
+            _dequantize_rows(w[f"conv_dw{i}"], w[f"conv_dw{i}_scales"]),
+            [float(v) for v in w[f"conv_dw{i}_bias"]],
+            _dequantize_rows(w[f"conv_pw{i}"], w[f"conv_pw{i}_scales"]),
+            [float(v) for v in w[f"conv_pw{i}_bias"]]))
+    film_rows = _dequantize_rows(w["conv_film"], w["conv_film_scales"])
+    decoded["film"] = [list(col) for col in zip(*film_rows)]
+    decoded["film_bias"] = [float(v) for v in w["conv_film_bias"]]
+    decoded["out"] = (
+        _dequantize_rows(w["conv_dw_out"], w["conv_dw_out_scales"]),
+        [float(v) for v in w["conv_dw_out_bias"]],
+        _dequantize_rows(w["conv_pw_out"], w["conv_pw_out_scales"]),
+        [float(v) for v in w["conv_pw_out_bias"]])
+    return meta, decoded
+
+
+def _depthwise(planes, kernels, bias, size):
+    """3x3 depthwise conv, zero padding; planes are flat lists."""
+    out = []
+    for plane, kernel, b in zip(planes, kernels, bias):
+        acc = [b] * (size * size)
+        for tap in range(9):
+            dy, dx = tap // 3 - 1, tap % 3 - 1
+            weight = kernel[tap]
+            if weight == 0.0:
+                continue
+            for y in range(size):
+                sy = y + dy
+                if sy < 0 or sy >= size:
+                    continue
+                src = plane[sy * size:(sy + 1) * size]
+                base = y * size
+                if dx == 0:
+                    seg = acc[base:base + size]
+                    acc[base:base + size] = [
+                        a + weight * s for a, s in zip(seg, src)]
+                elif dx == 1:
+                    seg = acc[base:base + size - 1]
+                    acc[base:base + size - 1] = [
+                        a + weight * s for a, s in zip(seg, src[1:])]
+                else:
+                    seg = acc[base + 1:base + size]
+                    acc[base + 1:base + size] = [
+                        a + weight * s for a, s in zip(seg, src[:-1])]
+        out.append(acc)
+    return out
+
+
+def _pointwise(planes, matrix, bias):
+    """1x1 conv: per-pixel channel mixing via scaled plane adds."""
+    out = []
+    for row, b in zip(matrix, bias):
+        acc = [b] * len(planes[0])
+        for weight, plane in zip(row, planes):
+            if weight != 0.0:
+                acc = [a + weight * p for a, p in zip(acc, plane)]
+        out.append(acc)
+    return out
+
+
+def _relu_planes(planes):
+    return [[v if v > 0.0 else 0.0 for v in plane] for plane in planes]
+
+
+def _upsample2(planes, size):
+    out = []
+    for plane in planes:
+        big = [0.0] * (size * 2 * size * 2)
+        for y in range(size):
+            row = plane[y * size:(y + 1) * size]
+            wide = [v for v in row for _ in (0, 1)]
+            base = y * 2 * size * 2
+            big[base:base + size * 2] = wide
+            big[base + size * 2:base + size * 4] = wide
+        out.append(big)
+    return out
+
+
+def _conv_decode(meta, w, latent, cond):
+    channels = meta["channels"]
+    flat = _matvec(w["fc"], latent + cond, w["fc_bias"])
+    size = meta["image_edge"] // 8
+    per = size * size
+    planes = _relu_planes(
+        [flat[i * per:(i + 1) * per] for i in range(channels[0])])
+    film = _matvec(w["film"], cond, w["film_bias"])
+    pos = 0
+    for i, (dw, dw_bias, pw, pw_bias) in enumerate(w["stages"]):
+        if i < len(w["stages"]) - 1:
+            planes = _upsample2(planes, size)
+            size *= 2
+        planes = _relu_planes(_depthwise(planes, dw, dw_bias, size))
+        planes = _pointwise(planes, pw, pw_bias)
+        ch = channels[i + 1]
+        planes = [[max(0.0, v * (1 + 0.5 * math.tanh(film[pos + j]))
+                        + film[pos + ch + j]) for v in plane]
+                  for j, plane in enumerate(planes)]
+        pos += 2 * ch
+    dw, dw_bias, pw, pw_bias = w["out"]
+    planes = _relu_planes(_depthwise(planes, dw, dw_bias, size))
+    planes = _pointwise(planes, pw, pw_bias)
+    if size != meta["image_edge"] or len(planes) != 3:
+        raise ValueError("stored image weights shape mismatch")
+    pixels = bytearray(size * size * 3)
+    for ch in range(3):
+        for i, v in enumerate(planes[ch]):
+            pixels[i * 3 + ch] = max(
+                0, min(255, round(255.0 / (1.0 + math.exp(-v)))))
+    return bytes(pixels), size
+
+
 @lru_cache(maxsize=1)
 def _image_weights() -> tuple[dict, dict]:
     artifact = _load_artifact("gravion-canvas")
+    if artifact["meta"].get("arch") == "conv-separable-v1":
+        return _conv_image_weights(artifact)
     w = artifact["weights"]
     decoded = {
         "in": _dequantize(w["decoder_in"], w["decoder_in_scale"]),
@@ -131,8 +255,16 @@ def generate_thumbnail(palette: str = "sunset", seed: int | None = None,
     rng = random.Random(0 if seed is None else int(seed))
     # 0.75 sampling temperature: full-variance samples read
     # blurrier (measured gradient energy drops ~12% at 1.0).
-    latent = [rng.gauss(0.0, 0.75) for _ in range(meta["latent"])]
+    latent = [rng.gauss(0.0, 0.65 if w.get("arch") else 0.75)
+              for _ in range(meta["latent"])]
     cond = [1.0 if name == palette else 0.0 for name in palettes]
+    if w.get("arch") == "conv-separable-v1":
+        pixels, edge = _conv_decode(meta, w, latent, cond)
+        thumb = Image.frombytes("RGB", (edge, edge), pixels)
+        if size == edge:
+            return thumb
+        return thumb.resize((size, size), Image.LANCZOS).filter(
+            ImageFilter.UnsharpMask(radius=2, percent=85, threshold=2))
     hidden = [max(0.0, v) for v in _matvec(w["in"], latent + cond,
                                            w["in_bias"])]
     if "mid" in w:

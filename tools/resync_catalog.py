@@ -126,7 +126,7 @@ def resync_catalog(catalog_path: Path = CATALOG,
         records.append(record)
     if write:
         catalog_path.write_text(
-            json.dumps(catalog, indent=4, sort_keys=True) + "\n", encoding="utf-8"
+            json.dumps(catalog, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
     return records
 

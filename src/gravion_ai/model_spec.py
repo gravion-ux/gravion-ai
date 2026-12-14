@@ -47,6 +47,7 @@ ARCHITECTURES = frozenset({
     "sparse-ngram-linear",
     "conditional-latent-decoder",
     "conditional-latent-decoder-basis",
+    "conditional-conv-latent-decoder",
     "recurrent-melody",
 })
 
@@ -60,6 +61,10 @@ ARCHITECTURE_DETAILS = {
     "conditional-latent-decoder-basis": (
         "conditional latent decoder, low-rank spatial "
         "basis head (CPU-trained)"
+    ),
+    "conditional-conv-latent-decoder": (
+        "conditional convolutional latent decoder, "
+        "depthwise-separable (CPU-trained)"
     ),
     "recurrent-melody": (
         "recurrent melody model (tiny, CPU-trained)"
@@ -310,6 +315,10 @@ def _derive_generative_spec(
         )
 
     hidden = meta.get("hidden")
+    if not isinstance(hidden, int) or hidden <= 0:
+        channels = meta.get("channels")
+        if isinstance(channels, list) and channels:
+            hidden = max(int(c) for c in channels)
     if not isinstance(hidden, int) or hidden <= 0:
         raise CatalogError(f"{model_id}: generative meta has no hidden size")
     if model_id == "gravion-canvas":

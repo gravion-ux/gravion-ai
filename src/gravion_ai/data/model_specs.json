@@ -1,5 +1,6 @@
 {
   "comment": "The Gravion model specifications. Every measured field \u2014 architecture, embedding width, vocabulary and class counts, storage dtype, quantization method and the parameter count \u2014 is computed from the shipped weight artifacts; the licence, the specification version and the optional base-model lineage are declared. Regenerate with `python tools/build_model_specs.py`; the test suite fails if this file drifts away from the artifacts.",
+  "version": 1,
   "specs": [
     {
       "id": "gravion-core",
@@ -428,28 +429,28 @@
     },
     {
       "id": "gravion-canvas",
-      "parameter_count": 942851,
-      "architecture": "conditional-latent-decoder-basis",
-      "architecture_detail": "conditional latent decoder, low-rank spatial basis head (CPU-trained)",
-      "hidden_size": 320,
+      "parameter_count": 185038,
+      "architecture": "conditional-conv-latent-decoder",
+      "architecture_detail": "conditional convolutional latent decoder, depthwise-separable (CPU-trained)",
+      "hidden_size": 64,
       "vocab_size": 16,
-      "feature_count": 64,
+      "feature_count": 40,
       "output_classes": 12288,
       "dtype": "int8",
       "quantization": "symmetric-int8",
       "parameters_by_dtype": {
-        "int8": 929792,
-        "float32": 13059
+        "int8": 175688,
+        "float32": 9350
       },
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
       "version": "1.0.0",
       "base_model": null,
       "base_model_relation": null,
-      "trained_from": "Gravion-owned synthetic data (tools/train_generative.py)",
-      "dataset_sha256": "212c103919e14385df34d7f8381d8b0bd1f901a118429d59f2c7710b3a8db566",
-      "weights_sha256": "472570e6101d9e13eb1993e7988a0a77eac2824c5d5108a1bb71bdf04225cf3e",
-      "spec_digest": "80d20f5bf1f74406100bcac27b7fcdc064ddc4752b93b80fc28ea6a3ee7ab1ee"
+      "trained_from": "generated sharp palette scenes + free-to-use real photos (picsum/Unsplash) + Gravion procedural scenes",
+      "dataset_sha256": "270a02b5bcbf66d6b0d5aca5ce974f98a8621483a46da773b8a419cff84266a7",
+      "weights_sha256": "060ea62be40f73e77dc7a7cce85f798bf8d1f57049bde972aa238db0660c31a7",
+      "spec_digest": "4000e0d614b1b2e45f2428d80285d5c5e9bebe8c9016b4a968c879a39b2c9fd6"
     },
     {
       "id": "gravion-melody",
@@ -476,6 +477,5 @@
       "weights_sha256": "542150899ada844935ba5d5797f556661a6e1a397948c9adf43efa5f8e5da72d",
       "spec_digest": "fa1ee5b75123d584ee0d9fe6450a81c957db205a496e665d5f09545a49b452d6"
     }
-  ],
-  "version": 1
+  ]
 }

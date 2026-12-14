@@ -141,24 +141,24 @@ def test_music_module_compose_local(tmp_path):
 
 
 def test_canvas_scale_up_shape_and_palettes():
-    """Canvas v3 (sharp): native 64x64, 16 palettes, rank-64 basis."""
+    """Canvas conv: native 64x64, 16 palettes, separable decoder."""
     artifact = _artifact("gravion-canvas")
     meta = artifact["meta"]
     assert meta["image_edge"] == 64
-    assert meta["latent"] == 48
-    assert meta["rank"] == 64
+    assert meta["latent"] == 24
+    assert meta["arch"] == "conv-separable-v1"
+    assert meta["channels"] == [64, 48, 32, 24, 24]
     assert len(meta["palettes"]) == 16
     assert "aurora" in meta["palettes"]
     assert meta["training_examples"] >= 12000
-     # Rank 24 -> 64 basis after the v2 output read as blurry:
-    # ~9x the first generation's 102,274 stored parameters.
-    assert 8 * 102274 <= artifact["parameter_count"] <= 11 * 102274
+    # Separable conv is compact: far fewer stored parameters than
+    # the old rank-64 basis head (942,851) for sharper texture.
+    assert 150000 <= artifact["parameter_count"] <= 220000
     weights = artifact["weights"]
-    assert len(weights["decoder_out"]) == meta["rank"]
-    assert len(weights["decoder_out"][0]) == 64 * 64 * 3
-    assert len(weights["decoder_out_scales"]) == meta["rank"]
-    assert len(weights["decoder_in"]) == meta["latent"] + 16
-    assert len(weights["decoder_mid"]) == meta["hidden"]
+    assert len(weights["conv_fc"]) == 64 * 8 * 8
+    assert len(weights["conv_fc"][0]) == meta["latent"] + 16
+    assert len(weights["conv_film"]) == sum(meta["channels"][1:]) * 2
+    assert len(weights["conv_pw_out"]) == 3
 
 
 def test_canvas_native_64_and_every_palette_paints():

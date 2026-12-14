@@ -105,7 +105,7 @@ def main() -> int:
         "specs": specs,
     }
     OUTPUT.write_text(
-        json.dumps(document, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(document, indent=2) + "\n", encoding="utf-8"
     )
     print(f"wrote {len(specs)} model specs to {OUTPUT}")
     for spec in specs:
