@@ -454,18 +454,18 @@
     },
     {
       "id": "gravion-melody",
-      "parameter_count": 39092,
+      "parameter_count": 70628,
       "architecture": "recurrent-melody",
       "architecture_detail": "recurrent melody model (tiny, CPU-trained)",
-      "hidden_size": 96,
+      "hidden_size": 128,
       "vocab_size": 15,
-      "feature_count": 32,
+      "feature_count": 48,
       "output_classes": 15,
       "dtype": "int8",
       "quantization": "symmetric-int8",
       "parameters_by_dtype": {
-        "int8": 38784,
-        "float32": 308
+        "int8": 70224,
+        "float32": 404
       },
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
@@ -473,9 +473,9 @@
       "base_model": null,
       "base_model_relation": null,
       "trained_from": "Gravion-owned synthetic data (tools/train_generative.py)",
-      "dataset_sha256": "1edd65002a30dd424dd753b0f315347e3cbc86cc43c34dda03e64ea98bdff490",
-      "weights_sha256": "542150899ada844935ba5d5797f556661a6e1a397948c9adf43efa5f8e5da72d",
-      "spec_digest": "fa1ee5b75123d584ee0d9fe6450a81c957db205a496e665d5f09545a49b452d6"
+      "dataset_sha256": "ef2715a5f8bfac22c0a39b565285fe7186d70450cc3d3a79d60d3a4b3bcf247b",
+      "weights_sha256": "7fa59e373603f5549d52591a2d6ed7ad4b43f76e169fac0afaa531957b8c0dfe",
+      "spec_digest": "ab8e1a6add58d5bd8d0c0c70666f6751b6bb2a8fba9d28f097d9b0897e119c58"
     }
   ]
 }

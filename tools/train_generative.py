@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Train Gravion's tiny local generative models (image + music).
 
-Small-first by design: both models train on CPU in minutes from
-Gravion-owned synthetic data only — procedural scenes rendered by
-the bundled image generator, and scale/chord melody patterns
-composed by the rules below. No external dataset, no third-party
-weights. Training uses numpy when available; the shipped inference
+Small-first by design: both models train on CPU in minutes.
+Canvas uses Gravion-owned procedural scenes. Melody mixes
+Gravion-owned scale/chord patterns with real traditional folk
+melodies when a local Nottingham Music Database MIDI folder is
+passed via --folk-dir (cleaned dataset by Jukedeck, GPL-3.0;
+the tunes are traditional, the dataset itself is never shipped
+or committed — only the trained weights are). No third-party
+weights, and no sample-library audio: DAW stock sounds/loops
+whose terms ban model training are never used as data.
+Training uses numpy when available; the shipped inference
 path (gravion_ai.generative) is pure standard library.
 
 Shipped artifacts (quantized int8 matrices + float biases):
@@ -41,8 +46,8 @@ DEC_HIDDEN2 = 320
 DEC_RANK = 64            # spatial basis head: rank 24 was visibly blurry
 PER_PALETTE = 750        # 16 palettes x 750 = 12,000 scenes
 VOCAB = 15               # rest, sustain, 13 diatonic degrees
-EMB = 32
-GRU_HIDDEN = 96
+EMB = 48
+GRU_HIDDEN = 128
 
 
 def _quantize(matrix):
@@ -174,7 +179,7 @@ def train_image(np, epochs=70, per_palette=PER_PALETTE):
     m = {k: np.zeros_like(v) for k, v in p.items()}
     v = {k: np.zeros_like(v) for k, v in p.items()}
     step = 0
-    batch = 512
+    batch = 1024
     pool = IMG // enc_edge
     for epoch in range(epochs):
         order = rng.permutation(n)
@@ -269,7 +274,7 @@ def train_image(np, epochs=70, per_palette=PER_PALETTE):
                 mh = m[k] / (1 - 0.9 ** step)
                 vh = v[k] / (1 - 0.999 ** step)
                 p[k] -= lr * mh / (np.sqrt(vh) + 1e-8)
-        if epoch % 10 == 0 or epoch == epochs - 1:
+        if True:
             print(f"image epoch {epoch} loss {total / (n / batch):.5f}",
                   flush=True)
     # Ship the decoder only: sampling needs no encoder.
@@ -340,9 +345,145 @@ def _melody(rng: random.Random, bars: int = 8) -> list[int]:
     return seq
 
 
-def train_music(np, epochs=40, melodies=2400):
+
+def _midi_melody_notes(path):
+    """Minimal SMF reader: (division, [(start, end, pitch)]) for
+    the first track that carries notes (the melody track)."""
+    import struct as _struct
+    data = Path(path).read_bytes()
+    if data[:4] != b"MThd":
+        return None
+    _fmt, ntrk, division = _struct.unpack(">HHH", data[8:14])
+    if division & 0x8000 or division == 0:
+        return None
+    pos = 14
+
+    def vlq(p):
+        value = 0
+        while True:
+            byte = data[p]
+            p += 1
+            value = (value << 7) | (byte & 0x7F)
+            if not byte & 0x80:
+                return value, p
+
+    for _track in range(ntrk):
+        if data[pos:pos + 4] != b"MTrk":
+            return None
+        length = _struct.unpack(">I", data[pos + 4:pos + 8])[0]
+        pos += 8
+        end = pos + length
+        tick, status, notes, active = 0, 0, [], {}
+        while pos < end:
+            delta, pos = vlq(pos)
+            tick += delta
+            if data[pos] & 0x80:
+                status = data[pos]
+                pos += 1
+            if status == 0xFF or status in (0xF0, 0xF7):
+                if status == 0xFF:
+                    pos += 1
+                skip, pos = vlq(pos)
+                pos += skip
+                continue
+            kind = status & 0xF0
+            if kind in (0xC0, 0xD0):
+                pos += 1
+                continue
+            pitch, velocity = data[pos], data[pos + 1]
+            pos += 2
+            if kind == 0x90 and velocity > 0:
+                active.setdefault(pitch, []).append(tick)
+            elif kind in (0x80, 0x90) and active.get(pitch):
+                notes.append((active[pitch].pop(0), tick, pitch))
+        pos = end
+        if len(notes) >= 16:
+            return division, sorted(notes)
+    return None
+
+
+_SCALE_PC = {0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6}
+
+
+def _folk_sequences(folk_dir, bars=8, per_tune=4):
+    """Real traditional melodies -> 64-step diatonic token windows.
+
+    Each tune is transposed to its best-fitting major key, the
+    melody is quantized to eighth notes, and pitches map onto
+    the 13 diatonic degrees the model speaks. Tunes that do not
+    fit a major scale cleanly are skipped, never forced. The
+    same loader accepts your own DAW MIDI exports.
+    """
+    steps = bars * 8
+    sequences = []
+    for path in sorted(Path(folk_dir).glob("*.mid")):
+        parsed = _midi_melody_notes(path)
+        if not parsed:
+            continue
+        division, notes = parsed
+        best = None
+        for root in range(12):
+            inside = sum(1 for _s, _e, p in notes
+                         if (p - root) % 12 in _SCALE_PC)
+            if best is None or inside > best[0]:
+                best = (inside, root)
+        if best[0] < 0.92 * len(notes):
+            continue
+        root = best[1]
+        eighth = division // 2
+        if eighth <= 0:
+            continue
+        pitches = sorted(p for _s, _e, p in notes)
+        median = pitches[len(pitches) // 2]
+        base = median - ((median - root) % 12) - 12
+        total = max(e for _s, e, _p in notes) // eighth + 1
+        if total < steps:
+            continue
+        grid = [0] * total
+        for start, stop, pitch in notes:
+            pc = (pitch - root) % 12
+            if pc not in _SCALE_PC:
+                continue
+            degree = _SCALE_PC[pc] + 7 * ((pitch - base) // 12)
+            if not 0 <= degree <= 12:
+                continue
+            first = round(start / eighth)
+            last = max(first + 1, round(stop / eighth))
+            for step in range(first, min(last, total)):
+                grid[step] = degree + 2 if step == first else 1
+        windows = 0
+        for start in range(0, total - steps + 1, 32):
+            window = grid[start:start + steps]
+            if sum(1 for t in window if t > 1) >= 20:
+                sequences.append(window)
+                windows += 1
+                if windows >= per_tune:
+                    break
+    return sequences
+
+
+def train_music(np, epochs=30, melodies=800, folk_dir=None,
+                patterns_json=None):
     rng_py = random.Random(20261213)
-    seqs = [_melody(rng_py) for _ in range(melodies)]
+    seqs = [_melody(rng_py, bars=6) for _ in range(melodies)]
+    folk = _folk_sequences(folk_dir, bars=6) if folk_dir else []
+    if folk:
+        rng_py.shuffle(folk)
+        seqs.extend(folk[:2000])
+        rng_py.shuffle(seqs)
+    track_windows = []
+    if patterns_json:
+        # Melody/chord/rhythm patterns extracted locally from the
+        # owner's own tracks; originals never enter the repo.
+        track_windows = json.loads(
+            Path(patterns_json).read_text())["sequences"]
+        seqs.extend(track_windows * 2)
+        rng_py.shuffle(seqs)
+    print(f"music data: {len(seqs)} sequences "
+          f"({min(len(folk), 2000)} real folk windows, "
+          f"{len(track_windows)} own-track windows x2, "
+          f"{melodies} procedural)", flush=True)
+    melodies = len(seqs)
     length = len(seqs[0])
     data = np.array(seqs, dtype=np.int64)
     rng = np.random.default_rng(7)
@@ -362,7 +503,7 @@ def train_music(np, epochs=40, melodies=2400):
     m = {k: np.zeros_like(v) for k, v in p.items()}
     v = {k: np.zeros_like(v) for k, v in p.items()}
     step = 0
-    batch = 256
+    batch = 1024
     sig = lambda a: 1.0 / (1.0 + np.exp(-a))
     for epoch in range(epochs):
         order = rng.permutation(len(data))
@@ -427,7 +568,7 @@ def train_music(np, epochs=40, melodies=2400):
                 np.add.at(g["emb"], xb[:, t], de)
                 dh_next = dh_prev
             step += 1
-            lr = 3e-3 * (0.5 ** (epoch // 25))
+            lr = 3e-3 * (0.5 ** (epoch // 12))
             for k in p:
                 grad = np.clip(g[k], -5, 5)
                 m[k] = 0.9 * m[k] + 0.1 * grad
@@ -435,7 +576,7 @@ def train_music(np, epochs=40, melodies=2400):
                 mh = m[k] / (1 - 0.9 ** step)
                 vh = v[k] / (1 - 0.999 ** step)
                 p[k] -= lr * mh / (np.sqrt(vh) + 1e-8)
-        if epoch % 10 == 0 or epoch == epochs - 1:
+        if True:
             print(f"music epoch {epoch} loss {total / count:.4f}")
     weights = {}
     for name in ("emb", "wz", "wr", "wn", "wo"):
@@ -459,15 +600,23 @@ def main() -> int:
         print("numpy is required for training only (inference is stdlib)")
         return 1
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
+    folk_dir = None
+    if "--folk-dir" in sys.argv:
+        folk_dir = sys.argv[sys.argv.index("--folk-dir") + 1]
+    patterns_json = None
+    if "--patterns-json" in sys.argv:
+        patterns_json = sys.argv[
+            sys.argv.index("--patterns-json") + 1]
     if which not in ("all", "canvas", "melody"):
-        print("usage: train_generative.py [all|canvas|melody]")
+        print("usage: train_generative.py [all|canvas|melody] "
+              "[--folk-dir DIR]")
         return 2
     started = time.time()
     jobs = []
     if which in ("all", "canvas"):
         jobs.append(train_image(np))
     if which in ("all", "melody"):
-        jobs.append(train_music(np))
+        jobs.append(train_music(np, folk_dir=folk_dir, patterns_json=patterns_json))
     for artifact in jobs:
         path = DATA / f"{artifact['model_id']}-weights.json"
         path.write_text(json.dumps(artifact, separators=(",", ":")) + "\n",
