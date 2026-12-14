@@ -107,6 +107,31 @@ def test_cyber_instantiates_and_answers():
         ("triage it now", TASK_TRIAGE),
         ("report it to the team", TASK_REPORT),
         ("do not triage it, analyse it first", TASK_ANALYSE),
+        # Regression (14 Dec 2026 cyber sprint): a severity
+        # ask or validity verdict aimed at a named plugin
+        # finding fell through to analysis, so the brief
+        # never asked for the triage verdict.
+        ("how severe is this unauthenticated option update", TASK_TRIAGE),
+        ("what severity is this idor", TASK_TRIAGE),
+        ("rate the severity of this finding", TASK_TRIAGE),
+        ("assess the severity of this webhook replay issue", TASK_TRIAGE),
+        ("score this finding", TASK_TRIAGE),
+        ("is this finding valid", TASK_TRIAGE),
+        ("validate this broken access control finding", TASK_TRIAGE),
+        # A vendor disclosure write-up is a report.
+        ("prepare a vendor disclosure for this finding", TASK_REPORT),
+        ("write a disclosure for this idor", TASK_REPORT),
+        ("summarise this finding for the vendor", TASK_REPORT),
+        # General questions name no item and stay analysis.
+        ("what is a severity rating", TASK_ANALYSE),
+        ("explain how severe stored xss can be", TASK_ANALYSE),
+        ("explain the disclosure process", TASK_ANALYSE),
+        ("summarise this finding", TASK_ANALYSE),
+        ("validate input handling in this plugin", TASK_ANALYSE),
+        (
+            "do not rate the severity of this finding, just explain it",
+            TASK_ANALYSE,
+        ),
     ],
 )
 def test_detect_task(prompt, expected):
@@ -6178,3 +6203,37 @@ def test_severity_bare_fogheatwavestorm_mistheatwavestorm_thundercoldwavestorm_s
     assert parse_severity("windlightningstorm: 9") is None
     assert parse_severity("thundertsunamistorm: high") == "high"
     assert parse_severity("stormavalanchestorm: high") == "high"
+def test_shield_seed_covers_plugin_vuln_classes():
+    # 14 Dec 2026 cyber sprint: the shield seed had zero
+    # plugin/nonce/capability/webhook/price rows, so the six
+    # CMS-plugin classes below matched no trained class.
+    # Each class must keep detection and remediation shapes,
+    # in generic pattern words only.
+    import json
+
+    seed = (
+        Path(__file__).resolve().parent.parent
+        / "src"
+        / "gravion_ai"
+        / "data"
+        / "gravion-shield-seed.jsonl"
+    )
+    rows = [json.loads(line) for line in seed.read_text().splitlines()]
+    blob = " ".join(
+        row["prompt"] + " " + row["completion"] for row in rows
+    ).lower()
+    for term in (
+        "broken access control",
+        "capability",
+        "nonce",
+        "unauthenticated option update",
+        "stored cross-site scripting",
+        "idor",
+        "webhook replay",
+        "idempotent",
+        "price manipulation",
+        "recalculating",
+    ):
+        assert term in blob, term
+    prompts = [row["prompt"] for row in rows]
+    assert len(prompts) == len(set(prompts))

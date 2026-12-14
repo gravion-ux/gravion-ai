@@ -23,7 +23,10 @@ and adding deterministic logic of its own:
    request), while a creation verb ("file a report") still
    counts as a report request. A negated verb rules its task
    out ("do not triage this alert, just analyse it" is
-   analysis). Anything else is analysis.
+   analysis). A severity ask or validity verdict aimed at a
+   named finding ("how severe is this option update", "is
+   this finding valid") is triage, and a vendor disclosure
+   write-up is a report. Anything else is analysis.
 
 2. **Indicator extraction.** Indicators of compromise named in the
    request are extracted deterministically and recorded in the
@@ -352,6 +355,19 @@ _REPORT_RES = (
         r"\b(?:file|create|open|raise) (?:a|the)\b[^.?!]*\bticket\b"
     ),
     re.compile(r"\bdocument (?:this|the|that)\b"),
+    # A vendor disclosure/advisory write-up is a report by
+    # another name ("prepare a vendor disclosure for this
+    # finding", "write a disclosure for this idor" fell
+    # through to analysis), as is a finding summary aimed
+    # at the vendor or client who must act on it.
+    re.compile(
+        r"\b(?:write|draft|prepare|file|create) (?:a|the)\b"
+        r"[^.?!]*\b(?:disclosure|advisory)\b"
+    ),
+    re.compile(
+        r"\b(?:summarise|summarize)\b[^.?!]*\b" + _ITEM + r"\b"
+        r"[^.?!]*\bfor the (?:vendor|client|maintainer)\b"
+    ),
     re.compile(_NOUN_PREFIX + r"(?<!triage )\breport\b[^.?!]*\b" + _ITEM + r"\b"),
     re.compile(_NOUN_PREFIX + r"(?<!triage )\breport\b[^.?!]*" + _INDICATOR_HINT),
 )
@@ -380,6 +396,40 @@ _TRIAGE_VERB_RES = (
     ),
     re.compile(r"\bmark\b[^.?!]*\bfalse positive\b"),
     re.compile(r"\b(?:is|are) (?:this|that|it)\b[^.?!]*\bfalse positive\b"),
+    # A validity verdict on a named finding is the same
+    # triage decision ("is this finding valid", "validate
+    # this broken access control finding" fell through to
+    # analysis, so the brief never asked for the verdict).
+    re.compile(
+        r"\b(?:is|are) (?:this|that|it)\b[^.?!]*\bvalid\b"
+    ),
+    re.compile(
+        r"\bvalidate (?:this|that|the)\b"
+        r"|\bvalidate\b[^.?!]*\b(?:findings?|issues?|alerts?"
+        r"|vulnerabilit(?:y|ies))\b"
+    ),
+)
+
+# Asking how severe a named finding is, or asking for it to
+# be rated/scored, asks for the triage verdict, not a general
+# explanation ("how severe is this unauthenticated option
+# update", "rate the severity of this finding" fell through
+# to analysis). The patterns stay aimed at a specific item:
+# a general "what is a severity rating" names no item and
+# remains analysis.
+_SEVERITY_ASK_RES = (
+    re.compile(
+        r"\bhow (?:severe|serious|critical|bad) is (?:this|that|the)\b"
+    ),
+    re.compile(
+        r"\bwhat(?:'s| is)? (?:the )?severity\b[^.?!]*\b(?:this|that)\b"
+    ),
+    re.compile(
+        r"\b(?:rate|assess|score|grade|classify)\b[^.?!]*\bseverity\b"
+    ),
+    re.compile(
+        r"\b(?:rate|score|grade)\b[^.?!]*\b" + _ITEM + r"\b"
+    ),
 )
 
 # A negated task verb rules its task out, mirroring the agentic
@@ -419,6 +469,12 @@ def detect_task(prompt: str) -> str:
     if text.startswith(_TRIAGE_PREFIXES):
         return TASK_TRIAGE
     first_word = text.split(None, 1)[0].strip(",:;") if text else ""
+    # A severity ask aimed at a named finding is triage even
+    # though it opens with "how"/"what"; an explicit analysis
+    # verb ("explain how severe this class is") still wins.
+    if first_word not in ("analyse", "analyze", "explain", "describe"):
+        if _has_live_match(_SEVERITY_ASK_RES, text):
+            return TASK_TRIAGE
     if first_word in _ANALYSE_OPENERS:
         return TASK_ANALYSE
     if _has_live_match(_REPORT_RES, text):

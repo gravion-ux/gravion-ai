@@ -150,8 +150,8 @@
             "context_window": 131072,
             "id": "gravion-shield",
             "name": "Gravion Shield",
-            "notes": "Includes local sparse n-gram classifier weights (699,503 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Shield seed corpus (2372 examples, 182 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
-            "parameter_count": 699503,
+            "notes": "Includes local sparse n-gram classifier weights (954,478 parameters counted from stored quantized weights) trained only from the bundled Gravion-owned Gravion Shield seed corpus (2660 examples, 206 answer classes), with deterministic fallback when no confident trained match is available. It runs offline with no network and no API key.",
+            "parameter_count": 954478,
             "status": "available",
             "tiers": [
                 "tier-1-complete",
@@ -160,7 +160,7 @@
                 "tier-4-advanced"
             ],
             "weights_artifact": "data/gravion-shield-weights.json",
-            "weights_sha256": "1d1ea44761229e896593a21605fb832b2cd52d017e265757ef487b8688c91be0",
+            "weights_sha256": "8678fe2edb0e03bf4254827a3e6ffa968070e7bfb4d2d2d3c0351e372e859e43",
             "weights_status": "included"
         },
         {
