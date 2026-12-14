@@ -167,3 +167,23 @@ def test_human_generation_is_deterministic():
     assert a.human_figure and b.human_figure
     assert hashlib.sha256(_png_bytes(a)).hexdigest() == hashlib.sha256(
         _png_bytes(b)).hexdigest()
+
+
+@pytest.mark.parametrize(
+    "prompt,expected",
+    [
+        ("aurora northern lights", "aurora"),
+        ("autumn harvest hills", "autumn"),
+        ("coral reef", "coral"),
+        ("glacier valley", "glacier"),
+        ("lavender violet", "lavender"),
+        ("rose blossom", "rose"),
+        ("teal emerald", "teal"),
+        ("amber wheat", "amber"),
+        # A palette named outright beats subject keywords.
+        ("ocean snow peaks", "ocean"),
+        ("coral lake shore", "coral"),
+    ],
+)
+def test_detect_palette_new_palettes(prompt, expected):
+    assert detect_palette(prompt) == expected

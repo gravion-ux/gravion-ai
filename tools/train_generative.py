@@ -31,10 +31,15 @@ sys.path.insert(0, str(ROOT / "src"))
 
 DATA = ROOT / "src" / "gravion_ai" / "data"
 PALETTES = ["sunset", "ocean", "forest", "night",
-            "desert", "neon", "snow", "meadow"]
-IMG = 16                 # generated thumbnail edge (pixels)
-LATENT = 16
-DEC_HIDDEN = 128
+            "desert", "neon", "snow", "meadow",
+            "aurora", "autumn", "coral", "glacier",
+            "lavender", "rose", "teal", "amber"]
+IMG = 64                 # generated scene edge (pixels)
+LATENT = 32
+DEC_HIDDEN = 256
+DEC_HIDDEN2 = 256
+DEC_RANK = 24            # low-rank spatial basis head (see below)
+PER_PALETTE = 600        # 16 palettes x 600 = 9,600 scenes
 VOCAB = 15               # rest, sustain, 13 diatonic degrees
 EMB = 16
 GRU_HIDDEN = 48
@@ -47,6 +52,21 @@ def _quantize(matrix):
     rows = [[max(-127, min(127, round(v / scale))) for v in row]
             for row in matrix]
     return rows, round(scale, 8)
+
+
+def _quantize_rows(matrix):
+    """float matrix -> (int8 rows, per-row scales).
+
+    The spatial basis head spans very different magnitudes per
+    basis image; one shared scale would crush the quiet rows.
+    """
+    rows, scales = [], []
+    for row in matrix:
+        peak = max(1e-8, max(abs(v) for v in row))
+        scale = peak / 127.0
+        scales.append(round(scale, 8))
+        rows.append([max(-127, min(127, round(v / scale))) for v in row])
+    return rows, scales
 
 
 def _artifact(model_id, architecture, weights, meta):
@@ -79,78 +99,154 @@ def _artifact(model_id, architecture, weights, meta):
 
 # ---------------------------------------------------------------- image
 
-def _image_dataset(np, per_palette=300):
+def _image_dataset(np, per_palette=PER_PALETTE):
+    """Procedural scenes as uint8 (RAM-tight: 9,600 x 64 x 64 x 3
+    is ~118 MB as uint8, ~472 MB as float32)."""
     from gravion_ai.modules.image.generator import generate_image
 
     subjects = ["mountains", "valley", "pine forest", "lake shore",
-                "dunes", "meadow hills", "coast cliffs", "snow peaks"]
-    xs, cs = [], []
+                "dunes", "meadow hills", "coast cliffs", "snow peaks",
+                "river bend", "highland ridge", "island shore",
+                "canyon walls", "rolling hills", "misty peaks",
+                "quiet bay", "pine valley"]
+    xs = np.empty((len(PALETTES) * per_palette, IMG * IMG * 3),
+                  dtype=np.uint8)
+    cs = np.zeros((len(PALETTES) * per_palette, len(PALETTES)),
+                  dtype=np.float32)
+    row = 0
     for pi, palette in enumerate(PALETTES):
         for i in range(per_palette):
             prompt = f"{palette} {subjects[i % len(subjects)]}"
-            img = generate_image(prompt, width=96, height=96,
+            img = generate_image(prompt, width=128, height=128,
                                  quality="draft", seed=1000 * pi + i)
             small = img.image.resize((IMG, IMG))
-            xs.append(np.asarray(small, dtype=np.float32).reshape(-1) / 255.0)
-            one = np.zeros(len(PALETTES), dtype=np.float32)
-            one[pi] = 1.0
-            cs.append(one)
-    return np.stack(xs), np.stack(cs)
+            xs[row] = np.asarray(small, dtype=np.uint8).reshape(-1)
+            cs[row, pi] = 1.0
+            row += 1
+    return xs, cs
 
 
-def train_image(np, epochs=140):
-    rng = np.random.default_rng(20261213)
-    x, c = _image_dataset(np)
+def train_image(np, epochs=64, per_palette=PER_PALETTE):
+    """Conditional VAE; only the decoder ships.
+
+    Decoder: (latent 32 + palette 16) -> 256 -> 256 -> rank-24
+    spatial basis coefficients -> 64x64x3 pixels. A direct
+    256 -> 12,288 head would be 3.1M parameters; the low-rank
+    basis head keeps the shipped model ~3.8x the first
+    generation while painting natively at 64x64, and inference
+    stays a few hundred thousand multiply-adds in pure Python.
+    The training-only encoder reads a 16x16 pooled copy, so CPU
+    training stays in minutes on 4 cores.
+    """
+    rng = np.random.default_rng(20261214)
+    x, c = _image_dataset(np, per_palette=per_palette)
     n, dim = x.shape
     cond = len(PALETTES)
-    enc_h = 192
+    enc_edge = 16
+    enc_dim = enc_edge * enc_edge * 3
+    enc_h = 256
 
-    def init(a, b):
-        return (rng.standard_normal((a, b)) * math.sqrt(2.0 / a)).astype(np.float32)
+    def init(a, b, gain=2.0):
+        return (rng.standard_normal((a, b))
+                * math.sqrt(gain / a)).astype(np.float32)
+
+    # Output bias starts at the dataset mean image (in logit
+    # space): the basis only has to learn scene variation.
+    mean = np.zeros(dim, np.float64)
+    for s0 in range(0, n, 512):
+        mean += x[s0:s0 + 512].astype(np.float64).sum(0)
+    mean = np.clip(mean / n / 255.0, 0.01, 0.99)
+    mean_logit = np.log(mean / (1.0 - mean)).astype(np.float32)
 
     p = {
-        "we1": init(dim + cond, enc_h), "be1": np.zeros(enc_h, np.float32),
-        "wmu": init(enc_h, LATENT) * 0.1, "bmu": np.zeros(LATENT, np.float32),
-        "wlv": init(enc_h, LATENT) * 0.1, "blv": np.zeros(LATENT, np.float32),
+        "we1": init(enc_dim + cond, enc_h), "be1": np.zeros(enc_h, np.float32),
+        "wmu": init(enc_h, LATENT, 0.02), "bmu": np.zeros(LATENT, np.float32),
+        "wlv": init(enc_h, LATENT, 0.02), "blv": np.zeros(LATENT, np.float32),
         "wd1": init(LATENT + cond, DEC_HIDDEN),
         "bd1": np.zeros(DEC_HIDDEN, np.float32),
-        "wd2": init(DEC_HIDDEN, dim) * 0.5, "bd2": np.zeros(dim, np.float32),
+        "wd2": init(DEC_HIDDEN, DEC_HIDDEN2),
+        "bd2": np.zeros(DEC_HIDDEN2, np.float32),
+        "wdr": init(DEC_HIDDEN2, DEC_RANK, 0.02),
+        "bdr": np.zeros(DEC_RANK, np.float32),
+        "wdo": init(DEC_RANK, dim, 0.5), "bdo": mean_logit.copy(),
     }
     m = {k: np.zeros_like(v) for k, v in p.items()}
     v = {k: np.zeros_like(v) for k, v in p.items()}
     step = 0
-    batch = 128
+    batch = 256
+    pool = IMG // enc_edge
     for epoch in range(epochs):
         order = rng.permutation(n)
         total = 0.0
-        for s in range(0, n, batch):
-            idx = order[s:s + batch]
-            xb, cb = x[idx], c[idx]
+        for s0 in range(0, n, batch):
+            idx = order[s0:s0 + batch]
+            xb_u8 = x[idx].reshape(-1, IMG, IMG, 3)
+            # Horizontal-flip augmentation: scenes have no handedness.
+            flip = rng.random(len(idx)) < 0.5
+            if flip.any():
+                xb_u8 = xb_u8.copy()
+                xb_u8[flip] = xb_u8[flip][:, :, ::-1, :]
+            xb = (xb_u8.reshape(len(idx), -1).astype(np.float32)
+                  / 255.0)
+            cb = c[idx]
             bs = len(idx)
-            inp = np.concatenate([xb, cb], axis=1)
-            h_pre = inp @ p["we1"] + p["be1"]
+            pooled = xb_u8.reshape(bs, enc_edge, pool, enc_edge,
+                                   pool, 3).mean(axis=(2, 4),
+                                                  dtype=np.float32)
+            enc_in = np.concatenate(
+                [pooled.reshape(bs, -1).astype(np.float32) / 255.0, cb],
+                axis=1)
+            h_pre = enc_in @ p["we1"] + p["be1"]
             h = np.maximum(h_pre, 0)
             mu = h @ p["wmu"] + p["bmu"]
             lv = np.clip(h @ p["wlv"] + p["blv"], -6, 2)
             eps = rng.standard_normal(mu.shape).astype(np.float32)
             z = mu + eps * np.exp(0.5 * lv)
             zin = np.concatenate([z, cb], axis=1)
-            d_pre = zin @ p["wd1"] + p["bd1"]
-            d = np.maximum(d_pre, 0)
-            out = 1.0 / (1.0 + np.exp(-(d @ p["wd2"] + p["bd2"])))
-            beta = min(1.0, epoch / 40.0) * 0.5
+            d1_pre = zin @ p["wd1"] + p["bd1"]
+            d1 = np.maximum(d1_pre, 0)
+            d2_pre = d1 @ p["wd2"] + p["bd2"]
+            d2 = np.maximum(d2_pre, 0)
+            coeff = d2 @ p["wdr"] + p["bdr"]
+            logits = coeff @ p["wdo"] + p["bdo"]
+            out = 1.0 / (1.0 + np.exp(-np.clip(logits, -30, 30)))
+            beta = min(1.0, epoch / 16.0) * 0.5
             recon = float(((out - xb) ** 2).mean())
             kl = float((-0.5 * (1 + lv - mu ** 2 - np.exp(lv))).mean())
             total += recon + beta * kl / dim
 
-            dout = 2.0 * (out - xb) / (bs * dim) * out * (1 - out)
+            # MSE + horizontal/vertical gradient (edge) loss, so
+            # ridge lines and the sun disc stay crisp at 64x64.
+            dout = 2.0 * (out - xb) / (bs * dim)
+            edge_w = 1.0
+            o_img = out.reshape(bs, IMG, IMG, 3)
+            x_img = xb.reshape(bs, IMG, IMG, 3)
+            d_img = np.zeros_like(o_img)
+            for axis in (1, 2):
+                d_out = np.diff(o_img, axis=axis)
+                d_tgt = np.diff(x_img, axis=axis)
+                d_grad = (2.0 * edge_w * (d_out - d_tgt)
+                          / (bs * dim))
+                lo = [slice(None)] * 4
+                hi = [slice(None)] * 4
+                lo[axis] = slice(0, -1)
+                hi[axis] = slice(1, None)
+                d_img[tuple(lo)] -= d_grad
+                d_img[tuple(hi)] += d_grad
+            dout = (dout + d_img.reshape(bs, dim)) * out * (1 - out)
             g = {}
-            g["wd2"] = d.T @ dout
-            g["bd2"] = dout.sum(0)
-            dd = (dout @ p["wd2"].T) * (d_pre > 0)
-            g["wd1"] = zin.T @ dd
-            g["bd1"] = dd.sum(0)
-            dz = (dd @ p["wd1"].T)[:, :LATENT]
+            g["wdo"] = coeff.T @ dout
+            g["bdo"] = dout.sum(0)
+            dcoeff = dout @ p["wdo"].T
+            g["wdr"] = d2.T @ dcoeff
+            g["bdr"] = dcoeff.sum(0)
+            dd2 = (dcoeff @ p["wdr"].T) * (d2_pre > 0)
+            g["wd2"] = d1.T @ dd2
+            g["bd2"] = dd2.sum(0)
+            dd1 = (dd2 @ p["wd2"].T) * (d1_pre > 0)
+            g["wd1"] = zin.T @ dd1
+            g["bd1"] = dd1.sum(0)
+            dz = (dd1 @ p["wd1"].T)[:, :LATENT]
             dmu = dz + beta * mu / (bs * LATENT)
             dlv = dz * eps * 0.5 * np.exp(0.5 * lv) \
                 + beta * 0.5 * (np.exp(lv) - 1) / (bs * LATENT)
@@ -159,33 +255,44 @@ def train_image(np, epochs=140):
             g["wlv"] = h.T @ dlv
             g["blv"] = dlv.sum(0)
             dh = (dmu @ p["wmu"].T + dlv @ p["wlv"].T) * (h_pre > 0)
-            g["we1"] = inp.T @ dh
+            g["we1"] = enc_in.T @ dh
             g["be1"] = dh.sum(0)
 
             step += 1
-            lr = 2e-3 * (0.5 ** (epoch // 60))
+            lr = 3e-3 * (0.5 ** (epoch // 24))
             for k in p:
-                m[k] = 0.9 * m[k] + 0.1 * g[k]
-                v[k] = 0.999 * v[k] + 0.001 * g[k] ** 2
+                m[k] *= 0.9
+                m[k] += 0.1 * g[k]
+                v[k] *= 0.999
+                v[k] += 0.001 * g[k] ** 2
                 mh = m[k] / (1 - 0.9 ** step)
                 vh = v[k] / (1 - 0.999 ** step)
                 p[k] -= lr * mh / (np.sqrt(vh) + 1e-8)
         if epoch % 20 == 0 or epoch == epochs - 1:
-            print(f"image epoch {epoch} loss {total / (n / batch):.5f}")
+            print(f"image epoch {epoch} loss {total / (n / batch):.5f}",
+                  flush=True)
     # Ship the decoder only: sampling needs no encoder.
     wd1, s1 = _quantize(p["wd1"].tolist())
     wd2, s2 = _quantize(p["wd2"].tolist())
+    wdr, sr = _quantize(p["wdr"].tolist())
+    wdo, so = _quantize_rows(p["wdo"].tolist())
     weights = {
         "decoder_in": wd1, "decoder_in_scale": s1,
         "decoder_in_bias": [round(float(v), 6) for v in p["bd1"]],
-        "decoder_out": wd2, "decoder_out_scale": s2,
-        "decoder_out_bias": [round(float(v), 6) for v in p["bd2"]],
+        "decoder_mid": wd2, "decoder_mid_scale": s2,
+        "decoder_mid_bias": [round(float(v), 6) for v in p["bd2"]],
+        "decoder_rank": wdr, "decoder_rank_scale": sr,
+        "decoder_rank_bias": [round(float(v), 6) for v in p["bdr"]],
+        "decoder_out": wdo, "decoder_out_scales": so,
+        "decoder_out_bias": [round(float(v), 6) for v in p["bdo"]],
     }
     meta = {"image_edge": IMG, "latent": LATENT, "hidden": DEC_HIDDEN,
+            "hidden2": DEC_HIDDEN2, "rank": DEC_RANK,
             "palettes": PALETTES, "training_examples": int(n),
             "epochs": epochs}
     return _artifact("gravion-canvas",
-                     "conditional latent decoder (tiny, CPU-trained)",
+                     "conditional latent decoder, low-rank spatial "
+                     "basis head (CPU-trained)",
                      weights, meta)
 
 
@@ -350,8 +457,17 @@ def main() -> int:
     except ImportError:
         print("numpy is required for training only (inference is stdlib)")
         return 1
+    which = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if which not in ("all", "canvas", "melody"):
+        print("usage: train_generative.py [all|canvas|melody]")
+        return 2
     started = time.time()
-    for artifact in (train_image(np), train_music(np)):
+    jobs = []
+    if which in ("all", "canvas"):
+        jobs.append(train_image(np))
+    if which in ("all", "melody"):
+        jobs.append(train_music(np))
+    for artifact in jobs:
         path = DATA / f"{artifact['model_id']}-weights.json"
         path.write_text(json.dumps(artifact, separators=(",", ":")) + "\n",
                         encoding="utf-8")

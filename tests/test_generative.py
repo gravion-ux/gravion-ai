@@ -138,3 +138,34 @@ def test_music_module_compose_local(tmp_path):
     assert (tmp_path / "score.mid").read_bytes().startswith(b"MThd")
     with pytest.raises(ValueError):
         module.compose_local("")
+
+
+def test_canvas_scale_up_shape_and_palettes():
+    """Canvas v2: native 64x64, 16 palettes, ~3.8x parameters."""
+    artifact = _artifact("gravion-canvas")
+    meta = artifact["meta"]
+    assert meta["image_edge"] == 64
+    assert meta["latent"] == 32
+    assert len(meta["palettes"]) == 16
+    assert "aurora" in meta["palettes"]
+    assert meta["training_examples"] >= 9600
+    # 3-4x the first generation's 102,274 stored parameters.
+    assert 3 * 102274 <= artifact["parameter_count"] <= 4.5 * 102274
+    weights = artifact["weights"]
+    assert len(weights["decoder_out"]) == meta["rank"]
+    assert len(weights["decoder_out"][0]) == 64 * 64 * 3
+    assert len(weights["decoder_out_scales"]) == meta["rank"]
+    assert len(weights["decoder_in"]) == meta["latent"] + 16
+    assert len(weights["decoder_mid"]) == meta["hidden"]
+
+
+def test_canvas_native_64_and_every_palette_paints():
+    seen = set()
+    for palette in image_palettes():
+        img = generate_thumbnail(palette, seed=5, size=64)
+        assert img.size == (64, 64)
+        colours = img.getcolors(maxcolors=1_000_000)
+        assert colours is not None and len(colours) > 100
+        seen.add(img.tobytes())
+    # Every palette paints a visibly different scene.
+    assert len(seen) == len(image_palettes())

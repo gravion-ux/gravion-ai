@@ -6,7 +6,7 @@
     "entrypoint": "gravion_ai.modules.image.module:ImageModule",
     "files": {
       "__init__.py": "d76c895e80ad1ac066fc3585cce04f146aba51ac9deca10cdfc59d9514e7c41f",
-      "generator.py": "f62e7457628894b6c79658fcd7ff1b319c6ee44efab6844ebc26e2ade22d5484",
+      "generator.py": "244ccfcee62760a5a1b4422b90fa69d0cffe1152cddb33396d298f603379c829",
       "module.py": "99714270d5ec115ea254ae4b9ce70750b743eed6de994071e5ee784d8a2f0039"
     }
   },

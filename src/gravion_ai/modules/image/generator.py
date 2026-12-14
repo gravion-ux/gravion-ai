@@ -99,6 +99,62 @@ _PALETTES = {
         "ground": (44, 96, 50),
         "accent": (255, 230, 140),
     },
+    "aurora": {
+        "sky": [(4, 10, 26), (8, 34, 54), (16, 84, 76), (52, 160, 120)],
+        "sun": (220, 255, 235),
+        "ridges": [(18, 44, 54), (14, 36, 46), (10, 28, 38), (7, 20, 30)],
+        "ground": (6, 16, 24),
+        "accent": (110, 255, 190),
+    },
+    "autumn": {
+        "sky": [(52, 44, 96), (140, 74, 84), (224, 122, 62), (250, 196, 110)],
+        "sun": (255, 224, 150),
+        "ridges": [(122, 66, 52), (98, 50, 42), (74, 38, 34), (52, 28, 28)],
+        "ground": (66, 36, 24),
+        "accent": (255, 170, 80),
+    },
+    "coral": {
+        "sky": [(24, 70, 110), (36, 128, 150), (96, 196, 188), (214, 244, 224)],
+        "sun": (255, 240, 200),
+        "ridges": [(30, 110, 118), (24, 92, 104), (18, 74, 92), (14, 58, 78)],
+        "ground": (16, 84, 96),
+        "accent": (255, 140, 120),
+    },
+    "glacier": {
+        "sky": [(30, 60, 110), (70, 120, 180), (150, 200, 230), (225, 245, 252)],
+        "sun": (255, 252, 240),
+        "ridges": [(120, 170, 210), (92, 144, 190), (68, 118, 168), (50, 94, 144)],
+        "ground": (210, 235, 248),
+        "accent": (160, 230, 255),
+    },
+    "lavender": {
+        "sky": [(44, 36, 96), (96, 70, 150), (164, 128, 196), (232, 204, 238)],
+        "sun": (255, 238, 220),
+        "ridges": [(84, 62, 124), (66, 48, 104), (50, 38, 84), (36, 28, 64)],
+        "ground": (44, 34, 72),
+        "accent": (220, 180, 255),
+    },
+    "rose": {
+        "sky": [(66, 30, 74), (140, 54, 104), (220, 110, 140), (255, 196, 190)],
+        "sun": (255, 232, 200),
+        "ridges": [(110, 54, 92), (88, 42, 76), (66, 32, 60), (46, 24, 46)],
+        "ground": (52, 28, 48),
+        "accent": (255, 170, 190),
+    },
+    "teal": {
+        "sky": [(8, 44, 58), (14, 84, 96), (36, 140, 140), (150, 220, 205)],
+        "sun": (255, 248, 210),
+        "ridges": [(18, 78, 86), (14, 64, 74), (10, 50, 62), (8, 38, 50)],
+        "ground": (8, 44, 52),
+        "accent": (110, 240, 220),
+    },
+    "amber": {
+        "sky": [(58, 40, 70), (128, 72, 66), (214, 128, 58), (252, 208, 120)],
+        "sun": (255, 236, 170),
+        "ridges": [(130, 82, 54), (106, 64, 44), (82, 50, 36), (60, 38, 28)],
+        "ground": (78, 52, 30),
+        "accent": (255, 200, 110),
+    },
 }
 
 _PALETTE_KEYWORDS = {
@@ -110,6 +166,14 @@ _PALETTE_KEYWORDS = {
     "neon": ("neon", "cyber", "futuristic", "synthwave", "glow city"),
     "snow": ("snow", "winter", "frozen", "arctic", "ice"),
     "meadow": ("meadow", "field", "spring", "garden", "valley"),
+    "aurora": ("aurora", "northern lights", "polar lights"),
+    "autumn": ("autumn", "fall leaves", "harvest"),
+    "coral": ("coral", "reef", "lagoon"),
+    "glacier": ("glacier",),
+    "lavender": ("lavender", "violet", "purple hills"),
+    "rose": ("rose", "blossom", "pink sky"),
+    "teal": ("teal", "emerald"),
+    "amber": ("amber", "wheat"),
 }
 
 _QUOTED_RE = re.compile(r"[\"“]([^\"”]{1,120})[\"”]")
@@ -151,9 +215,16 @@ class GeneratedImage:
 def detect_palette(prompt: str) -> str:
     """Pick the scene palette named by the prompt (sunset default)."""
     text = prompt.lower()
+    # A palette named outright wins, earliest mention first
+    # ("glacier valley" is a glacier scene, not a meadow one just
+    # because "valley" is a meadow keyword).
+    named = [(m.start(), name) for name in _PALETTES
+             for m in [re.search(rf"\b{name}\b", text)] if m]
+    if named:
+        return min(named)[1]
     # Night/neon intent wins over scene nouns ("starry night over a
     # pine forest" is a night scene with trees, not a daytime forest).
-    for name in ("night", "neon"):
+    for name in ("night", "neon", "aurora"):
         if any(word in text for word in _PALETTE_KEYWORDS[name]):
             return name
     for name, keywords in _PALETTE_KEYWORDS.items():
@@ -509,7 +580,8 @@ def generate_image(prompt: str, width: int = 1024, height: int = 1024,
     """Generate one HQ image locally from a text prompt.
 
     The prompt drives the scene: palette keywords (sunset, ocean,
-    forest, night, desert, neon, snow, meadow), scene elements
+    forest, night, desert, neon, snow, meadow, aurora, autumn,
+    coral, glacier, lavender, rose, teal, amber), scene elements
     (mountains, trees, clouds, stars, sun/moon), and any quoted
     text, which is rendered verbatim in the image. Generation is
     deterministic for a given prompt + seed.
@@ -537,7 +609,7 @@ def generate_image(prompt: str, width: int = 1024, height: int = 1024,
 
     img = _gradient_sky((w, h), palette["sky"]).convert("RGBA")
 
-    night = palette_name in ("night", "neon")
+    night = palette_name in ("night", "neon", "aurora")
     if night or "star" in lowered:
         _draw_particles(img, rng, cfg["particles"], (235, 240, 255), night=True)
 

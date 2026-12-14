@@ -46,6 +46,7 @@ QUANTIZATIONS = frozenset(
 ARCHITECTURES = frozenset({
     "sparse-ngram-linear",
     "conditional-latent-decoder",
+    "conditional-latent-decoder-basis",
     "recurrent-melody",
 })
 
@@ -55,6 +56,10 @@ ARCHITECTURE_DETAILS = {
     ),
     "conditional-latent-decoder": (
         "conditional latent decoder (tiny, CPU-trained)"
+    ),
+    "conditional-latent-decoder-basis": (
+        "conditional latent decoder, low-rank spatial "
+        "basis head (CPU-trained)"
     ),
     "recurrent-melody": (
         "recurrent melody model (tiny, CPU-trained)"

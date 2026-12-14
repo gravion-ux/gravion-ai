@@ -70,6 +70,14 @@ def _matvec(matrix: list[list[float]], vector: list[float],
 
 # ------------------------------------------------------------------ image
 
+def _dequantize_rows(rows: list, scales: list) -> list[list[float]]:
+    """Per-row int8 dequantization (the spatial basis head)."""
+    if len(rows) != len(scales):
+        raise ValueError("stored weights shape mismatch")
+    return [[value * scale for value in row]
+            for row, scale in zip(rows, scales)]
+
+
 @lru_cache(maxsize=1)
 def _image_weights() -> tuple[dict, dict]:
     artifact = _load_artifact("gravion-canvas")
@@ -77,9 +85,25 @@ def _image_weights() -> tuple[dict, dict]:
     decoded = {
         "in": _dequantize(w["decoder_in"], w["decoder_in_scale"]),
         "in_bias": [float(v) for v in w["decoder_in_bias"]],
-        "out": _dequantize(w["decoder_out"], w["decoder_out_scale"]),
         "out_bias": [float(v) for v in w["decoder_out_bias"]],
     }
+    if "decoder_mid" in w:
+        # Current decoder: latent+palette -> hidden -> hidden ->
+        # low-rank spatial basis coefficients -> pixels. The basis
+        # matrix is stored with one int8 scale per row.
+        decoded["mid"] = _dequantize(w["decoder_mid"],
+                                      w["decoder_mid_scale"])
+        decoded["mid_bias"] = [float(v) for v in w["decoder_mid_bias"]]
+        decoded["rank"] = _dequantize(w["decoder_rank"],
+                                       w["decoder_rank_scale"])
+        decoded["rank_bias"] = [float(v) for v in w["decoder_rank_bias"]]
+        decoded["out"] = _dequantize_rows(w["decoder_out"],
+                                           w["decoder_out_scales"])
+    else:
+        # First-generation decoder: one hidden layer straight to
+        # pixels, single output scale. Old artifacts stay loadable.
+        decoded["out"] = _dequantize(w["decoder_out"],
+                                      w["decoder_out_scale"])
     return artifact["meta"], decoded
 
 
@@ -109,6 +133,10 @@ def generate_thumbnail(palette: str = "sunset", seed: int | None = None,
     cond = [1.0 if name == palette else 0.0 for name in palettes]
     hidden = [max(0.0, v) for v in _matvec(w["in"], latent + cond,
                                            w["in_bias"])]
+    if "mid" in w:
+        hidden = [max(0.0, v) for v in _matvec(w["mid"], hidden,
+                                               w["mid_bias"])]
+        hidden = _matvec(w["rank"], hidden, w["rank_bias"])
     raw = _matvec(w["out"], hidden, w["out_bias"])
     edge = meta["image_edge"]
     if len(raw) != edge * edge * 3:
