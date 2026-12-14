@@ -360,8 +360,8 @@
       "context_window": null,
       "id": "gravion-canvas",
       "name": "Gravion Canvas",
-      "notes": "Includes a conditional latent decoder with a low-rank spatial basis head (391,731 parameters counted from stored quantized weights) trained on CPU only from Gravion-owned procedural scenes (9,600 examples, 16 palettes). It paints abstract palette scenes natively at 64x64 offline with no network and no API key; the procedural renderer remains the high-resolution image path.",
-      "parameter_count": 391731,
+      "notes": "Includes a conditional latent decoder with a rank-64 spatial basis head (942,851 parameters counted from stored quantized weights) trained on CPU only from Gravion-owned procedural scenes (12,000 examples, 16 palettes, edge-weighted loss for sharper scenes). It paints abstract palette scenes natively at 64x64 offline with no network and no API key; the procedural renderer remains the high-resolution image path.",
+      "parameter_count": 942851,
       "status": "available",
       "tiers": [
         "tier-1-complete",
@@ -370,7 +370,7 @@
         "tier-4-advanced"
       ],
       "weights_artifact": "data/gravion-canvas-weights.json",
-      "weights_sha256": "9275985637a331905935e34811296e152dda529fd9efd5c976162917c54fb3a5",
+      "weights_sha256": "472570e6101d9e13eb1993e7988a0a77eac2824c5d5108a1bb71bdf04225cf3e",
       "weights_status": "included"
     },
     {

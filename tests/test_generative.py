@@ -141,16 +141,18 @@ def test_music_module_compose_local(tmp_path):
 
 
 def test_canvas_scale_up_shape_and_palettes():
-    """Canvas v2: native 64x64, 16 palettes, ~3.8x parameters."""
+    """Canvas v3 (sharp): native 64x64, 16 palettes, rank-64 basis."""
     artifact = _artifact("gravion-canvas")
     meta = artifact["meta"]
     assert meta["image_edge"] == 64
-    assert meta["latent"] == 32
+    assert meta["latent"] == 48
+    assert meta["rank"] == 64
     assert len(meta["palettes"]) == 16
     assert "aurora" in meta["palettes"]
-    assert meta["training_examples"] >= 9600
-    # 3-4x the first generation's 102,274 stored parameters.
-    assert 3 * 102274 <= artifact["parameter_count"] <= 4.5 * 102274
+    assert meta["training_examples"] >= 12000
+     # Rank 24 -> 64 basis after the v2 output read as blurry:
+    # ~9x the first generation's 102,274 stored parameters.
+    assert 8 * 102274 <= artifact["parameter_count"] <= 11 * 102274
     weights = artifact["weights"]
     assert len(weights["decoder_out"]) == meta["rank"]
     assert len(weights["decoder_out"][0]) == 64 * 64 * 3

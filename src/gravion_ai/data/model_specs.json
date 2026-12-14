@@ -428,18 +428,18 @@
     },
     {
       "id": "gravion-canvas",
-      "parameter_count": 391731,
+      "parameter_count": 942851,
       "architecture": "conditional-latent-decoder-basis",
       "architecture_detail": "conditional latent decoder, low-rank spatial basis head (CPU-trained)",
-      "hidden_size": 256,
+      "hidden_size": 320,
       "vocab_size": 16,
-      "feature_count": 48,
+      "feature_count": 64,
       "output_classes": 12288,
       "dtype": "int8",
       "quantization": "symmetric-int8",
       "parameters_by_dtype": {
-        "int8": 378880,
-        "float32": 12851
+        "int8": 929792,
+        "float32": 13059
       },
       "license": "MIT",
       "license_link": "https://github.com/gravion-ux/gravion-ai/blob/main/LICENSE",
@@ -447,9 +447,9 @@
       "base_model": null,
       "base_model_relation": null,
       "trained_from": "Gravion-owned synthetic data (tools/train_generative.py)",
-      "dataset_sha256": "52e56d3dbbb853e9515ad17dbc2db4dcc76a0ae7d412a0b0d1f6422075d471c4",
-      "weights_sha256": "9275985637a331905935e34811296e152dda529fd9efd5c976162917c54fb3a5",
-      "spec_digest": "dd061982c4c9981f736d0740bfd62edfec8422fc816f2ef826f1103293848999"
+      "dataset_sha256": "212c103919e14385df34d7f8381d8b0bd1f901a118429d59f2c7710b3a8db566",
+      "weights_sha256": "472570e6101d9e13eb1993e7988a0a77eac2824c5d5108a1bb71bdf04225cf3e",
+      "spec_digest": "80d20f5bf1f74406100bcac27b7fcdc064ddc4752b93b80fc28ea6a3ee7ab1ee"
     },
     {
       "id": "gravion-melody",

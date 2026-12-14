@@ -35,11 +35,11 @@ PALETTES = ["sunset", "ocean", "forest", "night",
             "aurora", "autumn", "coral", "glacier",
             "lavender", "rose", "teal", "amber"]
 IMG = 64                 # generated scene edge (pixels)
-LATENT = 32
-DEC_HIDDEN = 256
-DEC_HIDDEN2 = 256
-DEC_RANK = 24            # low-rank spatial basis head (see below)
-PER_PALETTE = 600        # 16 palettes x 600 = 9,600 scenes
+LATENT = 48
+DEC_HIDDEN = 320
+DEC_HIDDEN2 = 320
+DEC_RANK = 64            # spatial basis head: rank 24 was visibly blurry
+PER_PALETTE = 750        # 16 palettes x 750 = 12,000 scenes
 VOCAB = 15               # rest, sustain, 13 diatonic degrees
 EMB = 32
 GRU_HIDDEN = 96
@@ -119,14 +119,15 @@ def _image_dataset(np, per_palette=PER_PALETTE):
             prompt = f"{palette} {subjects[i % len(subjects)]}"
             img = generate_image(prompt, width=128, height=128,
                                  quality="draft", seed=1000 * pi + i)
-            small = img.image.resize((IMG, IMG))
+            from PIL import Image as _Im
+            small = img.image.resize((IMG, IMG), _Im.LANCZOS)
             xs[row] = np.asarray(small, dtype=np.uint8).reshape(-1)
             cs[row, pi] = 1.0
             row += 1
     return xs, cs
 
 
-def train_image(np, epochs=64, per_palette=PER_PALETTE):
+def train_image(np, epochs=70, per_palette=PER_PALETTE):
     """Conditional VAE; only the decoder ships.
 
     Decoder: (latent 32 + palette 16) -> 256 -> 256 -> rank-24
@@ -173,7 +174,7 @@ def train_image(np, epochs=64, per_palette=PER_PALETTE):
     m = {k: np.zeros_like(v) for k, v in p.items()}
     v = {k: np.zeros_like(v) for k, v in p.items()}
     step = 0
-    batch = 256
+    batch = 512
     pool = IMG // enc_edge
     for epoch in range(epochs):
         order = rng.permutation(n)
@@ -210,7 +211,7 @@ def train_image(np, epochs=64, per_palette=PER_PALETTE):
             coeff = d2 @ p["wdr"] + p["bdr"]
             logits = coeff @ p["wdo"] + p["bdo"]
             out = 1.0 / (1.0 + np.exp(-np.clip(logits, -30, 30)))
-            beta = min(1.0, epoch / 16.0) * 0.5
+            beta = min(1.0, epoch / 16.0) * 0.25  # lower KL = less posterior blur
             recon = float(((out - xb) ** 2).mean())
             kl = float((-0.5 * (1 + lv - mu ** 2 - np.exp(lv))).mean())
             total += recon + beta * kl / dim
@@ -218,7 +219,7 @@ def train_image(np, epochs=64, per_palette=PER_PALETTE):
             # MSE + horizontal/vertical gradient (edge) loss, so
             # ridge lines and the sun disc stay crisp at 64x64.
             dout = 2.0 * (out - xb) / (bs * dim)
-            edge_w = 1.0
+            edge_w = 4.0  # stronger edge/detail loss for sharpness
             o_img = out.reshape(bs, IMG, IMG, 3)
             x_img = xb.reshape(bs, IMG, IMG, 3)
             d_img = np.zeros_like(o_img)
@@ -259,7 +260,7 @@ def train_image(np, epochs=64, per_palette=PER_PALETTE):
             g["be1"] = dh.sum(0)
 
             step += 1
-            lr = 3e-3 * (0.5 ** (epoch // 24))
+            lr = 3e-3 * (0.5 ** (epoch // 36))
             for k in p:
                 m[k] *= 0.9
                 m[k] += 0.1 * g[k]
@@ -268,7 +269,7 @@ def train_image(np, epochs=64, per_palette=PER_PALETTE):
                 mh = m[k] / (1 - 0.9 ** step)
                 vh = v[k] / (1 - 0.999 ** step)
                 p[k] -= lr * mh / (np.sqrt(vh) + 1e-8)
-        if epoch % 20 == 0 or epoch == epochs - 1:
+        if epoch % 10 == 0 or epoch == epochs - 1:
             print(f"image epoch {epoch} loss {total / (n / batch):.5f}",
                   flush=True)
     # Ship the decoder only: sampling needs no encoder.
