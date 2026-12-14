@@ -243,7 +243,8 @@ def melody_notes(melody: list[int], root: int = 60) -> list[tuple[int, int, int]
 
 def render_wav(melody: list[int], path: str | Path, tempo: int = 112,
                root: int = 60) -> Path:
-    """Render a melody (+ soft chord pad) to a 16-bit mono WAV file."""
+    """Render a melody with full arrangement (chord pad, bass, drums)
+    to a 16-bit mono WAV file."""
     if not isinstance(tempo, int) or not 40 <= tempo <= 220:
         raise ValueError("tempo must be an int in [40, 220]")
     notes = melody_notes(melody, root=root)
@@ -281,6 +282,41 @@ def render_wav(melody: list[int], path: str | Path, tempo: int = 112,
             midi = _degree_to_midi(chord_root + offset, root - 12)
             add_tone(midi, bar_start * step_seconds,
                      steps_per_bar * step_seconds, 0.10)
+    # Bass: root/fifth pattern per bar, one octave below the pad.
+    for bar_start in range(0, total_steps, steps_per_bar):
+        chord_root = _PROGRESSION[(bar_start // steps_per_bar)
+                                   % len(_PROGRESSION)]
+        for beat, degree in ((0, chord_root), (4, chord_root + 4)):
+            midi = _degree_to_midi(degree, root - 24)
+            add_tone(midi, (bar_start + beat) * step_seconds,
+                     4 * step_seconds, 0.30)
+    # Drums: kick on beats, snare on off-beats, hat on every step.
+    rng = random.Random(7)
+    def add_drum(start, duration, gain, kind):
+        begin = int(start * _SAMPLE_RATE)
+        count = int(duration * _SAMPLE_RATE)
+        for i in range(count):
+            pos = begin + i
+            if pos >= frames:
+                break
+            t = i / _SAMPLE_RATE
+            if kind == 'kick':
+                freq = 120.0 * math.exp(-18.0 * t) + 45.0
+                mix[pos] += gain * math.exp(-14.0 * t) * math.sin(
+                    2 * math.pi * freq * t)
+            elif kind == 'snare':
+                mix[pos] += gain * math.exp(-22.0 * t) * (
+                    rng.uniform(-1, 1) * 0.7
+                    + 0.3 * math.sin(2 * math.pi * 190 * t))
+            else:
+                mix[pos] += gain * math.exp(-60.0 * t) * rng.uniform(-1, 1)
+    for step in range(total_steps):
+        at = step * step_seconds
+        if step % 4 == 0:
+            add_drum(at, 0.18, 0.55, 'kick')
+        if step % 8 in (2, 6):
+            add_drum(at, 0.14, 0.32, 'snare')
+        add_drum(at, 0.05, 0.10 if step % 2 else 0.16, 'hat')
     peak = max(1e-6, max(abs(v) for v in mix))
     scale = 0.85 / peak if peak > 0.85 else 1.0
     pcm = b"".join(

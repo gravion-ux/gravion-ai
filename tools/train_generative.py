@@ -41,8 +41,8 @@ DEC_HIDDEN2 = 256
 DEC_RANK = 24            # low-rank spatial basis head (see below)
 PER_PALETTE = 600        # 16 palettes x 600 = 9,600 scenes
 VOCAB = 15               # rest, sustain, 13 diatonic degrees
-EMB = 16
-GRU_HIDDEN = 48
+EMB = 32
+GRU_HIDDEN = 96
 
 
 def _quantize(matrix):
@@ -339,7 +339,7 @@ def _melody(rng: random.Random, bars: int = 8) -> list[int]:
     return seq
 
 
-def train_music(np, epochs=60, melodies=600):
+def train_music(np, epochs=40, melodies=2400):
     rng_py = random.Random(20261213)
     seqs = [_melody(rng_py) for _ in range(melodies)]
     length = len(seqs[0])
@@ -361,7 +361,7 @@ def train_music(np, epochs=60, melodies=600):
     m = {k: np.zeros_like(v) for k, v in p.items()}
     v = {k: np.zeros_like(v) for k, v in p.items()}
     step = 0
-    batch = 64
+    batch = 256
     sig = lambda a: 1.0 / (1.0 + np.exp(-a))
     for epoch in range(epochs):
         order = rng.permutation(len(data))
