@@ -360,8 +360,8 @@
       "context_window": null,
       "id": "gravion-canvas",
       "name": "Gravion Canvas",
-      "notes": "Includes a conditional convolutional latent decoder with depthwise-separable stages and per-palette FiLM conditioning (185,038 parameters counted from stored quantized weights) trained on CPU only from 64 generated sharp palette scenes, 40 free-to-use real photos (picsum/Unsplash) and 96 Gravion procedural scenes, augmented to 3,600 examples over 2,400 steps with edge-weighted and adversarial loss for sharper texture. It paints abstract palette scenes natively at 64x64 offline with no network and no API key; the procedural renderer remains the high-resolution image path.",
-      "parameter_count": 185038,
+      "notes": "Includes a conditional convolutional latent decoder with depthwise-separable stages and per-palette FiLM conditioning (185,470 parameters counted from stored quantized weights) trained on CPU only from 64 generated sharp palette scenes, 40 free-to-use real photos (picsum/Unsplash) and 96 Gravion procedural scenes, augmented to 2,400 examples over 2,200 steps with edge-weighted and adversarial loss for sharper texture, warm-started from the previous 64x64 weights. It paints abstract palette scenes natively at 128x128 offline with no network and no API key; the procedural renderer remains the high-resolution image path.",
+      "parameter_count": 185470,
       "status": "available",
       "tiers": [
         "tier-1-complete",
@@ -370,7 +370,7 @@
         "tier-4-advanced"
       ],
       "weights_artifact": "data/gravion-canvas-weights.json",
-      "weights_sha256": "060ea62be40f73e77dc7a7cce85f798bf8d1f57049bde972aa238db0660c31a7",
+      "weights_sha256": "d6568a375a93b1cb52d27b4bdb078844ebbead0d5bc83d7382a6ac95bd528102",
       "weights_status": "included"
     },
     {

@@ -141,13 +141,13 @@ def test_music_module_compose_local(tmp_path):
 
 
 def test_canvas_scale_up_shape_and_palettes():
-    """Canvas conv: native 64x64, 16 palettes, separable decoder."""
+    """Canvas conv: native 128x128, 16 palettes, separable decoder."""
     artifact = _artifact("gravion-canvas")
     meta = artifact["meta"]
-    assert meta["image_edge"] == 64
+    assert meta["image_edge"] == 128
     assert meta["latent"] == 24
     assert meta["arch"] == "conv-separable-v1"
-    assert meta["channels"] == [64, 48, 32, 24, 24]
+    assert meta["channels"] == [64, 48, 32, 24, 16, 16]
     assert len(meta["palettes"]) == 16
     assert "aurora" in meta["palettes"]
     assert meta["training_examples"] >= 12000

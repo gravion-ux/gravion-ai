@@ -170,7 +170,10 @@ def _upsample2(planes, size):
 def _conv_decode(meta, w, latent, cond):
     channels = meta["channels"]
     flat = _matvec(w["fc"], latent + cond, w["fc_bias"])
-    size = meta["image_edge"] // 8
+    # Base grid: every stage except the last upsamples x2, so the
+    # start size is edge / 2^(stages-1) (64px/4 stages -> 8,
+    # 128px/5 stages -> 8). Older artifacts keep decoding.
+    size = meta["image_edge"] // (2 ** (len(w["stages"]) - 1))
     per = size * size
     planes = _relu_planes(
         [flat[i * per:(i + 1) * per] for i in range(channels[0])])
