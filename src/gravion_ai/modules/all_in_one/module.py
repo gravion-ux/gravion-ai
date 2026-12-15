@@ -391,6 +391,20 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "serenade",
                 "madrigal",
                 "cantata",
+                # A mazurka, a polonaise, a barcarolle,
+                # a tarantella, a pavane and a gavotte
+                # are the piece itself under its own
+                # name too ("compose a mazurka",
+                # "write a polonaise", "generate a
+                # barcarolle", "make a tarantella",
+                # "compose a pavane", "write a gavotte"
+                # each scored the verb alone).
+                "mazurka",
+                "polonaise",
+                "barcarolle",
+                "tarantella",
+                "pavane",
+                "gavotte",
             }
         ),
     ),

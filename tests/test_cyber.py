@@ -7769,3 +7769,35 @@ def test_severity_cvss_derived_residual_inherent_reported_and_fraction_forms():
     assert parse_severity("-7.5/10 cvss") is None
     assert parse_severity("11/10 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_severity_cvss_nominal_effective_assessed_observed_and_out_of_forms():
+    # Regression: the nominal/effective/assessed/observed
+    # qualifiers and the out-of-scale form stated before
+    # its scale word recorded no severity (or, for the
+    # out-of form with its score word, the denominator's
+    # band), and a version stated before a qualified score
+    # recorded the version number's band instead.
+    assert parse_severity("cvss nominal score 7.5") == "high"
+    assert parse_severity("cvss effective score 7.5") == "high"
+    assert parse_severity("cvss assessed score 7.5") == "high"
+    assert parse_severity("cvss observed score 7.5") == "high"
+    assert parse_severity("7.5 out of 10 cvss") == "high"
+    assert parse_severity("7.5 out of 10 cvss score") == "high"
+    assert parse_severity("score 7.5 out of 10 cvss") == "high"
+    assert parse_severity("cvss nominal severity 7.5") == "high"
+    assert parse_severity("7.5 cvss nominal score") == "high"
+    assert parse_severity("nominal score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 nominal score 7.5") == "high"
+    assert parse_severity("cvss v4.0 observed score: 9.1") == "critical"
+    # An out-of-range or merely documented qualified score, a
+    # bare nominal score with no scale named, a negative or
+    # out-of-scale out-of form and a lone version stay
+    # unrecorded.
+    assert parse_severity("cvss nominal score of 11") is None
+    assert parse_severity("the cvss effective score is documented") is None
+    assert parse_severity("nominal score 7.5") is None
+    assert parse_severity("-7.5 out of 10 cvss") is None
+    assert parse_severity("11 out of 10 cvss") is None
+    assert parse_severity("7.5 out of 100 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

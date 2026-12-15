@@ -739,21 +739,35 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 derived score 7.5") the version number's
 # band. A bare derived score with no scale named still
 # records none.
+# The nominal, effective, assessed and observed
+# qualifiers state the same band too ("cvss nominal
+# score 7.5", "cvss observed score: 9.1"), as does the
+# score stated out of its scale before its scale word
+# ("7.5 out of 10 cvss", "7.5 out of 10 cvss score"):
+# those recorded none — or, for the out-of form with its
+# score word, the scale denominator's band (critical)
+# instead of the stated score's, and with a version
+# stated first ("cvss 3.1 nominal score 7.5") the
+# version number's band. A bare nominal score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
-    r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+cvss\b"
+    r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+10\s+cvss\b"
+    r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+cvss\b"
     r"|\bcvss(?:\s+v?\d+(?:\.\d+)?)?(?:\s*[:=]\s*|\s+)"
     r"(?:(?:base|temporal|environmental|vector|modified|overall|final"
     r"|adjusted|computed|threat|supplemental"
     r"|normalized|weighted|aggregate|equivalent"
     r"|scaled|combined|cumulative|composite"
-    r"|derived|residual|inherent|reported)\s+)?"
+    r"|derived|residual|inherent|reported"
+    r"|nominal|effective|assessed|observed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
     r"|adjusted|computed|threat|supplemental"
     r"|normalized|weighted|aggregate|equivalent"
     r"|scaled|combined|cumulative|composite"
-    r"|derived|residual|inherent|reported)\s+)?"
+    r"|derived|residual|inherent|reported"
+    r"|nominal|effective|assessed|observed)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -762,7 +776,8 @@ _CVSS_SCORE_RE = re.compile(
     r"|adjusted|computed|threat|supplemental"
     r"|normalized|weighted|aggregate|equivalent"
     r"|scaled|combined|cumulative|composite"
-    r"|derived|residual|inherent|reported)\s+)?"
+    r"|derived|residual|inherent|reported"
+    r"|nominal|effective|assessed|observed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

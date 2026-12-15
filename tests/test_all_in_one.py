@@ -1511,3 +1511,34 @@ def test_music_waltz_requiem_serenade_madrigal_cantata_and_accented_etude_routin
     assert infer_route("do not compose a waltz") == "chat"
     assert infer_route("never write a requiem") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_mazurka_polonaise_barcarolle_tarantella_pavane_gavotte_routing():
+    # Regression: a mazurka, a polonaise, a barcarolle, a
+    # tarantella, a pavane and a gavotte named no music
+    # object ("compose a mazurka", "write a polonaise",
+    # "generate a barcarolle", "make a tarantella",
+    # "compose a pavane", "write a gavotte" scored the
+    # verb alone), so each fell through to chat.
+    assert infer_route("compose a mazurka") == "music"
+    assert infer_route("write a polonaise") == "music"
+    assert infer_route("generate a barcarolle") == "music"
+    assert infer_route("make a tarantella") == "music"
+    assert infer_route("compose a pavane") == "music"
+    assert infer_route("write a gavotte") == "music"
+    # Adjacent routing is preserved: an explicit media or
+    # code object keeps its lead, support faults stay
+    # support, and negated music verbs stay chat.
+    assert infer_route("generate a mazurka video") == "video"
+    assert infer_route("create a polonaise image") == "image"
+    assert infer_route("generate a barcarolle poster") == "image"
+    assert infer_route("make a tarantella video") == "video"
+    assert infer_route("create a pavane image") == "image"
+    assert infer_route("make a gavotte video") == "video"
+    assert infer_route("write code for a mazurka generator") == "coder"
+    assert infer_route("write code to generate a gavotte") == "coder"
+    assert infer_route("help, my mazurka app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a mazurka") == "chat"
+    assert infer_route("never write a polonaise") == "chat"
+    assert infer_route("write a poem") == "chat"
