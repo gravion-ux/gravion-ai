@@ -810,11 +810,37 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # out-of-scale in, within, under, by, per, via or
 # according-to form stays unrecorded even with its score
 # word.
+# The taken, held, kept, seen, found, deemed, considered,
+# regarded, viewed, treated, described, characterized,
+# classified, categorized, grouped, placed, put, set,
+# fixed, decided, resolved, concluded, inferred and
+# deduced qualifiers state the same band too ("cvss taken
+# score 7.5", "cvss deduced score: 9.1"), as do the score
+# stated through, from, with, as, for, against or using
+# the scale word ("7.5 through cvss", "7.5 using cvss"),
+# the score stated based on or in terms of the scale word
+# ("7.5 based on cvss", "7.5 in terms of cvss") and the
+# score stated out of the scale word itself ("7.5 out of
+# cvss"): those recorded none, and with a version stated
+# first ("cvss 3.1 taken score 7.5") the version number's
+# band instead of the stated score's. A bare taken score
+# with no scale named still records none, and a negative
+# or out-of-scale through, from, with, as, for, against,
+# using, based-on, in-terms-of or out-of form stays
+# unrecorded even with its score word; the denominator
+# after "/" or "of" in a fraction or out-of-ten form
+# stated through the scale word is not itself the score.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
     r"(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+according\s+to\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)"
+    r"(?:\s*/\s*10|\s+out\s+of\s+10)?\s+"
+    r"(?:through|from|with|as|for|against|using)\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)"
+    r"(?:\s*/\s*10|\s+out\s+of\s+10)?\s+"
+    r"(?:based\s+on|in\s+terms\s+of|out\s+of)\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+points?\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+on\s+(?:the\s+)?cvss\s+scale\b"
@@ -844,7 +870,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|ranked|rated|scored|measured"
     r"|calculated|determined|established|identified"
     r"|specified|given|provided|shown"
-    r"|indicated|submitted|entered|logged)\s+)?"
+    r"|indicated|submitted|entered|logged"
+    r"|taken|held|kept|seen"
+    r"|found|deemed|considered|regarded"
+    r"|viewed|treated|described|characterized"
+    r"|classified|categorized|grouped|placed"
+    r"|put|set|fixed|decided"
+    r"|resolved|concluded|inferred|deduced)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -863,7 +895,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|ranked|rated|scored|measured"
     r"|calculated|determined|established|identified"
     r"|specified|given|provided|shown"
-    r"|indicated|submitted|entered|logged)\s+)?"
+    r"|indicated|submitted|entered|logged"
+    r"|taken|held|kept|seen"
+    r"|found|deemed|considered|regarded"
+    r"|viewed|treated|described|characterized"
+    r"|classified|categorized|grouped|placed"
+    r"|put|set|fixed|decided"
+    r"|resolved|concluded|inferred|deduced)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -884,7 +922,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|ranked|rated|scored|measured"
     r"|calculated|determined|established|identified"
     r"|specified|given|provided|shown"
-    r"|indicated|submitted|entered|logged)\s+)?"
+    r"|indicated|submitted|entered|logged"
+    r"|taken|held|kept|seen"
+    r"|found|deemed|considered|regarded"
+    r"|viewed|treated|described|characterized"
+    r"|classified|categorized|grouped|placed"
+    r"|put|set|fixed|decided"
+    r"|resolved|concluded|inferred|deduced)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

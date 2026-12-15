@@ -8024,3 +8024,104 @@ def test_severity_cvss_noted_marked_flagged_graded_and_in_scale_forms():
     assert parse_severity("-7.5 according to cvss") is None
     assert parse_severity("11 according to cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_severity_cvss_taken_held_kept_seen_and_through_scale_forms():
+    # Regression: the taken/held/kept/seen/found/deemed/
+    # considered/regarded/viewed/treated/described/
+    # characterized/classified/categorized/grouped/placed/
+    # put/set/fixed/decided/resolved/concluded/inferred/
+    # deduced qualifiers, the score stated through, from,
+    # with, as, for, against or using the scale word, the
+    # score stated based on or in terms of the scale word
+    # and the score stated out of the scale word itself
+    # recorded no severity, and a version stated before a
+    # qualified score recorded the version number's band
+    # instead.
+    assert parse_severity("cvss taken score 7.5") == "high"
+    assert parse_severity("cvss held score 7.5") == "high"
+    assert parse_severity("cvss kept score 7.5") == "high"
+    assert parse_severity("cvss seen score 7.5") == "high"
+    assert parse_severity("cvss found score 7.5") == "high"
+    assert parse_severity("cvss deemed score 7.5") == "high"
+    assert parse_severity("cvss considered score 7.5") == "high"
+    assert parse_severity("cvss regarded score 7.5") == "high"
+    assert parse_severity("cvss viewed score 7.5") == "high"
+    assert parse_severity("cvss treated score 7.5") == "high"
+    assert parse_severity("cvss described score 7.5") == "high"
+    assert parse_severity("cvss characterized score 7.5") == "high"
+    assert parse_severity("cvss classified score 7.5") == "high"
+    assert parse_severity("cvss categorized score 7.5") == "high"
+    assert parse_severity("cvss grouped score 7.5") == "high"
+    assert parse_severity("cvss placed score 7.5") == "high"
+    assert parse_severity("cvss put score 7.5") == "high"
+    assert parse_severity("cvss set score 7.5") == "high"
+    assert parse_severity("cvss fixed score 7.5") == "high"
+    assert parse_severity("cvss decided score 7.5") == "high"
+    assert parse_severity("cvss resolved score 7.5") == "high"
+    assert parse_severity("cvss concluded score 7.5") == "high"
+    assert parse_severity("cvss inferred score 7.5") == "high"
+    assert parse_severity("cvss deduced score 7.5") == "high"
+    assert parse_severity("7.5 through cvss") == "high"
+    assert parse_severity("7.5 from cvss") == "high"
+    assert parse_severity("7.5 with cvss") == "high"
+    assert parse_severity("7.5 as cvss") == "high"
+    assert parse_severity("7.5 for cvss") == "high"
+    assert parse_severity("7.5 against cvss") == "high"
+    assert parse_severity("7.5 using cvss") == "high"
+    assert parse_severity("7.5 based on cvss") == "high"
+    assert parse_severity("7.5 in terms of cvss") == "high"
+    assert parse_severity("7.5 out of cvss") == "high"
+    assert parse_severity("7.5 through cvss score") == "high"
+    assert parse_severity("score 7.5 through cvss") == "high"
+    assert parse_severity("cvss taken severity 7.5") == "high"
+    assert parse_severity("7.5 cvss taken score") == "high"
+    assert parse_severity("taken score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 taken score 7.5") == "high"
+    assert parse_severity("cvss v4.0 deduced score: 9.1") == "critical"
+    # The fraction and out-of-ten forms stated through or
+    # based on the scale word state the numerator's band:
+    # the denominator after "/" or "of" is not itself the
+    # score.
+    assert parse_severity("7.5/10 through cvss") == "high"
+    assert parse_severity("7.5 out of 10 through cvss") == "high"
+    assert parse_severity("7.5/10 based on cvss") == "high"
+    assert parse_severity("7.5 out of 10 based on cvss") == "high"
+    assert parse_severity("7.5 out of 10 cvss") == "high"
+    # An out-of-range or merely documented qualified score,
+    # a bare taken score with no scale named, a negative
+    # or out-of-scale through, from, with, as, for,
+    # against, using, based-on, in-terms-of or out-of form
+    # (even with its score word, and the fraction
+    # denominator is not itself the score) and a lone
+    # version stay unrecorded.
+    assert parse_severity("cvss taken score of 11") is None
+    assert parse_severity("the cvss taken score is documented") is None
+    assert parse_severity("taken score 7.5") is None
+    assert parse_severity("-7.5 through cvss") is None
+    assert parse_severity("-7.5 through cvss score") is None
+    assert parse_severity("11 through cvss") is None
+    assert parse_severity("-7.5 from cvss") is None
+    assert parse_severity("11 from cvss") is None
+    assert parse_severity("-7.5 with cvss") is None
+    assert parse_severity("11 with cvss") is None
+    assert parse_severity("-7.5 as cvss") is None
+    assert parse_severity("11 as cvss") is None
+    assert parse_severity("-7.5 for cvss") is None
+    assert parse_severity("11 for cvss") is None
+    assert parse_severity("-7.5 against cvss") is None
+    assert parse_severity("11 against cvss") is None
+    assert parse_severity("-7.5 using cvss") is None
+    assert parse_severity("11 using cvss") is None
+    assert parse_severity("-7.5 based on cvss") is None
+    assert parse_severity("11 based on cvss") is None
+    assert parse_severity("-7.5 in terms of cvss") is None
+    assert parse_severity("11 in terms of cvss") is None
+    assert parse_severity("-7.5 out of cvss") is None
+    assert parse_severity("-7.5 out of cvss score") is None
+    assert parse_severity("11 out of cvss") is None
+    assert parse_severity("-7.5/10 through cvss") is None
+    assert parse_severity("-7.5 out of 10 through cvss") is None
+    assert parse_severity("7.5/100 through cvss") is None
+    assert parse_severity("7.5 out of 100 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

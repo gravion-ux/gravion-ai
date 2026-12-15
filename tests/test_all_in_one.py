@@ -1704,3 +1704,75 @@ def test_music_overture_suite_variation_polka_tango_routing():
     assert infer_route("do not compose an overture") == "chat"
     assert infer_route("never write a flamenco") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_quartet_quintet_trio_duo_solo_aria_routing():
+    # Regression: a quartet, a quintet, a trio, a duo, a
+    # solo, an aria, a psalm, a chant, a drone, a march, a
+    # gallop, a quadrille, the lancers, a reel, a jig, a
+    # hornpipe, a clog and a morris named no music object
+    # ("compose a quartet", "write a quintet", "generate a
+    # trio", "make a duo", "compose a solo", "write an
+    # aria", "generate a psalm", "make a chant", "compose
+    # a drone", "write a march", "generate a gallop",
+    # "make a quadrille", "compose the lancers", "compose
+    # a reel", "write a jig", "generate a hornpipe", "make
+    # a clog", "compose a morris" scored the verb alone),
+    # so each fell through to chat.
+    assert infer_route("compose a quartet") == "music"
+    assert infer_route("write a quintet") == "music"
+    assert infer_route("generate a trio") == "music"
+    assert infer_route("make a duo") == "music"
+    assert infer_route("compose a solo") == "music"
+    assert infer_route("write an aria") == "music"
+    assert infer_route("generate a psalm") == "music"
+    assert infer_route("make a chant") == "music"
+    assert infer_route("compose a drone") == "music"
+    assert infer_route("write a march") == "music"
+    assert infer_route("generate a gallop") == "music"
+    assert infer_route("make a quadrille") == "music"
+    assert infer_route("compose the lancers") == "music"
+    assert infer_route("compose a reel") == "music"
+    assert infer_route("write a reel") == "music"
+    assert infer_route("write a jig") == "music"
+    assert infer_route("generate a hornpipe") == "music"
+    assert infer_route("make a clog") == "music"
+    assert infer_route("compose a morris") == "music"
+    # Adjacent routing is preserved: an explicit media or
+    # code object keeps its lead, the shared generation
+    # verbs keep the reel's video reading, support faults
+    # stay support, and negated music verbs stay chat.
+    assert infer_route("generate a quartet video") == "video"
+    assert infer_route("create a psalm image") == "image"
+    assert infer_route("compose a reel video") == "video"
+    assert infer_route("generate a drone video") == "video"
+    assert infer_route("create a drone image") == "image"
+    assert infer_route("generate a reel") == "video"
+    assert infer_route("make a reel") == "video"
+    assert infer_route("create a reel") == "video"
+    assert infer_route("write code to generate a jig") == "coder"
+    assert infer_route("write code for a drone") == "coder"
+    assert infer_route("write code for a reel") == "coder"
+    assert infer_route("write a test suite") == "coder"
+    assert infer_route("help, my quartet app crashes") == "support"
+    assert infer_route("help, my drone app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a quartet") == "chat"
+    assert infer_route("never write an aria") == "chat"
+    assert infer_route("do not compose a reel") == "chat"
+    # The ambiguous everyday readings stay unrouted: solo
+    # travel, a fishing reel, a protest march, a drone
+    # being built, a clogged drain and a morris written to
+    # name no piece.
+    assert infer_route("plan a solo trip") == "agentic"
+    assert infer_route("solo travel tips") == "chat"
+    assert infer_route("my fishing reel is broken") == "chat"
+    assert infer_route("fix my fishing reel") == "chat"
+    assert infer_route("join the protest march") == "chat"
+    assert infer_route("make a protest march") == "chat"
+    assert infer_route("march against corruption") == "chat"
+    assert infer_route("build a drone") == "chat"
+    assert infer_route("chant with me") == "chat"
+    assert infer_route("fix my clogged drain") == "chat"
+    assert infer_route("write a letter to morris") == "chat"
+    assert infer_route("write a poem") == "chat"

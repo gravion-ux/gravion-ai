@@ -484,6 +484,41 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "rumba",
                 "samba",
                 "flamenco",
+                # A quartet, a quintet, a trio, a duo, a
+                # solo, an aria, a psalm, a chant, a
+                # drone, a march, a gallop, a quadrille,
+                # the lancers, a jig, a hornpipe, a clog
+                # and a morris are the piece itself under
+                # its own name too ("compose a quartet",
+                # "write a quintet", "generate a trio",
+                # "make a duo", "compose a solo", "write
+                # an aria", "generate a psalm", "make a
+                # chant", "compose a drone", "write a
+                # march", "generate a gallop", "make a
+                # quadrille", "compose the lancers",
+                # "write a jig", "generate a hornpipe",
+                # "make a clog", "compose a morris" each
+                # scored the verb alone). A reel stays
+                # unlisted here — it is the video object
+                # as often as the dance; the music-verb
+                # reel form is handled below.
+                "quartet",
+                "quintet",
+                "trio",
+                "duo",
+                "solo",
+                "aria",
+                "psalm",
+                "chant",
+                "drone",
+                "march",
+                "gallop",
+                "quadrille",
+                "lancers",
+                "jig",
+                "hornpipe",
+                "clog",
+                "morris",
             }
         ),
     ),
@@ -1200,6 +1235,25 @@ def infer_route(prompt: str) -> str:
         for index in range(len(ordered) - 2)
     ):
         tokens = tokens - {"suite", "suites"}
+    # A protest march is a walk, not the musical piece
+    # ("make a protest march" would tie the music make
+    # with the march noun and route to music), and a
+    # morris written to is a person, not the dance
+    # ("write a letter to morris" likewise): the
+    # qualifying word before each names the other
+    # reading, while a bare march or morris beside a
+    # music verb keeps its music lead below.
+    if any(
+        ordered[index] == "protest"
+        and ordered[index + 1] in {"march", "marches"}
+        for index in range(len(ordered) - 1)
+    ):
+        tokens = tokens - {"march", "marches"}
+    if any(
+        ordered[index] == "to" and ordered[index + 1] == "morris"
+        for index in range(len(ordered) - 1)
+    ):
+        tokens = tokens - {"morris"}
     negated: set[str] = set()
     for index, token in enumerate(ordered):
         if any(t in _NEGATORS for t in ordered[max(0, index - 2) : index]):
@@ -1330,6 +1384,24 @@ def infer_route(prompt: str) -> str:
             for index in range(len(ordered) - 1)
         )
     ):
+        return "music"
+    # A reel beside a music-only verb is the dance piece
+    # ("compose a reel", "write a reel" scored the verb
+    # alone): the shared make/create/generate verbs keep
+    # their video reading ("generate a reel" stays
+    # video), a fishing reel with no music verb stays
+    # chat, a code object keeps its coder lead, an
+    # explicit media object keeps its media lead, and a
+    # negated music verb stays chat.
+    if (
+        (tokens & {"compose", "write", "sing", "play", "produce"}) - negated
+        and "reel" in tokens
+        and not (scores.get("coder", 0) >= 3)
+    ):
+        if "video" in tokens:
+            return "video"
+        if tokens & {"image", "picture", "photo", "logo", "poster"}:
+            return "image"
         return "music"
     if scores:
         best = max(scores.values())
