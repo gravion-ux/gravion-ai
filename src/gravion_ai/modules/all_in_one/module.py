@@ -302,9 +302,27 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # Singing a song is the same music request as
         # composing one ("sing a song about rain" scored
         # the noun alone).
-        frozenset({"compose", "make", "create", "write", "produce", "sing"}),
+        # Generating is the same music work as composing
+        # ("generate a song about summer" scored the noun
+        # alone), and a track or ringtone is the piece it
+        # produces ("compose a calm piano track", "create
+        # a ringtone" each scored the verb alone).
         frozenset(
-            {"song", "music", "melody", "tune", "beat", "lyrics", "soundtrack", "jingle"}
+            {"compose", "make", "create", "write", "produce", "sing", "generate"}
+        ),
+        frozenset(
+            {
+                "song",
+                "music",
+                "melody",
+                "tune",
+                "beat",
+                "lyrics",
+                "soundtrack",
+                "jingle",
+                "track",
+                "ringtone",
+            }
         ),
     ),
     "video": (
@@ -1073,6 +1091,22 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"
+    # A track list for an album is the music module's
+    # listing work ("make a track list for the album"
+    # tied the music make/track pair with the agentic
+    # make/list pair and fell through to chat): the
+    # track-list phrase beside the album names the
+    # record's contents, while a bare list request
+    # keeps its agentic reading below.
+    if (
+        any(
+            ordered[index] == "track" and ordered[index + 1] == "list"
+            for index in range(len(ordered) - 1)
+        )
+        and "album" in tokens
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "music"
     if scores:
         best = max(scores.values())
         leaders = [name for name, score in scores.items() if score == best]

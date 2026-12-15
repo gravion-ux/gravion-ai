@@ -671,8 +671,19 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # none): "cvss 9.8" and "severity: 7.5" recorded no severity
 # at all. Only the labelled numeric forms count — a bare
 # number states no score.
+# The score spelled out with its linking word ("cvss score
+# of 7.5", "cvss rating is 9.1", "severity score of 7.5")
+# states the same band, and a version stated before the
+# score word ("cvss v3.1 score 7.5", "cvss 3.1 base score
+# 7.5") is the version, not the score: the linking forms
+# recorded none and the version forms recorded the version
+# number's band (low) instead of the stated score's.
 _CVSS_SCORE_RE = re.compile(
-    r"\bcvss(?:\s+(?:score|rating))?\s*[:=]?\s*(\d{1,2}(?:\.\d)?)\b"
+    r"\bcvss(?:\s+v?\d+(?:\.\d+)?)?\s+(?:base\s+)?(?:score|rating)"
+    r"\s*(?:of|is)?\s*[:=]?\s*(\d{1,2}(?:\.\d)?)\b"
+    r"|\bcvss\s*[:=]?\s*(\d{1,2}(?:\.\d)?)\b"
+    r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
+    r"(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity(?:\s+(?:level|rating))?\s*[:=]\s*(\d{1,2}(?:\.\d)?)\b",
     re.IGNORECASE,
 )

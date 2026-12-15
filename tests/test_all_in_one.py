@@ -1332,3 +1332,23 @@ def test_all_in_one_retries_past_an_echoing_serving_model():
         "gravion-core",
         "gravion-chat",
     ]
+
+
+def test_music_generate_track_and_ringtone_routing():
+    # Regression: generating a song scored the noun alone,
+    # and a track or ringtone named no music object, so
+    # each request fell through to chat.
+    assert infer_route("generate a song about summer") == "music"
+    assert infer_route("compose a calm piano track") == "music"
+    assert infer_route("produce a lofi track") == "music"
+    assert infer_route("create a ringtone") == "music"
+    assert infer_route("make a track list for the album") == "music"
+    # The shared generate verb still loses to the media
+    # and coder nouns, order tracking stays support, and
+    # a negated music verb stays chat.
+    assert infer_route("generate a video of a sunrise") == "video"
+    assert infer_route("generate an image of a cat") == "image"
+    assert infer_route("generate code for a login form") == "coder"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not generate a song") == "chat"
+    assert infer_route("never compose a track") == "chat"

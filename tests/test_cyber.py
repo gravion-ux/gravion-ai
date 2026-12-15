@@ -7579,3 +7579,27 @@ def test_severity_bare_mistgulchstorm_thunderarroyostorm_stormarroyostorm_windar
     assert parse_severity("fogglenstorm: 9") is None
     assert parse_severity("mistglenstorm: high") is None
     assert parse_severity("fogglenstorm: critical") == "critical"
+
+
+def test_severity_cvss_score_linking_and_version_forms():
+    # Regression: the score spelled out with its linking
+    # word ("cvss score of 7.5") recorded no severity, and
+    # a version stated before the score word ("cvss 3.1
+    # base score 7.5") recorded the version number's band
+    # (low) instead of the stated score's (high).
+    assert parse_severity("cvss score of 7.5") == "high"
+    assert parse_severity("cvss score is 7.5") == "high"
+    assert parse_severity("cvss rating of 9.1") == "critical"
+    assert parse_severity("cvss base score of 7.5") == "high"
+    assert parse_severity("cvss v3.1 score 7.5") == "high"
+    assert parse_severity("cvss 3.1 base score 7.5") == "high"
+    assert parse_severity("severity score of 7.5") == "high"
+    # The bare and colon forms keep their reading, a lone
+    # version states no score, and an out-of-range or
+    # merely documented score stays unrecorded.
+    assert parse_severity("cvss 9.8") == "critical"
+    assert parse_severity("cvss: 7.5") == "high"
+    assert parse_severity("cvss version 3.1") is None
+    assert parse_severity("cvss score of 11") is None
+    assert parse_severity("the cvss score is documented") is None
+    assert parse_severity("p1 incident") is None
