@@ -443,6 +443,28 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "impromptu",
                 "ballade",
                 "berceuse",
+                # A divertimento, a notturno, a romance,
+                # an elegy, a pastorale, a sicilienne, a
+                # saltarello, a fandango, a habanera and
+                # a czardas are the piece itself under
+                # its own name too ("compose a
+                # divertimento", "write a notturno",
+                # "generate a romance", "make an elegy",
+                # "compose a pastorale", "write a
+                # sicilienne", "generate a saltarello",
+                # "make a fandango", "compose a
+                # habanera", "write a czardas" each
+                # scored the verb alone).
+                "divertimento",
+                "notturno",
+                "romance",
+                "elegy",
+                "pastorale",
+                "sicilienne",
+                "saltarello",
+                "fandango",
+                "habanera",
+                "czardas",
             }
         ),
     ),

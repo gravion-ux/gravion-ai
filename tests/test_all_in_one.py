@@ -1617,3 +1617,45 @@ def test_music_bourree_chaconne_passacaglia_rondo_scherzo_routing():
     assert infer_route("do not compose a bourree") == "chat"
     assert infer_route("never write a rondo") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_divertimento_notturno_romance_elegy_pastorale_routing():
+    # Regression: a divertimento, a notturno, a romance, an
+    # elegy, a pastorale, a sicilienne, a saltarello, a
+    # fandango, a habanera and a czardas named no music object
+    # ("compose a divertimento", "write a notturno",
+    # "generate a romance", "make an elegy", "compose a
+    # pastorale", "write a sicilienne", "generate a
+    # saltarello", "make a fandango", "compose a habanera",
+    # "write a czardas" scored the verb alone), so each fell
+    # through to chat.
+    assert infer_route("compose a divertimento") == "music"
+    assert infer_route("write a notturno") == "music"
+    assert infer_route("generate a romance") == "music"
+    assert infer_route("make an elegy") == "music"
+    assert infer_route("compose a pastorale") == "music"
+    assert infer_route("write a sicilienne") == "music"
+    assert infer_route("generate a saltarello") == "music"
+    assert infer_route("make a fandango") == "music"
+    assert infer_route("compose a habanera") == "music"
+    assert infer_route("write a czardas") == "music"
+    # Adjacent routing is preserved: an explicit media or
+    # code object keeps its lead, support faults stay
+    # support, and negated music verbs stay chat.
+    assert infer_route("generate a divertimento video") == "video"
+    assert infer_route("create a notturno image") == "image"
+    assert infer_route("generate a romance poster") == "image"
+    assert infer_route("make an elegy video") == "video"
+    assert infer_route("create a pastorale image") == "image"
+    assert infer_route("make a sicilienne video") == "video"
+    assert infer_route("create a saltarello image") == "image"
+    assert infer_route("make a fandango video") == "video"
+    assert infer_route("create a habanera image") == "image"
+    assert infer_route("make a czardas video") == "video"
+    assert infer_route("write code for a divertimento generator") == "coder"
+    assert infer_route("write code to generate a czardas") == "coder"
+    assert infer_route("help, my romance app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a divertimento") == "chat"
+    assert infer_route("never write a czardas") == "chat"
+    assert infer_route("write a poem") == "chat"

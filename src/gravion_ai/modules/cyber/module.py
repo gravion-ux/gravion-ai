@@ -778,8 +778,27 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # still records none, and a negative or out-of-scale
 # out-of, points or point-score form stays unrecorded
 # even with its score word.
+# The confirmed, approved, accepted, endorsed, attested,
+# audited, reviewed, checked, registered, filed, disclosed
+# and announced qualifiers state the same band too ("cvss
+# confirmed score 7.5", "cvss announced score: 9.1"), as do
+# the score stated out of its scale in the scale word
+# ("7.5 out of 10 in cvss"), the points stated in the scale
+# word ("7.5 points in cvss"), the score stated on the
+# scale itself ("7.5 on the cvss scale") and the points
+# stated after the scale word ("7.5 cvss points"): those
+# recorded none, and with a version stated first ("cvss 3.1
+# confirmed score 7.5") the version number's band instead
+# of the stated score's. A bare confirmed score with no
+# scale named still records none, and a negative or
+# out-of-scale in, on-scale or points form stays unrecorded
+# even with its score word.
 _CVSS_SCORE_RE = re.compile(
-    r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+10\s+on\s+(?:the\s+)?cvss\b"
+    r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+10\s+in\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+points?\s+in\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+on\s+(?:the\s+)?cvss\s+scale\b"
+    r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+cvss\s+points?\b"
+    r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+10\s+on\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)(?:-points?|\s+points?)\s+"
     r"(?:score|rating)\s+on\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+points?\s+on\s+(?:the\s+)?cvss\b"
@@ -796,7 +815,10 @@ _CVSS_SCORE_RE = re.compile(
     r"|nominal|effective|assessed|observed"
     r"|stated|recorded|estimated|projected"
     r"|declared|published|assigned|listed"
-    r"|official|certified|validated|verified)\s+)?"
+    r"|official|certified|validated|verified"
+    r"|confirmed|approved|accepted|endorsed"
+    r"|attested|audited|reviewed|checked"
+    r"|registered|filed|disclosed|announced)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -807,7 +829,10 @@ _CVSS_SCORE_RE = re.compile(
     r"|nominal|effective|assessed|observed"
     r"|stated|recorded|estimated|projected"
     r"|declared|published|assigned|listed"
-    r"|official|certified|validated|verified)\s+)?"
+    r"|official|certified|validated|verified"
+    r"|confirmed|approved|accepted|endorsed"
+    r"|attested|audited|reviewed|checked"
+    r"|registered|filed|disclosed|announced)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -820,7 +845,10 @@ _CVSS_SCORE_RE = re.compile(
     r"|nominal|effective|assessed|observed"
     r"|stated|recorded|estimated|projected"
     r"|declared|published|assigned|listed"
-    r"|official|certified|validated|verified)\s+)?"
+    r"|official|certified|validated|verified"
+    r"|confirmed|approved|accepted|endorsed"
+    r"|attested|audited|reviewed|checked"
+    r"|registered|filed|disclosed|announced)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
