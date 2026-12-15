@@ -8669,3 +8669,108 @@ def test_cvss_signed_sealed_stamped_initialled_score_forms():
     assert parse_severity("7.5 out of 100 on an cvss scale") is None
     assert parse_severity("7.5 out of a 100 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_quoted_cited_referenced_mentioned_score_forms():
+    # Regression: the quoted, cited, referenced, mentioned, highlighted, emphasized, emphasised, stressed, underlined, underscored, pinpointed, catalogued, cataloged, indexed, archived, stored, saved, retained, preserved, captured, transcribed, copied, duplicated, reproduced and printed
+    # qualifiers, the score stated anent/apropos/aside/bar/betwixt/failing/including/owing/touching/wanting the scale
+    # word and the score out of the ten, out of a 10 or out of
+    # the 10 before the scale word recorded no severity, and a
+    # version stated first recorded the version number's band
+    # instead of the stated score's.
+    assert parse_severity("cvss quoted score 7.5") == "high"
+    assert parse_severity("cvss cited score 7.5") == "high"
+    assert parse_severity("cvss referenced score 7.5") == "high"
+    assert parse_severity("cvss mentioned score 7.5") == "high"
+    assert parse_severity("cvss highlighted score 7.5") == "high"
+    assert parse_severity("cvss emphasized score 7.5") == "high"
+    assert parse_severity("cvss emphasised score 7.5") == "high"
+    assert parse_severity("cvss stressed score 7.5") == "high"
+    assert parse_severity("cvss underlined score 7.5") == "high"
+    assert parse_severity("cvss underscored score 7.5") == "high"
+    assert parse_severity("cvss pinpointed score 7.5") == "high"
+    assert parse_severity("cvss catalogued score 7.5") == "high"
+    assert parse_severity("cvss cataloged score 7.5") == "high"
+    assert parse_severity("cvss indexed score 7.5") == "high"
+    assert parse_severity("cvss archived score 7.5") == "high"
+    assert parse_severity("cvss stored score 7.5") == "high"
+    assert parse_severity("cvss saved score 7.5") == "high"
+    assert parse_severity("cvss retained score 7.5") == "high"
+    assert parse_severity("cvss preserved score 7.5") == "high"
+    assert parse_severity("cvss captured score 7.5") == "high"
+    assert parse_severity("cvss transcribed score 7.5") == "high"
+    assert parse_severity("cvss copied score 7.5") == "high"
+    assert parse_severity("cvss duplicated score 7.5") == "high"
+    assert parse_severity("cvss reproduced score 7.5") == "high"
+    assert parse_severity("cvss printed score 7.5") == "high"
+    assert parse_severity("cvss printed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 quoted score 7.5") == "high"
+    assert parse_severity("7.5 cvss quoted score") == "high"
+    assert parse_severity("quoted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 cited score 7.5") == "high"
+    assert parse_severity("7.5 cvss cited score") == "high"
+    assert parse_severity("cited score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 referenced score 7.5") == "high"
+    assert parse_severity("7.5 cvss referenced score") == "high"
+    assert parse_severity("referenced score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 mentioned score 7.5") == "high"
+    assert parse_severity("7.5 cvss mentioned score") == "high"
+    assert parse_severity("mentioned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 highlighted score 7.5") == "high"
+    assert parse_severity("7.5 cvss highlighted score") == "high"
+    assert parse_severity("highlighted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 emphasized score 7.5") == "high"
+    assert parse_severity("7.5 cvss emphasized score") == "high"
+    assert parse_severity("emphasized score 7.5 cvss") == "high"
+    assert parse_severity("7.5 anent cvss") == "high"
+    assert parse_severity("7.5 apropos cvss") == "high"
+    assert parse_severity("7.5 aside cvss") == "high"
+    assert parse_severity("7.5 bar cvss") == "high"
+    assert parse_severity("7.5 betwixt cvss") == "high"
+    assert parse_severity("7.5 failing cvss") == "high"
+    assert parse_severity("7.5 including cvss") == "high"
+    assert parse_severity("7.5 owing cvss") == "high"
+    assert parse_severity("7.5 touching cvss") == "high"
+    assert parse_severity("7.5 wanting cvss") == "high"
+    assert parse_severity("7.5 out of the ten cvss") == "high"
+    assert parse_severity("7.5 out of a 10 cvss") == "high"
+    assert parse_severity("7.5 out of the 10 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare quoted score, a negative or
+    # out-of-scale anent-scale or out-of-the-ten form (the
+    # fraction denominator is not itself the score) and a lone
+    # version.
+    assert parse_severity("cvss quoted score of 11") is None
+    assert parse_severity("the cvss quoted score is documented") is None
+    assert parse_severity("quoted score 7.5") is None
+    assert parse_severity("-7.5 anent cvss") is None
+    assert parse_severity("11 anent cvss") is None
+    assert parse_severity("-7.5 apropos cvss") is None
+    assert parse_severity("11 apropos cvss") is None
+    assert parse_severity("-7.5 aside cvss") is None
+    assert parse_severity("11 aside cvss") is None
+    assert parse_severity("-7.5 bar cvss") is None
+    assert parse_severity("11 bar cvss") is None
+    assert parse_severity("-7.5 betwixt cvss") is None
+    assert parse_severity("11 betwixt cvss") is None
+    assert parse_severity("-7.5 failing cvss") is None
+    assert parse_severity("11 failing cvss") is None
+    assert parse_severity("-7.5 including cvss") is None
+    assert parse_severity("11 including cvss") is None
+    assert parse_severity("-7.5 owing cvss") is None
+    assert parse_severity("11 owing cvss") is None
+    assert parse_severity("-7.5 touching cvss") is None
+    assert parse_severity("11 touching cvss") is None
+    assert parse_severity("-7.5 wanting cvss") is None
+    assert parse_severity("11 wanting cvss") is None
+    assert parse_severity("-7.5 out of the ten cvss") is None
+    assert parse_severity("11 out of the ten cvss") is None
+    assert parse_severity("-7.5 out of a 10 cvss") is None
+    assert parse_severity("11 out of a 10 cvss") is None
+    assert parse_severity("-7.5/10 anent cvss") is None
+    assert parse_severity("-7.5 out of 10 anent cvss") is None
+    assert parse_severity("7.5/100 anent cvss") is None
+    assert parse_severity("7.5 out of 100 anent cvss") is None
+    assert parse_severity("7.5 out of a 100 cvss") is None
+    assert parse_severity("7.5 out of the 100 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

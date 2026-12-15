@@ -1971,3 +1971,44 @@ def test_music_sinfonia_partita_divertissement_serenata_routing():
     assert infer_route("write a cassation court judgment") == "chat"
     assert infer_route("my reverie") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_milonga_pasodoble_sardana_zortziko_routing():
+    # Regression: a milonga, a pasodoble, a sardana, a zortziko, a muineira, a cueca, a marinera, a festejo, a lando, a cumbia, a vallenato, a bambuco, a pasillo, a joropo, a galeron, a merengue, a bachata, a reggaeton, a dembow, a soca, a zouk, a kompa, a bagatelle, a caprice, a rhapsody
+    # named no music object, so each fell through to chat.
+    assert infer_route("compose a milonga") == "music"
+    assert infer_route("write a pasodoble") == "music"
+    assert infer_route("generate a sardana") == "music"
+    assert infer_route("make a zortziko") == "music"
+    assert infer_route("compose a muineira") == "music"
+    assert infer_route("write a cueca") == "music"
+    assert infer_route("generate a marinera") == "music"
+    assert infer_route("make a festejo") == "music"
+    assert infer_route("compose a lando") == "music"
+    assert infer_route("write a cumbia") == "music"
+    assert infer_route("generate a vallenato") == "music"
+    assert infer_route("make a bambuco") == "music"
+    assert infer_route("compose a pasillo") == "music"
+    assert infer_route("write a joropo") == "music"
+    assert infer_route("generate a galeron") == "music"
+    assert infer_route("make a merengue") == "music"
+    assert infer_route("compose a bachata") == "music"
+    assert infer_route("write a reggaeton") == "music"
+    assert infer_route("generate a dembow") == "music"
+    assert infer_route("make a soca") == "music"
+    assert infer_route("compose a zouk") == "music"
+    assert infer_route("write a kompa") == "music"
+    assert infer_route("generate a bagatelle") == "music"
+    assert infer_route("make a caprice") == "music"
+    assert infer_route("compose a rhapsody") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat.
+    assert infer_route("generate a milonga video") == "video"
+    assert infer_route("create a cumbia image") == "image"
+    assert infer_route("write code to generate a rhapsody") == "coder"
+    assert infer_route("help, my milonga app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a milonga") == "chat"
+    assert infer_route("never write a rhapsody") == "chat"
+    assert infer_route("write a poem") == "chat"

@@ -906,6 +906,25 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # form stays unrecorded even with its score word; the
 # denominator after "/" or "of" in a fraction or out-of-ten
 # form stated aboard the scale word is not itself the score.
+# The quoted, cited, referenced, mentioned, highlighted,
+# emphasized, emphasised, stressed, underlined, underscored,
+# pinpointed, catalogued, cataloged, indexed, archived, stored,
+# saved, retained, preserved, captured, transcribed, copied,
+# duplicated, reproduced and printed qualifiers state the same
+# band too ("cvss quoted score 7.5", "cvss printed score: 9.1"),
+# as do the score stated anent, apropos, aside, bar, betwixt,
+# failing, including, owing, touching or wanting the scale word
+# ("7.5 anent cvss", "7.5 wanting cvss") and the score stated
+# out of the ten, out of a 10 or out of the 10 before the scale
+# word ("7.5 out of the ten cvss", "7.5 out of a 10 cvss"):
+# those recorded none, and with a version stated first ("cvss
+# 3.1 quoted score 7.5") the version number's band instead of
+# the stated score's. A bare quoted score with no scale named
+# still records none, and a negative or out-of-scale
+# anent-scale or out-of-the-ten form stays unrecorded even with
+# its score word; the denominator after "/" or "of" in a
+# fraction or out-of-ten form stated anent the scale word is
+# not itself the score.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -947,6 +966,14 @@ _CVSS_SCORE_RE = re.compile(
     r"|pro|qua|re|sans"
     r"|save|thru|to|up"
     r"|worth)\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)"
+    r"(?:\s*/\s*10|\s+out\s+of\s+(?:10|ten))?\s+"
+    r"(?:anent|apropos|aside|bar"
+    r"|betwixt|failing|including|owing"
+    r"|touching|wanting)\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+"
+    r"(?:the\s+ten|a\s+10|the\s+10)\s+"
+    r"(?:in\s+)?(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+a\s+ten\s+"
     r"(?:in\s+)?(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+ten\s+"
@@ -1018,7 +1045,14 @@ _CVSS_SCORE_RE = re.compile(
     r"|texted|messaged|pinged|notified"
     r"|alerted|warned|cautioned|reminded"
     r"|prompted|encouraged|invited|welcomed"
-    r"|greeted|thanked|praised|congratulated)\s+)?"
+    r"|greeted|thanked|praised|congratulated"
+    r"|quoted|cited|referenced|mentioned"
+    r"|highlighted|emphasized|emphasised|stressed"
+    r"|underlined|underscored|pinpointed|catalogued"
+    r"|cataloged|indexed|archived|stored"
+    r"|saved|retained|preserved|captured"
+    r"|transcribed|copied|duplicated|reproduced"
+    r"|printed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1073,7 +1107,14 @@ _CVSS_SCORE_RE = re.compile(
     r"|texted|messaged|pinged|notified"
     r"|alerted|warned|cautioned|reminded"
     r"|prompted|encouraged|invited|welcomed"
-    r"|greeted|thanked|praised|congratulated)\s+)?"
+    r"|greeted|thanked|praised|congratulated"
+    r"|quoted|cited|referenced|mentioned"
+    r"|highlighted|emphasized|emphasised|stressed"
+    r"|underlined|underscored|pinpointed|catalogued"
+    r"|cataloged|indexed|archived|stored"
+    r"|saved|retained|preserved|captured"
+    r"|transcribed|copied|duplicated|reproduced"
+    r"|printed)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1130,7 +1171,14 @@ _CVSS_SCORE_RE = re.compile(
     r"|texted|messaged|pinged|notified"
     r"|alerted|warned|cautioned|reminded"
     r"|prompted|encouraged|invited|welcomed"
-    r"|greeted|thanked|praised|congratulated)\s+)?"
+    r"|greeted|thanked|praised|congratulated"
+    r"|quoted|cited|referenced|mentioned"
+    r"|highlighted|emphasized|emphasised|stressed"
+    r"|underlined|underscored|pinpointed|catalogued"
+    r"|cataloged|indexed|archived|stored"
+    r"|saved|retained|preserved|captured"
+    r"|transcribed|copied|duplicated|reproduced"
+    r"|printed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

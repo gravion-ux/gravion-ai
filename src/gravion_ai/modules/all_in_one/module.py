@@ -604,6 +604,40 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "conga",
                 "beguine",
                 "calypso",
+                # A milonga, a pasodoble, a sardana, a zortziko, a
+                # muineira, a cueca, a marinera, a festejo, a lando, a
+                # cumbia, a vallenato, a bambuco, a pasillo, a joropo, a
+                # galeron, a merengue, a bachata, a reggaeton, a dembow, a
+                # soca, a zouk, a kompa, a bagatelle, a caprice and a
+                # rhapsody are the piece itself under its own name too
+                # ("compose a milonga", "write a cumbia", "generate a
+                # rhapsody", "make a merengue" each scored the verb
+                # alone).
+                "milonga",
+                "pasodoble",
+                "sardana",
+                "zortziko",
+                "muineira",
+                "cueca",
+                "marinera",
+                "festejo",
+                "lando",
+                "cumbia",
+                "vallenato",
+                "bambuco",
+                "pasillo",
+                "joropo",
+                "galeron",
+                "merengue",
+                "bachata",
+                "reggaeton",
+                "dembow",
+                "soca",
+                "zouk",
+                "kompa",
+                "bagatelle",
+                "caprice",
+                "rhapsody",
             }
         ),
     ),
