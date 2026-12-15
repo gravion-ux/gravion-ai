@@ -812,9 +812,9 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # word.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
-    r"|(?<![-\d.])(?<!/)(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
+    r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
     r"(?:the\s+)?cvss\b"
-    r"|(?<![-\d.])(?<!/)(\d{1,2}(?:\.\d)?)\s+according\s+to\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+according\s+to\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+points?\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+on\s+(?:the\s+)?cvss\s+scale\b"

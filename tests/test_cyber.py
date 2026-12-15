@@ -8006,6 +8006,9 @@ def test_severity_cvss_noted_marked_flagged_graded_and_in_scale_forms():
     assert parse_severity("-7.5 in cvss score") is None
     assert parse_severity("11 in cvss") is None
     assert parse_severity("-7.5/10 in cvss") is None
+    assert parse_severity("-7.5 out of 10 in cvss") is None
+    assert parse_severity("-7.5 out of 10 within cvss") is None
+    assert parse_severity("-7.5 out of 10 according to cvss") is None
     assert parse_severity("11/10 in cvss") is None
     assert parse_severity("7.5/100 in cvss") is None
     assert parse_severity("-7.5 within cvss") is None
