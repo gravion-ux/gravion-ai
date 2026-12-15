@@ -368,6 +368,16 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "sonata",
                 "concerto",
                 "nocturne",
+                # An opera, a fugue, a prelude and an
+                # etude are the piece itself under its
+                # own name too ("compose an opera",
+                # "write a fugue", "generate a prelude",
+                # "make an etude" each scored the verb
+                # alone).
+                "opera",
+                "fugue",
+                "prelude",
+                "etude",
             }
         ),
     ),

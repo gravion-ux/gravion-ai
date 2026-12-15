@@ -7711,3 +7711,32 @@ def test_severity_cvss_normalized_weighted_aggregate_equivalent_and_punctuated_f
     assert parse_severity("the cvss weighted score is documented") is None
     assert parse_severity("normalized score 7.5") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_severity_cvss_scaled_combined_cumulative_composite_and_point_forms():
+    # Regression: the scaled/combined/cumulative/composite
+    # qualifiers, the space-spelled point form and the
+    # dash-separated rating stated before its scale
+    # recorded no severity, and a version stated before a
+    # qualified score recorded the version number's band
+    # instead of the score's.
+    assert parse_severity("cvss scaled score 7.5") == "high"
+    assert parse_severity("cvss combined score 7.5") == "high"
+    assert parse_severity("cvss cumulative score 7.5") == "high"
+    assert parse_severity("cvss composite score 7.5") == "high"
+    assert parse_severity("7.5 point cvss score") == "high"
+    assert parse_severity("7.5 points cvss score") == "high"
+    assert parse_severity("rating: 7.5 cvss") == "high"
+    assert parse_severity("rating - 7.5 cvss") == "high"
+    assert parse_severity("cvss scaled severity 7.5") == "high"
+    assert parse_severity("7.5 cvss scaled score") == "high"
+    assert parse_severity("cvss 3.1 scaled score 7.5") == "high"
+    assert parse_severity("cvss v4.0 combined score: 9.1") == "critical"
+    # An out-of-range or merely documented qualified score, a
+    # bare scaled score with no scale named, a negative
+    # rating and a lone version stay unrecorded.
+    assert parse_severity("cvss scaled score of 11") is None
+    assert parse_severity("the cvss combined score is documented") is None
+    assert parse_severity("scaled score 7.5") is None
+    assert parse_severity("rating: -7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
