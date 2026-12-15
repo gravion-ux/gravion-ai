@@ -1659,3 +1659,48 @@ def test_music_divertimento_notturno_romance_elegy_pastorale_routing():
     assert infer_route("do not compose a divertimento") == "chat"
     assert infer_route("never write a czardas") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_overture_suite_variation_polka_tango_routing():
+    # Regression: an overture, a suite, a variation, a
+    # polka, a tango, a foxtrot, a rumba, a samba and a
+    # flamenco named no music object ("compose an
+    # overture", "write a suite", "generate a variation",
+    # "make a polka", "compose a tango", "write a foxtrot",
+    # "generate a rumba", "make a samba", "compose a
+    # flamenco" scored the verb alone), so each fell through
+    # to chat.
+    assert infer_route("compose an overture") == "music"
+    assert infer_route("write a suite") == "music"
+    assert infer_route("generate a variation") == "music"
+    assert infer_route("make a polka") == "music"
+    assert infer_route("compose a tango") == "music"
+    assert infer_route("write a foxtrot") == "music"
+    assert infer_route("generate a rumba") == "music"
+    assert infer_route("make a samba") == "music"
+    assert infer_route("compose a flamenco") == "music"
+    # Adjacent routing is preserved: an explicit media or
+    # code object keeps its lead, a test or software suite
+    # and a variation in code stay coder, support faults
+    # stay support, and negated music verbs stay chat.
+    assert infer_route("generate an overture video") == "video"
+    assert infer_route("create a suite image") == "image"
+    assert infer_route("create a variation image") == "image"
+    assert infer_route("make a polka video") == "video"
+    assert infer_route("create a tango image") == "image"
+    assert infer_route("make a foxtrot video") == "video"
+    assert infer_route("create a rumba image") == "image"
+    assert infer_route("make a samba video") == "video"
+    assert infer_route("create a flamenco image") == "image"
+    assert infer_route("write code for an overture generator") == "coder"
+    assert infer_route("write code to generate a tango") == "coder"
+    assert infer_route("write a test suite") == "coder"
+    assert infer_route("create a test suite") == "coder"
+    assert infer_route("generate a suite of tests") == "coder"
+    assert infer_route("fix the variation in my code") == "coder"
+    assert infer_route("help, my suite app crashes") == "support"
+    assert infer_route("help, my variation app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose an overture") == "chat"
+    assert infer_route("never write a flamenco") == "chat"
+    assert infer_route("write a poem") == "chat"

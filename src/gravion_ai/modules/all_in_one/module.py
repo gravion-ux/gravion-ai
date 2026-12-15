@@ -465,6 +465,25 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "fandango",
                 "habanera",
                 "czardas",
+                # An overture, a suite, a variation, a
+                # polka, a tango, a foxtrot, a rumba, a
+                # samba and a flamenco are the piece
+                # itself under its own name too
+                # ("compose an overture", "write a
+                # suite", "generate a variation", "make
+                # a polka", "compose a tango", "write a
+                # foxtrot", "generate a rumba", "make a
+                # samba", "compose a flamenco" each
+                # scored the verb alone).
+                "overture",
+                "suite",
+                "variation",
+                "polka",
+                "tango",
+                "foxtrot",
+                "rumba",
+                "samba",
+                "flamenco",
             }
         ),
     ),
@@ -1163,6 +1182,24 @@ def infer_route(prompt: str) -> str:
     tokens = frozenset(ordered) | frozenset(
         stem_word(token) for token in ordered if token not in {"means", "planner"}
     )
+    # A test, software, office or hotel suite is not the
+    # musical piece ("write a test suite" tied the coder
+    # write/test pair with the music write/suite pair and
+    # fell through to chat, and a suite of tests did the
+    # same): the qualifying word before it, or the tests
+    # after it, names the other reading, while a bare suite
+    # beside a music verb keeps its music lead below.
+    if any(
+        ordered[index] in {"test", "software", "office", "hotel"}
+        and ordered[index + 1] in {"suite", "suites"}
+        for index in range(len(ordered) - 1)
+    ) or any(
+        ordered[index] in {"suite", "suites"}
+        and ordered[index + 1] == "of"
+        and ordered[index + 2] in {"test", "tests"}
+        for index in range(len(ordered) - 2)
+    ):
+        tokens = tokens - {"suite", "suites"}
     negated: set[str] = set()
     for index, token in enumerate(ordered):
         if any(t in _NEGATORS for t in ordered[max(0, index - 2) : index]):
