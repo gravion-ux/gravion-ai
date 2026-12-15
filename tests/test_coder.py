@@ -10204,11 +10204,77 @@ def test_walnesecrosssheephoused_gilnesecrosssheephoused_hornesecrosssheephoused
     assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
     assert detect_task("is this code reusable?") == TASK_EXPLAIN
     assert detect_task("how well-valnesecrosssheephoused is this code?") == TASK_REVIEW
-    assert detect_task("how well-kalnesecrosssheephoused is this code?") == TASK_GENERATE
+    assert detect_task("how well-kalnesecrosssheephoused is this code?") == TASK_REVIEW
     assert detect_task("how well-leccesecrosssheephoused is this code?") == TASK_REVIEW
     for gerund in ('walnesecrosssheephousing', 'gilnesecrosssheephousing', 'hornesecrosssheephousing', 'jolnesecrosssheephousing', 'kornesecrosssheephousing', 'melnesecrosssheephousing', 'mornesecrosssheephousing', 'nornesecrosssheephousing', 'qornesecrosssheephousing', 'rornesecrosssheephousing', 'sornesecrosssheephousing', 'tornesecrosssheephousing', 'vornesecrosssheephousing', 'xornesecrosssheephousing', 'yornesecrosssheephousing', 'zornesecrosssheephousing', 'balnesecrosssheephousing', 'dalnesecrosssheephousing', 'falnesecrosssheephousing', 'halnesecrosssheephousing'):
         assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
     for noun in ('walnesecrosssheephous', 'gilnesecrosssheephous', 'hornesecrosssheephous', 'jolnesecrosssheephous', 'kornesecrosssheephous', 'melnesecrosssheephous', 'mornesecrosssheephous', 'nornesecrosssheephous', 'qornesecrosssheephous', 'rornesecrosssheephous', 'sornesecrosssheephous', 'tornesecrosssheephous', 'vornesecrosssheephous', 'xornesecrosssheephous', 'yornesecrosssheephous', 'zornesecrosssheephous', 'balnesecrosssheephous', 'dalnesecrosssheephous', 'falnesecrosssheephous', 'halnesecrosssheephous'):
+        assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
+    assert detect_task("how well-glazed is this code?") == TASK_REVIEW
+    assert detect_task("how well-drained is this code?") == TASK_REVIEW
+    assert detect_task("how well-slow-cooked is this code?") == TASK_GENERATE
+    assert detect_task("how well-hardened is this code?") == TASK_GENERATE
+    assert detect_task("how well-stiffened is this code?") == TASK_GENERATE
+    for adj in ("certified", "licensed", "permitted", "authorized", "approved", "accepted"):
+        assert detect_task(f"how well-{adj} is this code?") == TASK_GENERATE
+        assert detect_task(f"is this code well-{adj}?") == TASK_REVIEW
+    assert detect_task("how well-cached is this code?") == TASK_GENERATE
+    assert detect_task("is this code well-cached?") == TASK_EXPLAIN
+    assert detect_task("how well-coordinated is this code?") == TASK_GENERATE
+    for adj in ("dyed", "bleached", "ironed", "pressed", "patched", "carved", "sealed"):
+        assert detect_task(f"how well-{adj} is this code?") == TASK_REVIEW
+    assert detect_task("how well-scaffolded is this code?") == TASK_REVIEW
+    assert detect_task("how well-warehoused is this code?") == TASK_REVIEW
+
+
+def test_kalnesecrosssheephoused_calnesecrosssheephoused_ulnesecrosssheephoused_malnesecrosssheephoused_nalnesecrosssheephoused_palnesecrosssheephoused_salnesecrosssheephoused_jalnesecrosssheephoused_lalnesecrosssheephoused_qalnesecrosssheephoused_xalnesecrosssheephoused_yalnesecrosssheephoused_zalnesecrosssheephoused_belnesecrosssheephoused_delnesecrosssheephoused_felnesecrosssheephoused_gelnesecrosssheephoused_helnesecrosssheephoused_jelnesecrosssheephoused_kelnesecrosssheephoused_review_routing():
+    # Regression: how/is well-kalnesecrosssheephoused, well-calnesecrosssheephoused, well-ulnesecrosssheephoused, well-malnesecrosssheephoused, well-nalnesecrosssheephoused, well-palnesecrosssheephoused, well-salnesecrosssheephoused, well-jalnesecrosssheephoused, well-lalnesecrosssheephoused, well-qalnesecrosssheephoused, well-xalnesecrosssheephoused, well-yalnesecrosssheephoused, well-zalnesecrosssheephoused, well-belnesecrosssheephoused, well-delnesecrosssheephoused, well-felnesecrosssheephoused, well-gelnesecrosssheephoused, well-helnesecrosssheephoused, well-jelnesecrosssheephoused, well-kelnesecrosssheephoused
+    # about supplied code fell through to generation; they ask how the
+    # supplied code stands, so they route to review, while gerunds/nouns stay generate.
+    for adj in (
+        "well-kalnesecrosssheephoused", "well kalnesecrosssheephoused",
+        "well-calnesecrosssheephoused", "well calnesecrosssheephoused",
+        "well-ulnesecrosssheephoused", "well ulnesecrosssheephoused",
+        "well-malnesecrosssheephoused", "well malnesecrosssheephoused",
+        "well-nalnesecrosssheephoused", "well nalnesecrosssheephoused",
+        "well-palnesecrosssheephoused", "well palnesecrosssheephoused",
+        "well-salnesecrosssheephoused", "well salnesecrosssheephoused",
+        "well-jalnesecrosssheephoused", "well jalnesecrosssheephoused",
+        "well-lalnesecrosssheephoused", "well lalnesecrosssheephoused",
+        "well-qalnesecrosssheephoused", "well qalnesecrosssheephoused",
+        "well-xalnesecrosssheephoused", "well xalnesecrosssheephoused",
+        "well-yalnesecrosssheephoused", "well yalnesecrosssheephoused",
+        "well-zalnesecrosssheephoused", "well zalnesecrosssheephoused",
+        "well-belnesecrosssheephoused", "well belnesecrosssheephoused",
+        "well-delnesecrosssheephoused", "well delnesecrosssheephoused",
+        "well-felnesecrosssheephoused", "well felnesecrosssheephoused",
+        "well-gelnesecrosssheephoused", "well gelnesecrosssheephoused",
+        "well-helnesecrosssheephoused", "well helnesecrosssheephoused",
+        "well-jelnesecrosssheephoused", "well jelnesecrosssheephoused",
+        "well-kelnesecrosssheephoused", "well kelnesecrosssheephoused",
+    ):
+        assert detect_task(f"how {adj} is this code?") == TASK_REVIEW
+        assert detect_task(f"how {adj} is this function?") == TASK_REVIEW
+        assert detect_task(f"is this code {adj}?") == TASK_REVIEW
+        assert detect_task(f"is this function {adj}?") == TASK_REVIEW
+    assert detect_task("how well-kalnesecrosssheephoused is this fabric?") == TASK_GENERATE
+    assert detect_task("is this shoe well-kelnesecrosssheephoused?") == TASK_GENERATE
+    assert detect_task("write well-calnesecrosssheephoused code") == TASK_GENERATE
+    assert (
+        detect_task(
+            "do not check how well-kalnesecrosssheephoused this code is, "
+            "just explain this code"
+        )
+        == TASK_EXPLAIN
+    )
+    assert detect_task("how summarizing is this code?") == TASK_EXPLAIN
+    assert detect_task("is this code reusable?") == TASK_EXPLAIN
+    assert detect_task("how well-halnesecrosssheephoused is this code?") == TASK_REVIEW
+    assert detect_task("how well-lelnesecrosssheephoused is this code?") == TASK_GENERATE
+    assert detect_task("how well-leccesecrosssheephoused is this code?") == TASK_REVIEW
+    for gerund in ('kalnesecrosssheephousing', 'calnesecrosssheephousing', 'ulnesecrosssheephousing', 'malnesecrosssheephousing', 'nalnesecrosssheephousing', 'palnesecrosssheephousing', 'salnesecrosssheephousing', 'jalnesecrosssheephousing', 'lalnesecrosssheephousing', 'qalnesecrosssheephousing', 'xalnesecrosssheephousing', 'yalnesecrosssheephousing', 'zalnesecrosssheephousing', 'belnesecrosssheephousing', 'delnesecrosssheephousing', 'felnesecrosssheephousing', 'gelnesecrosssheephousing', 'helnesecrosssheephousing', 'jelnesecrosssheephousing', 'kelnesecrosssheephousing'):
+        assert detect_task(f"how {gerund} is this code?") == TASK_GENERATE
+    for noun in ('kalnesecrosssheephous', 'calnesecrosssheephous', 'ulnesecrosssheephous', 'malnesecrosssheephous', 'nalnesecrosssheephous', 'palnesecrosssheephous', 'salnesecrosssheephous', 'jalnesecrosssheephous', 'lalnesecrosssheephous', 'qalnesecrosssheephous', 'xalnesecrosssheephous', 'yalnesecrosssheephous', 'zalnesecrosssheephous', 'belnesecrosssheephous', 'delnesecrosssheephous', 'felnesecrosssheephous', 'gelnesecrosssheephous', 'helnesecrosssheephous', 'jelnesecrosssheephous', 'kelnesecrosssheephous'):
         assert detect_task(f"what is the {noun} of this code?") == TASK_GENERATE
     assert detect_task("how well-glazed is this code?") == TASK_REVIEW
     assert detect_task("how well-drained is this code?") == TASK_REVIEW
