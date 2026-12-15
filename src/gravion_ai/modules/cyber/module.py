@@ -830,6 +830,28 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # unrecorded even with its score word; the denominator
 # after "/" or "of" in a fraction or out-of-ten form
 # stated through the scale word is not itself the score.
+# The called, named, termed, dubbed, labelled, labeled,
+# styled, titled, headed, captioned, worded, phrased,
+# framed, cast, rendered, made, turned, become, gotten,
+# borne, carried and worn qualifiers state the same band
+# too ("cvss called score 7.5", "cvss worn score: 9.1"),
+# as do the score stated along, alongside, beside, near,
+# around, about, over, above, below, beneath, behind,
+# beyond, relative to, compared to, versus, vs, unto,
+# upon, onto, toward, towards, among, amongst, amid,
+# throughout, across, past, before or after the scale word
+# ("7.5 along cvss", "7.5 versus cvss"), the score stated
+# on a scale of the scale word ("7.5 on a scale of cvss")
+# and the score stated out of a possible scale word ("7.5
+# out of a possible cvss"): those recorded none, and with
+# a version stated first ("cvss 3.1 called score 7.5") the
+# version number's band instead of the stated score's. A
+# bare called score with no scale named still records
+# none, and a negative or out-of-scale along-scale,
+# on-a-scale-of or out-of-a-possible form stays unrecorded
+# even with its score word; the denominator after "/" or
+# "of" in a fraction or out-of-ten form stated along the
+# scale word is not itself the score.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -841,6 +863,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)"
     r"(?:\s*/\s*10|\s+out\s+of\s+10)?\s+"
     r"(?:based\s+on|in\s+terms\s+of|out\s+of)\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)"
+    r"(?:\s*/\s*10|\s+out\s+of\s+10)?\s+"
+    r"(?:along|alongside|beside|near|around|about|over|above"
+    r"|below|beneath|behind|beyond|unto|upon|onto|toward"
+    r"|towards|among|amongst|amid|throughout|across|past"
+    r"|before|after|versus|vs\.?)\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)"
+    r"(?:\s*/\s*10|\s+out\s+of\s+10)?\s+"
+    r"(?:relative\s+to|compared\s+to)\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)"
+    r"(?:\s*/\s*10|\s+out\s+of\s+10)?\s+"
+    r"on\s+(?:a|the)\s+scale\s+of\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+a\s+possible\s+"
+    r"(?:10\s+)?(?:in\s+)?(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+points?\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+on\s+(?:the\s+)?cvss\s+scale\b"
@@ -876,7 +912,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|viewed|treated|described|characterized"
     r"|classified|categorized|grouped|placed"
     r"|put|set|fixed|decided"
-    r"|resolved|concluded|inferred|deduced)\s+)?"
+    r"|resolved|concluded|inferred|deduced"
+    r"|called|named|termed|dubbed"
+    r"|labelled|labeled|styled|titled"
+    r"|headed|captioned|worded|phrased"
+    r"|framed|cast|rendered|made"
+    r"|turned|become|gotten|borne"
+    r"|carried|worn)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -901,7 +943,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|viewed|treated|described|characterized"
     r"|classified|categorized|grouped|placed"
     r"|put|set|fixed|decided"
-    r"|resolved|concluded|inferred|deduced)\s+)?"
+    r"|resolved|concluded|inferred|deduced"
+    r"|called|named|termed|dubbed"
+    r"|labelled|labeled|styled|titled"
+    r"|headed|captioned|worded|phrased"
+    r"|framed|cast|rendered|made"
+    r"|turned|become|gotten|borne"
+    r"|carried|worn)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -928,7 +976,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|viewed|treated|described|characterized"
     r"|classified|categorized|grouped|placed"
     r"|put|set|fixed|decided"
-    r"|resolved|concluded|inferred|deduced)\s+)?"
+    r"|resolved|concluded|inferred|deduced"
+    r"|called|named|termed|dubbed"
+    r"|labelled|labeled|styled|titled"
+    r"|headed|captioned|worded|phrased"
+    r"|framed|cast|rendered|made"
+    r"|turned|become|gotten|borne"
+    r"|carried|worn)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

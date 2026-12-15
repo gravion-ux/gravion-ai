@@ -519,6 +519,36 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "hornpipe",
                 "clog",
                 "morris",
+                # A septet, an octet, a nonet, a decet,
+                # a duet, a quadruplet, a quintuplet, a
+                # sextet, a recitative, a cavatina, a
+                # cabaletta, a stretto, a cadenza, a
+                # ritornello and a recapitulation are
+                # the piece itself under its own name
+                # too ("compose a septet", "write an
+                # octet", "generate a duet", "make a
+                # cadenza" each scored the verb alone).
+                # An episode, an exposition, a
+                # development, a coda and a triplet stay
+                # unlisted here — each is an everyday
+                # object as often as the musical form;
+                # the music-verb forms are handled
+                # below.
+                "septet",
+                "octet",
+                "nonet",
+                "decet",
+                "duet",
+                "quadruplet",
+                "quintuplet",
+                "sextet",
+                "recitative",
+                "cavatina",
+                "cabaletta",
+                "stretto",
+                "cadenza",
+                "ritornello",
+                "recapitulation",
             }
         ),
     ),
@@ -1396,6 +1426,56 @@ def infer_route(prompt: str) -> str:
     if (
         (tokens & {"compose", "write", "sing", "play", "produce"}) - negated
         and "reel" in tokens
+        and not (scores.get("coder", 0) >= 3)
+    ):
+        if "video" in tokens:
+            return "video"
+        if tokens & {"image", "picture", "photo", "logo", "poster"}:
+            return "image"
+        return "music"
+    # An episode, an exposition, a development, a coda or
+    # a triplet beside a music-only verb is the musical
+    # form ("compose an episode", "write a coda" scored
+    # the verb alone): the shared make/create/generate
+    # verbs keep their everyday reading ("make a
+    # development plan", "generate an episode" stay
+    # chat), a guarded everyday object keeps its own
+    # reading ("write a development plan", "write an
+    # episode script", "write an exposition essay",
+    # triplet babies), a code object keeps its coder
+    # lead, an explicit media object keeps its media
+    # lead, and a negated music verb stays chat.
+    if (
+        (tokens & {"compose", "write", "sing", "play", "produce"}) - negated
+        and tokens & {"episode", "exposition", "development", "coda", "triplet"}
+        and not (
+            "development" in tokens
+            and tokens
+            & {
+                "plan",
+                "team",
+                "software",
+                "app",
+                "project",
+                "business",
+                "career",
+                "personal",
+                "web",
+                "game",
+            }
+        )
+        and not (
+            "episode" in tokens
+            and tokens & {"watch", "next", "script", "screenplay", "series", "season", "tv", "show"}
+        )
+        and not (
+            "exposition" in tokens
+            and tokens & {"essay", "art", "trade", "fair"}
+        )
+        and not (
+            "triplet" in tokens
+            and tokens & {"babies", "baby", "pregnancy", "sisters", "brothers"}
+        )
         and not (scores.get("coder", 0) >= 3)
     ):
         if "video" in tokens:

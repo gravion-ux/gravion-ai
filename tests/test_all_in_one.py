@@ -1776,3 +1776,72 @@ def test_music_quartet_quintet_trio_duo_solo_aria_routing():
     assert infer_route("fix my clogged drain") == "chat"
     assert infer_route("write a letter to morris") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_septet_octet_nonet_decet_duet_routing():
+    # Regression: a septet, an octet, a nonet, a decet, a
+    # duet, a triplet, a quadruplet, a quintuplet, a
+    # sextet, a recitative, a cavatina, a cabaletta, a
+    # stretto, a coda, a cadenza, a ritornello, an episode,
+    # an exposition, a development and a recapitulation
+    # named no music object ("compose a septet", "write an
+    # octet", "generate a duet", "make a cadenza", "compose
+    # an episode", "write a coda" scored the verb alone), so
+    # each fell through to chat.
+    assert infer_route("compose a septet") == "music"
+    assert infer_route("write an octet") == "music"
+    assert infer_route("generate a nonet") == "music"
+    assert infer_route("make a decet") == "music"
+    assert infer_route("compose a duet") == "music"
+    assert infer_route("write a quadruplet") == "music"
+    assert infer_route("generate a quintuplet") == "music"
+    assert infer_route("make a sextet") == "music"
+    assert infer_route("compose a recitative") == "music"
+    assert infer_route("write a cavatina") == "music"
+    assert infer_route("generate a cabaletta") == "music"
+    assert infer_route("make a stretto") == "music"
+    assert infer_route("compose a cadenza") == "music"
+    assert infer_route("write a ritornello") == "music"
+    assert infer_route("generate a recapitulation") == "music"
+    # The ambiguous forms count beside a music-only verb:
+    # the shared generation verbs keep their everyday
+    # reading for them, as with a reel.
+    assert infer_route("compose a triplet") == "music"
+    assert infer_route("write a coda") == "music"
+    assert infer_route("compose an episode") == "music"
+    assert infer_route("write an exposition") == "music"
+    assert infer_route("compose a development") == "music"
+    # Adjacent routing is preserved: an explicit media or
+    # code object keeps its lead, support faults stay
+    # support, and negated music verbs stay chat.
+    assert infer_route("generate a septet video") == "video"
+    assert infer_route("create a cadenza image") == "image"
+    assert infer_route("generate an episode video") == "video"
+    assert infer_route("create a coda image") == "image"
+    assert infer_route("compose an episode video") == "video"
+    assert infer_route("compose a coda image") == "image"
+    assert infer_route("write code to generate a duet") == "coder"
+    assert infer_route("write code for a triplet") == "coder"
+    assert infer_route("write a test suite") == "coder"
+    assert infer_route("help, my septet app crashes") == "support"
+    assert infer_route("help, my episode app crashes") == "support"
+    assert infer_route("help, my coda app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a septet") == "chat"
+    assert infer_route("do not compose an episode") == "chat"
+    assert infer_route("never write a coda") == "chat"
+    # The ambiguous everyday readings stay unrouted: an
+    # episode watched or scripted, a development plan, an
+    # exposition essay, triplet babies and the shared
+    # generation verbs name no piece.
+    assert infer_route("watch the next episode") == "chat"
+    assert infer_route("generate an episode") == "chat"
+    assert infer_route("write a development plan") == "chat"
+    assert infer_route("software development plan") == "chat"
+    assert infer_route("write an exposition essay") == "chat"
+    assert infer_route("photo exposition") == "chat"
+    assert infer_route("triplet babies") == "chat"
+    assert infer_route("make a triplet of images") == "image"
+    assert infer_route("generate a development video") == "video"
+    assert infer_route("create an episode image") == "image"
+    assert infer_route("write a poem") == "chat"

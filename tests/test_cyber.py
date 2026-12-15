@@ -8125,3 +8125,165 @@ def test_severity_cvss_taken_held_kept_seen_and_through_scale_forms():
     assert parse_severity("7.5/100 through cvss") is None
     assert parse_severity("7.5 out of 100 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_severity_cvss_called_named_termed_dubbed_and_along_scale_forms():
+    # Regression: the called/named/termed/dubbed/labelled/
+    # labeled/styled/titled/headed/captioned/worded/phrased/
+    # framed/cast/rendered/made/turned/become/gotten/borne/
+    # carried/worn qualifiers, the score stated along,
+    # alongside, beside, near, around, about, over, above,
+    # below, beneath, behind, beyond, relative to, compared
+    # to, versus, vs, unto, upon, onto, toward, towards,
+    # among, amongst, amid, throughout, across, past, before
+    # or after the scale word, the score stated on a scale
+    # of the scale word and the score stated out of a
+    # possible scale word recorded no severity, and a
+    # version stated before a qualified score recorded the
+    # version number's band instead.
+    assert parse_severity("cvss called score 7.5") == "high"
+    assert parse_severity("cvss named score 7.5") == "high"
+    assert parse_severity("cvss termed score 7.5") == "high"
+    assert parse_severity("cvss dubbed score 7.5") == "high"
+    assert parse_severity("cvss labelled score 7.5") == "high"
+    assert parse_severity("cvss labeled score 7.5") == "high"
+    assert parse_severity("cvss styled score 7.5") == "high"
+    assert parse_severity("cvss titled score 7.5") == "high"
+    assert parse_severity("cvss headed score 7.5") == "high"
+    assert parse_severity("cvss captioned score 7.5") == "high"
+    assert parse_severity("cvss worded score 7.5") == "high"
+    assert parse_severity("cvss phrased score 7.5") == "high"
+    assert parse_severity("cvss framed score 7.5") == "high"
+    assert parse_severity("cvss cast score 7.5") == "high"
+    assert parse_severity("cvss rendered score 7.5") == "high"
+    assert parse_severity("cvss made score 7.5") == "high"
+    assert parse_severity("cvss turned score 7.5") == "high"
+    assert parse_severity("cvss become score 7.5") == "high"
+    assert parse_severity("cvss gotten score 7.5") == "high"
+    assert parse_severity("cvss borne score 7.5") == "high"
+    assert parse_severity("cvss carried score 7.5") == "high"
+    assert parse_severity("cvss worn score 7.5") == "high"
+    assert parse_severity("7.5 along cvss") == "high"
+    assert parse_severity("7.5 alongside cvss") == "high"
+    assert parse_severity("7.5 beside cvss") == "high"
+    assert parse_severity("7.5 near cvss") == "high"
+    assert parse_severity("7.5 around cvss") == "high"
+    assert parse_severity("7.5 about cvss") == "high"
+    assert parse_severity("7.5 over cvss") == "high"
+    assert parse_severity("7.5 above cvss") == "high"
+    assert parse_severity("7.5 below cvss") == "high"
+    assert parse_severity("7.5 beneath cvss") == "high"
+    assert parse_severity("7.5 behind cvss") == "high"
+    assert parse_severity("7.5 beyond cvss") == "high"
+    assert parse_severity("7.5 relative to cvss") == "high"
+    assert parse_severity("7.5 compared to cvss") == "high"
+    assert parse_severity("7.5 versus cvss") == "high"
+    assert parse_severity("7.5 vs cvss") == "high"
+    assert parse_severity("7.5 unto cvss") == "high"
+    assert parse_severity("7.5 upon cvss") == "high"
+    assert parse_severity("7.5 onto cvss") == "high"
+    assert parse_severity("7.5 toward cvss") == "high"
+    assert parse_severity("7.5 towards cvss") == "high"
+    assert parse_severity("7.5 among cvss") == "high"
+    assert parse_severity("7.5 amongst cvss") == "high"
+    assert parse_severity("7.5 amid cvss") == "high"
+    assert parse_severity("7.5 throughout cvss") == "high"
+    assert parse_severity("7.5 across cvss") == "high"
+    assert parse_severity("7.5 past cvss") == "high"
+    assert parse_severity("7.5 before cvss") == "high"
+    assert parse_severity("7.5 after cvss") == "high"
+    assert parse_severity("7.5 on a scale of cvss") == "high"
+    assert parse_severity("7.5 on the scale of cvss") == "high"
+    assert parse_severity("7.5 out of a possible cvss") == "high"
+    assert parse_severity("7.5 out of a possible 10 cvss") == "high"
+    assert parse_severity("7.5 along cvss score") == "high"
+    assert parse_severity("score 7.5 along cvss") == "high"
+    assert parse_severity("cvss called severity 7.5") == "high"
+    assert parse_severity("7.5 cvss called score") == "high"
+    assert parse_severity("called score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 called score 7.5") == "high"
+    assert parse_severity("cvss v4.0 worn score: 9.1") == "critical"
+    # The fraction and out-of-ten forms stated along or on
+    # a scale of the scale word state the numerator's band:
+    # the denominator after "/" or "of" is not itself the
+    # score.
+    assert parse_severity("7.5/10 along cvss") == "high"
+    assert parse_severity("7.5 out of 10 along cvss") == "high"
+    assert parse_severity("7.5/10 on a scale of cvss") == "high"
+    # An out-of-range or merely documented qualified score,
+    # a bare called score with no scale named, a negative
+    # or out-of-scale along-scale, on-a-scale-of or
+    # out-of-a-possible form (even with its score word, and
+    # the fraction denominator is not itself the score) and
+    # a lone version stay unrecorded.
+    assert parse_severity("cvss called score of 11") is None
+    assert parse_severity("the cvss called score is documented") is None
+    assert parse_severity("called score 7.5") is None
+    assert parse_severity("-7.5 along cvss") is None
+    assert parse_severity("11 along cvss") is None
+    assert parse_severity("-7.5 alongside cvss") is None
+    assert parse_severity("11 alongside cvss") is None
+    assert parse_severity("-7.5 beside cvss") is None
+    assert parse_severity("11 beside cvss") is None
+    assert parse_severity("-7.5 near cvss") is None
+    assert parse_severity("11 near cvss") is None
+    assert parse_severity("-7.5 around cvss") is None
+    assert parse_severity("11 around cvss") is None
+    assert parse_severity("-7.5 about cvss") is None
+    assert parse_severity("11 about cvss") is None
+    assert parse_severity("-7.5 over cvss") is None
+    assert parse_severity("11 over cvss") is None
+    assert parse_severity("-7.5 above cvss") is None
+    assert parse_severity("11 above cvss") is None
+    assert parse_severity("-7.5 below cvss") is None
+    assert parse_severity("11 below cvss") is None
+    assert parse_severity("-7.5 beneath cvss") is None
+    assert parse_severity("11 beneath cvss") is None
+    assert parse_severity("-7.5 behind cvss") is None
+    assert parse_severity("11 behind cvss") is None
+    assert parse_severity("-7.5 beyond cvss") is None
+    assert parse_severity("11 beyond cvss") is None
+    assert parse_severity("-7.5 relative to cvss") is None
+    assert parse_severity("11 relative to cvss") is None
+    assert parse_severity("-7.5 compared to cvss") is None
+    assert parse_severity("11 compared to cvss") is None
+    assert parse_severity("-7.5 versus cvss") is None
+    assert parse_severity("11 versus cvss") is None
+    assert parse_severity("-7.5 vs cvss") is None
+    assert parse_severity("11 vs cvss") is None
+    assert parse_severity("-7.5 unto cvss") is None
+    assert parse_severity("11 unto cvss") is None
+    assert parse_severity("-7.5 upon cvss") is None
+    assert parse_severity("11 upon cvss") is None
+    assert parse_severity("-7.5 onto cvss") is None
+    assert parse_severity("11 onto cvss") is None
+    assert parse_severity("-7.5 toward cvss") is None
+    assert parse_severity("11 toward cvss") is None
+    assert parse_severity("-7.5 towards cvss") is None
+    assert parse_severity("11 towards cvss") is None
+    assert parse_severity("-7.5 among cvss") is None
+    assert parse_severity("11 among cvss") is None
+    assert parse_severity("-7.5 amongst cvss") is None
+    assert parse_severity("11 amongst cvss") is None
+    assert parse_severity("-7.5 amid cvss") is None
+    assert parse_severity("11 amid cvss") is None
+    assert parse_severity("-7.5 throughout cvss") is None
+    assert parse_severity("11 throughout cvss") is None
+    assert parse_severity("-7.5 across cvss") is None
+    assert parse_severity("11 across cvss") is None
+    assert parse_severity("-7.5 past cvss") is None
+    assert parse_severity("11 past cvss") is None
+    assert parse_severity("-7.5 before cvss") is None
+    assert parse_severity("11 before cvss") is None
+    assert parse_severity("-7.5 after cvss") is None
+    assert parse_severity("11 after cvss") is None
+    assert parse_severity("-7.5 on a scale of cvss") is None
+    assert parse_severity("11 on a scale of cvss") is None
+    assert parse_severity("-7.5 out of a possible cvss") is None
+    assert parse_severity("11 out of a possible cvss") is None
+    assert parse_severity("-7.5/10 along cvss") is None
+    assert parse_severity("-7.5 out of 10 along cvss") is None
+    assert parse_severity("7.5/100 along cvss") is None
+    assert parse_severity("7.5 out of 100 along cvss") is None
+    assert parse_severity("7.5 out of a possible 100 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
