@@ -37,6 +37,7 @@ runs in production, exactly as when they are invoked directly.
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from ...errors import ModuleError
 from ...registry import ModuleContext, ModuleManifest
@@ -378,6 +379,18 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "fugue",
                 "prelude",
                 "etude",
+                # A waltz, a requiem, a serenade, a
+                # madrigal and a cantata are the piece
+                # itself under its own name too
+                # ("compose a waltz", "write a requiem",
+                # "generate a serenade", "make a
+                # madrigal", "compose a cantata" each
+                # scored the verb alone).
+                "waltz",
+                "requiem",
+                "serenade",
+                "madrigal",
+                "cantata",
             }
         ),
     ),
@@ -1044,7 +1057,18 @@ def infer_route(prompt: str) -> str:
     # stands within the two tokens before it ("do not draw",
     # "never make") — a wider window would let one clause's
     # negation cancel the next clause's verb.
-    ordered = _TOKEN_RE.findall(prompt.lower().replace("n't", " not"))
+    # Accented spellings name the same piece ("make an
+    # étude" tokenised as "tude" and fell through to
+    # chat): fold diacritics before tokenising so the
+    # accented form meets its listed base form.
+    folded = "".join(
+        char
+        for char in unicodedata.normalize(
+            "NFKD", prompt.lower().replace("n't", " not")
+        )
+        if not unicodedata.combining(char)
+    )
+    ordered = _TOKEN_RE.findall(folded)
     # Intent words are listed in their base form, but requests
     # state them in plural and derived forms ("draw logos",
     # "triage alerts", "calculate averages of datasets"): matched
