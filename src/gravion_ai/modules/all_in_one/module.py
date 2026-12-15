@@ -419,6 +419,30 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "gigue",
                 "allemande",
                 "courante",
+                # A bourree, a chaconne, a passacaglia,
+                # a rondo, a scherzo, a toccata, a
+                # fantasia, a capriccio, an impromptu, a
+                # ballade and a berceuse are the piece
+                # itself under its own name too
+                # ("compose a bourree", "write a
+                # chaconne", "generate a passacaglia",
+                # "make a rondo", "compose a scherzo",
+                # "write a toccata", "generate a
+                # fantasia", "make a capriccio",
+                # "compose an impromptu", "write a
+                # ballade", "generate a berceuse" each
+                # scored the verb alone).
+                "bourree",
+                "chaconne",
+                "passacaglia",
+                "rondo",
+                "scherzo",
+                "toccata",
+                "fantasia",
+                "capriccio",
+                "impromptu",
+                "ballade",
+                "berceuse",
             }
         ),
     ),

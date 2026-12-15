@@ -1573,3 +1573,47 @@ def test_music_bolero_sarabande_minuet_gigue_allemande_courante_routing():
     assert infer_route("do not compose a bolero") == "chat"
     assert infer_route("never write a sarabande") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_bourree_chaconne_passacaglia_rondo_scherzo_routing():
+    # Regression: a bourree, a chaconne, a passacaglia, a
+    # rondo, a scherzo, a toccata, a fantasia, a capriccio,
+    # an impromptu, a ballade and a berceuse named no music
+    # object ("compose a bourree", "write a chaconne",
+    # "generate a passacaglia", "make a rondo", "compose a
+    # scherzo", "write a toccata", "generate a fantasia",
+    # "make a capriccio", "compose an impromptu", "write a
+    # ballade", "generate a berceuse" scored the verb
+    # alone), so each fell through to chat.
+    assert infer_route("compose a bourree") == "music"
+    assert infer_route("write a chaconne") == "music"
+    assert infer_route("generate a passacaglia") == "music"
+    assert infer_route("make a rondo") == "music"
+    assert infer_route("compose a scherzo") == "music"
+    assert infer_route("write a toccata") == "music"
+    assert infer_route("generate a fantasia") == "music"
+    assert infer_route("make a capriccio") == "music"
+    assert infer_route("compose an impromptu") == "music"
+    assert infer_route("write a ballade") == "music"
+    assert infer_route("generate a berceuse") == "music"
+    # Adjacent routing is preserved: an explicit media or
+    # code object keeps its lead, support faults stay
+    # support, and negated music verbs stay chat.
+    assert infer_route("generate a bourree video") == "video"
+    assert infer_route("create a chaconne image") == "image"
+    assert infer_route("generate a passacaglia poster") == "image"
+    assert infer_route("make a rondo video") == "video"
+    assert infer_route("create a scherzo image") == "image"
+    assert infer_route("make a toccata video") == "video"
+    assert infer_route("create a fantasia image") == "image"
+    assert infer_route("make a capriccio video") == "video"
+    assert infer_route("create an impromptu image") == "image"
+    assert infer_route("make a ballade video") == "video"
+    assert infer_route("create a berceuse image") == "image"
+    assert infer_route("write code for a bourree generator") == "coder"
+    assert infer_route("write code to generate a berceuse") == "coder"
+    assert infer_route("help, my ballade app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a bourree") == "chat"
+    assert infer_route("never write a rondo") == "chat"
+    assert infer_route("write a poem") == "chat"

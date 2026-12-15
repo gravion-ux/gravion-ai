@@ -7841,3 +7841,50 @@ def test_severity_cvss_stated_recorded_estimated_projected_and_on_scale_forms():
     assert parse_severity("11 points out of 10 cvss") is None
     assert parse_severity("7.5 points out of 100 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_severity_cvss_declared_published_assigned_listed_and_on_scale_forms():
+    # Regression: the declared/published/assigned/listed/
+    # official/certified/validated/verified qualifiers, the
+    # score stated out of its scale on the scale word, the
+    # points stated on the scale word and the point score
+    # stated on the scale word recorded no severity, and a
+    # version stated before a qualified score recorded the
+    # version number's band instead.
+    assert parse_severity("cvss declared score 7.5") == "high"
+    assert parse_severity("cvss published score 7.5") == "high"
+    assert parse_severity("cvss assigned score 7.5") == "high"
+    assert parse_severity("cvss listed score 7.5") == "high"
+    assert parse_severity("cvss official score 7.5") == "high"
+    assert parse_severity("cvss certified score 7.5") == "high"
+    assert parse_severity("cvss validated score 7.5") == "high"
+    assert parse_severity("cvss verified score 7.5") == "high"
+    assert parse_severity("7.5 out of 10 on cvss") == "high"
+    assert parse_severity("7.5 points on cvss") == "high"
+    assert parse_severity("7.5-point score on cvss") == "high"
+    assert parse_severity("7.5 out of 10 on cvss score") == "high"
+    assert parse_severity("7.5 points on cvss score") == "high"
+    assert parse_severity("7.5 point score on cvss") == "high"
+    assert parse_severity("score 7.5 out of 10 on cvss") == "high"
+    assert parse_severity("cvss declared severity 7.5") == "high"
+    assert parse_severity("7.5 cvss declared score") == "high"
+    assert parse_severity("declared score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 declared score 7.5") == "high"
+    assert parse_severity("cvss v4.0 verified score: 9.1") == "critical"
+    # An out-of-range or merely documented qualified score, a
+    # bare declared score with no scale named, a negative or
+    # out-of-scale out-of, points or point-score form (even
+    # with its score word) and a lone version stay unrecorded.
+    assert parse_severity("cvss declared score of 11") is None
+    assert parse_severity("the cvss published score is documented") is None
+    assert parse_severity("declared score 7.5") is None
+    assert parse_severity("-7.5 out of 10 on cvss") is None
+    assert parse_severity("-7.5 out of 10 on cvss score") is None
+    assert parse_severity("11 out of 10 on cvss") is None
+    assert parse_severity("7.5 out of 100 on cvss") is None
+    assert parse_severity("-7.5 points on cvss") is None
+    assert parse_severity("-7.5 points on cvss score") is None
+    assert parse_severity("11 points on cvss") is None
+    assert parse_severity("-7.5-point score on cvss") is None
+    assert parse_severity("11-point score on cvss") is None
+    assert parse_severity("cvss version 3.1") is None
