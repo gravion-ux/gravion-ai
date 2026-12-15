@@ -2058,3 +2058,29 @@ def test_music_choro_frevo_forro_lambada_routing():
     assert infer_route("do not compose a choro") == "chat"
     assert infer_route("never write a mento") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_kolo_horo_syrtos_zeibekiko_routing():
+    # Regression: a kolo, a horo, a syrtos, a zeibekiko, a hasapiko, a tsamiko, a pentozali, a sousta, a verbunkos, a csardas
+    # named no music object, so each fell through to chat.
+    assert infer_route("compose a kolo") == "music"
+    assert infer_route("write a horo") == "music"
+    assert infer_route("generate a syrtos") == "music"
+    assert infer_route("make a zeibekiko") == "music"
+    assert infer_route("compose a hasapiko") == "music"
+    assert infer_route("write a tsamiko") == "music"
+    assert infer_route("generate a pentozali") == "music"
+    assert infer_route("make a sousta") == "music"
+    assert infer_route("compose a verbunkos") == "music"
+    assert infer_route("write a csardas") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat.
+    assert infer_route("generate a kolo video") == "video"
+    assert infer_route("create a csardas image") == "image"
+    assert infer_route("write code to generate a kolo") == "coder"
+    assert infer_route("help, my kolo app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a kolo") == "chat"
+    assert infer_route("never write a csardas") == "chat"
+    assert infer_route("write a poem") == "chat"

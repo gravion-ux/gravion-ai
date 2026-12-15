@@ -945,6 +945,17 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # score word; the denominator after "/" or "of" in a fraction
 # or out-of-ten form stated outwith the scale word is not
 # itself the score.
+# The assembled, generated, created, formulated, devised,
+# designed, expanded, shortened, lengthened, reworded,
+# rephrased, restated, rewritten, redrawn, reworked, revamped,
+# overhauled, restructured, reorganised, reorganized,
+# reformatted, republished, reissued, redistributed and
+# recirculated qualifiers state the same band too ("cvss
+# assembled score 7.5", "cvss recirculated score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 assembled score 7.5") the version number's band
+# instead of the stated score's. A bare assembled score with
+# no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1087,7 +1098,14 @@ _CVSS_SCORE_RE = re.compile(
     r"|paraphrased|translated|interpreted|explained"
     r"|clarified|elaborated|condensed|outlined"
     r"|drafted|authored|written|compiled"
-    r"|prepared|produced)\s+)?"
+    r"|prepared|produced"
+    r"|assembled|generated|created|formulated"
+    r"|devised|designed|expanded|shortened"
+    r"|lengthened|reworded|rephrased|restated"
+    r"|rewritten|redrawn|reworked|revamped"
+    r"|overhauled|restructured|reorganised|reorganized"
+    r"|reformatted|republished|reissued|redistributed"
+    r"|recirculated)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1156,7 +1174,14 @@ _CVSS_SCORE_RE = re.compile(
     r"|paraphrased|translated|interpreted|explained"
     r"|clarified|elaborated|condensed|outlined"
     r"|drafted|authored|written|compiled"
-    r"|prepared|produced)\s+)?"
+    r"|prepared|produced"
+    r"|assembled|generated|created|formulated"
+    r"|devised|designed|expanded|shortened"
+    r"|lengthened|reworded|rephrased|restated"
+    r"|rewritten|redrawn|reworked|revamped"
+    r"|overhauled|restructured|reorganised|reorganized"
+    r"|reformatted|republished|reissued|redistributed"
+    r"|recirculated)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1227,7 +1252,14 @@ _CVSS_SCORE_RE = re.compile(
     r"|paraphrased|translated|interpreted|explained"
     r"|clarified|elaborated|condensed|outlined"
     r"|drafted|authored|written|compiled"
-    r"|prepared|produced)\s+)?"
+    r"|prepared|produced"
+    r"|assembled|generated|created|formulated"
+    r"|devised|designed|expanded|shortened"
+    r"|lengthened|reworded|rephrased|restated"
+    r"|rewritten|redrawn|reworked|revamped"
+    r"|overhauled|restructured|reorganised|reorganized"
+    r"|reformatted|republished|reissued|redistributed"
+    r"|recirculated)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

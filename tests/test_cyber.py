@@ -8866,3 +8866,58 @@ def test_cvss_edited_revised_updated_amended_score_forms():
     assert parse_severity("7.5 out of the possible 100 cvss") is None
     assert parse_severity("7.5 out of a possible hundred cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_assembled_generated_created_formulated_score_forms():
+    # Regression: the assembled, generated, created, formulated, devised, designed, expanded, shortened, lengthened, reworded, rephrased, restated, rewritten, redrawn, reworked, revamped, overhauled, restructured, reorganised, reorganized, reformatted, republished, reissued, redistributed and recirculated
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss assembled score 7.5") == "high"
+    assert parse_severity("cvss generated score 7.5") == "high"
+    assert parse_severity("cvss created score 7.5") == "high"
+    assert parse_severity("cvss formulated score 7.5") == "high"
+    assert parse_severity("cvss devised score 7.5") == "high"
+    assert parse_severity("cvss designed score 7.5") == "high"
+    assert parse_severity("cvss expanded score 7.5") == "high"
+    assert parse_severity("cvss shortened score 7.5") == "high"
+    assert parse_severity("cvss lengthened score 7.5") == "high"
+    assert parse_severity("cvss reworded score 7.5") == "high"
+    assert parse_severity("cvss rephrased score 7.5") == "high"
+    assert parse_severity("cvss restated score 7.5") == "high"
+    assert parse_severity("cvss rewritten score 7.5") == "high"
+    assert parse_severity("cvss redrawn score 7.5") == "high"
+    assert parse_severity("cvss reworked score 7.5") == "high"
+    assert parse_severity("cvss revamped score 7.5") == "high"
+    assert parse_severity("cvss overhauled score 7.5") == "high"
+    assert parse_severity("cvss restructured score 7.5") == "high"
+    assert parse_severity("cvss reorganised score 7.5") == "high"
+    assert parse_severity("cvss reorganized score 7.5") == "high"
+    assert parse_severity("cvss reformatted score 7.5") == "high"
+    assert parse_severity("cvss republished score 7.5") == "high"
+    assert parse_severity("cvss reissued score 7.5") == "high"
+    assert parse_severity("cvss redistributed score 7.5") == "high"
+    assert parse_severity("cvss recirculated score 7.5") == "high"
+    assert parse_severity("cvss recirculated score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 assembled score 7.5") == "high"
+    assert parse_severity("7.5 cvss assembled score") == "high"
+    assert parse_severity("assembled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 generated score 7.5") == "high"
+    assert parse_severity("7.5 cvss generated score") == "high"
+    assert parse_severity("generated score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 created score 7.5") == "high"
+    assert parse_severity("7.5 cvss created score") == "high"
+    assert parse_severity("created score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 formulated score 7.5") == "high"
+    assert parse_severity("7.5 cvss formulated score") == "high"
+    assert parse_severity("formulated score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 devised score 7.5") == "high"
+    assert parse_severity("7.5 cvss devised score") == "high"
+    assert parse_severity("devised score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare assembled score and a lone
+    # version.
+    assert parse_severity("cvss assembled score of 11") is None
+    assert parse_severity("the cvss assembled score is documented") is None
+    assert parse_severity("assembled score 7.5") is None
+    assert parse_severity("cvss version 3.1") is None
