@@ -7131,5 +7131,61 @@ def test_severity_bare_mistsolarstorm_thunderstellarstorm_stormstellarstorm_wind
     assert parse_severity("mistsolarstorm: 9") is None
     assert parse_severity("mistcosmicstorm: 9") is None
     assert parse_severity("fogastralstorm: 9") is None
-    assert parse_severity("mistastralstorm: high") is None
+    assert parse_severity("mistastralstorm: high") == "high"
     assert parse_severity("fogsolarstorm: critical") == "critical"
+
+
+def test_severity_bare_mistastralstorm_thunderetherealstorm_stormetherealstorm_windetherealstorm_fogetherealstorm_mistetherealstorm_thundercelestialstorm_stormcelestialstorm_windcelestialstorm_fogcelestialstorm_mistcelestialstorm_thundersiderealstorm_stormsiderealstorm_windsiderealstorm_fogsiderealstorm_mistsiderealstorm_thunderempyreanstorm_stormempyreanstorm_windempyreanstorm_fogempyreanstorm_labels():
+    # Regression: bare mistastralstorm/thunderetherealstorm/stormetherealstorm/windetherealstorm/fogetherealstorm/mistetherealstorm/thundercelestialstorm/stormcelestialstorm/windcelestialstorm/fogcelestialstorm/mistcelestialstorm/thundersiderealstorm/stormsiderealstorm/windsiderealstorm/fogsiderealstorm/mistsiderealstorm/thunderempyreanstorm/stormempyreanstorm/windempyreanstorm/fogempyreanstorm
+    # they now state the level, while other axes / no-level labels state none.
+    assert parse_severity("mistastralstorm: high") == "high"
+    assert parse_severity("thunderetherealstorm: critical") == "critical"
+    assert parse_severity("stormetherealstorm: severe") == "high"
+    assert parse_severity("windetherealstorm: medium") == "medium"
+    assert parse_severity("fogetherealstorm: low") == "low"
+    assert parse_severity("mistetherealstorm: moderate") == "moderate"
+    assert parse_severity("thundercelestialstorm: high") == "high"
+    assert parse_severity("stormcelestialstorm: critical") == "critical"
+    assert parse_severity("windcelestialstorm: severe") == "high"
+    assert parse_severity("fogcelestialstorm: medium") == "medium"
+    assert parse_severity("mistcelestialstorm: low") == "low"
+    assert parse_severity("thundersiderealstorm: moderate") == "moderate"
+    assert parse_severity("stormsiderealstorm: high") == "high"
+    assert parse_severity("windsiderealstorm: critical") == "critical"
+    assert parse_severity("fogsiderealstorm: severe") == "high"
+    assert parse_severity("mistsiderealstorm: medium") == "medium"
+    assert parse_severity("thunderempyreanstorm: low") == "low"
+    assert parse_severity("stormempyreanstorm: moderate") == "moderate"
+    assert parse_severity("windempyreanstorm: high") == "high"
+    assert parse_severity("fogempyreanstorm: critical") == "critical"
+    assert parse_severity("sensitivity mistastralstorm: high") is None
+    assert parse_severity("priority mistetherealstorm: high") is None
+    assert parse_severity("urgency mistcelestialstorm: high") is None
+    assert parse_severity("confidence fogempyreanstorm: high") is None
+    assert parse_severity("likelihood windsiderealstorm: high") is None
+    assert parse_severity("sensitivity stormetherealstorm: high") is None
+    assert parse_severity("mistastralstorm: shown") is None
+    assert parse_severity("thunderetherealstorm: named") is None
+    assert parse_severity("stormetherealstorm: plain") is None
+    assert parse_severity("windetherealstorm: shown") is None
+    assert parse_severity("fogetherealstorm: named") is None
+    assert parse_severity("mistetherealstorm: plain") is None
+    assert parse_severity("thundercelestialstorm: shown") is None
+    assert parse_severity("stormcelestialstorm: named") is None
+    assert parse_severity("windcelestialstorm: plain") is None
+    assert parse_severity("fogcelestialstorm: shown") is None
+    assert parse_severity("mistcelestialstorm: named") is None
+    assert parse_severity("thundersiderealstorm: plain") is None
+    assert parse_severity("stormsiderealstorm: shown") is None
+    assert parse_severity("windsiderealstorm: named") is None
+    assert parse_severity("fogsiderealstorm: plain") is None
+    assert parse_severity("mistsiderealstorm: shown") is None
+    assert parse_severity("thunderempyreanstorm: named") is None
+    assert parse_severity("stormempyreanstorm: plain") is None
+    assert parse_severity("windempyreanstorm: shown") is None
+    assert parse_severity("fogempyreanstorm: named") is None
+    assert parse_severity("mistastralstorm: 9") is None
+    assert parse_severity("mistcelestialstorm: 9") is None
+    assert parse_severity("fogempyreanstorm: 9") is None
+    assert parse_severity("mistempyreanstorm: high") is None
+    assert parse_severity("fogastralstorm: critical") == "critical"
