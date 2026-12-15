@@ -549,6 +549,28 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "cadenza",
                 "ritornello",
                 "recapitulation",
+                # A motet, an oratorio, a chorale, a
+                # passepied, a rigaudon, a musette, a
+                # loure, a forlane, a galliard and a
+                # branle are the piece itself under
+                # its own name too ("compose a
+                # motet", "write an oratorio",
+                # "generate a chorale", "make a
+                # branle" each scored the verb
+                # alone). An invention stays unlisted
+                # here — it is a gadget as often as
+                # the keyboard piece; the music-verb
+                # form is handled below.
+                "motet",
+                "oratorio",
+                "chorale",
+                "passepied",
+                "rigaudon",
+                "musette",
+                "loure",
+                "forlane",
+                "galliard",
+                "branle",
             }
         ),
     ),
@@ -1433,8 +1455,9 @@ def infer_route(prompt: str) -> str:
         if tokens & {"image", "picture", "photo", "logo", "poster"}:
             return "image"
         return "music"
-    # An episode, an exposition, a development, a coda or
-    # a triplet beside a music-only verb is the musical
+    # An episode, an exposition, a development, a coda, a
+    # triplet or an invention beside a music-only verb is
+    # the musical
     # form ("compose an episode", "write a coda" scored
     # the verb alone): the shared make/create/generate
     # verbs keep their everyday reading ("make a
@@ -1442,12 +1465,14 @@ def infer_route(prompt: str) -> str:
     # chat), a guarded everyday object keeps its own
     # reading ("write a development plan", "write an
     # episode script", "write an exposition essay",
-    # triplet babies), a code object keeps its coder
+    # triplet babies, a patented invention), a code
+    # object keeps its coder
     # lead, an explicit media object keeps its media
     # lead, and a negated music verb stays chat.
     if (
         (tokens & {"compose", "write", "sing", "play", "produce"}) - negated
-        and tokens & {"episode", "exposition", "development", "coda", "triplet"}
+        and tokens
+        & {"episode", "exposition", "development", "coda", "triplet", "invention"}
         and not (
             "development" in tokens
             and tokens
@@ -1475,6 +1500,22 @@ def infer_route(prompt: str) -> str:
         and not (
             "triplet" in tokens
             and tokens & {"babies", "baby", "pregnancy", "sisters", "brothers"}
+        )
+        and not (
+            "invention" in tokens
+            and tokens
+            & {
+                "patent",
+                "patented",
+                "gadget",
+                "device",
+                "machine",
+                "idea",
+                "ideas",
+                "about",
+                "essay",
+                "story",
+            }
         )
         and not (scores.get("coder", 0) >= 3)
     ):

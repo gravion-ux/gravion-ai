@@ -1845,3 +1845,58 @@ def test_music_septet_octet_nonet_decet_duet_routing():
     assert infer_route("generate a development video") == "video"
     assert infer_route("create an episode image") == "image"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_motet_oratorio_chorale_invention_routing():
+    # Regression: a motet, an oratorio, a chorale, an
+    # invention, a passepied, a rigaudon, a musette, a
+    # loure, a forlane, a galliard and a branle named no
+    # music object ("compose a motet", "write an oratorio",
+    # "generate a chorale", "make a branle", "compose an
+    # invention" scored the verb alone), so each fell
+    # through to chat.
+    assert infer_route("compose a motet") == "music"
+    assert infer_route("write an oratorio") == "music"
+    assert infer_route("generate a chorale") == "music"
+    assert infer_route("make a passepied") == "music"
+    assert infer_route("compose a rigaudon") == "music"
+    assert infer_route("write a musette") == "music"
+    assert infer_route("generate a loure") == "music"
+    assert infer_route("make a forlane") == "music"
+    assert infer_route("compose a galliard") == "music"
+    assert infer_route("write a branle") == "music"
+    # The invention counts beside a music-only verb: the
+    # shared generation verbs keep the gadget reading, as
+    # with an episode.
+    assert infer_route("compose an invention") == "music"
+    assert infer_route("write an invention") == "music"
+    assert infer_route("compose an invention for piano") == "music"
+    # Adjacent routing is preserved: an explicit media or
+    # code object keeps its lead, support faults stay
+    # support, and negated music verbs stay chat.
+    assert infer_route("generate a motet video") == "video"
+    assert infer_route("create a branle image") == "image"
+    assert infer_route("compose an invention video") == "video"
+    assert infer_route("compose an invention image") == "image"
+    assert infer_route("write code to generate a motet") == "coder"
+    assert infer_route("write code for an invention") == "coder"
+    assert infer_route("write a test suite") == "coder"
+    assert infer_route("help, my motet app crashes") == "support"
+    assert infer_route("help, my invention app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a motet") == "chat"
+    assert infer_route("do not compose an invention") == "chat"
+    assert infer_route("never write an invention") == "chat"
+    # The gadget reading stays unrouted: a patented or
+    # written-about invention and the shared generation
+    # verbs name no piece.
+    assert infer_route("generate an invention") == "chat"
+    assert infer_route("make an invention") == "chat"
+    assert infer_route("create an invention") == "chat"
+    assert infer_route("patent my invention") == "chat"
+    assert infer_route("write about my invention") == "chat"
+    assert infer_route("write an invention essay") == "chat"
+    assert infer_route("compose a patented invention") == "chat"
+    assert infer_route("invention ideas") == "chat"
+    assert infer_route("my invention") == "chat"
+    assert infer_route("write a poem") == "chat"
