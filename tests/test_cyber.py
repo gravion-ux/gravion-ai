@@ -7801,3 +7801,43 @@ def test_severity_cvss_nominal_effective_assessed_observed_and_out_of_forms():
     assert parse_severity("11 out of 10 cvss") is None
     assert parse_severity("7.5 out of 100 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_severity_cvss_stated_recorded_estimated_projected_and_on_scale_forms():
+    # Regression: the stated/recorded/estimated/projected
+    # qualifiers, the fraction stated on its scale and the
+    # points stated out of its scale recorded no severity
+    # (or, for the points form with its score word, the
+    # denominator's band), and a version stated before a
+    # qualified score recorded the version number's band
+    # instead.
+    assert parse_severity("cvss stated score 7.5") == "high"
+    assert parse_severity("cvss recorded score 7.5") == "high"
+    assert parse_severity("cvss estimated score 7.5") == "high"
+    assert parse_severity("cvss projected score 7.5") == "high"
+    assert parse_severity("7.5/10 on cvss") == "high"
+    assert parse_severity("7.5 points out of 10 cvss") == "high"
+    assert parse_severity("7.5/10 on cvss score") == "high"
+    assert parse_severity("7.5 points out of 10 cvss score") == "high"
+    assert parse_severity("score 7.5/10 on cvss") == "high"
+    assert parse_severity("cvss stated severity 7.5") == "high"
+    assert parse_severity("7.5 cvss stated score") == "high"
+    assert parse_severity("stated score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 stated score 7.5") == "high"
+    assert parse_severity("cvss v4.0 projected score: 9.1") == "critical"
+    # An out-of-range or merely documented qualified score, a
+    # bare stated score with no scale named, a negative or
+    # out-of-scale fraction or points form (even with its
+    # score word) and a lone version stay unrecorded.
+    assert parse_severity("cvss stated score of 11") is None
+    assert parse_severity("the cvss recorded score is documented") is None
+    assert parse_severity("stated score 7.5") is None
+    assert parse_severity("-7.5/10 on cvss") is None
+    assert parse_severity("-7.5/10 on cvss score") is None
+    assert parse_severity("11/10 on cvss") is None
+    assert parse_severity("7.5/100 on cvss") is None
+    assert parse_severity("-7.5 points out of 10 cvss") is None
+    assert parse_severity("-7.5 points out of 10 cvss score") is None
+    assert parse_severity("11 points out of 10 cvss") is None
+    assert parse_severity("7.5 points out of 100 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
