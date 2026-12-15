@@ -925,6 +925,26 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # its score word; the denominator after "/" or "of" in a
 # fraction or out-of-ten form stated anent the scale word is
 # not itself the score.
+# The edited, revised, updated, amended, corrected, annotated,
+# footnoted, appended, attached, enclosed, summarized,
+# summarised, paraphrased, translated, interpreted, explained,
+# clarified, elaborated, condensed, outlined, drafted,
+# authored, written, compiled, prepared and produced qualifiers
+# state the same band too ("cvss edited score 7.5", "cvss
+# produced score: 9.1"), as do the score stated outwith,
+# athwart, ere, forbye, intil or thro the scale word ("7.5
+# outwith cvss", "7.5 thro cvss") and the score stated out of
+# the possible 10, out of a possible ten or out of the possible
+# ten before the scale word ("7.5 out of the possible 10 cvss",
+# "7.5 out of a possible ten cvss"): those recorded none, and
+# with a version stated first ("cvss 3.1 edited score 7.5") the
+# version number's band instead of the stated score's. A bare
+# edited score with no scale named still records none, and a
+# negative or out-of-scale outwith-scale or
+# out-of-the-possible-ten form stays unrecorded even with its
+# score word; the denominator after "/" or "of" in a fraction
+# or out-of-ten form stated outwith the scale word is not
+# itself the score.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -971,6 +991,14 @@ _CVSS_SCORE_RE = re.compile(
     r"(?:anent|apropos|aside|bar"
     r"|betwixt|failing|including|owing"
     r"|touching|wanting)\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)"
+    r"(?:\s*/\s*10|\s+out\s+of\s+(?:10|ten))?\s+"
+    r"(?:outwith|athwart|ere|forbye"
+    r"|intil|thro)\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+"
+    r"(?:the\s+possible\s+10|a\s+possible\s+ten"
+    r"|the\s+possible\s+ten)\s+"
+    r"(?:in\s+)?(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+"
     r"(?:the\s+ten|a\s+10|the\s+10)\s+"
     r"(?:in\s+)?(?:the\s+)?cvss\b"
@@ -1052,7 +1080,14 @@ _CVSS_SCORE_RE = re.compile(
     r"|cataloged|indexed|archived|stored"
     r"|saved|retained|preserved|captured"
     r"|transcribed|copied|duplicated|reproduced"
-    r"|printed)\s+)?"
+    r"|printed"
+    r"|edited|revised|updated|amended"
+    r"|corrected|annotated|footnoted|appended"
+    r"|attached|enclosed|summarized|summarised"
+    r"|paraphrased|translated|interpreted|explained"
+    r"|clarified|elaborated|condensed|outlined"
+    r"|drafted|authored|written|compiled"
+    r"|prepared|produced)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1114,7 +1149,14 @@ _CVSS_SCORE_RE = re.compile(
     r"|cataloged|indexed|archived|stored"
     r"|saved|retained|preserved|captured"
     r"|transcribed|copied|duplicated|reproduced"
-    r"|printed)\s+)?"
+    r"|printed"
+    r"|edited|revised|updated|amended"
+    r"|corrected|annotated|footnoted|appended"
+    r"|attached|enclosed|summarized|summarised"
+    r"|paraphrased|translated|interpreted|explained"
+    r"|clarified|elaborated|condensed|outlined"
+    r"|drafted|authored|written|compiled"
+    r"|prepared|produced)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1178,7 +1220,14 @@ _CVSS_SCORE_RE = re.compile(
     r"|cataloged|indexed|archived|stored"
     r"|saved|retained|preserved|captured"
     r"|transcribed|copied|duplicated|reproduced"
-    r"|printed)\s+)?"
+    r"|printed"
+    r"|edited|revised|updated|amended"
+    r"|corrected|annotated|footnoted|appended"
+    r"|attached|enclosed|summarized|summarised"
+    r"|paraphrased|translated|interpreted|explained"
+    r"|clarified|elaborated|condensed|outlined"
+    r"|drafted|authored|written|compiled"
+    r"|prepared|produced)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

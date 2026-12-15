@@ -638,6 +638,47 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "bagatelle",
                 "caprice",
                 "rhapsody",
+                # A choro, a frevo, a forro, a lambada, a bossa, a
+                # pagode, a maracatu, a baiao, a xote, a maxixe, a
+                # guarania, a chamame, a chacarera, a zamba, a
+                # huayno, a tinku, a diablada, a morenada, a
+                # highlife, an afrobeat, a soukous, a makossa, a
+                # mbalax, an amapiano, a kizomba, a morna, a
+                # dancehall, a ska, a rocksteady and a mento are
+                # the piece itself under its own name too
+                # ("compose a choro", "write a lambada", "generate
+                # an amapiano", "make a dancehall" each scored the
+                # verb alone).
+                "choro",
+                "frevo",
+                "forro",
+                "lambada",
+                "bossa",
+                "pagode",
+                "maracatu",
+                "baiao",
+                "xote",
+                "maxixe",
+                "guarania",
+                "chamame",
+                "chacarera",
+                "zamba",
+                "huayno",
+                "tinku",
+                "diablada",
+                "morenada",
+                "highlife",
+                "afrobeat",
+                "soukous",
+                "makossa",
+                "mbalax",
+                "amapiano",
+                "kizomba",
+                "morna",
+                "dancehall",
+                "ska",
+                "rocksteady",
+                "mento",
             }
         ),
     ),
