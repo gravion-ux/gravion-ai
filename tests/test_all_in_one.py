@@ -1352,3 +1352,28 @@ def test_music_generate_track_and_ringtone_routing():
     assert infer_route("track my order") == "support"
     assert infer_route("do not generate a song") == "chat"
     assert infer_route("never compose a track") == "chat"
+
+
+def test_music_play_podcast_intro_drum_loop_and_score_routing():
+    # Regression: playing named no music verb ("play some
+    # jazz music" fell through to chat), a podcast intro
+    # scored the verb alone, a drum loop tied the coder
+    # loop noun, and a background score for a film lost
+    # to the video film noun.
+    assert infer_route("play some jazz music") == "music"
+    assert infer_route("play a song") == "music"
+    assert infer_route("create a podcast intro") == "music"
+    assert infer_route("make a drum loop") == "music"
+    assert infer_route("generate background score for a film") == "music"
+    assert infer_route("compose a film score") == "music"
+    # Adjacent routing is preserved: media and coder
+    # objects keep their lead, order tracking stays
+    # support, and negated music verbs stay chat.
+    assert infer_route("create a podcast intro image") == "image"
+    assert infer_route("generate background image for a film") == "video"
+    assert infer_route("write code to play music") == "coder"
+    assert infer_route("write a loop to print numbers") == "coder"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not play jazz music") == "chat"
+    assert infer_route("never create a podcast intro") == "chat"
+    assert infer_route("do not make a drum loop") == "chat"

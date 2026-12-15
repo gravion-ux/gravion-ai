@@ -7603,3 +7603,29 @@ def test_severity_cvss_score_linking_and_version_forms():
     assert parse_severity("cvss score of 11") is None
     assert parse_severity("the cvss score is documented") is None
     assert parse_severity("p1 incident") is None
+
+
+def test_severity_cvss_qualified_and_reversed_score_forms():
+    # Regression: the qualified score forms ("cvss temporal
+    # score 7.5") and the score stated before its scale
+    # ("score of 7.5 on cvss") recorded no severity, and a
+    # version stated before a qualified score recorded the
+    # version number's band (low) instead of the score's.
+    assert parse_severity("cvss temporal score 7.5") == "high"
+    assert parse_severity("cvss environmental score 9.1") == "critical"
+    assert parse_severity("cvss vector score 7.5") == "high"
+    assert parse_severity("cvss temporal score of 7.5") == "high"
+    assert parse_severity("cvss environmental score is 4.2") == "medium"
+    assert parse_severity("cvss v3.1 temporal score 7.5") == "high"
+    assert parse_severity("cvss 3.1 environmental score 9.0") == "critical"
+    assert parse_severity("score of 7.5 on cvss") == "high"
+    assert parse_severity("a score of 7.5 on the cvss scale") == "high"
+    assert parse_severity("rating of 9.1 on cvss") == "critical"
+    # An out-of-range or merely documented qualified score, a
+    # bare temporal score with no scale named, and a lone
+    # version stay unrecorded.
+    assert parse_severity("cvss temporal score of 11") is None
+    assert parse_severity("score of 11 on cvss") is None
+    assert parse_severity("the cvss temporal score is documented") is None
+    assert parse_severity("temporal score 7.5") is None
+    assert parse_severity("cvss version 3.1") is None

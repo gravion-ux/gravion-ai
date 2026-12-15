@@ -678,9 +678,20 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # 7.5") is the version, not the score: the linking forms
 # recorded none and the version forms recorded the version
 # number's band (low) instead of the stated score's.
+# The qualified score forms state the same band too
+# ("cvss temporal score 7.5", "cvss environmental score
+# is 9.1", "cvss vector score 7.5"), as does the score
+# stated before its scale ("a score of 7.5 on cvss"):
+# with only the base qualifier listed the qualified forms
+# recorded none — or, with a version stated first
+# ("cvss 3.1 environmental score 9.0"), the version
+# number's band (low) instead of the stated score's.
 _CVSS_SCORE_RE = re.compile(
-    r"\bcvss(?:\s+v?\d+(?:\.\d+)?)?\s+(?:base\s+)?(?:score|rating)"
+    r"\bcvss(?:\s+v?\d+(?:\.\d+)?)?\s+"
+    r"(?:(?:base|temporal|environmental|vector)\s+)?(?:score|rating)"
     r"\s*(?:of|is)?\s*[:=]?\s*(\d{1,2}(?:\.\d)?)\b"
+    r"|\b(?:score|rating)\s+(?:of|is)\s*(\d{1,2}(?:\.\d)?)\s+"
+    r"on\s+(?:the\s+)?cvss\b"
     r"|\bcvss\s*[:=]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
     r"(\d{1,2}(?:\.\d)?)\b"

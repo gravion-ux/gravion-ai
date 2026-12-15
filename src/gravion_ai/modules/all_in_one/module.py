@@ -307,8 +307,23 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # alone), and a track or ringtone is the piece it
         # produces ("compose a calm piano track", "create
         # a ringtone" each scored the verb alone).
+        # Playing is the same music work too ("play some
+        # jazz music" scored the noun alone) and a named
+        # genre is the piece it plays. A bare score stays
+        # unlisted — it is an exam or match result as
+        # often as a piece of music; the background and
+        # film score phrases are handled below.
         frozenset(
-            {"compose", "make", "create", "write", "produce", "sing", "generate"}
+            {
+                "compose",
+                "make",
+                "create",
+                "write",
+                "produce",
+                "sing",
+                "generate",
+                "play",
+            }
         ),
         frozenset(
             {
@@ -322,6 +337,7 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "jingle",
                 "track",
                 "ringtone",
+                "jazz",
             }
         ),
     ),
@@ -1107,6 +1123,34 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "music"
+    # A podcast intro, a drum loop and a background or
+    # film score are the music module's pieces under
+    # their own names ("create a podcast intro" scored
+    # the verb alone, "make a drum loop" tied the music
+    # make with the coder loop, "generate background
+    # score for a film" lost to the video film noun):
+    # the adjacent phrase beside a music verb names the
+    # piece itself, while a code object keeps its coder
+    # lead, an image or video object keeps its media
+    # lead, and a negated music verb stays chat. A lone
+    # podcast, loop or film keeps its existing reading.
+    music_verbs = _INTENT_SIGNALS["music"][0]
+    if (
+        (tokens & music_verbs) - negated
+        and not (scores.get("coder", 0) >= 3)
+        and not tokens & {"image", "video", "picture", "photo", "logo"}
+        and any(
+            (ordered[index], ordered[index + 1])
+            in {
+                ("podcast", "intro"),
+                ("drum", "loop"),
+                ("background", "score"),
+                ("film", "score"),
+            }
+            for index in range(len(ordered) - 1)
+        )
+    ):
+        return "music"
     if scores:
         best = max(scores.values())
         leaders = [name for name, score in scores.items() if score == best]
@@ -1122,6 +1166,16 @@ def infer_route(prompt: str) -> str:
         # least two points, and a tie where both sides
         # carry a verb keeps its existing handling.
         if best >= 2 and len(leaders) > 1:
+            # Code named as the thing being written is the
+            # coder module's object even when the code's
+            # purpose names another module's work ("write
+            # code to play music" tied the coder write/code
+            # pair with the music play/music pair and fell
+            # through to chat): the tie goes to coder,
+            # while a clear lead for another module above
+            # still wins first.
+            if "coder" in leaders and "code" in tokens:
+                return "coder"
             verb_leaders = [
                 name
                 for name in leaders
