@@ -338,6 +338,17 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "track",
                 "ringtone",
                 "jazz",
+                # A riff, a lullaby and a rap are the piece
+                # itself under its own name ("make a guitar
+                # riff", "generate a lullaby", "write a rap
+                # verse" each scored the verb alone). A bare
+                # verse or march stays unlisted — a verse is
+                # poetry and a march a walk as often as
+                # music; the wedding march phrase is handled
+                # below.
+                "riff",
+                "lullaby",
+                "rap",
             }
         ),
     ),
@@ -1138,7 +1149,7 @@ def infer_route(prompt: str) -> str:
     if (
         (tokens & music_verbs) - negated
         and not (scores.get("coder", 0) >= 3)
-        and not tokens & {"image", "video", "picture", "photo", "logo"}
+        and not tokens & {"image", "video", "picture", "photo", "logo", "poster"}
         and any(
             (ordered[index], ordered[index + 1])
             in {
@@ -1146,6 +1157,11 @@ def infer_route(prompt: str) -> str:
                 ("drum", "loop"),
                 ("background", "score"),
                 ("film", "score"),
+                # A wedding march is the same named piece
+                # ("compose a wedding march" scored the
+                # agentic wedding noun against the music
+                # verb and fell through to chat).
+                ("wedding", "march"),
             }
             for index in range(len(ordered) - 1)
         )
@@ -1176,6 +1192,23 @@ def infer_route(prompt: str) -> str:
             # still wins first.
             if "coder" in leaders and "code" in tokens:
                 return "coder"
+            # An explicit media object named beside another
+            # module's piece is the thing being made
+            # ("generate a lullaby video", "create a poster
+            # for a rap verse", "make an image of a wedding
+            # march" tied the media verb/object pair with
+            # the other module's pair): the tie goes to the
+            # media module whose object is named, while a
+            # piece with no media object keeps its lead
+            # above. A request naming both sides with
+            # "and" ("make videos and songs") asks for
+            # both and keeps its tied handling.
+            for media, nouns in (
+                ("video", {"video"}),
+                ("image", {"image", "picture", "photo", "logo", "poster"}),
+            ):
+                if media in leaders and tokens & nouns and "and" not in ordered:
+                    return media
             verb_leaders = [
                 name
                 for name in leaders

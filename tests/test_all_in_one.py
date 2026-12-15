@@ -1377,3 +1377,30 @@ def test_music_play_podcast_intro_drum_loop_and_score_routing():
     assert infer_route("do not play jazz music") == "chat"
     assert infer_route("never create a podcast intro") == "chat"
     assert infer_route("do not make a drum loop") == "chat"
+
+
+def test_music_riff_lullaby_wedding_march_and_rap_routing():
+    # Regression: a riff, a lullaby and a rap named no music
+    # object ("make a guitar riff", "generate a lullaby",
+    # "write a rap verse" scored the verb alone) and a
+    # wedding march tied the agentic wedding noun, so each
+    # fell through to chat.
+    assert infer_route("make a guitar riff") == "music"
+    assert infer_route("generate a lullaby") == "music"
+    assert infer_route("compose a wedding march") == "music"
+    assert infer_route("write a rap verse") == "music"
+    # Adjacent routing is preserved: an explicit media or
+    # code object keeps its lead, support faults stay
+    # support, and negated music verbs stay chat.
+    assert infer_route("make a guitar image") == "image"
+    assert infer_route("generate a lullaby video") == "video"
+    assert infer_route("create a poster for a rap verse") == "image"
+    assert infer_route("make an image of a wedding march") == "image"
+    assert infer_route("make a wedding march video") == "video"
+    assert infer_route("write code for a rap verse generator") == "coder"
+    assert infer_route("write code to generate a lullaby") == "coder"
+    assert infer_route("help, my lullaby app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not make a guitar riff") == "chat"
+    assert infer_route("never compose a wedding march") == "chat"
+    assert infer_route("write a verse of poetry") == "chat"

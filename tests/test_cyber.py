@@ -7629,3 +7629,30 @@ def test_severity_cvss_qualified_and_reversed_score_forms():
     assert parse_severity("the cvss temporal score is documented") is None
     assert parse_severity("temporal score 7.5") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_severity_cvss_modified_overall_final_and_severity_forms():
+    # Regression: the modified/overall/final qualifiers, the
+    # colon and severity spellings, and the qualified score
+    # stated before its scale recorded no severity, and a
+    # version stated before a qualified score recorded the
+    # version number's band instead of the score's.
+    assert parse_severity("cvss modified score 7.5") == "high"
+    assert parse_severity("cvss overall score 7.5") == "high"
+    assert parse_severity("cvss final score 7.5") == "high"
+    assert parse_severity("cvss: score 7.5") == "high"
+    assert parse_severity("cvss severity 7.5") == "high"
+    assert parse_severity("cvss severity score 7.5") == "high"
+    assert parse_severity("cvss severity is 7.5") == "high"
+    assert parse_severity("base score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 modified score 7.5") == "high"
+    assert parse_severity("cvss v3.1 overall score is 9.1") == "critical"
+    assert parse_severity("cvss 4.0 final score: 5.0") == "medium"
+    # An out-of-range or merely documented qualified score, a
+    # bare modified/overall score with no scale named, and a
+    # lone version stay unrecorded.
+    assert parse_severity("cvss modified score of 11") is None
+    assert parse_severity("the cvss final score is documented") is None
+    assert parse_severity("modified score 7.5") is None
+    assert parse_severity("overall score 7.5") is None
+    assert parse_severity("cvss version 3.1") is None
