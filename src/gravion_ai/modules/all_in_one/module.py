@@ -349,6 +349,15 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "riff",
                 "lullaby",
                 "rap",
+                # A symphony, a ballad, a chorus and a
+                # hymn are the piece itself under its own
+                # name too ("compose a symphony", "write
+                # a ballad", "generate a chorus", "make a
+                # hymn" each scored the verb alone).
+                "symphony",
+                "ballad",
+                "chorus",
+                "hymn",
             }
         ),
     ),

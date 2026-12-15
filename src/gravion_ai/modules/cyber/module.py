@@ -697,14 +697,30 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # score: 5.0"), the version number's band instead of the
 # stated score's. A bare modified or overall score with
 # no scale named still records none.
+# The adjusted, computed, threat and supplemental
+# qualifiers state the same band too ("cvss adjusted
+# score 7.5", "cvss threat score: 9.1"), as do the
+# parenthesised score ("cvss score (7.5)") and the score
+# stated before its scale word ("7.5 cvss score"): those
+# recorded none — or, with a version stated first
+# ("cvss 3.1 adjusted score 7.5"), the version number's
+# band instead of the stated score's. A bare adjusted
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"\bcvss(?:\s+v?\d+(?:\.\d+)?)?(?:\s*[:=]\s*|\s+)"
-    r"(?:(?:base|temporal|environmental|vector|modified|overall|final)\s+)?"
+    r"(?:(?:base|temporal|environmental|vector|modified|overall|final"
+    r"|adjusted|computed|threat|supplemental)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
-    r"\s*(?:of|is)?\s*[:=]?\s*(\d{1,2}(?:\.\d)?)\b"
-    r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final)\s+)?"
-    r"(?:score|rating)\s+(?:(?:of|is)\s*)?[:=]?\s*"
-    r"(\d{1,2}(?:\.\d)?)\s+(?:on\s+(?:the\s+)?)?cvss\b"
+    r"\s*(?:of|is)?\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
+    r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
+    r"|adjusted|computed|threat|supplemental)\s+)?"
+    r"(?:score|rating)\s+(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
+    r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
+    r"|[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?\s+cvss"
+    r"(?:\s+v?\d+(?:\.\d+)?)?\s+"
+    r"(?:(?:base|temporal|environmental|vector|modified|overall|final"
+    r"|adjusted|computed|threat|supplemental)\s+)?"
+    r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
     r"(\d{1,2}(?:\.\d)?)\b"
