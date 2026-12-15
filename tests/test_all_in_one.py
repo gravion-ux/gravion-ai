@@ -1900,3 +1900,74 @@ def test_music_motet_oratorio_chorale_invention_routing():
     assert infer_route("invention ideas") == "chat"
     assert infer_route("my invention") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_sinfonia_partita_divertissement_serenata_routing():
+    # Regression: a sinfonia, a partita, a divertissement, a
+    # serenata, a aubade, a barcarole, a gondoliera, a
+    # siciliana, a tarantelle, a saltarelle, a seguidilla, a
+    # jota, a malaguena, a zapateado, a guajira, a criolla, a
+    # danzon, a mambo, a conga, a beguine, a calypso, a reverie
+    # and a cassation named no music object ("compose a
+    # sinfonia", "write a partita", "generate a calypso", "make
+    # a mambo", "compose a reverie", "write a cassation" scored
+    # the verb alone), so each fell through to chat.
+    assert infer_route("compose a sinfonia") == "music"
+    assert infer_route("write a partita") == "music"
+    assert infer_route("generate a divertissement") == "music"
+    assert infer_route("make a serenata") == "music"
+    assert infer_route("compose an aubade") == "music"
+    assert infer_route("write a barcarole") == "music"
+    assert infer_route("generate a gondoliera") == "music"
+    assert infer_route("make a siciliana") == "music"
+    assert infer_route("compose a tarantelle") == "music"
+    assert infer_route("write a saltarelle") == "music"
+    assert infer_route("generate a seguidilla") == "music"
+    assert infer_route("make a jota") == "music"
+    assert infer_route("compose a malaguena") == "music"
+    assert infer_route("write a zapateado") == "music"
+    assert infer_route("generate a guajira") == "music"
+    assert infer_route("make a criolla") == "music"
+    assert infer_route("compose a danzon") == "music"
+    assert infer_route("write a mambo") == "music"
+    assert infer_route("generate a conga") == "music"
+    assert infer_route("make a beguine") == "music"
+    assert infer_route("compose a calypso") == "music"
+    # The reverie and the cassation count beside a
+    # music-only verb: the shared generation verbs keep
+    # the daydream and legal readings, as with an
+    # invention.
+    assert infer_route("compose a reverie") == "music"
+    assert infer_route("write a reverie") == "music"
+    assert infer_route("compose a reverie for piano") == "music"
+    assert infer_route("compose a cassation") == "music"
+    assert infer_route("write a cassation") == "music"
+    # Adjacent routing is preserved: an explicit media or
+    # code object keeps its lead, support faults stay
+    # support, and negated music verbs stay chat.
+    assert infer_route("generate a sinfonia video") == "video"
+    assert infer_route("create a calypso image") == "image"
+    assert infer_route("compose a reverie video") == "video"
+    assert infer_route("compose a cassation image") == "image"
+    assert infer_route("write code to generate a sinfonia") == "coder"
+    assert infer_route("write code for a reverie") == "coder"
+    assert infer_route("write a test suite") == "coder"
+    assert infer_route("help, my sinfonia app crashes") == "support"
+    assert infer_route("help, my reverie app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a sinfonia") == "chat"
+    assert infer_route("do not compose a reverie") == "chat"
+    assert infer_route("never write a cassation") == "chat"
+    # The daydream and legal readings stay unrouted: a
+    # reverie poem, a cassation appeal and the shared
+    # generation verbs name no piece.
+    assert infer_route("generate a reverie") == "chat"
+    assert infer_route("make a reverie") == "chat"
+    assert infer_route("create a cassation") == "chat"
+    assert infer_route("generate a cassation") == "chat"
+    assert infer_route("write a reverie poem") == "chat"
+    assert infer_route("write about my reverie") == "chat"
+    assert infer_route("compose a cassation appeal") == "chat"
+    assert infer_route("write a cassation court judgment") == "chat"
+    assert infer_route("my reverie") == "chat"
+    assert infer_route("write a poem") == "chat"

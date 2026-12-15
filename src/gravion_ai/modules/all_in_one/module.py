@@ -571,6 +571,39 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "forlane",
                 "galliard",
                 "branle",
+                # A sinfonia, a partita, a divertissement, a serenata,
+                # a aubade, a barcarole, a gondoliera, a siciliana, a
+                # tarantelle, a saltarelle, a seguidilla, a jota, a
+                # malaguena, a zapateado, a guajira, a criolla, a
+                # danzon, a mambo, a conga, a beguine and a calypso
+                # are the piece itself under its own name too
+                # ("compose a sinfonia", "write a partita", "generate
+                # a calypso", "make a mambo" each scored the verb
+                # alone). A reverie and a cassation stay unlisted here
+                # — a reverie is a daydream as often as the piece and
+                # a cassation a legal annulment as often as the suite;
+                # the music-verb forms are handled below.
+                "sinfonia",
+                "partita",
+                "divertissement",
+                "serenata",
+                "aubade",
+                "barcarole",
+                "gondoliera",
+                "siciliana",
+                "tarantelle",
+                "saltarelle",
+                "seguidilla",
+                "jota",
+                "malaguena",
+                "zapateado",
+                "guajira",
+                "criolla",
+                "danzon",
+                "mambo",
+                "conga",
+                "beguine",
+                "calypso",
             }
         ),
     ),
@@ -1456,8 +1489,8 @@ def infer_route(prompt: str) -> str:
             return "image"
         return "music"
     # An episode, an exposition, a development, a coda, a
-    # triplet or an invention beside a music-only verb is
-    # the musical
+    # triplet, an invention, a reverie or a cassation
+    # beside a music-only verb is the musical
     # form ("compose an episode", "write a coda" scored
     # the verb alone): the shared make/create/generate
     # verbs keep their everyday reading ("make a
@@ -1465,14 +1498,24 @@ def infer_route(prompt: str) -> str:
     # chat), a guarded everyday object keeps its own
     # reading ("write a development plan", "write an
     # episode script", "write an exposition essay",
-    # triplet babies, a patented invention), a code
+    # triplet babies, a patented invention, a reverie
+    # poem, a cassation appeal), a code
     # object keeps its coder
     # lead, an explicit media object keeps its media
     # lead, and a negated music verb stays chat.
     if (
         (tokens & {"compose", "write", "sing", "play", "produce"}) - negated
         and tokens
-        & {"episode", "exposition", "development", "coda", "triplet", "invention"}
+        & {
+            "episode",
+            "exposition",
+            "development",
+            "coda",
+            "triplet",
+            "invention",
+            "reverie",
+            "cassation",
+        }
         and not (
             "development" in tokens
             and tokens
@@ -1516,6 +1559,24 @@ def infer_route(prompt: str) -> str:
                 "essay",
                 "story",
             }
+        )
+        and not (
+            "reverie" in tokens
+            and tokens
+            & {
+                "poem",
+                "daydream",
+                "dream",
+                "about",
+                "essay",
+                "story",
+                "thoughts",
+            }
+        )
+        and not (
+            "cassation" in tokens
+            and tokens
+            & {"appeal", "court", "legal", "judgment", "judgement", "law"}
         )
         and not (scores.get("coder", 0) >= 3)
     ):

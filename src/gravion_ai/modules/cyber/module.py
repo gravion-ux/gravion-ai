@@ -880,6 +880,32 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # with its score word; the denominator after "/" or
 # "of" in a fraction or out-of-ten form stated
 # underneath the scale word is not itself the score.
+# The signed, sealed, stamped, initialled, initialed,
+# countersigned, notarised, notarized, sworn, testified,
+# proclaimed, decreed, ordained, enacted, legislated,
+# mandated, prescribed, directed, instructed, ordered,
+# commanded, demanded, requested, asked, urged, advised,
+# recommended, suggested, proposed, offered, presented,
+# introduced, tendered, delivered, handed, passed, forwarded,
+# sent, mailed, emailed, texted, messaged, pinged, notified,
+# alerted, warned, cautioned, reminded, prompted, encouraged,
+# invited, welcomed, greeted, thanked, praised and
+# congratulated qualifiers state the same band too ("cvss
+# signed score 7.5", "cvss congratulated score: 9.1"), as do
+# the score stated aboard, absent, anti, circa, cum, down,
+# given, gone, next, notwithstanding, off, pace, pro, qua, re,
+# sans, save, thru, to, up or worth the scale word ("7.5
+# aboard cvss", "7.5 worth cvss"), the score stated on an
+# scale named by the scale word ("7.5 on an cvss scale") and
+# the score stated out of a ten before the scale word ("7.5
+# out of a ten cvss"): those recorded none, and with a version
+# stated first ("cvss 3.1 signed score 7.5") the version
+# number's band instead of the stated score's. A bare signed
+# score with no scale named still records none, and a negative
+# or out-of-scale aboard-scale, on-an-scale or out-of-a-ten
+# form stays unrecorded even with its score word; the
+# denominator after "/" or "of" in a fraction or out-of-ten
+# form stated aboard the scale word is not itself the score.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -913,13 +939,23 @@ _CVSS_SCORE_RE = re.compile(
     r"|opposite|outside|pending|plus|regarding"
     r"|respecting|round|since|till|until|unlike"
     r"|without)\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)"
+    r"(?:\s*/\s*10|\s+out\s+of\s+(?:10|ten))?\s+"
+    r"(?:aboard|absent|anti|circa"
+    r"|cum|down|given|gone"
+    r"|next|notwithstanding|off|pace"
+    r"|pro|qua|re|sans"
+    r"|save|thru|to|up"
+    r"|worth)\s+(?:the\s+)?cvss\b"
+    r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+a\s+ten\s+"
+    r"(?:in\s+)?(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+ten\s+"
     r"(?:in\s+)?(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+points?\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)"
     r"(?:\s*/\s*10|\s+out\s+of\s+(?:10|ten))?\s+"
-    r"on\s+(?:a\s+|the\s+)?cvss\s+scale\b"
+    r"on\s+(?:a\s+|an\s+|the\s+)?cvss\s+scale\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+cvss\s+points?\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)\s+out\s+of\s+10\s+on\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(\d{1,2}(?:\.\d)?)(?:-points?|\s+points?)\s+"
@@ -968,7 +1004,21 @@ _CVSS_SCORE_RE = re.compile(
     r"|launched|unveiled|revealed|exposed"
     r"|uncovered|unearthed|discovered|detected"
     r"|spotted|noticed|witnessed|perceived"
-    r"|sensed|felt|heard|listened)\s+)?"
+    r"|sensed|felt|heard|listened"
+    r"|signed|sealed|stamped|initialled"
+    r"|initialed|countersigned|notarised|notarized"
+    r"|sworn|testified|proclaimed|decreed"
+    r"|ordained|enacted|legislated|mandated"
+    r"|prescribed|directed|instructed|ordered"
+    r"|commanded|demanded|requested|asked"
+    r"|urged|advised|recommended|suggested"
+    r"|proposed|offered|presented|introduced"
+    r"|tendered|delivered|handed|passed"
+    r"|forwarded|sent|mailed|emailed"
+    r"|texted|messaged|pinged|notified"
+    r"|alerted|warned|cautioned|reminded"
+    r"|prompted|encouraged|invited|welcomed"
+    r"|greeted|thanked|praised|congratulated)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1009,7 +1059,21 @@ _CVSS_SCORE_RE = re.compile(
     r"|launched|unveiled|revealed|exposed"
     r"|uncovered|unearthed|discovered|detected"
     r"|spotted|noticed|witnessed|perceived"
-    r"|sensed|felt|heard|listened)\s+)?"
+    r"|sensed|felt|heard|listened"
+    r"|signed|sealed|stamped|initialled"
+    r"|initialed|countersigned|notarised|notarized"
+    r"|sworn|testified|proclaimed|decreed"
+    r"|ordained|enacted|legislated|mandated"
+    r"|prescribed|directed|instructed|ordered"
+    r"|commanded|demanded|requested|asked"
+    r"|urged|advised|recommended|suggested"
+    r"|proposed|offered|presented|introduced"
+    r"|tendered|delivered|handed|passed"
+    r"|forwarded|sent|mailed|emailed"
+    r"|texted|messaged|pinged|notified"
+    r"|alerted|warned|cautioned|reminded"
+    r"|prompted|encouraged|invited|welcomed"
+    r"|greeted|thanked|praised|congratulated)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1052,7 +1116,21 @@ _CVSS_SCORE_RE = re.compile(
     r"|launched|unveiled|revealed|exposed"
     r"|uncovered|unearthed|discovered|detected"
     r"|spotted|noticed|witnessed|perceived"
-    r"|sensed|felt|heard|listened)\s+)?"
+    r"|sensed|felt|heard|listened"
+    r"|signed|sealed|stamped|initialled"
+    r"|initialed|countersigned|notarised|notarized"
+    r"|sworn|testified|proclaimed|decreed"
+    r"|ordained|enacted|legislated|mandated"
+    r"|prescribed|directed|instructed|ordered"
+    r"|commanded|demanded|requested|asked"
+    r"|urged|advised|recommended|suggested"
+    r"|proposed|offered|presented|introduced"
+    r"|tendered|delivered|handed|passed"
+    r"|forwarded|sent|mailed|emailed"
+    r"|texted|messaged|pinged|notified"
+    r"|alerted|warned|cautioned|reminded"
+    r"|prompted|encouraged|invited|welcomed"
+    r"|greeted|thanked|praised|congratulated)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

@@ -8482,3 +8482,190 @@ def test_cvss_uttered_spoken_voiced_expressed_score_forms():
     assert parse_severity("7.5/100 on a cvss scale") is None
     assert parse_severity("7.5 out of 100 on a cvss scale") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_signed_sealed_stamped_initialled_score_forms():
+    # Regression: the signed, sealed, stamped, initialled, initialed, countersigned,
+    # notarised, notarized, sworn, testified, proclaimed,
+    # decreed, ordained, enacted, legislated, mandated,
+    # prescribed, directed, instructed, ordered, commanded,
+    # demanded, requested, asked, urged, advised, recommended,
+    # suggested, proposed, offered, presented, introduced,
+    # tendered, delivered, handed, passed, forwarded, sent,
+    # mailed, emailed, texted, messaged, pinged, notified,
+    # alerted, warned, cautioned, reminded, prompted,
+    # encouraged, invited, welcomed, greeted, thanked, praised
+    # and congratulated qualifiers, the score stated aboard,
+    # absent, anti, circa, cum, down, given, gone, next,
+    # notwithstanding, off, pace, pro, qua, re, sans, save,
+    # thru, to, up or worth the scale word, the score on an
+    # scale named by the scale word and the score out of a ten
+    # before the scale word recorded no severity, and a version
+    # stated first recorded the version number's band instead.
+    assert parse_severity("cvss signed score 7.5") == "high"
+    assert parse_severity("cvss sealed score 7.5") == "high"
+    assert parse_severity("cvss stamped score 7.5") == "high"
+    assert parse_severity("cvss initialled score 7.5") == "high"
+    assert parse_severity("cvss initialed score 7.5") == "high"
+    assert parse_severity("cvss countersigned score 7.5") == "high"
+    assert parse_severity("cvss notarised score 7.5") == "high"
+    assert parse_severity("cvss notarized score 7.5") == "high"
+    assert parse_severity("cvss sworn score 7.5") == "high"
+    assert parse_severity("cvss testified score 7.5") == "high"
+    assert parse_severity("cvss proclaimed score 7.5") == "high"
+    assert parse_severity("cvss decreed score 7.5") == "high"
+    assert parse_severity("cvss ordained score 7.5") == "high"
+    assert parse_severity("cvss enacted score 7.5") == "high"
+    assert parse_severity("cvss legislated score 7.5") == "high"
+    assert parse_severity("cvss mandated score 7.5") == "high"
+    assert parse_severity("cvss prescribed score 7.5") == "high"
+    assert parse_severity("cvss directed score 7.5") == "high"
+    assert parse_severity("cvss instructed score 7.5") == "high"
+    assert parse_severity("cvss ordered score 7.5") == "high"
+    assert parse_severity("cvss commanded score 7.5") == "high"
+    assert parse_severity("cvss demanded score 7.5") == "high"
+    assert parse_severity("cvss requested score 7.5") == "high"
+    assert parse_severity("cvss asked score 7.5") == "high"
+    assert parse_severity("cvss urged score 7.5") == "high"
+    assert parse_severity("cvss advised score 7.5") == "high"
+    assert parse_severity("cvss recommended score 7.5") == "high"
+    assert parse_severity("cvss suggested score 7.5") == "high"
+    assert parse_severity("cvss proposed score 7.5") == "high"
+    assert parse_severity("cvss offered score 7.5") == "high"
+    assert parse_severity("cvss presented score 7.5") == "high"
+    assert parse_severity("cvss introduced score 7.5") == "high"
+    assert parse_severity("cvss tendered score 7.5") == "high"
+    assert parse_severity("cvss delivered score 7.5") == "high"
+    assert parse_severity("cvss handed score 7.5") == "high"
+    assert parse_severity("cvss passed score 7.5") == "high"
+    assert parse_severity("cvss forwarded score 7.5") == "high"
+    assert parse_severity("cvss sent score 7.5") == "high"
+    assert parse_severity("cvss mailed score 7.5") == "high"
+    assert parse_severity("cvss emailed score 7.5") == "high"
+    assert parse_severity("cvss texted score 7.5") == "high"
+    assert parse_severity("cvss messaged score 7.5") == "high"
+    assert parse_severity("cvss pinged score 7.5") == "high"
+    assert parse_severity("cvss notified score 7.5") == "high"
+    assert parse_severity("cvss alerted score 7.5") == "high"
+    assert parse_severity("cvss warned score 7.5") == "high"
+    assert parse_severity("cvss cautioned score 7.5") == "high"
+    assert parse_severity("cvss reminded score 7.5") == "high"
+    assert parse_severity("cvss prompted score 7.5") == "high"
+    assert parse_severity("cvss encouraged score 7.5") == "high"
+    assert parse_severity("cvss invited score 7.5") == "high"
+    assert parse_severity("cvss welcomed score 7.5") == "high"
+    assert parse_severity("cvss greeted score 7.5") == "high"
+    assert parse_severity("cvss thanked score 7.5") == "high"
+    assert parse_severity("cvss praised score 7.5") == "high"
+    assert parse_severity("cvss congratulated score 7.5") == "high"
+    assert parse_severity("cvss congratulated score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 signed score 7.5") == "high"
+    assert parse_severity("7.5 cvss signed score") == "high"
+    assert parse_severity("signed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 sealed score 7.5") == "high"
+    assert parse_severity("7.5 cvss sealed score") == "high"
+    assert parse_severity("sealed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 stamped score 7.5") == "high"
+    assert parse_severity("7.5 cvss stamped score") == "high"
+    assert parse_severity("stamped score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 initialled score 7.5") == "high"
+    assert parse_severity("7.5 cvss initialled score") == "high"
+    assert parse_severity("initialled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 initialed score 7.5") == "high"
+    assert parse_severity("7.5 cvss initialed score") == "high"
+    assert parse_severity("initialed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 countersigned score 7.5") == "high"
+    assert parse_severity("7.5 cvss countersigned score") == "high"
+    assert parse_severity("countersigned score 7.5 cvss") == "high"
+    assert parse_severity("7.5 aboard cvss") == "high"
+    assert parse_severity("7.5 absent cvss") == "high"
+    assert parse_severity("7.5 anti cvss") == "high"
+    assert parse_severity("7.5 circa cvss") == "high"
+    assert parse_severity("7.5 cum cvss") == "high"
+    assert parse_severity("7.5 down cvss") == "high"
+    assert parse_severity("7.5 given cvss") == "high"
+    assert parse_severity("7.5 gone cvss") == "high"
+    assert parse_severity("7.5 next cvss") == "high"
+    assert parse_severity("7.5 notwithstanding cvss") == "high"
+    assert parse_severity("7.5 off cvss") == "high"
+    assert parse_severity("7.5 pace cvss") == "high"
+    assert parse_severity("7.5 pro cvss") == "high"
+    assert parse_severity("7.5 qua cvss") == "high"
+    assert parse_severity("7.5 re cvss") == "high"
+    assert parse_severity("7.5 sans cvss") == "high"
+    assert parse_severity("7.5 save cvss") == "high"
+    assert parse_severity("7.5 thru cvss") == "high"
+    assert parse_severity("7.5 to cvss") == "high"
+    assert parse_severity("7.5 up cvss") == "high"
+    assert parse_severity("7.5 worth cvss") == "high"
+    assert parse_severity("7.5 on an cvss scale") == "high"
+    assert parse_severity("7.5 out of a ten cvss") == "high"
+    assert parse_severity("7.5 out of a ten in cvss") == "high"
+    assert parse_severity("7.5/10 aboard cvss") == "high"
+    assert parse_severity("7.5 out of 10 aboard cvss") == "high"
+    assert parse_severity("7.5 out of ten aboard cvss") == "high"
+    assert parse_severity("7.5/10 on an cvss scale") == "high"
+    assert parse_severity("7.5 out of ten on an cvss scale") == "high"
+    # An out-of-range or merely documented qualified score,
+    # a bare signed score with no scale named, a negative
+    # or out-of-scale aboard-scale, on-an-scale or
+    # out-of-a-ten form (even with its score word, and the
+    # fraction denominator is not itself the score) and a
+    # lone version stay unrecorded.
+    assert parse_severity("cvss signed score of 11") is None
+    assert parse_severity("the cvss signed score is documented") is None
+    assert parse_severity("signed score 7.5") is None
+    assert parse_severity("-7.5 aboard cvss") is None
+    assert parse_severity("11 aboard cvss") is None
+    assert parse_severity("-7.5 absent cvss") is None
+    assert parse_severity("11 absent cvss") is None
+    assert parse_severity("-7.5 anti cvss") is None
+    assert parse_severity("11 anti cvss") is None
+    assert parse_severity("-7.5 circa cvss") is None
+    assert parse_severity("11 circa cvss") is None
+    assert parse_severity("-7.5 cum cvss") is None
+    assert parse_severity("11 cum cvss") is None
+    assert parse_severity("-7.5 down cvss") is None
+    assert parse_severity("11 down cvss") is None
+    assert parse_severity("-7.5 given cvss") is None
+    assert parse_severity("11 given cvss") is None
+    assert parse_severity("-7.5 gone cvss") is None
+    assert parse_severity("11 gone cvss") is None
+    assert parse_severity("-7.5 next cvss") is None
+    assert parse_severity("11 next cvss") is None
+    assert parse_severity("-7.5 notwithstanding cvss") is None
+    assert parse_severity("11 notwithstanding cvss") is None
+    assert parse_severity("-7.5 off cvss") is None
+    assert parse_severity("11 off cvss") is None
+    assert parse_severity("-7.5 pace cvss") is None
+    assert parse_severity("11 pace cvss") is None
+    assert parse_severity("-7.5 pro cvss") is None
+    assert parse_severity("11 pro cvss") is None
+    assert parse_severity("-7.5 qua cvss") is None
+    assert parse_severity("11 qua cvss") is None
+    assert parse_severity("-7.5 re cvss") is None
+    assert parse_severity("11 re cvss") is None
+    assert parse_severity("-7.5 sans cvss") is None
+    assert parse_severity("11 sans cvss") is None
+    assert parse_severity("-7.5 save cvss") is None
+    assert parse_severity("11 save cvss") is None
+    assert parse_severity("-7.5 thru cvss") is None
+    assert parse_severity("11 thru cvss") is None
+    assert parse_severity("-7.5 to cvss") is None
+    assert parse_severity("11 to cvss") is None
+    assert parse_severity("-7.5 up cvss") is None
+    assert parse_severity("11 up cvss") is None
+    assert parse_severity("-7.5 worth cvss") is None
+    assert parse_severity("11 worth cvss") is None
+    assert parse_severity("-7.5 on an cvss scale") is None
+    assert parse_severity("11 on an cvss scale") is None
+    assert parse_severity("-7.5 out of a ten cvss") is None
+    assert parse_severity("11 out of a ten cvss") is None
+    assert parse_severity("-7.5/10 aboard cvss") is None
+    assert parse_severity("-7.5 out of 10 aboard cvss") is None
+    assert parse_severity("7.5/100 aboard cvss") is None
+    assert parse_severity("7.5 out of 100 aboard cvss") is None
+    assert parse_severity("7.5/100 on an cvss scale") is None
+    assert parse_severity("7.5 out of 100 on an cvss scale") is None
+    assert parse_severity("7.5 out of a 100 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
