@@ -6,7 +6,7 @@
     "entrypoint": "gravion_ai.modules.coder.module:CoderModule",
     "files": {
       "__init__.py": "2e25e3e2745f5c4c090b4e9191abd7ac5f5f6ff4c4b8abee2b8f58b9ff7204b6",
-      "module.py": "85e243445c0ff5f30814bdb65096bece1076560171f89b66d7630d4e159ada2e"
+      "module.py": "69859eb9d3033a6f0ed1fa63f755de1d8c50c2d95da239bac4712b35982ca940"
     }
   },
   "signature": "",
