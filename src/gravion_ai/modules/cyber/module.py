@@ -706,22 +706,37 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 adjusted score 7.5"), the version number's
 # band instead of the stated score's. A bare adjusted
 # score with no scale named still records none.
+# The normalized, weighted, aggregate and equivalent
+# qualifiers state the same band too ("cvss normalized
+# score 7.5", "cvss weighted score: 9.1"), as do the
+# dash-separated score ("cvss score - 7.5"), the score
+# bracketed straight after its scale word ("cvss (7.5)"),
+# the point form stated before its scale ("7.5-point cvss
+# score") and the colon form stated before its scale
+# ("score: 7.5 cvss"): those recorded none — or, with a
+# version stated first ("cvss 3.1 normalized score 7.5"),
+# the version number's band instead of the stated
+# score's. A bare normalized score with no scale named
+# still records none.
 _CVSS_SCORE_RE = re.compile(
     r"\bcvss(?:\s+v?\d+(?:\.\d+)?)?(?:\s*[:=]\s*|\s+)"
     r"(?:(?:base|temporal|environmental|vector|modified|overall|final"
-    r"|adjusted|computed|threat|supplemental)\s+)?"
+    r"|adjusted|computed|threat|supplemental"
+    r"|normalized|weighted|aggregate|equivalent)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
-    r"\s*(?:of|is)?\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
+    r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
-    r"|adjusted|computed|threat|supplemental)\s+)?"
-    r"(?:score|rating)\s+(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
+    r"|adjusted|computed|threat|supplemental"
+    r"|normalized|weighted|aggregate|equivalent)\s+)?"
+    r"(?:score|rating)(?:\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
-    r"|[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?\s+cvss"
+    r"|[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-point)?\s+cvss"
     r"(?:\s+v?\d+(?:\.\d+)?)?\s+"
     r"(?:(?:base|temporal|environmental|vector|modified|overall|final"
-    r"|adjusted|computed|threat|supplemental)\s+)?"
+    r"|adjusted|computed|threat|supplemental"
+    r"|normalized|weighted|aggregate|equivalent)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
-    r"|\bcvss\s*[:=]?\s*(\d{1,2}(?:\.\d)?)\b"
+    r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
     r"(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity(?:\s+(?:level|rating))?\s*[:=]\s*(\d{1,2}(?:\.\d)?)\b",

@@ -7683,3 +7683,31 @@ def test_severity_cvss_adjusted_computed_threat_supplemental_and_bracketed_forms
     assert parse_severity("the cvss computed score is documented") is None
     assert parse_severity("adjusted score 7.5") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_severity_cvss_normalized_weighted_aggregate_equivalent_and_punctuated_forms():
+    # Regression: the normalized/weighted/aggregate/
+    # equivalent qualifiers, the dash-separated and
+    # bracketed scores, and the point/colon forms stated
+    # before their scale recorded no severity, and a
+    # version stated before a qualified score recorded the
+    # version number's band instead of the score's.
+    assert parse_severity("cvss normalized score 7.5") == "high"
+    assert parse_severity("cvss weighted score 7.5") == "high"
+    assert parse_severity("cvss aggregate score 7.5") == "high"
+    assert parse_severity("cvss equivalent score 7.5") == "high"
+    assert parse_severity("cvss score - 7.5") == "high"
+    assert parse_severity("cvss (7.5)") == "high"
+    assert parse_severity("cvss [9.1]") == "critical"
+    assert parse_severity("7.5-point cvss score") == "high"
+    assert parse_severity("score: 7.5 cvss") == "high"
+    assert parse_severity("cvss normalized severity 7.5") == "high"
+    assert parse_severity("cvss 3.1 normalized score 7.5") == "high"
+    assert parse_severity("cvss v4.0 weighted score: 9.1") == "critical"
+    # An out-of-range or merely documented qualified score, a
+    # bare normalized score with no scale named, and a lone
+    # version stay unrecorded.
+    assert parse_severity("cvss normalized score of 11") is None
+    assert parse_severity("the cvss weighted score is documented") is None
+    assert parse_severity("normalized score 7.5") is None
+    assert parse_severity("cvss version 3.1") is None
