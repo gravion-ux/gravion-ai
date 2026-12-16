@@ -10698,3 +10698,61 @@ def test_cvss_bigforeheaded_smallforeheaded_longforeheaded_shortforeheaded_score
     assert parse_severity("bigforeheaded score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigeyed_smalleyed_longeyed_shorteyed_score_forms():
+    # Regression: The bigeyed, smalleyed, longeyed, shorteyed,
+    # squareeyed, roundeyed, pointedeyed, strongeyed,
+    # weakeyed, firmeyed, broadeyed, narroweyed, heavyeyed,
+    # lighteyed, thickeyed, thineyed, wideeyed, juttingeyed,
+    # recedingeyed, prominenteyed, lanterneyed, ironeyed,
+    # steeleyed and slackeyed qualifiers recorded no severity, and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigeyed score 7.5") == "high"
+    assert parse_severity("cvss smalleyed score 7.5") == "high"
+    assert parse_severity("cvss longeyed score 7.5") == "high"
+    assert parse_severity("cvss shorteyed score 7.5") == "high"
+    assert parse_severity("cvss squareeyed score 7.5") == "high"
+    assert parse_severity("cvss roundeyed score 7.5") == "high"
+    assert parse_severity("cvss pointedeyed score 7.5") == "high"
+    assert parse_severity("cvss strongeyed score 7.5") == "high"
+    assert parse_severity("cvss weakeyed score 7.5") == "high"
+    assert parse_severity("cvss firmeyed score 7.5") == "high"
+    assert parse_severity("cvss broadeyed score 7.5") == "high"
+    assert parse_severity("cvss narroweyed score 7.5") == "high"
+    assert parse_severity("cvss heavyeyed score 7.5") == "high"
+    assert parse_severity("cvss lighteyed score 7.5") == "high"
+    assert parse_severity("cvss thickeyed score 7.5") == "high"
+    assert parse_severity("cvss thineyed score 7.5") == "high"
+    assert parse_severity("cvss wideeyed score 7.5") == "high"
+    assert parse_severity("cvss juttingeyed score 7.5") == "high"
+    assert parse_severity("cvss recedingeyed score 7.5") == "high"
+    assert parse_severity("cvss prominenteyed score 7.5") == "high"
+    assert parse_severity("cvss lanterneyed score 7.5") == "high"
+    assert parse_severity("cvss ironeyed score 7.5") == "high"
+    assert parse_severity("cvss steeleyed score 7.5") == "high"
+    assert parse_severity("cvss slackeyed score 7.5") == "high"
+    assert parse_severity("cvss slackeyed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigeyed score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigeyed score") == "high"
+    assert parse_severity("bigeyed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smalleyed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smalleyed score") == "high"
+    assert parse_severity("smalleyed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longeyed score 7.5") == "high"
+    assert parse_severity("7.5 cvss longeyed score") == "high"
+    assert parse_severity("longeyed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shorteyed score 7.5") == "high"
+    assert parse_severity("7.5 cvss shorteyed score") == "high"
+    assert parse_severity("shorteyed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 squareeyed score 7.5") == "high"
+    assert parse_severity("7.5 cvss squareeyed score") == "high"
+    assert parse_severity("squareeyed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigeyed score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigeyed score of 11") is None
+    assert parse_severity("the cvss bigeyed score is documented") is None
+    assert parse_severity("bigeyed score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

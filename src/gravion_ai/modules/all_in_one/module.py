@@ -1528,6 +1528,42 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "nisiotikikikikikikikikikikikikikikikikika",
                 "hasapikikikikikikikikikikikikikikikikika",
                 "hasaposervikikikikikikikikikikikikikikikika",
+                # a makedonikikikikikikikikikikikikikikikikika, a
+                # servikikikikikikikikikikikikikikikikikika, an
+                # ikariotikikikikikikikikikikikikikikikikika, a
+                # kritikikikikikikikikikikikikikikikikikika, a
+                # dodekanisiakikikikikikikikikikikikikikikikika, a
+                # kykladiotikikikikikikikikikikikikikikikikika, an
+                # eptanisiakikikikikikikikikikikikikikikikika, a
+                # peloponnisiakikikikikikikikikikikikikikikikika, a
+                # thessalikikikikikikikikikikikikikikikikika, a
+                # pidikhtikikikikikikikikikikikikikikikikika, an
+                # antikristikikikikikikikikikikikikikikikikika, a
+                # syrtakikikikikikikikikikikikikikikikikika, a
+                # karsilamadikikikikikikikikikikikikikikikikika, a
+                # nisiotikikikikikikikikikikikikikikikikikika, an
+                # hasapikikikikikikikikikikikikikikikikikika, a
+                # hasaposervikikikikikikikikikikikikikikikikika are the piece itself
+                # under its own name too ("compose a
+                # makedonikikikikikikikikikikikikikikikikika", "write a
+                # servikikikikikikikikikikikikikikikikikika" each scored the verb
+                # alone).
+                "makedonikikikikikikikikikikikikikikikikika",
+                "servikikikikikikikikikikikikikikikikikika",
+                "ikariotikikikikikikikikikikikikikikikikika",
+                "kritikikikikikikikikikikikikikikikikikika",
+                "dodekanisiakikikikikikikikikikikikikikikikika",
+                "kykladiotikikikikikikikikikikikikikikikikika",
+                "eptanisiakikikikikikikikikikikikikikikikika",
+                "peloponnisiakikikikikikikikikikikikikikikikika",
+                "thessalikikikikikikikikikikikikikikikikika",
+                "pidikhtikikikikikikikikikikikikikikikikika",
+                "antikristikikikikikikikikikikikikikikikikika",
+                "syrtakikikikikikikikikikikikikikikikikika",
+                "karsilamadikikikikikikikikikikikikikikikikika",
+                "nisiotikikikikikikikikikikikikikikikikikika",
+                "hasapikikikikikikikikikikikikikikikikikika",
+                "hasaposervikikikikikikikikikikikikikikikikika",
             }
         ),
     ),
