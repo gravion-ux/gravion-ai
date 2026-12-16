@@ -1138,6 +1138,16 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 earringed score 7.5") the version number's
 # band instead of the stated score's. A bare earringed
 # score with no scale named still records none.
+# The ringed, chained, beaded, jeweled, jewelled, tiaraed,
+# diademed, coroneted, orbbed, tattooed, pierced, dyed,
+# bleached, curled, dreadlocked, ponytailed, bearded,
+# mustached, moustached, whiskered, sideburned, balded,
+# freckled and dimpled qualifiers state the same band too
+# ("cvss ringed score 7.5", "cvss dimpled score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 ringed score 7.5") the version number's
+# band instead of the stated score's. A bare ringed
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1389,7 +1399,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|brooched|badged|medalled|sashed"
     r"|girdled|corseted|petticoated|bloomered"
     r"|knickered|stockinged|tighted|legginged"
-    r"|jeaned|shorted)\s+)?"
+    r"|jeaned|shorted"
+    r"|ringed|chained|beaded|jeweled"
+    r"|jewelled|tiaraed|diademed|coroneted"
+    r"|orbbed|tattooed|pierced|dyed"
+    r"|bleached|curled|dreadlocked|ponytailed"
+    r"|bearded|mustached|moustached|whiskered"
+    r"|sideburned|balded|freckled|dimpled)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1567,7 +1583,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|brooched|badged|medalled|sashed"
     r"|girdled|corseted|petticoated|bloomered"
     r"|knickered|stockinged|tighted|legginged"
-    r"|jeaned|shorted)\s+)?"
+    r"|jeaned|shorted"
+    r"|ringed|chained|beaded|jeweled"
+    r"|jewelled|tiaraed|diademed|coroneted"
+    r"|orbbed|tattooed|pierced|dyed"
+    r"|bleached|curled|dreadlocked|ponytailed"
+    r"|bearded|mustached|moustached|whiskered"
+    r"|sideburned|balded|freckled|dimpled)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1747,7 +1769,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|brooched|badged|medalled|sashed"
     r"|girdled|corseted|petticoated|bloomered"
     r"|knickered|stockinged|tighted|legginged"
-    r"|jeaned|shorted)\s+)?"
+    r"|jeaned|shorted"
+    r"|ringed|chained|beaded|jeweled"
+    r"|jewelled|tiaraed|diademed|coroneted"
+    r"|orbbed|tattooed|pierced|dyed"
+    r"|bleached|curled|dreadlocked|ponytailed"
+    r"|bearded|mustached|moustached|whiskered"
+    r"|sideburned|balded|freckled|dimpled)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

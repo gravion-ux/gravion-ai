@@ -2673,3 +2673,37 @@ def test_music_hasaposervikika_kalamatianikika_sirtikikika_tsiftetelikikika_rout
     assert infer_route("never write a vlachikikika") == "chat"
     assert infer_route("compose a estrada") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_makedonikikika_servikikika_ikariotikikika_kritikikika_routing():
+    # Regression: a makedonikikika, a servikikika, an ikariotikikika, a kritikikika, a dodekanisiakikika, a kykladiotikikika, an eptanisiakikika, a peloponnisiakikika, a thessalikikika, a pidikhtikikika, an antikristikikika, a syrtakikika, a karsilamadikika, a nisiotikikika, a hasapikikika, a hasaposervikikika
+    # named no music object, so each fell through to chat.
+    assert infer_route("compose a makedonikikika") == "music"
+    assert infer_route("write a servikikika") == "music"
+    assert infer_route("generate an ikariotikikika") == "music"
+    assert infer_route("make a kritikikika") == "music"
+    assert infer_route("compose a dodekanisiakikika") == "music"
+    assert infer_route("write a kykladiotikikika") == "music"
+    assert infer_route("generate an eptanisiakikika") == "music"
+    assert infer_route("make a peloponnisiakikika") == "music"
+    assert infer_route("compose a thessalikikika") == "music"
+    assert infer_route("write a pidikhtikikika") == "music"
+    assert infer_route("generate an antikristikikika") == "music"
+    assert infer_route("make a syrtakikika") == "music"
+    assert infer_route("compose a karsilamadikika") == "music"
+    assert infer_route("write a nisiotikikika") == "music"
+    assert infer_route("generate a hasapikikika") == "music"
+    assert infer_route("make a hasaposervikikika") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat. Estrada stays out: it also
+    # names a road or a venue.
+    assert infer_route("generate a makedonikikika video") == "video"
+    assert infer_route("create a hasaposervikikika image") == "image"
+    assert infer_route("write code to generate a makedonikikika") == "coder"
+    assert infer_route("help, my makedonikikika app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a makedonikikika") == "chat"
+    assert infer_route("never write a hasaposervikikika") == "chat"
+    assert infer_route("compose a estrada") == "chat"
+    assert infer_route("write a poem") == "chat"
