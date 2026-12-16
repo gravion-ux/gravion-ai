@@ -774,6 +774,24 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "makedoniko",
                 "thrakiotiko",
                 "epeirotiko",
+                # A kalamatiana, a klephtika, an arvanitika, a
+                # vlachika, a makedonika, a servika, an
+                # ikariotika, a sirta, a hasapika and a zeibekika
+                # are the piece itself under its own name too
+                # ("compose a kalamatiana", "write a klephtika"
+                # each scored the verb alone). Sirta stays in: it
+                # names the Greek dance itself, not a common noun
+                # like estrada.
+                "kalamatiana",
+                "klephtika",
+                "arvanitika",
+                "vlachika",
+                "makedonika",
+                "servika",
+                "ikariotika",
+                "sirta",
+                "hasapika",
+                "zeibekika",
             }
         ),
     ),

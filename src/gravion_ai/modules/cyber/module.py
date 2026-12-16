@@ -1006,6 +1006,16 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # first ("cvss 3.1 warehoused score 7.5") the version number's
 # band instead of the stated score's. A bare warehoused score
 # with no scale named still records none.
+# The evaluated, appraised, judged, weighed, gauged,
+# surveyed, monitored, tracked, shortlisted, vetted,
+# screened, cleared, failed, rejected, declined, denied,
+# refused, blocked, barred, banned, suspended, revoked,
+# withdrawn and cancelled qualifiers state the same band
+# too ("cvss evaluated score 7.5", "cvss cancelled
+# score: 9.1"): those recorded none, and with a version
+# stated first ("cvss 3.1 evaluated score 7.5") the version
+# number's band instead of the stated score's. A bare
+# evaluated score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1188,7 +1198,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|authorized|sanctioned|ratified|accredited"
     r"|commissioned|appointed|nominated|elected"
     r"|designated|allocated|allotted|granted"
-    r"|awarded|bestowed|conferred|donated)\s+)?"
+    r"|awarded|bestowed|conferred|donated"
+    r"|evaluated|appraised|judged|weighed"
+    r"|gauged|surveyed|monitored|tracked"
+    r"|shortlisted|vetted|screened|cleared"
+    r"|failed|rejected|declined|denied"
+    r"|refused|blocked|barred|banned"
+    r"|suspended|revoked|withdrawn|cancelled)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1297,7 +1313,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|authorized|sanctioned|ratified|accredited"
     r"|commissioned|appointed|nominated|elected"
     r"|designated|allocated|allotted|granted"
-    r"|awarded|bestowed|conferred|donated)\s+)?"
+    r"|awarded|bestowed|conferred|donated"
+    r"|evaluated|appraised|judged|weighed"
+    r"|gauged|surveyed|monitored|tracked"
+    r"|shortlisted|vetted|screened|cleared"
+    r"|failed|rejected|declined|denied"
+    r"|refused|blocked|barred|banned"
+    r"|suspended|revoked|withdrawn|cancelled)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1408,7 +1430,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|authorized|sanctioned|ratified|accredited"
     r"|commissioned|appointed|nominated|elected"
     r"|designated|allocated|allotted|granted"
-    r"|awarded|bestowed|conferred|donated)\s+)?"
+    r"|awarded|bestowed|conferred|donated"
+    r"|evaluated|appraised|judged|weighed"
+    r"|gauged|surveyed|monitored|tracked"
+    r"|shortlisted|vetted|screened|cleared"
+    r"|failed|rejected|declined|denied"
+    r"|refused|blocked|barred|banned"
+    r"|suspended|revoked|withdrawn|cancelled)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
