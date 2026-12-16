@@ -9361,3 +9361,50 @@ def test_cvss_backed_contested_affirmed_asserted_score_forms():
     assert parse_severity("backed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_honoured_honored_celebrated_saluted_score_forms():
+    # Regression: the honoured, honored, celebrated, saluted, adopted, favoured, favored, preferred, inspired, motivated, persuaded, convinced, assured, reassured, comforted and consoled
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss honoured score 7.5") == "high"
+    assert parse_severity("cvss honored score 7.5") == "high"
+    assert parse_severity("cvss celebrated score 7.5") == "high"
+    assert parse_severity("cvss saluted score 7.5") == "high"
+    assert parse_severity("cvss adopted score 7.5") == "high"
+    assert parse_severity("cvss favoured score 7.5") == "high"
+    assert parse_severity("cvss favored score 7.5") == "high"
+    assert parse_severity("cvss preferred score 7.5") == "high"
+    assert parse_severity("cvss inspired score 7.5") == "high"
+    assert parse_severity("cvss motivated score 7.5") == "high"
+    assert parse_severity("cvss persuaded score 7.5") == "high"
+    assert parse_severity("cvss convinced score 7.5") == "high"
+    assert parse_severity("cvss assured score 7.5") == "high"
+    assert parse_severity("cvss reassured score 7.5") == "high"
+    assert parse_severity("cvss comforted score 7.5") == "high"
+    assert parse_severity("cvss consoled score 7.5") == "high"
+    assert parse_severity("cvss consoled score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 honoured score 7.5") == "high"
+    assert parse_severity("7.5 cvss honoured score") == "high"
+    assert parse_severity("honoured score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 honored score 7.5") == "high"
+    assert parse_severity("7.5 cvss honored score") == "high"
+    assert parse_severity("honored score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 celebrated score 7.5") == "high"
+    assert parse_severity("7.5 cvss celebrated score") == "high"
+    assert parse_severity("celebrated score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 saluted score 7.5") == "high"
+    assert parse_severity("7.5 cvss saluted score") == "high"
+    assert parse_severity("saluted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 adopted score 7.5") == "high"
+    assert parse_severity("7.5 cvss adopted score") == "high"
+    assert parse_severity("adopted score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare honoured score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss honoured score of 11") is None
+    assert parse_severity("the cvss honoured score is documented") is None
+    assert parse_severity("honoured score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
