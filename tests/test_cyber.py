@@ -8921,3 +8921,68 @@ def test_cvss_assembled_generated_created_formulated_score_forms():
     assert parse_severity("the cvss assembled score is documented") is None
     assert parse_severity("assembled score 7.5") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_composed_constructed_fashioned_crafted_score_forms():
+    # Regression: the composed, constructed, fashioned, crafted, shaped, formed, built, developed, engineered, prototyped, modelled, modeled, simulated, drawn, sketched, painted, sculpted, carved, moulded, molded, forged, welded, soldered, riveted, bolted, screwed, nailed, glued, taped, stapled, pinned, clipped, hooked and latched
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss composed score 7.5") == "high"
+    assert parse_severity("cvss constructed score 7.5") == "high"
+    assert parse_severity("cvss fashioned score 7.5") == "high"
+    assert parse_severity("cvss crafted score 7.5") == "high"
+    assert parse_severity("cvss shaped score 7.5") == "high"
+    assert parse_severity("cvss formed score 7.5") == "high"
+    assert parse_severity("cvss built score 7.5") == "high"
+    assert parse_severity("cvss developed score 7.5") == "high"
+    assert parse_severity("cvss engineered score 7.5") == "high"
+    assert parse_severity("cvss prototyped score 7.5") == "high"
+    assert parse_severity("cvss modelled score 7.5") == "high"
+    assert parse_severity("cvss modeled score 7.5") == "high"
+    assert parse_severity("cvss simulated score 7.5") == "high"
+    assert parse_severity("cvss drawn score 7.5") == "high"
+    assert parse_severity("cvss sketched score 7.5") == "high"
+    assert parse_severity("cvss painted score 7.5") == "high"
+    assert parse_severity("cvss sculpted score 7.5") == "high"
+    assert parse_severity("cvss carved score 7.5") == "high"
+    assert parse_severity("cvss moulded score 7.5") == "high"
+    assert parse_severity("cvss molded score 7.5") == "high"
+    assert parse_severity("cvss forged score 7.5") == "high"
+    assert parse_severity("cvss welded score 7.5") == "high"
+    assert parse_severity("cvss soldered score 7.5") == "high"
+    assert parse_severity("cvss riveted score 7.5") == "high"
+    assert parse_severity("cvss bolted score 7.5") == "high"
+    assert parse_severity("cvss screwed score 7.5") == "high"
+    assert parse_severity("cvss nailed score 7.5") == "high"
+    assert parse_severity("cvss glued score 7.5") == "high"
+    assert parse_severity("cvss taped score 7.5") == "high"
+    assert parse_severity("cvss stapled score 7.5") == "high"
+    assert parse_severity("cvss pinned score 7.5") == "high"
+    assert parse_severity("cvss clipped score 7.5") == "high"
+    assert parse_severity("cvss hooked score 7.5") == "high"
+    assert parse_severity("cvss latched score 7.5") == "high"
+    assert parse_severity("cvss latched score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 composed score 7.5") == "high"
+    assert parse_severity("7.5 cvss composed score") == "high"
+    assert parse_severity("composed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 constructed score 7.5") == "high"
+    assert parse_severity("7.5 cvss constructed score") == "high"
+    assert parse_severity("constructed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 fashioned score 7.5") == "high"
+    assert parse_severity("7.5 cvss fashioned score") == "high"
+    assert parse_severity("fashioned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 crafted score 7.5") == "high"
+    assert parse_severity("7.5 cvss crafted score") == "high"
+    assert parse_severity("crafted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shaped score 7.5") == "high"
+    assert parse_severity("7.5 cvss shaped score") == "high"
+    assert parse_severity("shaped score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare composed score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss composed score of 11") is None
+    assert parse_severity("the cvss composed score is documented") is None
+    assert parse_severity("composed score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

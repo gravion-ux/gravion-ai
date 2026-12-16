@@ -694,6 +694,20 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "sousta",
                 "verbunkos",
                 "csardas",
+                # A sevdalinka, a starogradska, a kafanska, a
+                # chalga, a manele, a tallava, a turbofolk and a
+                # shanson are the piece itself under its own
+                # name too ("compose a sevdalinka", "write a
+                # shanson" each scored the verb alone). Estrada
+                # stays out: it also names a road or a venue.
+                "sevdalinka",
+                "starogradska",
+                "kafanska",
+                "chalga",
+                "manele",
+                "tallava",
+                "turbofolk",
+                "shanson",
             }
         ),
     ),

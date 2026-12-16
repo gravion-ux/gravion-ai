@@ -956,6 +956,17 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 assembled score 7.5") the version number's band
 # instead of the stated score's. A bare assembled score with
 # no scale named still records none.
+# The composed, constructed, fashioned, crafted, shaped,
+# formed, built, developed, engineered, prototyped, modelled,
+# modeled, simulated, drawn, sketched, painted, sculpted,
+# carved, moulded, molded, forged, welded, soldered, riveted,
+# bolted, screwed, nailed, glued, taped, stapled, pinned,
+# clipped, hooked and latched qualifiers state the same band
+# too ("cvss composed score 7.5", "cvss latched score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 composed score 7.5") the version number's band
+# instead of the stated score's. A bare composed score with
+# no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1105,7 +1116,16 @@ _CVSS_SCORE_RE = re.compile(
     r"|rewritten|redrawn|reworked|revamped"
     r"|overhauled|restructured|reorganised|reorganized"
     r"|reformatted|republished|reissued|redistributed"
-    r"|recirculated)\s+)?"
+    r"|recirculated"
+    r"|composed|constructed|fashioned|crafted"
+    r"|shaped|formed|built|developed"
+    r"|engineered|prototyped|modelled|modeled"
+    r"|simulated|drawn|sketched|painted"
+    r"|sculpted|carved|moulded|molded"
+    r"|forged|welded|soldered|riveted"
+    r"|bolted|screwed|nailed|glued"
+    r"|taped|stapled|pinned|clipped"
+    r"|hooked|latched)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1181,7 +1201,16 @@ _CVSS_SCORE_RE = re.compile(
     r"|rewritten|redrawn|reworked|revamped"
     r"|overhauled|restructured|reorganised|reorganized"
     r"|reformatted|republished|reissued|redistributed"
-    r"|recirculated)\s+)?"
+    r"|recirculated"
+    r"|composed|constructed|fashioned|crafted"
+    r"|shaped|formed|built|developed"
+    r"|engineered|prototyped|modelled|modeled"
+    r"|simulated|drawn|sketched|painted"
+    r"|sculpted|carved|moulded|molded"
+    r"|forged|welded|soldered|riveted"
+    r"|bolted|screwed|nailed|glued"
+    r"|taped|stapled|pinned|clipped"
+    r"|hooked|latched)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1259,7 +1288,16 @@ _CVSS_SCORE_RE = re.compile(
     r"|rewritten|redrawn|reworked|revamped"
     r"|overhauled|restructured|reorganised|reorganized"
     r"|reformatted|republished|reissued|redistributed"
-    r"|recirculated)\s+)?"
+    r"|recirculated"
+    r"|composed|constructed|fashioned|crafted"
+    r"|shaped|formed|built|developed"
+    r"|engineered|prototyped|modelled|modeled"
+    r"|simulated|drawn|sketched|painted"
+    r"|sculpted|carved|moulded|molded"
+    r"|forged|welded|soldered|riveted"
+    r"|bolted|screwed|nailed|glued"
+    r"|taped|stapled|pinned|clipped"
+    r"|hooked|latched)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
