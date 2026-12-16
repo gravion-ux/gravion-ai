@@ -10073,3 +10073,58 @@ def test_cvss_goateed_stubblefaced_cleanfaced_smoothfaced_score_forms():
     assert parse_severity("goateed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bignosed_smallnosed_longnosed_shortnosed_score_forms():
+    # Regression: the bignosed, smallnosed, longnosed, shortnosed, flatnosed, broadnosed, narrownosed, sharpnosed, hookednosed, snubnosed, pointynosed, buttonnosed, bulbousnosed, crookednosed, straightnosed, upturnednosed, downturnednosed, romannosed, greeknosed, pugnosed, saddlenosed, beaknosed, hawknosed and skijumpnosed
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss bignosed score 7.5") == "high"
+    assert parse_severity("cvss smallnosed score 7.5") == "high"
+    assert parse_severity("cvss longnosed score 7.5") == "high"
+    assert parse_severity("cvss shortnosed score 7.5") == "high"
+    assert parse_severity("cvss flatnosed score 7.5") == "high"
+    assert parse_severity("cvss broadnosed score 7.5") == "high"
+    assert parse_severity("cvss narrownosed score 7.5") == "high"
+    assert parse_severity("cvss sharpnosed score 7.5") == "high"
+    assert parse_severity("cvss hookednosed score 7.5") == "high"
+    assert parse_severity("cvss snubnosed score 7.5") == "high"
+    assert parse_severity("cvss pointynosed score 7.5") == "high"
+    assert parse_severity("cvss buttonnosed score 7.5") == "high"
+    assert parse_severity("cvss bulbousnosed score 7.5") == "high"
+    assert parse_severity("cvss crookednosed score 7.5") == "high"
+    assert parse_severity("cvss straightnosed score 7.5") == "high"
+    assert parse_severity("cvss upturnednosed score 7.5") == "high"
+    assert parse_severity("cvss downturnednosed score 7.5") == "high"
+    assert parse_severity("cvss romannosed score 7.5") == "high"
+    assert parse_severity("cvss greeknosed score 7.5") == "high"
+    assert parse_severity("cvss pugnosed score 7.5") == "high"
+    assert parse_severity("cvss saddlenosed score 7.5") == "high"
+    assert parse_severity("cvss beaknosed score 7.5") == "high"
+    assert parse_severity("cvss hawknosed score 7.5") == "high"
+    assert parse_severity("cvss skijumpnosed score 7.5") == "high"
+    assert parse_severity("cvss skijumpnosed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bignosed score 7.5") == "high"
+    assert parse_severity("7.5 cvss bignosed score") == "high"
+    assert parse_severity("bignosed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallnosed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallnosed score") == "high"
+    assert parse_severity("smallnosed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longnosed score 7.5") == "high"
+    assert parse_severity("7.5 cvss longnosed score") == "high"
+    assert parse_severity("longnosed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shortnosed score 7.5") == "high"
+    assert parse_severity("7.5 cvss shortnosed score") == "high"
+    assert parse_severity("shortnosed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 flatnosed score 7.5") == "high"
+    assert parse_severity("7.5 cvss flatnosed score") == "high"
+    assert parse_severity("flatnosed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bignosed score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bignosed score of 11") is None
+    assert parse_severity("the cvss bignosed score is documented") is None
+    assert parse_severity("bignosed score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
