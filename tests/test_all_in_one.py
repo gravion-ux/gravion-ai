@@ -2136,3 +2136,32 @@ def test_music_rebetiko_laiko_skyladiko_dimotika_routing():
     assert infer_route("never write a thrakiotika") == "chat"
     assert infer_route("compose a estrada") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_entechno_artistiko_neokyma_paradosiako_routing():
+    # Regression: an entechno, an artistiko, a neokyma, a paradosiako, a nisiotiko, a pontiako, a dimotiko, a laiki, a rembetiko
+    # named no music object, so each fell through to chat.
+    assert infer_route("compose a entechno") == "music"
+    assert infer_route("write a artistiko") == "music"
+    assert infer_route("generate a neokyma") == "music"
+    assert infer_route("make a paradosiako") == "music"
+    assert infer_route("compose a nisiotiko") == "music"
+    assert infer_route("write a pontiako") == "music"
+    assert infer_route("generate a dimotiko") == "music"
+    assert infer_route("make a laiki") == "music"
+    assert infer_route("compose a rembetiko") == "music"
+    # The hyphenated spelling tokenises as neo + kyma.
+    assert infer_route("compose a neo-kyma") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat. Estrada stays out: it also
+    # names a road or a venue.
+    assert infer_route("generate a entechno video") == "video"
+    assert infer_route("create a rembetiko image") == "image"
+    assert infer_route("write code to generate a entechno") == "coder"
+    assert infer_route("help, my entechno app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a entechno") == "chat"
+    assert infer_route("never write a rembetiko") == "chat"
+    assert infer_route("compose a estrada") == "chat"
+    assert infer_route("write a poem") == "chat"

@@ -722,6 +722,24 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "pontiaka",
                 "epeirotika",
                 "thrakiotika",
+                # An entechno, an artistiko, a neokyma, a
+                # paradosiako, a nisiotiko, a pontiako, a
+                # dimotiko, a laiki and a rembetiko are the
+                # piece itself under its own name too
+                # ("compose an entechno", "write a rembetiko"
+                # each scored the verb alone). The hyphenated
+                # neo-kyma tokenises as neo + kyma, so kyma
+                # carries that spelling.
+                "entechno",
+                "artistiko",
+                "neokyma",
+                "kyma",
+                "paradosiako",
+                "nisiotiko",
+                "pontiako",
+                "dimotiko",
+                "laiki",
+                "rembetiko",
             }
         ),
     ),

@@ -9041,3 +9041,58 @@ def test_cvss_stitched_sewn_knitted_woven_score_forms():
     assert parse_severity("stitched score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_shipped_transported_moved_shelved_score_forms():
+    # Regression: the shipped, transported, moved, shelved, hauled, carted, freighted, dispatched, transferred, relocated, shifted, lifted, raised, lowered, dropped, positioned, situated, located, installed, mounted, fitted, detached, removed and replaced
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss shipped score 7.5") == "high"
+    assert parse_severity("cvss transported score 7.5") == "high"
+    assert parse_severity("cvss moved score 7.5") == "high"
+    assert parse_severity("cvss shelved score 7.5") == "high"
+    assert parse_severity("cvss hauled score 7.5") == "high"
+    assert parse_severity("cvss carted score 7.5") == "high"
+    assert parse_severity("cvss freighted score 7.5") == "high"
+    assert parse_severity("cvss dispatched score 7.5") == "high"
+    assert parse_severity("cvss transferred score 7.5") == "high"
+    assert parse_severity("cvss relocated score 7.5") == "high"
+    assert parse_severity("cvss shifted score 7.5") == "high"
+    assert parse_severity("cvss lifted score 7.5") == "high"
+    assert parse_severity("cvss raised score 7.5") == "high"
+    assert parse_severity("cvss lowered score 7.5") == "high"
+    assert parse_severity("cvss dropped score 7.5") == "high"
+    assert parse_severity("cvss positioned score 7.5") == "high"
+    assert parse_severity("cvss situated score 7.5") == "high"
+    assert parse_severity("cvss located score 7.5") == "high"
+    assert parse_severity("cvss installed score 7.5") == "high"
+    assert parse_severity("cvss mounted score 7.5") == "high"
+    assert parse_severity("cvss fitted score 7.5") == "high"
+    assert parse_severity("cvss detached score 7.5") == "high"
+    assert parse_severity("cvss removed score 7.5") == "high"
+    assert parse_severity("cvss replaced score 7.5") == "high"
+    assert parse_severity("cvss replaced score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 shipped score 7.5") == "high"
+    assert parse_severity("7.5 cvss shipped score") == "high"
+    assert parse_severity("shipped score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 transported score 7.5") == "high"
+    assert parse_severity("7.5 cvss transported score") == "high"
+    assert parse_severity("transported score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 moved score 7.5") == "high"
+    assert parse_severity("7.5 cvss moved score") == "high"
+    assert parse_severity("moved score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shelved score 7.5") == "high"
+    assert parse_severity("7.5 cvss shelved score") == "high"
+    assert parse_severity("shelved score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 hauled score 7.5") == "high"
+    assert parse_severity("7.5 cvss hauled score") == "high"
+    assert parse_severity("hauled score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare shipped score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss shipped score of 11") is None
+    assert parse_severity("the cvss shipped score is documented") is None
+    assert parse_severity("shipped score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
