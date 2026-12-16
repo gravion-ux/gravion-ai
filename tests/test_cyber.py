@@ -9498,3 +9498,49 @@ def test_cvss_esteemed_glorified_exalted_venerated_score_forms():
     assert parse_severity("esteemed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_sanctified_deified_lionized_lionised_score_forms():
+    # Regression: the sanctified, deified, lionized, lionised, beatified, canonized, canonised, immortalized, immortalised, enshrined, apotheosized, apotheosised, blessed, hallowed and consecrated
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss sanctified score 7.5") == "high"
+    assert parse_severity("cvss deified score 7.5") == "high"
+    assert parse_severity("cvss lionized score 7.5") == "high"
+    assert parse_severity("cvss lionised score 7.5") == "high"
+    assert parse_severity("cvss beatified score 7.5") == "high"
+    assert parse_severity("cvss canonized score 7.5") == "high"
+    assert parse_severity("cvss canonised score 7.5") == "high"
+    assert parse_severity("cvss immortalized score 7.5") == "high"
+    assert parse_severity("cvss immortalised score 7.5") == "high"
+    assert parse_severity("cvss enshrined score 7.5") == "high"
+    assert parse_severity("cvss apotheosized score 7.5") == "high"
+    assert parse_severity("cvss apotheosised score 7.5") == "high"
+    assert parse_severity("cvss blessed score 7.5") == "high"
+    assert parse_severity("cvss hallowed score 7.5") == "high"
+    assert parse_severity("cvss consecrated score 7.5") == "high"
+    assert parse_severity("cvss consecrated score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 sanctified score 7.5") == "high"
+    assert parse_severity("7.5 cvss sanctified score") == "high"
+    assert parse_severity("sanctified score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 deified score 7.5") == "high"
+    assert parse_severity("7.5 cvss deified score") == "high"
+    assert parse_severity("deified score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 lionized score 7.5") == "high"
+    assert parse_severity("7.5 cvss lionized score") == "high"
+    assert parse_severity("lionized score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 lionised score 7.5") == "high"
+    assert parse_severity("7.5 cvss lionised score") == "high"
+    assert parse_severity("lionised score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 beatified score 7.5") == "high"
+    assert parse_severity("7.5 cvss beatified score") == "high"
+    assert parse_severity("beatified score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare sanctified score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss sanctified score of 11") is None
+    assert parse_severity("the cvss sanctified score is documented") is None
+    assert parse_severity("sanctified score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

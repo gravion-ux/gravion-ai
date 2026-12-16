@@ -2405,3 +2405,35 @@ def test_music_nisiotikoi_pontiakoi_dimotikoi_entechnoi_routing():
     assert infer_route("never write a ikariotikoi") == "chat"
     assert infer_route("compose a estrada") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_hasapikoi_sirtikoi_pidikhtikoi_antikristikoi_routing():
+    # Regression: a hasapikoi, a sirtikoi, a pidikhtikoi, an antikristikoi, a syrtakia, a hasapakia, a sirtakia, a pidikhtakia, an antikristakia, a karsilamadia, a tsiftetelikoi, a baloikoi, a rembetikoi, a laikiotikoi
+    # named no music object, so each fell through to chat.
+    assert infer_route("compose a hasapikoi") == "music"
+    assert infer_route("write a sirtikoi") == "music"
+    assert infer_route("generate a pidikhtikoi") == "music"
+    assert infer_route("make an antikristikoi") == "music"
+    assert infer_route("compose a syrtakia") == "music"
+    assert infer_route("write a hasapakia") == "music"
+    assert infer_route("generate a sirtakia") == "music"
+    assert infer_route("make a pidikhtakia") == "music"
+    assert infer_route("compose an antikristakia") == "music"
+    assert infer_route("write a karsilamadia") == "music"
+    assert infer_route("generate a tsiftetelikoi") == "music"
+    assert infer_route("make a baloikoi") == "music"
+    assert infer_route("compose a rembetikoi") == "music"
+    assert infer_route("write a laikiotikoi") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat. Estrada stays out: it also
+    # names a road or a venue.
+    assert infer_route("generate a hasapikoi video") == "video"
+    assert infer_route("create a laikiotikoi image") == "image"
+    assert infer_route("write code to generate a hasapikoi") == "coder"
+    assert infer_route("help, my hasapikoi app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a hasapikoi") == "chat"
+    assert infer_route("never write a laikiotikoi") == "chat"
+    assert infer_route("compose a estrada") == "chat"
+    assert infer_route("write a poem") == "chat"
