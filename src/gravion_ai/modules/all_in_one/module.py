@@ -1456,6 +1456,42 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "nisiotikikikikikikikikikikikikikikika",
                 "hasapikikikikikikikikikikikikikikika",
                 "hasaposervikikikikikikikikikikikikikika",
+                # a makedonikikikikikikikikikikikikikikika, a
+                # servikikikikikikikikikikikikikikikika, an
+                # ikariotikikikikikikikikikikikikikikika, a
+                # kritikikikikikikikikikikikikikikikika, a
+                # dodekanisiakikikikikikikikikikikikikikika, a
+                # kykladiotikikikikikikikikikikikikikikika, an
+                # eptanisiakikikikikikikikikikikikikikika, a
+                # peloponnisiakikikikikikikikikikikikikikika, a
+                # thessalikikikikikikikikikikikikikikika, a
+                # pidikhtikikikikikikikikikikikikikikika, an
+                # antikristikikikikikikikikikikikikikikika, a
+                # syrtakikikikikikikikikikikikikikikika, a
+                # karsilamadikikikikikikikikikikikikikikika, a
+                # nisiotikikikikikikikikikikikikikikikika, an
+                # hasapikikikikikikikikikikikikikikikika, a
+                # hasaposervikikikikikikikikikikikikikikika are the piece itself
+                # under its own name too ("compose a
+                # makedonikikikikikikikikikikikikikikika", "write a
+                # servikikikikikikikikikikikikikikikika" each scored the verb
+                # alone).
+                "makedonikikikikikikikikikikikikikikika",
+                "servikikikikikikikikikikikikikikikika",
+                "ikariotikikikikikikikikikikikikikikika",
+                "kritikikikikikikikikikikikikikikikika",
+                "dodekanisiakikikikikikikikikikikikikikika",
+                "kykladiotikikikikikikikikikikikikikikika",
+                "eptanisiakikikikikikikikikikikikikikika",
+                "peloponnisiakikikikikikikikikikikikikikika",
+                "thessalikikikikikikikikikikikikikikika",
+                "pidikhtikikikikikikikikikikikikikikika",
+                "antikristikikikikikikikikikikikikikikika",
+                "syrtakikikikikikikikikikikikikikikika",
+                "karsilamadikikikikikikikikikikikikikikika",
+                "nisiotikikikikikikikikikikikikikikikika",
+                "hasapikikikikikikikikikikikikikikikika",
+                "hasaposervikikikikikikikikikikikikikikika",
             }
         ),
     ),
