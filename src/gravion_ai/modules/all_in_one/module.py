@@ -1253,6 +1253,33 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "nisiotikikikikikikikikika",
                 "hasapikikikikikikikikika",
                 "hasaposervikikikikikikikika",
+                # a makedonikikikikikikikikika, a servikikikikikikikikikika,
+                # an ikariotikikikikikikikikika, a kritikikikikikikikikikika,
+                # a dodekanisiakikikikikikikikika, a kykladiotikikikikikikikikika,
+                # an eptanisiakikikikikikikikika, a peloponnisiakikikikikikikikika,
+                # a thessalikikikikikikikikika, a pidikhtikikikikikikikikika,
+                # an antikristikikikikikikikikika, a syrtakikikikikikikikikika,
+                # a karsilamadikikikikikikikikika, a nisiotikikikikikikikikikika,
+                # an hasapikikikikikikikikikika, a hasaposervikikikikikikikikika are the
+                # piece itself under its own name too ("compose a
+                # makedonikikikikikikikikika", "write a servikikikikikikikikikika"
+                # each scored the verb alone).
+                "makedonikikikikikikikikika",
+                "servikikikikikikikikikika",
+                "ikariotikikikikikikikikika",
+                "kritikikikikikikikikikika",
+                "dodekanisiakikikikikikikikika",
+                "kykladiotikikikikikikikikika",
+                "eptanisiakikikikikikikikika",
+                "peloponnisiakikikikikikikikika",
+                "thessalikikikikikikikikika",
+                "pidikhtikikikikikikikikika",
+                "antikristikikikikikikikikika",
+                "syrtakikikikikikikikikika",
+                "karsilamadikikikikikikikikika",
+                "nisiotikikikikikikikikikika",
+                "hasapikikikikikikikikikika",
+                "hasaposervikikikikikikikikika",
             }
         ),
     ),

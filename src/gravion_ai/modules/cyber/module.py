@@ -1207,6 +1207,17 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigmouthed score 7.5") the version number's
 # band instead of the stated score's. A bare bigmouthed
 # score with no scale named still records none.
+# The biglipped, smalllipped, fulllipped, thinlipped, thicklipped,
+# widelipped, narrowlipped, broadlipped, longlipped, shortlipped,
+# redlipped, pinklipped, palelipped, darklipped, drylipped, wetlipped,
+# softlipped, hardlipped, looselipped, tightlipped, openlipped,
+# closedlipped, bluelipped and whitelipped
+# qualifiers state the same band too
+# ("cvss biglipped score 7.5", "cvss whitelipped score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 biglipped score 7.5") the version number's
+# band instead of the stated score's. A bare biglipped
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1494,7 +1505,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|loudmouthed|foulmouthed|pottymouthed|mealymouthed"
     r"|tightmouthed|openmouthed|closemouthed|drymouthed"
     r"|cottonmouthed|frothmouthed|foammouthed|honeymouthed"
-    r"|sweetmouthed|bittermouthed|fishmouthed|frogmouthed)\s+)?"
+    r"|sweetmouthed|bittermouthed|fishmouthed|frogmouthed"
+    r"|biglipped|smalllipped|fulllipped|thinlipped"
+    r"|thicklipped|widelipped|narrowlipped|broadlipped"
+    r"|longlipped|shortlipped|redlipped|pinklipped"
+    r"|palelipped|darklipped|drylipped|wetlipped"
+    r"|softlipped|hardlipped|looselipped|tightlipped"
+    r"|openlipped|closedlipped|bluelipped|whitelipped)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1708,7 +1725,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|loudmouthed|foulmouthed|pottymouthed|mealymouthed"
     r"|tightmouthed|openmouthed|closemouthed|drymouthed"
     r"|cottonmouthed|frothmouthed|foammouthed|honeymouthed"
-    r"|sweetmouthed|bittermouthed|fishmouthed|frogmouthed)\s+)?"
+    r"|sweetmouthed|bittermouthed|fishmouthed|frogmouthed"
+    r"|biglipped|smalllipped|fulllipped|thinlipped"
+    r"|thicklipped|widelipped|narrowlipped|broadlipped"
+    r"|longlipped|shortlipped|redlipped|pinklipped"
+    r"|palelipped|darklipped|drylipped|wetlipped"
+    r"|softlipped|hardlipped|looselipped|tightlipped"
+    r"|openlipped|closedlipped|bluelipped|whitelipped)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1924,7 +1947,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|loudmouthed|foulmouthed|pottymouthed|mealymouthed"
     r"|tightmouthed|openmouthed|closemouthed|drymouthed"
     r"|cottonmouthed|frothmouthed|foammouthed|honeymouthed"
-    r"|sweetmouthed|bittermouthed|fishmouthed|frogmouthed)\s+)?"
+    r"|sweetmouthed|bittermouthed|fishmouthed|frogmouthed"
+    r"|biglipped|smalllipped|fulllipped|thinlipped"
+    r"|thicklipped|widelipped|narrowlipped|broadlipped"
+    r"|longlipped|shortlipped|redlipped|pinklipped"
+    r"|palelipped|darklipped|drylipped|wetlipped"
+    r"|softlipped|hardlipped|looselipped|tightlipped"
+    r"|openlipped|closedlipped|bluelipped|whitelipped)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
