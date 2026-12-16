@@ -2605,3 +2605,37 @@ def test_music_kalamatianika_sirtika_pidikhtika_antikristika_routing():
     assert infer_route("never write a tsiftetelikika") == "chat"
     assert infer_route("compose a estrada") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_entechikika_pontikika_baloikika_zeibekikika_routing():
+    # Regression: an entechikika, a pontikika, a baloikika, a zeibekikika, a klephtikika, an arvanitikika, a vlachikika, a makedonikika, a servikika, an ikariotikika, a kritikika, a dodekanisiakika, a kykladiotikika, an eptanisiakika, a peloponnisiakika, a thessalikika
+    # named no music object, so each fell through to chat.
+    assert infer_route("compose an entechikika") == "music"
+    assert infer_route("write a pontikika") == "music"
+    assert infer_route("generate a baloikika") == "music"
+    assert infer_route("make a zeibekikika") == "music"
+    assert infer_route("compose a klephtikika") == "music"
+    assert infer_route("write an arvanitikika") == "music"
+    assert infer_route("generate a vlachikika") == "music"
+    assert infer_route("make a makedonikika") == "music"
+    assert infer_route("compose a servikika") == "music"
+    assert infer_route("write an ikariotikika") == "music"
+    assert infer_route("generate a kritikika") == "music"
+    assert infer_route("make a dodekanisiakika") == "music"
+    assert infer_route("compose a kykladiotikika") == "music"
+    assert infer_route("write an eptanisiakika") == "music"
+    assert infer_route("generate a peloponnisiakika") == "music"
+    assert infer_route("make a thessalikika") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat. Estrada stays out: it also
+    # names a road or a venue.
+    assert infer_route("generate an entechikika video") == "video"
+    assert infer_route("create a thessalikika image") == "image"
+    assert infer_route("write code to generate an entechikika") == "coder"
+    assert infer_route("help, my entechikika app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose an entechikika") == "chat"
+    assert infer_route("never write a thessalikika") == "chat"
+    assert infer_route("compose a estrada") == "chat"
+    assert infer_route("write a poem") == "chat"

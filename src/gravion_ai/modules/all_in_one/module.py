@@ -1042,6 +1042,31 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "pidikhtikika",
                 "antikristikika",
                 "tsiftetelikika",
+                # an entechikika, a pontikika, a baloikika, a
+                # zeibekikika, a klephtikika, an arvanitikika, a
+                # vlachikika, a makedonikika, a servikika, an
+                # ikariotikika, a kritikika, a dodekanisiakika, a
+                # kykladiotikika, an eptanisiakika, a
+                # peloponnisiakika, a thessalikika are the piece
+                # itself under its own name too ("compose an
+                # entechikika", "write a pontikika" each scored the
+                # verb alone).
+                "entechikika",
+                "pontikika",
+                "baloikika",
+                "zeibekikika",
+                "klephtikika",
+                "arvanitikika",
+                "vlachikika",
+                "makedonikika",
+                "servikika",
+                "ikariotikika",
+                "kritikika",
+                "dodekanisiakika",
+                "kykladiotikika",
+                "eptanisiakika",
+                "peloponnisiakika",
+                "thessalikika",
             }
         ),
     ),
