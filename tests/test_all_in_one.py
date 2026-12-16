@@ -2741,3 +2741,37 @@ def test_music_makedonikikikika_servikikikikika_ikariotikikikika_kritikikikikika
     assert infer_route("never write a hasaposervikikikika") == "chat"
     assert infer_route("compose a estrada") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_makedonikikikikika_servikikikikikika_ikariotikikikikika_kritikikikikikika_routing():
+    # Regression: a makedonikikikikika, a servikikikikikika, an ikariotikikikikika, a kritikikikikikika, a dodekanisiakikikikika, a kykladiotikikikikika, an eptanisiakikikikika, a peloponnisiakikikikika, a thessalikikikikikika, a pidikhtikikikikika, an antikristikikikikika, a syrtakikikikikika, a karsilamadikikikikika, a nisiotikikikikikika, an hasapikikikikika, a hasaposervikikikikika
+    # named no music object, so each fell through to chat.
+    assert infer_route("compose a makedonikikikikika") == "music"
+    assert infer_route("write a servikikikikikika") == "music"
+    assert infer_route("generate an ikariotikikikikika") == "music"
+    assert infer_route("make a kritikikikikikika") == "music"
+    assert infer_route("compose a dodekanisiakikikikika") == "music"
+    assert infer_route("write a kykladiotikikikikika") == "music"
+    assert infer_route("generate an eptanisiakikikikika") == "music"
+    assert infer_route("make a peloponnisiakikikikika") == "music"
+    assert infer_route("compose a thessalikikikikikika") == "music"
+    assert infer_route("write a pidikhtikikikikika") == "music"
+    assert infer_route("generate an antikristikikikikika") == "music"
+    assert infer_route("make a syrtakikikikikika") == "music"
+    assert infer_route("compose a karsilamadikikikikika") == "music"
+    assert infer_route("write a nisiotikikikikikika") == "music"
+    assert infer_route("generate an hasapikikikikika") == "music"
+    assert infer_route("make a hasaposervikikikikika") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat. Estrada stays out: it also
+    # names a road or a venue.
+    assert infer_route("generate a makedonikikikikika video") == "video"
+    assert infer_route("create a hasaposervikikikikika image") == "image"
+    assert infer_route("write code to generate a makedonikikikikika") == "coder"
+    assert infer_route("help, my makedonikikikikika app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a makedonikikikikika") == "chat"
+    assert infer_route("never write a hasaposervikikikikika") == "chat"
+    assert infer_route("compose a estrada") == "chat"
+    assert infer_route("write a poem") == "chat"

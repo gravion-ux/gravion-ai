@@ -10018,3 +10018,58 @@ def test_cvss_scarred_wrinkled_tanned_sunburned_score_forms():
     assert parse_severity("scarred score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_goateed_stubblefaced_cleanfaced_smoothfaced_score_forms():
+    # Regression: the goateed, stubblefaced, cleanfaced, smoothfaced, roughfaced, coarsefaced, finefaced, broadfaced, narrowfaced, longfaced, roundfaced, squarefaced, ovalfaced, heartfaced, diamondfaced, oblongfaced, trianglefaced, pearfaced, eggfaced, moonfaced, horsefaced, monkeyfaced, catfaced and dogfaced
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss goateed score 7.5") == "high"
+    assert parse_severity("cvss stubblefaced score 7.5") == "high"
+    assert parse_severity("cvss cleanfaced score 7.5") == "high"
+    assert parse_severity("cvss smoothfaced score 7.5") == "high"
+    assert parse_severity("cvss roughfaced score 7.5") == "high"
+    assert parse_severity("cvss coarsefaced score 7.5") == "high"
+    assert parse_severity("cvss finefaced score 7.5") == "high"
+    assert parse_severity("cvss broadfaced score 7.5") == "high"
+    assert parse_severity("cvss narrowfaced score 7.5") == "high"
+    assert parse_severity("cvss longfaced score 7.5") == "high"
+    assert parse_severity("cvss roundfaced score 7.5") == "high"
+    assert parse_severity("cvss squarefaced score 7.5") == "high"
+    assert parse_severity("cvss ovalfaced score 7.5") == "high"
+    assert parse_severity("cvss heartfaced score 7.5") == "high"
+    assert parse_severity("cvss diamondfaced score 7.5") == "high"
+    assert parse_severity("cvss oblongfaced score 7.5") == "high"
+    assert parse_severity("cvss trianglefaced score 7.5") == "high"
+    assert parse_severity("cvss pearfaced score 7.5") == "high"
+    assert parse_severity("cvss eggfaced score 7.5") == "high"
+    assert parse_severity("cvss moonfaced score 7.5") == "high"
+    assert parse_severity("cvss horsefaced score 7.5") == "high"
+    assert parse_severity("cvss monkeyfaced score 7.5") == "high"
+    assert parse_severity("cvss catfaced score 7.5") == "high"
+    assert parse_severity("cvss dogfaced score 7.5") == "high"
+    assert parse_severity("cvss dogfaced score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 goateed score 7.5") == "high"
+    assert parse_severity("7.5 cvss goateed score") == "high"
+    assert parse_severity("goateed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 stubblefaced score 7.5") == "high"
+    assert parse_severity("7.5 cvss stubblefaced score") == "high"
+    assert parse_severity("stubblefaced score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 cleanfaced score 7.5") == "high"
+    assert parse_severity("7.5 cvss cleanfaced score") == "high"
+    assert parse_severity("cleanfaced score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smoothfaced score 7.5") == "high"
+    assert parse_severity("7.5 cvss smoothfaced score") == "high"
+    assert parse_severity("smoothfaced score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 roughfaced score 7.5") == "high"
+    assert parse_severity("7.5 cvss roughfaced score") == "high"
+    assert parse_severity("roughfaced score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare goateed score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss goateed score of 11") is None
+    assert parse_severity("the cvss goateed score is documented") is None
+    assert parse_severity("goateed score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
