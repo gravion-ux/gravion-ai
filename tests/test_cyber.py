@@ -9151,3 +9151,58 @@ def test_cvss_received_returned_exchanged_swapped_score_forms():
     assert parse_severity("received score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_warehoused_inventoried_counted_inspected_score_forms():
+    # Regression: the warehoused, inventoried, counted, inspected, examined, tested, licensed, permitted, authorized, sanctioned, ratified, accredited, commissioned, appointed, nominated, elected, designated, allocated, allotted, granted, awarded, bestowed, conferred and donated
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss warehoused score 7.5") == "high"
+    assert parse_severity("cvss inventoried score 7.5") == "high"
+    assert parse_severity("cvss counted score 7.5") == "high"
+    assert parse_severity("cvss inspected score 7.5") == "high"
+    assert parse_severity("cvss examined score 7.5") == "high"
+    assert parse_severity("cvss tested score 7.5") == "high"
+    assert parse_severity("cvss licensed score 7.5") == "high"
+    assert parse_severity("cvss permitted score 7.5") == "high"
+    assert parse_severity("cvss authorized score 7.5") == "high"
+    assert parse_severity("cvss sanctioned score 7.5") == "high"
+    assert parse_severity("cvss ratified score 7.5") == "high"
+    assert parse_severity("cvss accredited score 7.5") == "high"
+    assert parse_severity("cvss commissioned score 7.5") == "high"
+    assert parse_severity("cvss appointed score 7.5") == "high"
+    assert parse_severity("cvss nominated score 7.5") == "high"
+    assert parse_severity("cvss elected score 7.5") == "high"
+    assert parse_severity("cvss designated score 7.5") == "high"
+    assert parse_severity("cvss allocated score 7.5") == "high"
+    assert parse_severity("cvss allotted score 7.5") == "high"
+    assert parse_severity("cvss granted score 7.5") == "high"
+    assert parse_severity("cvss awarded score 7.5") == "high"
+    assert parse_severity("cvss bestowed score 7.5") == "high"
+    assert parse_severity("cvss conferred score 7.5") == "high"
+    assert parse_severity("cvss donated score 7.5") == "high"
+    assert parse_severity("cvss donated score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 warehoused score 7.5") == "high"
+    assert parse_severity("7.5 cvss warehoused score") == "high"
+    assert parse_severity("warehoused score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 inventoried score 7.5") == "high"
+    assert parse_severity("7.5 cvss inventoried score") == "high"
+    assert parse_severity("inventoried score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 counted score 7.5") == "high"
+    assert parse_severity("7.5 cvss counted score") == "high"
+    assert parse_severity("counted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 inspected score 7.5") == "high"
+    assert parse_severity("7.5 cvss inspected score") == "high"
+    assert parse_severity("inspected score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 examined score 7.5") == "high"
+    assert parse_severity("7.5 cvss examined score") == "high"
+    assert parse_severity("examined score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare warehoused score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss warehoused score of 11") is None
+    assert parse_severity("the cvss warehoused score is documented") is None
+    assert parse_severity("warehoused score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

@@ -996,6 +996,16 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # version stated first ("cvss 3.1 received score 7.5") the
 # version number's band instead of the stated score's. A bare
 # received score with no scale named still records none.
+# The warehoused, inventoried, counted, inspected, examined,
+# tested, licensed, permitted, authorized, sanctioned,
+# ratified, accredited, commissioned, appointed, nominated,
+# elected, designated, allocated, allotted, granted, awarded,
+# bestowed, conferred and donated qualifiers state the same
+# band too ("cvss warehoused score 7.5", "cvss donated
+# score: 9.1"): those recorded none, and with a version stated
+# first ("cvss 3.1 warehoused score 7.5") the version number's
+# band instead of the stated score's. A bare warehoused score
+# with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1172,7 +1182,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|leased|rented|hired|borrowed"
     r"|lent|loaned|stocked|owned"
     r"|possessed|claimed|seized|grabbed"
-    r"|fetched|brought|couriered|wheeled)\s+)?"
+    r"|fetched|brought|couriered|wheeled"
+    r"|warehoused|inventoried|counted|inspected"
+    r"|examined|tested|licensed|permitted"
+    r"|authorized|sanctioned|ratified|accredited"
+    r"|commissioned|appointed|nominated|elected"
+    r"|designated|allocated|allotted|granted"
+    r"|awarded|bestowed|conferred|donated)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1275,7 +1291,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|leased|rented|hired|borrowed"
     r"|lent|loaned|stocked|owned"
     r"|possessed|claimed|seized|grabbed"
-    r"|fetched|brought|couriered|wheeled)\s+)?"
+    r"|fetched|brought|couriered|wheeled"
+    r"|warehoused|inventoried|counted|inspected"
+    r"|examined|tested|licensed|permitted"
+    r"|authorized|sanctioned|ratified|accredited"
+    r"|commissioned|appointed|nominated|elected"
+    r"|designated|allocated|allotted|granted"
+    r"|awarded|bestowed|conferred|donated)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1380,7 +1402,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|leased|rented|hired|borrowed"
     r"|lent|loaned|stocked|owned"
     r"|possessed|claimed|seized|grabbed"
-    r"|fetched|brought|couriered|wheeled)\s+)?"
+    r"|fetched|brought|couriered|wheeled"
+    r"|warehoused|inventoried|counted|inspected"
+    r"|examined|tested|licensed|permitted"
+    r"|authorized|sanctioned|ratified|accredited"
+    r"|commissioned|appointed|nominated|elected"
+    r"|designated|allocated|allotted|granted"
+    r"|awarded|bestowed|conferred|donated)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
