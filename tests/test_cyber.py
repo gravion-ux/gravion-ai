@@ -9963,3 +9963,58 @@ def test_cvss_ringed_chained_beaded_jeweled_score_forms():
     assert parse_severity("ringed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_scarred_wrinkled_tanned_sunburned_score_forms():
+    # Regression: the scarred, wrinkled, tanned, sunburned, frecklefaced, pockmarked, birthmarked, molefaced, warty, spotty, blotchy, flushed, palefaced, redcheeked, rosycheeked, applecheeked, hollowcheeked, sunkeneyed, baggyeyed, blearyeyed, redeyed, squintyed, crosseyed and walleyed
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss scarred score 7.5") == "high"
+    assert parse_severity("cvss wrinkled score 7.5") == "high"
+    assert parse_severity("cvss tanned score 7.5") == "high"
+    assert parse_severity("cvss sunburned score 7.5") == "high"
+    assert parse_severity("cvss frecklefaced score 7.5") == "high"
+    assert parse_severity("cvss pockmarked score 7.5") == "high"
+    assert parse_severity("cvss birthmarked score 7.5") == "high"
+    assert parse_severity("cvss molefaced score 7.5") == "high"
+    assert parse_severity("cvss warty score 7.5") == "high"
+    assert parse_severity("cvss spotty score 7.5") == "high"
+    assert parse_severity("cvss blotchy score 7.5") == "high"
+    assert parse_severity("cvss flushed score 7.5") == "high"
+    assert parse_severity("cvss palefaced score 7.5") == "high"
+    assert parse_severity("cvss redcheeked score 7.5") == "high"
+    assert parse_severity("cvss rosycheeked score 7.5") == "high"
+    assert parse_severity("cvss applecheeked score 7.5") == "high"
+    assert parse_severity("cvss hollowcheeked score 7.5") == "high"
+    assert parse_severity("cvss sunkeneyed score 7.5") == "high"
+    assert parse_severity("cvss baggyeyed score 7.5") == "high"
+    assert parse_severity("cvss blearyeyed score 7.5") == "high"
+    assert parse_severity("cvss redeyed score 7.5") == "high"
+    assert parse_severity("cvss squintyed score 7.5") == "high"
+    assert parse_severity("cvss crosseyed score 7.5") == "high"
+    assert parse_severity("cvss walleyed score 7.5") == "high"
+    assert parse_severity("cvss walleyed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 scarred score 7.5") == "high"
+    assert parse_severity("7.5 cvss scarred score") == "high"
+    assert parse_severity("scarred score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 wrinkled score 7.5") == "high"
+    assert parse_severity("7.5 cvss wrinkled score") == "high"
+    assert parse_severity("wrinkled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 tanned score 7.5") == "high"
+    assert parse_severity("7.5 cvss tanned score") == "high"
+    assert parse_severity("tanned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 sunburned score 7.5") == "high"
+    assert parse_severity("7.5 cvss sunburned score") == "high"
+    assert parse_severity("sunburned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 frecklefaced score 7.5") == "high"
+    assert parse_severity("7.5 cvss frecklefaced score") == "high"
+    assert parse_severity("frecklefaced score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare scarred score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss scarred score of 11") is None
+    assert parse_severity("the cvss scarred score is documented") is None
+    assert parse_severity("scarred score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
