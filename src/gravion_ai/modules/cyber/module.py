@@ -1253,6 +1253,17 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigjawed score 7.5") the version number's
 # band instead of the stated score's. A bare bigjawed
 # score with no scale named still records none.
+# The bignecked, smallnecked, longnecked, shortnecked, squarenecked,
+# roundnecked, pointednecked, strongnecked, weaknecked, firmnecked,
+# broadnecked, narrownecked, heavynecked, lightnecked, thicknecked,
+# thinnecked, widenecked, juttingnecked, recedingnecked, prominentnecked,
+# lanternnecked, ironnecked, steelnecked and slacknecked
+# qualifiers state the same band too
+# ("cvss bignecked score 7.5", "cvss slacknecked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bignecked score 7.5") the version number's
+# band instead of the stated score's. A bare bignecked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1564,7 +1575,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakjawed|firmjawed|broadjawed|narrowjawed"
     r"|heavyjawed|lightjawed|thickjawed|thinjawed"
     r"|widejawed|juttingjawed|recedingjawed|prominentjawed"
-    r"|lanternjawed|ironjawed|steeljawed|slackjawed)\s+)?"
+    r"|lanternjawed|ironjawed|steeljawed|slackjawed"
+    r"|bignecked|smallnecked|longnecked|shortnecked"
+    r"|squarenecked|roundnecked|pointednecked|strongnecked"
+    r"|weaknecked|firmnecked|broadnecked|narrownecked"
+    r"|heavynecked|lightnecked|thicknecked|thinnecked"
+    r"|widenecked|juttingnecked|recedingnecked|prominentnecked"
+    r"|lanternnecked|ironnecked|steelnecked|slacknecked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1802,7 +1819,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakjawed|firmjawed|broadjawed|narrowjawed"
     r"|heavyjawed|lightjawed|thickjawed|thinjawed"
     r"|widejawed|juttingjawed|recedingjawed|prominentjawed"
-    r"|lanternjawed|ironjawed|steeljawed|slackjawed)\s+)?"
+    r"|lanternjawed|ironjawed|steeljawed|slackjawed"
+    r"|bignecked|smallnecked|longnecked|shortnecked"
+    r"|squarenecked|roundnecked|pointednecked|strongnecked"
+    r"|weaknecked|firmnecked|broadnecked|narrownecked"
+    r"|heavynecked|lightnecked|thicknecked|thinnecked"
+    r"|widenecked|juttingnecked|recedingnecked|prominentnecked"
+    r"|lanternnecked|ironnecked|steelnecked|slacknecked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2042,7 +2065,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakjawed|firmjawed|broadjawed|narrowjawed"
     r"|heavyjawed|lightjawed|thickjawed|thinjawed"
     r"|widejawed|juttingjawed|recedingjawed|prominentjawed"
-    r"|lanternjawed|ironjawed|steeljawed|slackjawed)\s+)?"
+    r"|lanternjawed|ironjawed|steeljawed|slackjawed"
+    r"|bignecked|smallnecked|longnecked|shortnecked"
+    r"|squarenecked|roundnecked|pointednecked|strongnecked"
+    r"|weaknecked|firmnecked|broadnecked|narrownecked"
+    r"|heavynecked|lightnecked|thicknecked|thinnecked"
+    r"|widenecked|juttingnecked|recedingnecked|prominentnecked"
+    r"|lanternnecked|ironnecked|steelnecked|slacknecked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
