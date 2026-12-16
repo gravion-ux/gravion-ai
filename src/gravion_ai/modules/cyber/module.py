@@ -1071,6 +1071,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # first ("cvss 3.1 sanctified score 7.5") the version
 # number's band instead of the stated score's. A bare
 # sanctified score with no scale named still records none.
+# The anointed, enthroned, crowned, knighted, ennobled,
+# elevated, uplifted, magnified, laurelled, laureled,
+# garlanded, feted, toasted, cheered, sainted and martyred
+# qualifiers state the same band too ("cvss anointed score
+# 7.5", "cvss martyred score: 9.1"): those recorded none,
+# and with a version stated first ("cvss 3.1 anointed score
+# 7.5") the version number's band instead of the stated
+# score's. A bare anointed score with no scale named still
+# records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1284,7 +1293,11 @@ _CVSS_SCORE_RE = re.compile(
     r"|sanctified|deified|lionized|lionised"
     r"|beatified|canonized|canonised|immortalized"
     r"|immortalised|enshrined|apotheosized|apotheosised"
-    r"|blessed|hallowed|consecrated)\s+)?"
+    r"|blessed|hallowed|consecrated"
+    r"|anointed|enthroned|crowned|knighted"
+    r"|ennobled|elevated|uplifted|magnified"
+    r"|laurelled|laureled|garlanded|feted"
+    r"|toasted|cheered|sainted|martyred)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1424,7 +1437,11 @@ _CVSS_SCORE_RE = re.compile(
     r"|sanctified|deified|lionized|lionised"
     r"|beatified|canonized|canonised|immortalized"
     r"|immortalised|enshrined|apotheosized|apotheosised"
-    r"|blessed|hallowed|consecrated)\s+)?"
+    r"|blessed|hallowed|consecrated"
+    r"|anointed|enthroned|crowned|knighted"
+    r"|ennobled|elevated|uplifted|magnified"
+    r"|laurelled|laureled|garlanded|feted"
+    r"|toasted|cheered|sainted|martyred)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1566,7 +1583,11 @@ _CVSS_SCORE_RE = re.compile(
     r"|sanctified|deified|lionized|lionised"
     r"|beatified|canonized|canonised|immortalized"
     r"|immortalised|enshrined|apotheosized|apotheosised"
-    r"|blessed|hallowed|consecrated)\s+)?"
+    r"|blessed|hallowed|consecrated"
+    r"|anointed|enthroned|crowned|knighted"
+    r"|ennobled|elevated|uplifted|magnified"
+    r"|laurelled|laureled|garlanded|feted"
+    r"|toasted|cheered|sainted|martyred)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
