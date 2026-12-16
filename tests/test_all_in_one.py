@@ -2342,3 +2342,33 @@ def test_music_kritiko_dodekanisiako_kykladiotiko_eptanisiako_routing():
     assert infer_route("never write a tsamiki") == "chat"
     assert infer_route("compose a estrada") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_kritikoi_dodekanisiakoi_kykladiotikoi_eptanisiakoi_routing():
+    # Regression: a kritikoi, a dodekanisiakoi, a kykladiotikoi, an eptanisiakoi, a peloponnisiakoi, a thessalikoi, an ipeirotikoi, a stereolladitikoi, a tsamikoi, a rebetikoi, a laikoi, a syrtakoi
+    # named no music object, so each fell through to chat.
+    assert infer_route("compose a kritikoi") == "music"
+    assert infer_route("write a dodekanisiakoi") == "music"
+    assert infer_route("generate a kykladiotikoi") == "music"
+    assert infer_route("make an eptanisiakoi") == "music"
+    assert infer_route("compose a peloponnisiakoi") == "music"
+    assert infer_route("write a thessalikoi") == "music"
+    assert infer_route("generate an ipeirotikoi") == "music"
+    assert infer_route("make a stereolladitikoi") == "music"
+    assert infer_route("compose a tsamikoi") == "music"
+    assert infer_route("write a rebetikoi") == "music"
+    assert infer_route("generate a laikoi") == "music"
+    assert infer_route("make a syrtakoi") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat. Estrada stays out: it also
+    # names a road or a venue.
+    assert infer_route("generate a kritikoi video") == "video"
+    assert infer_route("create a syrtakoi image") == "image"
+    assert infer_route("write code to generate a kritikoi") == "coder"
+    assert infer_route("help, my kritikoi app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a kritikoi") == "chat"
+    assert infer_route("never write a syrtakoi") == "chat"
+    assert infer_route("compose a estrada") == "chat"
+    assert infer_route("write a poem") == "chat"
