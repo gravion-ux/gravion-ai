@@ -9750,3 +9750,57 @@ def test_cvss_spangled_sequined_tasselled_tasseled_score_forms():
     assert parse_severity("spangled score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_hatted_scarfed_mittened_socked_score_forms():
+    # Regression: the hatted, scarfed, mittened, socked, shoed, sandaled, slippered, jacketed, coated, sweatered, shirted, bloused, frocked, aproned, tuxedoed, blazered, cardiganed, helmeted, armored, armoured, shielded, sworded and speared
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss hatted score 7.5") == "high"
+    assert parse_severity("cvss scarfed score 7.5") == "high"
+    assert parse_severity("cvss mittened score 7.5") == "high"
+    assert parse_severity("cvss socked score 7.5") == "high"
+    assert parse_severity("cvss shoed score 7.5") == "high"
+    assert parse_severity("cvss sandaled score 7.5") == "high"
+    assert parse_severity("cvss slippered score 7.5") == "high"
+    assert parse_severity("cvss jacketed score 7.5") == "high"
+    assert parse_severity("cvss coated score 7.5") == "high"
+    assert parse_severity("cvss sweatered score 7.5") == "high"
+    assert parse_severity("cvss shirted score 7.5") == "high"
+    assert parse_severity("cvss bloused score 7.5") == "high"
+    assert parse_severity("cvss frocked score 7.5") == "high"
+    assert parse_severity("cvss aproned score 7.5") == "high"
+    assert parse_severity("cvss tuxedoed score 7.5") == "high"
+    assert parse_severity("cvss blazered score 7.5") == "high"
+    assert parse_severity("cvss cardiganed score 7.5") == "high"
+    assert parse_severity("cvss helmeted score 7.5") == "high"
+    assert parse_severity("cvss armored score 7.5") == "high"
+    assert parse_severity("cvss armoured score 7.5") == "high"
+    assert parse_severity("cvss shielded score 7.5") == "high"
+    assert parse_severity("cvss sworded score 7.5") == "high"
+    assert parse_severity("cvss speared score 7.5") == "high"
+    assert parse_severity("cvss speared score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 hatted score 7.5") == "high"
+    assert parse_severity("7.5 cvss hatted score") == "high"
+    assert parse_severity("hatted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 scarfed score 7.5") == "high"
+    assert parse_severity("7.5 cvss scarfed score") == "high"
+    assert parse_severity("scarfed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 mittened score 7.5") == "high"
+    assert parse_severity("7.5 cvss mittened score") == "high"
+    assert parse_severity("mittened score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 socked score 7.5") == "high"
+    assert parse_severity("7.5 cvss socked score") == "high"
+    assert parse_severity("socked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shoed score 7.5") == "high"
+    assert parse_severity("7.5 cvss shoed score") == "high"
+    assert parse_severity("shoed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare hatted score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss hatted score of 11") is None
+    assert parse_severity("the cvss hatted score is documented") is None
+    assert parse_severity("hatted score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

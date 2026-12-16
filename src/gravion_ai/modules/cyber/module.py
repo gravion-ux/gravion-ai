@@ -1109,6 +1109,16 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 spangled score 7.5") the version number's
 # band instead of the stated score's. A bare spangled
 # score with no scale named still records none.
+# The hatted, scarfed, mittened, socked, shoed,
+# sandaled, slippered, jacketed, coated, sweatered,
+# shirted, bloused, frocked, aproned, tuxedoed, blazered,
+# cardiganed, helmeted, armored, armoured, shielded,
+# sworded and speared qualifiers state the same band too
+# ("cvss hatted score 7.5", "cvss speared score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 hatted score 7.5") the version number's
+# band instead of the stated score's. A bare hatted
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1343,7 +1353,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|buttoned|zippered|buckled|belted"
     r"|strapped|collared|cuffed|sleeved"
     r"|skirted|trousered|uniformed|costumed"
-    r"|dressed|attired|outfitted|clad)\s+)?"
+    r"|dressed|attired|outfitted|clad"
+    r"|hatted|scarfed|mittened|socked"
+    r"|shoed|sandaled|slippered|jacketed"
+    r"|coated|sweatered|shirted|bloused"
+    r"|frocked|aproned|tuxedoed|blazered"
+    r"|cardiganed|helmeted|armored|armoured"
+    r"|shielded|sworded|speared)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1504,7 +1520,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|buttoned|zippered|buckled|belted"
     r"|strapped|collared|cuffed|sleeved"
     r"|skirted|trousered|uniformed|costumed"
-    r"|dressed|attired|outfitted|clad)\s+)?"
+    r"|dressed|attired|outfitted|clad"
+    r"|hatted|scarfed|mittened|socked"
+    r"|shoed|sandaled|slippered|jacketed"
+    r"|coated|sweatered|shirted|bloused"
+    r"|frocked|aproned|tuxedoed|blazered"
+    r"|cardiganed|helmeted|armored|armoured"
+    r"|shielded|sworded|speared)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1667,7 +1689,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|buttoned|zippered|buckled|belted"
     r"|strapped|collared|cuffed|sleeved"
     r"|skirted|trousered|uniformed|costumed"
-    r"|dressed|attired|outfitted|clad)\s+)?"
+    r"|dressed|attired|outfitted|clad"
+    r"|hatted|scarfed|mittened|socked"
+    r"|shoed|sandaled|slippered|jacketed"
+    r"|coated|sweatered|shirted|bloused"
+    r"|frocked|aproned|tuxedoed|blazered"
+    r"|cardiganed|helmeted|armored|armoured"
+    r"|shielded|sworded|speared)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
