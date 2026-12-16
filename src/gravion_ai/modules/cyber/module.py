@@ -987,6 +987,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # score 7.5") the version number's band instead of the stated
 # score's. A bare shipped score with no scale named still
 # records none.
+# The received, returned, exchanged, swapped, traded, sold,
+# bought, purchased, leased, rented, hired, borrowed, lent,
+# loaned, stocked, owned, possessed, claimed, seized,
+# grabbed, fetched, brought, couriered and wheeled qualifiers
+# state the same band too ("cvss received score 7.5", "cvss
+# wheeled score: 9.1"): those recorded none, and with a
+# version stated first ("cvss 3.1 received score 7.5") the
+# version number's band instead of the stated score's. A bare
+# received score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1157,7 +1166,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|transferred|relocated|shifted|lifted"
     r"|raised|lowered|dropped|positioned"
     r"|situated|located|installed|mounted"
-    r"|fitted|detached|removed|replaced)\s+)?"
+    r"|fitted|detached|removed|replaced"
+    r"|received|returned|exchanged|swapped"
+    r"|traded|sold|bought|purchased"
+    r"|leased|rented|hired|borrowed"
+    r"|lent|loaned|stocked|owned"
+    r"|possessed|claimed|seized|grabbed"
+    r"|fetched|brought|couriered|wheeled)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1254,7 +1269,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|transferred|relocated|shifted|lifted"
     r"|raised|lowered|dropped|positioned"
     r"|situated|located|installed|mounted"
-    r"|fitted|detached|removed|replaced)\s+)?"
+    r"|fitted|detached|removed|replaced"
+    r"|received|returned|exchanged|swapped"
+    r"|traded|sold|bought|purchased"
+    r"|leased|rented|hired|borrowed"
+    r"|lent|loaned|stocked|owned"
+    r"|possessed|claimed|seized|grabbed"
+    r"|fetched|brought|couriered|wheeled)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1353,7 +1374,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|transferred|relocated|shifted|lifted"
     r"|raised|lowered|dropped|positioned"
     r"|situated|located|installed|mounted"
-    r"|fitted|detached|removed|replaced)\s+)?"
+    r"|fitted|detached|removed|replaced"
+    r"|received|returned|exchanged|swapped"
+    r"|traded|sold|bought|purchased"
+    r"|leased|rented|hired|borrowed"
+    r"|lent|loaned|stocked|owned"
+    r"|possessed|claimed|seized|grabbed"
+    r"|fetched|brought|couriered|wheeled)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

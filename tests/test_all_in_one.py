@@ -2165,3 +2165,29 @@ def test_music_entechno_artistiko_neokyma_paradosiako_routing():
     assert infer_route("never write a rembetiko") == "chat"
     assert infer_route("compose a estrada") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_syrtaki_sirtaki_kalamatianos_tsifteteli_routing():
+    # Regression: a syrtaki, a sirtaki, a kalamatianos, a tsifteteli, a balos, a pidikhtos, a antikristos, a karsilamas
+    # named no music object, so each fell through to chat.
+    assert infer_route("compose a syrtaki") == "music"
+    assert infer_route("write a sirtaki") == "music"
+    assert infer_route("generate a kalamatianos") == "music"
+    assert infer_route("make a tsifteteli") == "music"
+    assert infer_route("compose a balos") == "music"
+    assert infer_route("write a pidikhtos") == "music"
+    assert infer_route("generate a antikristos") == "music"
+    assert infer_route("make a karsilamas") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat. Estrada stays out: it also
+    # names a road or a venue.
+    assert infer_route("generate a syrtaki video") == "video"
+    assert infer_route("create a karsilamas image") == "image"
+    assert infer_route("write code to generate a syrtaki") == "coder"
+    assert infer_route("help, my syrtaki app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a syrtaki") == "chat"
+    assert infer_route("never write a karsilamas") == "chat"
+    assert infer_route("compose a estrada") == "chat"
+    assert infer_route("write a poem") == "chat"

@@ -740,6 +740,22 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "dimotiko",
                 "laiki",
                 "rembetiko",
+                # A syrtaki, a sirtaki, a kalamatianos, a
+                # tsifteteli, a balos, a pidikhtos, an
+                # antikristos and a karsilamas are the piece
+                # itself under its own name too ("compose a
+                # syrtaki", "write a karsilamas" each scored the
+                # verb alone). Balos stays in: it names the
+                # Aegean dance itself, not a common noun like
+                # estrada.
+                "syrtaki",
+                "sirtaki",
+                "kalamatianos",
+                "tsifteteli",
+                "balos",
+                "pidikhtos",
+                "antikristos",
+                "karsilamas",
             }
         ),
     ),

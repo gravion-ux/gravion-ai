@@ -9096,3 +9096,58 @@ def test_cvss_shipped_transported_moved_shelved_score_forms():
     assert parse_severity("shipped score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_received_returned_exchanged_swapped_score_forms():
+    # Regression: the received, returned, exchanged, swapped, traded, sold, bought, purchased, leased, rented, hired, borrowed, lent, loaned, stocked, owned, possessed, claimed, seized, grabbed, fetched, brought, couriered and wheeled
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss received score 7.5") == "high"
+    assert parse_severity("cvss returned score 7.5") == "high"
+    assert parse_severity("cvss exchanged score 7.5") == "high"
+    assert parse_severity("cvss swapped score 7.5") == "high"
+    assert parse_severity("cvss traded score 7.5") == "high"
+    assert parse_severity("cvss sold score 7.5") == "high"
+    assert parse_severity("cvss bought score 7.5") == "high"
+    assert parse_severity("cvss purchased score 7.5") == "high"
+    assert parse_severity("cvss leased score 7.5") == "high"
+    assert parse_severity("cvss rented score 7.5") == "high"
+    assert parse_severity("cvss hired score 7.5") == "high"
+    assert parse_severity("cvss borrowed score 7.5") == "high"
+    assert parse_severity("cvss lent score 7.5") == "high"
+    assert parse_severity("cvss loaned score 7.5") == "high"
+    assert parse_severity("cvss stocked score 7.5") == "high"
+    assert parse_severity("cvss owned score 7.5") == "high"
+    assert parse_severity("cvss possessed score 7.5") == "high"
+    assert parse_severity("cvss claimed score 7.5") == "high"
+    assert parse_severity("cvss seized score 7.5") == "high"
+    assert parse_severity("cvss grabbed score 7.5") == "high"
+    assert parse_severity("cvss fetched score 7.5") == "high"
+    assert parse_severity("cvss brought score 7.5") == "high"
+    assert parse_severity("cvss couriered score 7.5") == "high"
+    assert parse_severity("cvss wheeled score 7.5") == "high"
+    assert parse_severity("cvss wheeled score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 received score 7.5") == "high"
+    assert parse_severity("7.5 cvss received score") == "high"
+    assert parse_severity("received score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 returned score 7.5") == "high"
+    assert parse_severity("7.5 cvss returned score") == "high"
+    assert parse_severity("returned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 exchanged score 7.5") == "high"
+    assert parse_severity("7.5 cvss exchanged score") == "high"
+    assert parse_severity("exchanged score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 swapped score 7.5") == "high"
+    assert parse_severity("7.5 cvss swapped score") == "high"
+    assert parse_severity("swapped score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 traded score 7.5") == "high"
+    assert parse_severity("7.5 cvss traded score") == "high"
+    assert parse_severity("traded score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare received score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss received score of 11") is None
+    assert parse_severity("the cvss received score is documented") is None
+    assert parse_severity("received score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
