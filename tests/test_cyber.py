@@ -9261,3 +9261,53 @@ def test_cvss_evaluated_appraised_judged_weighed_score_forms():
     assert parse_severity("evaluated score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_opposed_supported_challenged_disputed_score_forms():
+    # Regression: the opposed, supported, challenged, disputed, questioned, doubted, trusted, distrusted, believed, suspected, assumed, presumed, supposed, expected, anticipated, predicted, forecast, quantified and categorised
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss opposed score 7.5") == "high"
+    assert parse_severity("cvss supported score 7.5") == "high"
+    assert parse_severity("cvss challenged score 7.5") == "high"
+    assert parse_severity("cvss disputed score 7.5") == "high"
+    assert parse_severity("cvss questioned score 7.5") == "high"
+    assert parse_severity("cvss doubted score 7.5") == "high"
+    assert parse_severity("cvss trusted score 7.5") == "high"
+    assert parse_severity("cvss distrusted score 7.5") == "high"
+    assert parse_severity("cvss believed score 7.5") == "high"
+    assert parse_severity("cvss suspected score 7.5") == "high"
+    assert parse_severity("cvss assumed score 7.5") == "high"
+    assert parse_severity("cvss presumed score 7.5") == "high"
+    assert parse_severity("cvss supposed score 7.5") == "high"
+    assert parse_severity("cvss expected score 7.5") == "high"
+    assert parse_severity("cvss anticipated score 7.5") == "high"
+    assert parse_severity("cvss predicted score 7.5") == "high"
+    assert parse_severity("cvss forecast score 7.5") == "high"
+    assert parse_severity("cvss quantified score 7.5") == "high"
+    assert parse_severity("cvss categorised score 7.5") == "high"
+    assert parse_severity("cvss categorised score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 opposed score 7.5") == "high"
+    assert parse_severity("7.5 cvss opposed score") == "high"
+    assert parse_severity("opposed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 supported score 7.5") == "high"
+    assert parse_severity("7.5 cvss supported score") == "high"
+    assert parse_severity("supported score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 challenged score 7.5") == "high"
+    assert parse_severity("7.5 cvss challenged score") == "high"
+    assert parse_severity("challenged score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 disputed score 7.5") == "high"
+    assert parse_severity("7.5 cvss disputed score") == "high"
+    assert parse_severity("disputed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 questioned score 7.5") == "high"
+    assert parse_severity("7.5 cvss questioned score") == "high"
+    assert parse_severity("questioned score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare opposed score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss opposed score of 11") is None
+    assert parse_severity("the cvss opposed score is documented") is None
+    assert parse_severity("opposed score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

@@ -792,6 +792,27 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "sirta",
                 "hasapika",
                 "zeibekika",
+                # A rembetika, a laikiotika, an entechna, a
+                # paradosiaka, an artistika, a syrtaka, a
+                # hasaposervika, a karsilamades, a tsiftetelia,
+                # a baloi, a pidikhtoi and an antikristoi are
+                # the piece itself under its own name too
+                # ("compose a rembetika", "write a laikiotika"
+                # each scored the verb alone). Baloi stays in:
+                # it names the Aegean dance itself, not a
+                # common noun like estrada.
+                "rembetika",
+                "laikiotika",
+                "entechna",
+                "paradosiaka",
+                "artistika",
+                "syrtaka",
+                "hasaposervika",
+                "karsilamades",
+                "tsiftetelia",
+                "baloi",
+                "pidikhtoi",
+                "antikristoi",
             }
         ),
     ),

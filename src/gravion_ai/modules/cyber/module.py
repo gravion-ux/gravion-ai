@@ -1016,6 +1016,16 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # stated first ("cvss 3.1 evaluated score 7.5") the version
 # number's band instead of the stated score's. A bare
 # evaluated score with no scale named still records none.
+# The opposed, supported, challenged, disputed, questioned,
+# doubted, trusted, distrusted, believed, suspected,
+# assumed, presumed, supposed, expected, anticipated,
+# predicted, forecast, quantified and categorised
+# qualifiers state the same band too ("cvss opposed
+# score 7.5", "cvss categorised score: 9.1"): those
+# recorded none, and with a version stated first
+# ("cvss 3.1 opposed score 7.5") the version number's
+# band instead of the stated score's. A bare opposed
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1204,7 +1214,12 @@ _CVSS_SCORE_RE = re.compile(
     r"|shortlisted|vetted|screened|cleared"
     r"|failed|rejected|declined|denied"
     r"|refused|blocked|barred|banned"
-    r"|suspended|revoked|withdrawn|cancelled)\s+)?"
+    r"|suspended|revoked|withdrawn|cancelled"
+    r"|opposed|supported|challenged|disputed"
+    r"|questioned|doubted|trusted|distrusted"
+    r"|believed|suspected|assumed|presumed"
+    r"|supposed|expected|anticipated|predicted"
+    r"|forecast|quantified|categorised)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1319,7 +1334,12 @@ _CVSS_SCORE_RE = re.compile(
     r"|shortlisted|vetted|screened|cleared"
     r"|failed|rejected|declined|denied"
     r"|refused|blocked|barred|banned"
-    r"|suspended|revoked|withdrawn|cancelled)\s+)?"
+    r"|suspended|revoked|withdrawn|cancelled"
+    r"|opposed|supported|challenged|disputed"
+    r"|questioned|doubted|trusted|distrusted"
+    r"|believed|suspected|assumed|presumed"
+    r"|supposed|expected|anticipated|predicted"
+    r"|forecast|quantified|categorised)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1436,7 +1456,12 @@ _CVSS_SCORE_RE = re.compile(
     r"|shortlisted|vetted|screened|cleared"
     r"|failed|rejected|declined|denied"
     r"|refused|blocked|barred|banned"
-    r"|suspended|revoked|withdrawn|cancelled)\s+)?"
+    r"|suspended|revoked|withdrawn|cancelled"
+    r"|opposed|supported|challenged|disputed"
+    r"|questioned|doubted|trusted|distrusted"
+    r"|believed|suspected|assumed|presumed"
+    r"|supposed|expected|anticipated|predicted"
+    r"|forecast|quantified|categorised)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
