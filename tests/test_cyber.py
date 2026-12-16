@@ -10526,3 +10526,60 @@ def test_cvss_bignecked_smallnecked_longnecked_shortnecked_score_forms():
     assert parse_severity("bignecked score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigbrowed_smallbrowed_longbrowed_shortbrowed_score_forms():
+    # Regression: The bigbrowed, smallbrowed, longbrowed, shortbrowed, squarebrowed,
+    # roundbrowed, pointedbrowed, strongbrowed, weakbrowed, firmbrowed, broadbrowed,
+    # narrowbrowed, heavybrowed, lightbrowed, thickbrowed, thinbrowed, widebrowed,
+    # juttingbrowed, recedingbrowed, prominentbrowed, lanternbrowed, ironbrowed, steelbrowed
+    # and slackbrowed qualifiers recorded no severity, and a version stated first recorded the
+    # version number's band instead of the stated score's.
+    assert parse_severity("cvss bigbrowed score 7.5") == "high"
+    assert parse_severity("cvss smallbrowed score 7.5") == "high"
+    assert parse_severity("cvss longbrowed score 7.5") == "high"
+    assert parse_severity("cvss shortbrowed score 7.5") == "high"
+    assert parse_severity("cvss squarebrowed score 7.5") == "high"
+    assert parse_severity("cvss roundbrowed score 7.5") == "high"
+    assert parse_severity("cvss pointedbrowed score 7.5") == "high"
+    assert parse_severity("cvss strongbrowed score 7.5") == "high"
+    assert parse_severity("cvss weakbrowed score 7.5") == "high"
+    assert parse_severity("cvss firmbrowed score 7.5") == "high"
+    assert parse_severity("cvss broadbrowed score 7.5") == "high"
+    assert parse_severity("cvss narrowbrowed score 7.5") == "high"
+    assert parse_severity("cvss heavybrowed score 7.5") == "high"
+    assert parse_severity("cvss lightbrowed score 7.5") == "high"
+    assert parse_severity("cvss thickbrowed score 7.5") == "high"
+    assert parse_severity("cvss thinbrowed score 7.5") == "high"
+    assert parse_severity("cvss widebrowed score 7.5") == "high"
+    assert parse_severity("cvss juttingbrowed score 7.5") == "high"
+    assert parse_severity("cvss recedingbrowed score 7.5") == "high"
+    assert parse_severity("cvss prominentbrowed score 7.5") == "high"
+    assert parse_severity("cvss lanternbrowed score 7.5") == "high"
+    assert parse_severity("cvss ironbrowed score 7.5") == "high"
+    assert parse_severity("cvss steelbrowed score 7.5") == "high"
+    assert parse_severity("cvss slackbrowed score 7.5") == "high"
+    assert parse_severity("cvss slackbrowed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigbrowed score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigbrowed score") == "high"
+    assert parse_severity("bigbrowed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallbrowed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallbrowed score") == "high"
+    assert parse_severity("smallbrowed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longbrowed score 7.5") == "high"
+    assert parse_severity("7.5 cvss longbrowed score") == "high"
+    assert parse_severity("longbrowed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shortbrowed score 7.5") == "high"
+    assert parse_severity("7.5 cvss shortbrowed score") == "high"
+    assert parse_severity("shortbrowed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 squarebrowed score 7.5") == "high"
+    assert parse_severity("7.5 cvss squarebrowed score") == "high"
+    assert parse_severity("squarebrowed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigbrowed score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigbrowed score of 11") is None
+    assert parse_severity("the cvss bigbrowed score is documented") is None
+    assert parse_severity("bigbrowed score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
