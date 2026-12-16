@@ -1286,6 +1286,18 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigcheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigcheeked
 # score with no scale named still records none.
+# The bigforeheaded, smallforeheaded, longforeheaded, shortforeheaded,
+# squareforeheaded, roundforeheaded, pointedforeheaded,
+# strongforeheaded, weakforeheaded, firmforeheaded, broadforeheaded,
+# narrowforeheaded, heavyforeheaded, lightforeheaded, thickforeheaded,
+# thinforeheaded, wideforeheaded, juttingforeheaded, recedingforeheaded,
+# prominentforeheaded, lanternforeheaded, ironforeheaded,
+# steelforeheaded and slackforeheaded qualifiers state the same band too
+# ("cvss bigforeheaded score 7.5", "cvss slackforeheaded score: 9.1"):
+# those recorded none, and with a version stated first ("cvss 3.1
+# bigforeheaded score 7.5") the version number's band instead of the
+# stated score's. A bare bigforeheaded score with no scale named still
+# records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1615,7 +1627,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakcheeked|firmcheeked|broadcheeked|narrowcheeked"
     r"|heavycheeked|lightcheeked|thickcheeked|thincheeked"
     r"|widecheeked|juttingcheeked|recedingcheeked|prominentcheeked"
-    r"|lanterncheeked|ironcheeked|steelcheeked|slackcheeked)\s+)?"
+    r"|lanterncheeked|ironcheeked|steelcheeked|slackcheeked"
+    r"|bigforeheaded|smallforeheaded|longforeheaded|shortforeheaded"
+    r"|squareforeheaded|roundforeheaded|pointedforeheaded|strongforeheaded"
+    r"|weakforeheaded|firmforeheaded|broadforeheaded|narrowforeheaded"
+    r"|heavyforeheaded|lightforeheaded|thickforeheaded|thinforeheaded"
+    r"|wideforeheaded|juttingforeheaded|recedingforeheaded|prominentforeheaded"
+    r"|lanternforeheaded|ironforeheaded|steelforeheaded|slackforeheaded)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1871,7 +1889,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakcheeked|firmcheeked|broadcheeked|narrowcheeked"
     r"|heavycheeked|lightcheeked|thickcheeked|thincheeked"
     r"|widecheeked|juttingcheeked|recedingcheeked|prominentcheeked"
-    r"|lanterncheeked|ironcheeked|steelcheeked|slackcheeked)\s+)?"
+    r"|lanterncheeked|ironcheeked|steelcheeked|slackcheeked"
+    r"|bigforeheaded|smallforeheaded|longforeheaded|shortforeheaded"
+    r"|squareforeheaded|roundforeheaded|pointedforeheaded|strongforeheaded"
+    r"|weakforeheaded|firmforeheaded|broadforeheaded|narrowforeheaded"
+    r"|heavyforeheaded|lightforeheaded|thickforeheaded|thinforeheaded"
+    r"|wideforeheaded|juttingforeheaded|recedingforeheaded|prominentforeheaded"
+    r"|lanternforeheaded|ironforeheaded|steelforeheaded|slackforeheaded)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2129,7 +2153,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakcheeked|firmcheeked|broadcheeked|narrowcheeked"
     r"|heavycheeked|lightcheeked|thickcheeked|thincheeked"
     r"|widecheeked|juttingcheeked|recedingcheeked|prominentcheeked"
-    r"|lanterncheeked|ironcheeked|steelcheeked|slackcheeked)\s+)?"
+    r"|lanterncheeked|ironcheeked|steelcheeked|slackcheeked"
+    r"|bigforeheaded|smallforeheaded|longforeheaded|shortforeheaded"
+    r"|squareforeheaded|roundforeheaded|pointedforeheaded|strongforeheaded"
+    r"|weakforeheaded|firmforeheaded|broadforeheaded|narrowforeheaded"
+    r"|heavyforeheaded|lightforeheaded|thickforeheaded|thinforeheaded"
+    r"|wideforeheaded|juttingforeheaded|recedingforeheaded|prominentforeheaded"
+    r"|lanternforeheaded|ironforeheaded|steelforeheaded|slackforeheaded)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
