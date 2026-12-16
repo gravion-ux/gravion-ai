@@ -1195,6 +1195,18 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigeared score 7.5") the version number's
 # band instead of the stated score's. A bare bigeared
 # score with no scale named still records none.
+# The bigmouthed, smallmouthed, widemouthed, narrowmouthed,
+# fullmouthed, thinmouthed, broadmouthed, largemouthed,
+# loudmouthed, foulmouthed, pottymouthed, mealymouthed,
+# tightmouthed, openmouthed, closemouthed, drymouthed,
+# cottonmouthed, frothmouthed, foammouthed, honeymouthed,
+# sweetmouthed, bittermouthed, fishmouthed and frogmouthed
+# qualifiers state the same band too
+# ("cvss bigmouthed score 7.5", "cvss frogmouthed score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigmouthed score 7.5") the version number's
+# band instead of the stated score's. A bare bigmouthed
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1476,7 +1488,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|floppyeared|stickouteared|cauliflowereared|batteared"
     r"|mouseeared|donkeyeared|rabbiteared|dogeared"
     r"|cateared|pigeared|coweared|horseeared"
-    r"|monkeyeared|elfeared|pixieeared|goblineared)\s+)?"
+    r"|monkeyeared|elfeared|pixieeared|goblineared"
+    r"|bigmouthed|smallmouthed|widemouthed|narrowmouthed"
+    r"|fullmouthed|thinmouthed|broadmouthed|largemouthed"
+    r"|loudmouthed|foulmouthed|pottymouthed|mealymouthed"
+    r"|tightmouthed|openmouthed|closemouthed|drymouthed"
+    r"|cottonmouthed|frothmouthed|foammouthed|honeymouthed"
+    r"|sweetmouthed|bittermouthed|fishmouthed|frogmouthed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1684,7 +1702,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|floppyeared|stickouteared|cauliflowereared|batteared"
     r"|mouseeared|donkeyeared|rabbiteared|dogeared"
     r"|cateared|pigeared|coweared|horseeared"
-    r"|monkeyeared|elfeared|pixieeared|goblineared)\s+)?"
+    r"|monkeyeared|elfeared|pixieeared|goblineared"
+    r"|bigmouthed|smallmouthed|widemouthed|narrowmouthed"
+    r"|fullmouthed|thinmouthed|broadmouthed|largemouthed"
+    r"|loudmouthed|foulmouthed|pottymouthed|mealymouthed"
+    r"|tightmouthed|openmouthed|closemouthed|drymouthed"
+    r"|cottonmouthed|frothmouthed|foammouthed|honeymouthed"
+    r"|sweetmouthed|bittermouthed|fishmouthed|frogmouthed)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1894,7 +1918,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|floppyeared|stickouteared|cauliflowereared|batteared"
     r"|mouseeared|donkeyeared|rabbiteared|dogeared"
     r"|cateared|pigeared|coweared|horseeared"
-    r"|monkeyeared|elfeared|pixieeared|goblineared)\s+)?"
+    r"|monkeyeared|elfeared|pixieeared|goblineared"
+    r"|bigmouthed|smallmouthed|widemouthed|narrowmouthed"
+    r"|fullmouthed|thinmouthed|broadmouthed|largemouthed"
+    r"|loudmouthed|foulmouthed|pottymouthed|mealymouthed"
+    r"|tightmouthed|openmouthed|closemouthed|drymouthed"
+    r"|cottonmouthed|frothmouthed|foammouthed|honeymouthed"
+    r"|sweetmouthed|bittermouthed|fishmouthed|frogmouthed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
