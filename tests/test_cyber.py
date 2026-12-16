@@ -8986,3 +8986,58 @@ def test_cvss_composed_constructed_fashioned_crafted_score_forms():
     assert parse_severity("composed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_stitched_sewn_knitted_woven_score_forms():
+    # Regression: the stitched, sewn, knitted, woven, braided, plaited, knotted, tied, bound, wrapped, packed, boxed, crated, bagged, bottled, canned, jarred, tagged, branded, etched, engraved, embossed, imprinted and inscribed
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss stitched score 7.5") == "high"
+    assert parse_severity("cvss sewn score 7.5") == "high"
+    assert parse_severity("cvss knitted score 7.5") == "high"
+    assert parse_severity("cvss woven score 7.5") == "high"
+    assert parse_severity("cvss braided score 7.5") == "high"
+    assert parse_severity("cvss plaited score 7.5") == "high"
+    assert parse_severity("cvss knotted score 7.5") == "high"
+    assert parse_severity("cvss tied score 7.5") == "high"
+    assert parse_severity("cvss bound score 7.5") == "high"
+    assert parse_severity("cvss wrapped score 7.5") == "high"
+    assert parse_severity("cvss packed score 7.5") == "high"
+    assert parse_severity("cvss boxed score 7.5") == "high"
+    assert parse_severity("cvss crated score 7.5") == "high"
+    assert parse_severity("cvss bagged score 7.5") == "high"
+    assert parse_severity("cvss bottled score 7.5") == "high"
+    assert parse_severity("cvss canned score 7.5") == "high"
+    assert parse_severity("cvss jarred score 7.5") == "high"
+    assert parse_severity("cvss tagged score 7.5") == "high"
+    assert parse_severity("cvss branded score 7.5") == "high"
+    assert parse_severity("cvss etched score 7.5") == "high"
+    assert parse_severity("cvss engraved score 7.5") == "high"
+    assert parse_severity("cvss embossed score 7.5") == "high"
+    assert parse_severity("cvss imprinted score 7.5") == "high"
+    assert parse_severity("cvss inscribed score 7.5") == "high"
+    assert parse_severity("cvss inscribed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 stitched score 7.5") == "high"
+    assert parse_severity("7.5 cvss stitched score") == "high"
+    assert parse_severity("stitched score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 sewn score 7.5") == "high"
+    assert parse_severity("7.5 cvss sewn score") == "high"
+    assert parse_severity("sewn score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 knitted score 7.5") == "high"
+    assert parse_severity("7.5 cvss knitted score") == "high"
+    assert parse_severity("knitted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 woven score 7.5") == "high"
+    assert parse_severity("7.5 cvss woven score") == "high"
+    assert parse_severity("woven score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 braided score 7.5") == "high"
+    assert parse_severity("7.5 cvss braided score") == "high"
+    assert parse_severity("braided score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare stitched score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss stitched score of 11") is None
+    assert parse_severity("the cvss stitched score is documented") is None
+    assert parse_severity("stitched score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

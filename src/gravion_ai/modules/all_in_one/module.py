@@ -708,6 +708,20 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "tallava",
                 "turbofolk",
                 "shanson",
+                # A rebetiko, a laiko, a skyladiko, a
+                # dimotika, a nisiotika, a pontiaka, an
+                # epeirotika and a thrakiotika are the piece
+                # itself under its own name too ("compose a
+                # rebetiko", "write a thrakiotika" each scored
+                # the verb alone).
+                "rebetiko",
+                "laiko",
+                "skyladiko",
+                "dimotika",
+                "nisiotika",
+                "pontiaka",
+                "epeirotika",
+                "thrakiotika",
             }
         ),
     ),

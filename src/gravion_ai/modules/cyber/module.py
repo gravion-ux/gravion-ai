@@ -967,6 +967,16 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 composed score 7.5") the version number's band
 # instead of the stated score's. A bare composed score with
 # no scale named still records none.
+# The stitched, sewn, knitted, woven, braided, plaited,
+# knotted, tied, bound, wrapped, packed, boxed, crated,
+# bagged, bottled, canned, jarred, tagged, branded, etched,
+# engraved, embossed, imprinted and inscribed qualifiers
+# state the same band too ("cvss stitched score 7.5",
+# "cvss inscribed score: 9.1"): those recorded none, and
+# with a version stated first ("cvss 3.1 stitched score
+# 7.5") the version number's band instead of the stated
+# score's. A bare stitched score with no scale named still
+# records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1125,7 +1135,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|forged|welded|soldered|riveted"
     r"|bolted|screwed|nailed|glued"
     r"|taped|stapled|pinned|clipped"
-    r"|hooked|latched)\s+)?"
+    r"|hooked|latched"
+    r"|stitched|sewn|knitted|woven"
+    r"|braided|plaited|knotted|tied"
+    r"|bound|wrapped|packed|boxed"
+    r"|crated|bagged|bottled|canned"
+    r"|jarred|tagged|branded|etched"
+    r"|engraved|embossed|imprinted|inscribed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1210,7 +1226,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|forged|welded|soldered|riveted"
     r"|bolted|screwed|nailed|glued"
     r"|taped|stapled|pinned|clipped"
-    r"|hooked|latched)\s+)?"
+    r"|hooked|latched"
+    r"|stitched|sewn|knitted|woven"
+    r"|braided|plaited|knotted|tied"
+    r"|bound|wrapped|packed|boxed"
+    r"|crated|bagged|bottled|canned"
+    r"|jarred|tagged|branded|etched"
+    r"|engraved|embossed|imprinted|inscribed)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1297,7 +1319,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|forged|welded|soldered|riveted"
     r"|bolted|screwed|nailed|glued"
     r"|taped|stapled|pinned|clipped"
-    r"|hooked|latched)\s+)?"
+    r"|hooked|latched"
+    r"|stitched|sewn|knitted|woven"
+    r"|braided|plaited|knotted|tied"
+    r"|bound|wrapped|packed|boxed"
+    r"|crated|bagged|bottled|canned"
+    r"|jarred|tagged|branded|etched"
+    r"|engraved|embossed|imprinted|inscribed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

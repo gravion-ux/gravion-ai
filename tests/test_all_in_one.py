@@ -2110,3 +2110,29 @@ def test_music_sevdalinka_starogradska_kafanska_chalga_routing():
     assert infer_route("never write a shanson") == "chat"
     assert infer_route("compose a estrada") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_rebetiko_laiko_skyladiko_dimotika_routing():
+    # Regression: a rebetiko, a laiko, a skyladiko, a dimotika, a nisiotika, a pontiaka, an epeirotika, a thrakiotika
+    # named no music object, so each fell through to chat.
+    assert infer_route("compose a rebetiko") == "music"
+    assert infer_route("write a laiko") == "music"
+    assert infer_route("generate a skyladiko") == "music"
+    assert infer_route("make a dimotika") == "music"
+    assert infer_route("compose a nisiotika") == "music"
+    assert infer_route("write a pontiaka") == "music"
+    assert infer_route("generate a epeirotika") == "music"
+    assert infer_route("make a thrakiotika") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat. Estrada stays out: it also
+    # names a road or a venue.
+    assert infer_route("generate a rebetiko video") == "video"
+    assert infer_route("create a thrakiotika image") == "image"
+    assert infer_route("write code to generate a rebetiko") == "coder"
+    assert infer_route("help, my rebetiko app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a rebetiko") == "chat"
+    assert infer_route("never write a thrakiotika") == "chat"
+    assert infer_route("compose a estrada") == "chat"
+    assert infer_route("write a poem") == "chat"
