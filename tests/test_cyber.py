@@ -10354,3 +10354,61 @@ def test_cvss_bigtoothed_smalltoothed_longtoothed_shorttoothed_score_forms():
     assert parse_severity("bigtoothed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigchinned_smallchinned_longchinned_shortchinned_score_forms():
+    # Regression: the bigchinned, smallchinned, longchinned, shortchinned, squarechinned, roundchinned,
+    # pointedchinned, doublechinned, cleftchinned, dimpledchinned, firmchinned, weakchinned, strongchinned,
+    # broadchinned, narrowchinned, smoothchinned, roughchinned, hairychinned, beardedchinned, cleancutchinned,
+    # juttingchinned, recedingchinned, prominentchinned and stubblychinned
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss bigchinned score 7.5") == "high"
+    assert parse_severity("cvss smallchinned score 7.5") == "high"
+    assert parse_severity("cvss longchinned score 7.5") == "high"
+    assert parse_severity("cvss shortchinned score 7.5") == "high"
+    assert parse_severity("cvss squarechinned score 7.5") == "high"
+    assert parse_severity("cvss roundchinned score 7.5") == "high"
+    assert parse_severity("cvss pointedchinned score 7.5") == "high"
+    assert parse_severity("cvss doublechinned score 7.5") == "high"
+    assert parse_severity("cvss cleftchinned score 7.5") == "high"
+    assert parse_severity("cvss dimpledchinned score 7.5") == "high"
+    assert parse_severity("cvss firmchinned score 7.5") == "high"
+    assert parse_severity("cvss weakchinned score 7.5") == "high"
+    assert parse_severity("cvss strongchinned score 7.5") == "high"
+    assert parse_severity("cvss broadchinned score 7.5") == "high"
+    assert parse_severity("cvss narrowchinned score 7.5") == "high"
+    assert parse_severity("cvss smoothchinned score 7.5") == "high"
+    assert parse_severity("cvss roughchinned score 7.5") == "high"
+    assert parse_severity("cvss hairychinned score 7.5") == "high"
+    assert parse_severity("cvss beardedchinned score 7.5") == "high"
+    assert parse_severity("cvss cleancutchinned score 7.5") == "high"
+    assert parse_severity("cvss juttingchinned score 7.5") == "high"
+    assert parse_severity("cvss recedingchinned score 7.5") == "high"
+    assert parse_severity("cvss prominentchinned score 7.5") == "high"
+    assert parse_severity("cvss stubblychinned score 7.5") == "high"
+    assert parse_severity("cvss stubblychinned score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigchinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigchinned score") == "high"
+    assert parse_severity("bigchinned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallchinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallchinned score") == "high"
+    assert parse_severity("smallchinned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longchinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss longchinned score") == "high"
+    assert parse_severity("longchinned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shortchinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss shortchinned score") == "high"
+    assert parse_severity("shortchinned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 squarechinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss squarechinned score") == "high"
+    assert parse_severity("squarechinned score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigchinned score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigchinned score of 11") is None
+    assert parse_severity("the cvss bigchinned score is documented") is None
+    assert parse_severity("bigchinned score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

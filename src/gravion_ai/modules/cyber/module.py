@@ -1230,6 +1230,18 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigtoothed score 7.5") the version number's
 # band instead of the stated score's. A bare bigtoothed
 # score with no scale named still records none.
+# The bigchinned, smallchinned, longchinned, shortchinned,
+# squarechinned, roundchinned, pointedchinned, doublechinned,
+# cleftchinned, dimpledchinned, firmchinned, weakchinned,
+# strongchinned, broadchinned, narrowchinned, smoothchinned,
+# roughchinned, hairychinned, beardedchinned, cleancutchinned,
+# juttingchinned, recedingchinned, prominentchinned and stubblychinned
+# qualifiers state the same band too
+# ("cvss bigchinned score 7.5", "cvss stubblychinned score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigchinned score 7.5") the version number's
+# band instead of the stated score's. A bare bigchinned
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1529,7 +1541,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|gappedtoothed|bucktoothed|snaggletoothed|goldtoothed"
     r"|silvertoothed|irontoothed|steeltoothed|woodentoothed"
     r"|whitetoothed|yellowtoothed|blacktoothed|rottentoothed"
-    r"|missingtoothed|crowdedtoothed|spacedtoothed|eventoothed)\s+)?"
+    r"|missingtoothed|crowdedtoothed|spacedtoothed|eventoothed"
+    r"|bigchinned|smallchinned|longchinned|shortchinned"
+    r"|squarechinned|roundchinned|pointedchinned|doublechinned"
+    r"|cleftchinned|dimpledchinned|firmchinned|weakchinned"
+    r"|strongchinned|broadchinned|narrowchinned|smoothchinned"
+    r"|roughchinned|hairychinned|beardedchinned|cleancutchinned"
+    r"|juttingchinned|recedingchinned|prominentchinned|stubblychinned)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1755,7 +1773,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|gappedtoothed|bucktoothed|snaggletoothed|goldtoothed"
     r"|silvertoothed|irontoothed|steeltoothed|woodentoothed"
     r"|whitetoothed|yellowtoothed|blacktoothed|rottentoothed"
-    r"|missingtoothed|crowdedtoothed|spacedtoothed|eventoothed)\s+)?"
+    r"|missingtoothed|crowdedtoothed|spacedtoothed|eventoothed"
+    r"|bigchinned|smallchinned|longchinned|shortchinned"
+    r"|squarechinned|roundchinned|pointedchinned|doublechinned"
+    r"|cleftchinned|dimpledchinned|firmchinned|weakchinned"
+    r"|strongchinned|broadchinned|narrowchinned|smoothchinned"
+    r"|roughchinned|hairychinned|beardedchinned|cleancutchinned"
+    r"|juttingchinned|recedingchinned|prominentchinned|stubblychinned)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1983,7 +2007,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|gappedtoothed|bucktoothed|snaggletoothed|goldtoothed"
     r"|silvertoothed|irontoothed|steeltoothed|woodentoothed"
     r"|whitetoothed|yellowtoothed|blacktoothed|rottentoothed"
-    r"|missingtoothed|crowdedtoothed|spacedtoothed|eventoothed)\s+)?"
+    r"|missingtoothed|crowdedtoothed|spacedtoothed|eventoothed"
+    r"|bigchinned|smallchinned|longchinned|shortchinned"
+    r"|squarechinned|roundchinned|pointedchinned|doublechinned"
+    r"|cleftchinned|dimpledchinned|firmchinned|weakchinned"
+    r"|strongchinned|broadchinned|narrowchinned|smoothchinned"
+    r"|roughchinned|hairychinned|beardedchinned|cleancutchinned"
+    r"|juttingchinned|recedingchinned|prominentchinned|stubblychinned)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
