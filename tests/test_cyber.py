@@ -9591,3 +9591,52 @@ def test_cvss_anointed_enthroned_crowned_knighted_score_forms():
     assert parse_severity("anointed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_inducted_initiated_deputized_deputised_score_forms():
+    # Regression: the inducted, initiated, deputized, deputised, empowered, entrusted, complimented, flattered, bedecked, adorned, decorated, ornamented, festooned, wreathed, robed, vested, seated and throned
+    # qualifiers recorded no severity, and a version stated
+    # first recorded the version number's band instead of the
+    # stated score's.
+    assert parse_severity("cvss inducted score 7.5") == "high"
+    assert parse_severity("cvss initiated score 7.5") == "high"
+    assert parse_severity("cvss deputized score 7.5") == "high"
+    assert parse_severity("cvss deputised score 7.5") == "high"
+    assert parse_severity("cvss empowered score 7.5") == "high"
+    assert parse_severity("cvss entrusted score 7.5") == "high"
+    assert parse_severity("cvss complimented score 7.5") == "high"
+    assert parse_severity("cvss flattered score 7.5") == "high"
+    assert parse_severity("cvss bedecked score 7.5") == "high"
+    assert parse_severity("cvss adorned score 7.5") == "high"
+    assert parse_severity("cvss decorated score 7.5") == "high"
+    assert parse_severity("cvss ornamented score 7.5") == "high"
+    assert parse_severity("cvss festooned score 7.5") == "high"
+    assert parse_severity("cvss wreathed score 7.5") == "high"
+    assert parse_severity("cvss robed score 7.5") == "high"
+    assert parse_severity("cvss vested score 7.5") == "high"
+    assert parse_severity("cvss seated score 7.5") == "high"
+    assert parse_severity("cvss throned score 7.5") == "high"
+    assert parse_severity("cvss throned score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 inducted score 7.5") == "high"
+    assert parse_severity("7.5 cvss inducted score") == "high"
+    assert parse_severity("inducted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 initiated score 7.5") == "high"
+    assert parse_severity("7.5 cvss initiated score") == "high"
+    assert parse_severity("initiated score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 deputized score 7.5") == "high"
+    assert parse_severity("7.5 cvss deputized score") == "high"
+    assert parse_severity("deputized score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 deputised score 7.5") == "high"
+    assert parse_severity("7.5 cvss deputised score") == "high"
+    assert parse_severity("deputised score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 empowered score 7.5") == "high"
+    assert parse_severity("7.5 cvss empowered score") == "high"
+    assert parse_severity("empowered score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare inducted score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss inducted score of 11") is None
+    assert parse_severity("the cvss inducted score is documented") is None
+    assert parse_severity("inducted score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

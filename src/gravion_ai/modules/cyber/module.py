@@ -1080,6 +1080,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # 7.5") the version number's band instead of the stated
 # score's. A bare anointed score with no scale named still
 # records none.
+# The inducted, initiated, deputized, deputised, empowered,
+# entrusted, complimented, flattered, bedecked, adorned,
+# decorated, ornamented, festooned, wreathed, robed, vested,
+# seated and throned qualifiers state the same band too
+# ("cvss inducted score 7.5", "cvss throned score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 inducted score 7.5") the version number's band
+# instead of the stated score's. A bare inducted score with
+# no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1297,7 +1306,12 @@ _CVSS_SCORE_RE = re.compile(
     r"|anointed|enthroned|crowned|knighted"
     r"|ennobled|elevated|uplifted|magnified"
     r"|laurelled|laureled|garlanded|feted"
-    r"|toasted|cheered|sainted|martyred)\s+)?"
+    r"|toasted|cheered|sainted|martyred"
+    r"|inducted|initiated|deputized|deputised"
+    r"|empowered|entrusted|complimented|flattered"
+    r"|bedecked|adorned|decorated|ornamented"
+    r"|festooned|wreathed|robed|vested"
+    r"|seated|throned)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1441,7 +1455,12 @@ _CVSS_SCORE_RE = re.compile(
     r"|anointed|enthroned|crowned|knighted"
     r"|ennobled|elevated|uplifted|magnified"
     r"|laurelled|laureled|garlanded|feted"
-    r"|toasted|cheered|sainted|martyred)\s+)?"
+    r"|toasted|cheered|sainted|martyred"
+    r"|inducted|initiated|deputized|deputised"
+    r"|empowered|entrusted|complimented|flattered"
+    r"|bedecked|adorned|decorated|ornamented"
+    r"|festooned|wreathed|robed|vested"
+    r"|seated|throned)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -1587,7 +1606,12 @@ _CVSS_SCORE_RE = re.compile(
     r"|anointed|enthroned|crowned|knighted"
     r"|ennobled|elevated|uplifted|magnified"
     r"|laurelled|laureled|garlanded|feted"
-    r"|toasted|cheered|sainted|martyred)\s+)?"
+    r"|toasted|cheered|sainted|martyred"
+    r"|inducted|initiated|deputized|deputised"
+    r"|empowered|entrusted|complimented|flattered"
+    r"|bedecked|adorned|decorated|ornamented"
+    r"|festooned|wreathed|robed|vested"
+    r"|seated|throned)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
