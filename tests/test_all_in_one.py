@@ -2986,3 +2986,42 @@ def test_music_makedonikikikikikikikikikikika_servikikikikikikikikikikikika_ikar
     assert infer_route("never write a hasaposervikikikikikikikikikikika") == "chat"
     assert infer_route("compose a estrada") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_makedonikikikikikikikikikikikika_servikikikikikikikikikikikikika_ikariotikikikikikikikikikikikika_kritikikikikikikikikikikikikika_routing():
+    # Regression: a makedonikikikikikikikikikikikika, a servikikikikikikikikikikikikika, an
+    # ikariotikikikikikikikikikikikika, a kritikikikikikikikikikikikikika, a dodekanisiakikikikikikikikikikikika, a
+    # kykladiotikikikikikikikikikikikika, an eptanisiakikikikikikikikikikikika, a
+    # peloponnisiakikikikikikikikikikikika, a thessalikikikikikikikikikikikika, a pidikhtikikikikikikikikikikikika,
+    # an antikristikikikikikikikikikikikika, a syrtakikikikikikikikikikikikika, a
+    # karsilamadikikikikikikikikikikikika, a nisiotikikikikikikikikikikikikika, an hasapikikikikikikikikikikikikika,
+    # a hasaposervikikikikikikikikikikikika named no music object, so each fell through to chat.
+    assert infer_route("compose a makedonikikikikikikikikikikikika") == "music"
+    assert infer_route("write a servikikikikikikikikikikikikika") == "music"
+    assert infer_route("generate an ikariotikikikikikikikikikikikika") == "music"
+    assert infer_route("make a kritikikikikikikikikikikikikika") == "music"
+    assert infer_route("compose a dodekanisiakikikikikikikikikikikika") == "music"
+    assert infer_route("write a kykladiotikikikikikikikikikikikika") == "music"
+    assert infer_route("generate an eptanisiakikikikikikikikikikikika") == "music"
+    assert infer_route("make a peloponnisiakikikikikikikikikikikika") == "music"
+    assert infer_route("compose a thessalikikikikikikikikikikikika") == "music"
+    assert infer_route("write a pidikhtikikikikikikikikikikikika") == "music"
+    assert infer_route("generate an antikristikikikikikikikikikikikika") == "music"
+    assert infer_route("make a syrtakikikikikikikikikikikikika") == "music"
+    assert infer_route("compose a karsilamadikikikikikikikikikikikika") == "music"
+    assert infer_route("write a nisiotikikikikikikikikikikikikika") == "music"
+    assert infer_route("generate an hasapikikikikikikikikikikikikika") == "music"
+    assert infer_route("make a hasaposervikikikikikikikikikikikika") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat. Estrada stays out: it also
+    # names a road or a venue.
+    assert infer_route("generate a makedonikikikikikikikikikikikika video") == "video"
+    assert infer_route("create a hasaposervikikikikikikikikikikikika image") == "image"
+    assert infer_route("write code to generate a makedonikikikikikikikikikikikika") == "coder"
+    assert infer_route("help, my makedonikikikikikikikikikikikika app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a makedonikikikikikikikikikikikika") == "chat"
+    assert infer_route("never write a hasaposervikikikikikikikikikikikika") == "chat"
+    assert infer_route("compose a estrada") == "chat"
+    assert infer_route("write a poem") == "chat"
