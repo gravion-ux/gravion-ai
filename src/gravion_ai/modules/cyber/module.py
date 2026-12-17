@@ -1348,6 +1348,19 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # bigtongued score 7.5") the version number's band instead of the
 # stated score's. A bare bigtongued score with no scale named still
 # records none.
+# The bigskinned, smallskinned, longskinned, shortskinned,
+# squareskinned, roundskinned, pointedskinned, strongskinned,
+# weakskinned, firmskinned, broadskinned, narrowskinned,
+# heavyskinned, lightskinned, thickskinned, thinskinned,
+# wideskinned, juttingskinned, recedingskinned, prominentskinned,
+# lanternskinned, ironskinned, steelskinned and
+# slackskinned qualifiers state the same band too
+# ("cvss bigtongued score 7.5" -> "cvss bigskinned score 7.5",
+# "cvss slacktongued score: 9.1" -> "cvss slackskinned score: 9.1"):
+# those recorded none, and with a version stated first ("cvss 3.1
+# bigskinned score 7.5") the version number's band instead of the
+# stated score's. A bare bigskinned score with no scale named still
+# records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1707,7 +1720,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktongued|firmtongued|broadtongued|narrowtongued"
     r"|heavytongued|lighttongued|thicktongued|thintongued"
     r"|widetongued|juttingtongued|recedingtongued|prominenttongued"
-    r"|lanterntongued|irontongued|steeltongued|slacktongued)\s+)?"
+    r"|lanterntongued|irontongued|steeltongued|slacktongued"
+    r"|bigskinned|smallskinned|longskinned|shortskinned"
+    r"|squareskinned|roundskinned|pointedskinned|strongskinned"
+    r"|weakskinned|firmskinned|broadskinned|narrowskinned"
+    r"|heavyskinned|lightskinned|thickskinned|thinskinned"
+    r"|wideskinned|juttingskinned|recedingskinned|prominentskinned"
+    r"|lanternskinned|ironskinned|steelskinned|slackskinned)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1993,7 +2012,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktongued|firmtongued|broadtongued|narrowtongued"
     r"|heavytongued|lighttongued|thicktongued|thintongued"
     r"|widetongued|juttingtongued|recedingtongued|prominenttongued"
-    r"|lanterntongued|irontongued|steeltongued|slacktongued)\s+)?"
+    r"|lanterntongued|irontongued|steeltongued|slacktongued"
+    r"|bigskinned|smallskinned|longskinned|shortskinned"
+    r"|squareskinned|roundskinned|pointedskinned|strongskinned"
+    r"|weakskinned|firmskinned|broadskinned|narrowskinned"
+    r"|heavyskinned|lightskinned|thickskinned|thinskinned"
+    r"|wideskinned|juttingskinned|recedingskinned|prominentskinned"
+    r"|lanternskinned|ironskinned|steelskinned|slackskinned)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2281,7 +2306,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktongued|firmtongued|broadtongued|narrowtongued"
     r"|heavytongued|lighttongued|thicktongued|thintongued"
     r"|widetongued|juttingtongued|recedingtongued|prominenttongued"
-    r"|lanterntongued|irontongued|steeltongued|slacktongued)\s+)?"
+    r"|lanterntongued|irontongued|steeltongued|slacktongued"
+    r"|bigskinned|smallskinned|longskinned|shortskinned"
+    r"|squareskinned|roundskinned|pointedskinned|strongskinned"
+    r"|weakskinned|firmskinned|broadskinned|narrowskinned"
+    r"|heavyskinned|lightskinned|thickskinned|thinskinned"
+    r"|wideskinned|juttingskinned|recedingskinned|prominentskinned"
+    r"|lanternskinned|ironskinned|steelskinned|slackskinned)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

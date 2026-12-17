@@ -10931,3 +10931,61 @@ def test_cvss_bigtongued_smalltongued_longtongued_shorttongued_score_forms():
     assert parse_severity("bigtongued score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+def test_cvss_bigskinned_smallskinned_longskinned_shortskinned_score_forms():
+    # Regression: The bigskinned, smallskinned, longskinned, shortskinned,
+    # squareskinned, roundskinned, pointedskinned, strongskinned,
+    # weakskinned, firmskinned, broadskinned, narrowskinned,
+    # heavyskinned, lightskinned, thickskinned, thinskinned,
+    # wideskinned, juttingskinned, recedingskinned, prominentskinned,
+    # prominentskinned, lanternskinned, ironskinned, steelskinned,
+    # slackskinned qualifiers recorded no severity, and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigskinned score 7.5") == "high"
+    assert parse_severity("cvss smallskinned score 7.5") == "high"
+    assert parse_severity("cvss longskinned score 7.5") == "high"
+    assert parse_severity("cvss shortskinned score 7.5") == "high"
+    assert parse_severity("cvss squareskinned score 7.5") == "high"
+    assert parse_severity("cvss roundskinned score 7.5") == "high"
+    assert parse_severity("cvss pointedskinned score 7.5") == "high"
+    assert parse_severity("cvss strongskinned score 7.5") == "high"
+    assert parse_severity("cvss weakskinned score 7.5") == "high"
+    assert parse_severity("cvss firmskinned score 7.5") == "high"
+    assert parse_severity("cvss broadskinned score 7.5") == "high"
+    assert parse_severity("cvss narrowskinned score 7.5") == "high"
+    assert parse_severity("cvss heavyskinned score 7.5") == "high"
+    assert parse_severity("cvss lightskinned score 7.5") == "high"
+    assert parse_severity("cvss thickskinned score 7.5") == "high"
+    assert parse_severity("cvss thinskinned score 7.5") == "high"
+    assert parse_severity("cvss wideskinned score 7.5") == "high"
+    assert parse_severity("cvss juttingskinned score 7.5") == "high"
+    assert parse_severity("cvss recedingskinned score 7.5") == "high"
+    assert parse_severity("cvss prominentskinned score 7.5") == "high"
+    assert parse_severity("cvss lanternskinned score 7.5") == "high"
+    assert parse_severity("cvss ironskinned score 7.5") == "high"
+    assert parse_severity("cvss steelskinned score 7.5") == "high"
+    assert parse_severity("cvss slackskinned score 7.5") == "high"
+    assert parse_severity("cvss slackskinned score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigskinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigskinned score") == "high"
+    assert parse_severity("bigskinned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallskinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallskinned score") == "high"
+    assert parse_severity("smallskinned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longskinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss longskinned score") == "high"
+    assert parse_severity("longskinned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shortskinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss shortskinned score") == "high"
+    assert parse_severity("shortskinned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 squareskinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss squareskinned score") == "high"
+    assert parse_severity("squareskinned score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigskinned score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigskinned score of 11") is None
+    assert parse_severity("the cvss bigskinned score is documented") is None
+    assert parse_severity("bigskinned score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
