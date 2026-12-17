@@ -1571,6 +1571,16 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # instead of the stated score's. A bare squaretoothed score with no
 # scale named still records none. The other toothed qualifiers
 # already stated their band.
+# The squareeared, strongeared, weakeared, firmeared, broadeared, narroweared, heavyeared, lighteared, thickeared, thineared, wideeared, juttingeared, recedingeared, prominenteared, lanterneared, ironeared, steeleared, slackeared, longmouthed, shortmouthed, squaremouthed, roundmouthed, pointedmouthed, strongmouthed, weakmouthed, firmmouthed, heavymouthed, lightmouthed, thickmouthed, juttingmouthed, recedingmouthed, prominentmouthed, lanternmouthed, ironmouthed, steelmouthed,
+# slackmouthed
+# qualifiers state the same band too
+# ("cvss squaretoothed score 7.5" -> "cvss squareeared score 7.5",
+# "cvss slacktoothed score: 9.1" -> "cvss slackmouthed score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 squareeared score 7.5") the version number's band
+# instead of the stated score's. A bare squareeared score with no
+# scale named still records none. The other eared and mouthed
+# qualifiers already stated their band.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2034,7 +2044,17 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavytoothed|lighttoothed|thicktoothed|thintoothed"
     r"|widetoothed|juttingtoothed|recedingtoothed|prominenttoothed"
     r"|lanterntoothed|slacktoothed"
-    r"|slacktoothed)\s+)?"
+    r"|slacktoothed"
+    r"|squareeared|strongeared|weakeared|firmeared"
+    r"|broadeared|narroweared|heavyeared|lighteared"
+    r"|thickeared|thineared|wideeared|juttingeared"
+    r"|recedingeared|prominenteared|lanterneared|ironeared"
+    r"|steeleared|slackeared|longmouthed|shortmouthed"
+    r"|squaremouthed|roundmouthed|pointedmouthed|strongmouthed"
+    r"|weakmouthed|firmmouthed|heavymouthed|lightmouthed"
+    r"|thickmouthed|juttingmouthed|recedingmouthed|prominentmouthed"
+    r"|lanternmouthed|ironmouthed|steelmouthed|slackmouthed"
+    r"|slackmouthed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2424,7 +2444,17 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavytoothed|lighttoothed|thicktoothed|thintoothed"
     r"|widetoothed|juttingtoothed|recedingtoothed|prominenttoothed"
     r"|lanterntoothed|slacktoothed"
-    r"|slacktoothed)\s+)?"
+    r"|slacktoothed"
+    r"|squareeared|strongeared|weakeared|firmeared"
+    r"|broadeared|narroweared|heavyeared|lighteared"
+    r"|thickeared|thineared|wideeared|juttingeared"
+    r"|recedingeared|prominenteared|lanterneared|ironeared"
+    r"|steeleared|slackeared|longmouthed|shortmouthed"
+    r"|squaremouthed|roundmouthed|pointedmouthed|strongmouthed"
+    r"|weakmouthed|firmmouthed|heavymouthed|lightmouthed"
+    r"|thickmouthed|juttingmouthed|recedingmouthed|prominentmouthed"
+    r"|lanternmouthed|ironmouthed|steelmouthed|slackmouthed"
+    r"|slackmouthed)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2816,7 +2846,17 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavytoothed|lighttoothed|thicktoothed|thintoothed"
     r"|widetoothed|juttingtoothed|recedingtoothed|prominenttoothed"
     r"|lanterntoothed|slacktoothed"
-    r"|slacktoothed)\s+)?"
+    r"|slacktoothed"
+    r"|squareeared|strongeared|weakeared|firmeared"
+    r"|broadeared|narroweared|heavyeared|lighteared"
+    r"|thickeared|thineared|wideeared|juttingeared"
+    r"|recedingeared|prominenteared|lanterneared|ironeared"
+    r"|steeleared|slackeared|longmouthed|shortmouthed"
+    r"|squaremouthed|roundmouthed|pointedmouthed|strongmouthed"
+    r"|weakmouthed|firmmouthed|heavymouthed|lightmouthed"
+    r"|thickmouthed|juttingmouthed|recedingmouthed|prominentmouthed"
+    r"|lanternmouthed|ironmouthed|steelmouthed|slackmouthed"
+    r"|slackmouthed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
