@@ -11794,3 +11794,58 @@ def test_cvss_squarenosed_roundnosed_pointednosed_strongnosed_score_forms():
     assert parse_severity("squarenosed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_squarelipped_roundlipped_pointedlipped_stronglipped_score_forms():
+    # Regression: The squarelipped, roundlipped, pointedlipped, stronglipped, weaklipped, firmlipped, heavylipped, lightlipped, juttinglipped, recedinglipped, prominentlipped, lanternlipped, ironlipped, steellipped, slacklipped
+    # qualifiers recorded no severity (the other 9 lipped forms already
+    # stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss biglipped score 7.5") == "high"
+    assert parse_severity("cvss smalllipped score 7.5") == "high"
+    assert parse_severity("cvss longlipped score 7.5") == "high"
+    assert parse_severity("cvss shortlipped score 7.5") == "high"
+    assert parse_severity("cvss squarelipped score 7.5") == "high"
+    assert parse_severity("cvss roundlipped score 7.5") == "high"
+    assert parse_severity("cvss pointedlipped score 7.5") == "high"
+    assert parse_severity("cvss stronglipped score 7.5") == "high"
+    assert parse_severity("cvss weaklipped score 7.5") == "high"
+    assert parse_severity("cvss firmlipped score 7.5") == "high"
+    assert parse_severity("cvss broadlipped score 7.5") == "high"
+    assert parse_severity("cvss narrowlipped score 7.5") == "high"
+    assert parse_severity("cvss heavylipped score 7.5") == "high"
+    assert parse_severity("cvss lightlipped score 7.5") == "high"
+    assert parse_severity("cvss thicklipped score 7.5") == "high"
+    assert parse_severity("cvss thinlipped score 7.5") == "high"
+    assert parse_severity("cvss widelipped score 7.5") == "high"
+    assert parse_severity("cvss juttinglipped score 7.5") == "high"
+    assert parse_severity("cvss recedinglipped score 7.5") == "high"
+    assert parse_severity("cvss prominentlipped score 7.5") == "high"
+    assert parse_severity("cvss lanternlipped score 7.5") == "high"
+    assert parse_severity("cvss ironlipped score 7.5") == "high"
+    assert parse_severity("cvss steellipped score 7.5") == "high"
+    assert parse_severity("cvss slacklipped score 7.5") == "high"
+    assert parse_severity("cvss slacklipped score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 squarelipped score 7.5") == "high"
+    assert parse_severity("7.5 cvss squarelipped score") == "high"
+    assert parse_severity("squarelipped score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 roundlipped score 7.5") == "high"
+    assert parse_severity("7.5 cvss roundlipped score") == "high"
+    assert parse_severity("roundlipped score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 pointedlipped score 7.5") == "high"
+    assert parse_severity("7.5 cvss pointedlipped score") == "high"
+    assert parse_severity("pointedlipped score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 stronglipped score 7.5") == "high"
+    assert parse_severity("7.5 cvss stronglipped score") == "high"
+    assert parse_severity("stronglipped score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 weaklipped score 7.5") == "high"
+    assert parse_severity("7.5 cvss weaklipped score") == "high"
+    assert parse_severity("weaklipped score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare squarelipped score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss squarelipped score of 11") is None
+    assert parse_severity("the cvss squarelipped score is documented") is None
+    assert parse_severity("squarelipped score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
