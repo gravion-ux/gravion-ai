@@ -11201,3 +11201,56 @@ def test_cvss_bigarmed_smallarmed_longarmed_shortarmed_score_forms():
     assert parse_severity("bigarmed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+def test_cvss_biglegged_smalllegged_longlegged_shortlegged_score_forms():
+    # Regression: The biglegged, smalllegged, longlegged, shortlegged, squarelegged, roundlegged, pointedlegged, stronglegged, weaklegged, firmlegged, broadlegged, narrowlegged, heavylegged, lightlegged, thicklegged, thinlegged, widelegged, juttinglegged, recedinglegged, prominentlegged, lanternlegged, ironlegged, steellegged,
+    # slacklegged qualifiers recorded no severity, and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss biglegged score 7.5") == "high"
+    assert parse_severity("cvss smalllegged score 7.5") == "high"
+    assert parse_severity("cvss longlegged score 7.5") == "high"
+    assert parse_severity("cvss shortlegged score 7.5") == "high"
+    assert parse_severity("cvss squarelegged score 7.5") == "high"
+    assert parse_severity("cvss roundlegged score 7.5") == "high"
+    assert parse_severity("cvss pointedlegged score 7.5") == "high"
+    assert parse_severity("cvss stronglegged score 7.5") == "high"
+    assert parse_severity("cvss weaklegged score 7.5") == "high"
+    assert parse_severity("cvss firmlegged score 7.5") == "high"
+    assert parse_severity("cvss broadlegged score 7.5") == "high"
+    assert parse_severity("cvss narrowlegged score 7.5") == "high"
+    assert parse_severity("cvss heavylegged score 7.5") == "high"
+    assert parse_severity("cvss lightlegged score 7.5") == "high"
+    assert parse_severity("cvss thicklegged score 7.5") == "high"
+    assert parse_severity("cvss thinlegged score 7.5") == "high"
+    assert parse_severity("cvss widelegged score 7.5") == "high"
+    assert parse_severity("cvss juttinglegged score 7.5") == "high"
+    assert parse_severity("cvss recedinglegged score 7.5") == "high"
+    assert parse_severity("cvss prominentlegged score 7.5") == "high"
+    assert parse_severity("cvss lanternlegged score 7.5") == "high"
+    assert parse_severity("cvss ironlegged score 7.5") == "high"
+    assert parse_severity("cvss steellegged score 7.5") == "high"
+    assert parse_severity("cvss slacklegged score 7.5") == "high"
+    assert parse_severity("cvss slacklegged score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 biglegged score 7.5") == "high"
+    assert parse_severity("7.5 cvss biglegged score") == "high"
+    assert parse_severity("biglegged score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smalllegged score 7.5") == "high"
+    assert parse_severity("7.5 cvss smalllegged score") == "high"
+    assert parse_severity("smalllegged score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longlegged score 7.5") == "high"
+    assert parse_severity("7.5 cvss longlegged score") == "high"
+    assert parse_severity("longlegged score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shortlegged score 7.5") == "high"
+    assert parse_severity("7.5 cvss shortlegged score") == "high"
+    assert parse_severity("shortlegged score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 squarelegged score 7.5") == "high"
+    assert parse_severity("7.5 cvss squarelegged score") == "high"
+    assert parse_severity("squarelegged score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare biglegged score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss biglegged score of 11") is None
+    assert parse_severity("the cvss biglegged score is documented") is None
+    assert parse_severity("biglegged score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

@@ -1413,6 +1413,19 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # bigarmed score 7.5") the version number's band instead of the
 # stated score's. A bare bigarmed score with no scale named still
 # records none.
+# The biglegged, smalllegged, longlegged, shortlegged,
+# squarelegged, roundlegged, pointedlegged, stronglegged,
+# weaklegged, firmlegged, broadlegged, narrowlegged,
+# heavylegged, lightlegged, thicklegged, thinlegged,
+# widelegged, juttinglegged, recedinglegged, prominentlegged,
+# lanternlegged, ironlegged, steellegged and
+# slacklegged qualifiers state the same band too
+# ("cvss bigarmed score 7.5" -> "cvss biglegged score 7.5",
+# "cvss slackarmed score: 9.1" -> "cvss slacklegged score: 9.1"):
+# those recorded none, and with a version stated first ("cvss 3.1
+# biglegged score 7.5") the version number's band instead of the
+# stated score's. A bare biglegged score with no scale named still
+# records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1802,7 +1815,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakarmed|firmarmed|broadarmed|narrowarmed"
     r"|heavyarmed|lightarmed|thickarmed|thinarmed"
     r"|widearmed|juttingarmed|recedingarmed|prominentarmed"
-    r"|lanternarmed|ironarmed|steelarmed|slackarmed)\s+)?"
+    r"|lanternarmed|ironarmed|steelarmed|slackarmed"
+    r"|biglegged|smalllegged|longlegged|shortlegged"
+    r"|squarelegged|roundlegged|pointedlegged|stronglegged"
+    r"|weaklegged|firmlegged|broadlegged|narrowlegged"
+    r"|heavylegged|lightlegged|thicklegged|thinlegged"
+    r"|widelegged|juttinglegged|recedinglegged|prominentlegged"
+    r"|lanternlegged|ironlegged|steellegged|slacklegged)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2118,7 +2137,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakarmed|firmarmed|broadarmed|narrowarmed"
     r"|heavyarmed|lightarmed|thickarmed|thinarmed"
     r"|widearmed|juttingarmed|recedingarmed|prominentarmed"
-    r"|lanternarmed|ironarmed|steelarmed|slackarmed)\s+)?"
+    r"|lanternarmed|ironarmed|steelarmed|slackarmed"
+    r"|biglegged|smalllegged|longlegged|shortlegged"
+    r"|squarelegged|roundlegged|pointedlegged|stronglegged"
+    r"|weaklegged|firmlegged|broadlegged|narrowlegged"
+    r"|heavylegged|lightlegged|thicklegged|thinlegged"
+    r"|widelegged|juttinglegged|recedinglegged|prominentlegged"
+    r"|lanternlegged|ironlegged|steellegged|slacklegged)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2436,7 +2461,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakarmed|firmarmed|broadarmed|narrowarmed"
     r"|heavyarmed|lightarmed|thickarmed|thinarmed"
     r"|widearmed|juttingarmed|recedingarmed|prominentarmed"
-    r"|lanternarmed|ironarmed|steelarmed|slackarmed)\s+)?"
+    r"|lanternarmed|ironarmed|steelarmed|slackarmed"
+    r"|biglegged|smalllegged|longlegged|shortlegged"
+    r"|squarelegged|roundlegged|pointedlegged|stronglegged"
+    r"|weaklegged|firmlegged|broadlegged|narrowlegged"
+    r"|heavylegged|lightlegged|thicklegged|thinlegged"
+    r"|widelegged|juttinglegged|recedinglegged|prominentlegged"
+    r"|lanternlegged|ironlegged|steellegged|slacklegged)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
