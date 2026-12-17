@@ -12635,3 +12635,85 @@ def test_cvss_bigknuckled_smallknuckled_longknuckled_shortknuckled_score_forms()
     assert parse_severity("bigknuckled score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigmuscled_smallmuscled_longmuscled_shortmuscled_score_forms():
+    # Regression: The bigmuscled, smallmuscled, longmuscled, shortmuscled, squaremuscled, roundmuscled, pointedmuscled, strongmuscled, weakmuscled, firmmuscled, broadmuscled, narrowmuscled, heavymuscled, lightmuscled, thickmuscled, thinmuscled, widemuscled, juttingmuscled, recedingmuscled, prominentmuscled, lanternmuscled, ironmuscled, steelmuscled, slackmuscled, bigsinewed, smallsinewed, longsinewed, shortsinewed, squaresinewed, roundsinewed, pointedsinewed, strongsinewed, weaksinewed, firmsinewed, broadsinewed, narrowsinewed, heavysinewed, lightsinewed, thicksinewed, thinsinewed, widesinewed, juttingsinewed, recedingsinewed, prominentsinewed, lanternsinewed, ironsinewed, steelsinewed, slacksinewed qualifiers recorded no severity (0 of the 24 muscled forms and
+    # 0 of the 24 sinewed forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigmuscled score 7.5") == "high"
+    assert parse_severity("cvss smallmuscled score 7.5") == "high"
+    assert parse_severity("cvss longmuscled score 7.5") == "high"
+    assert parse_severity("cvss shortmuscled score 7.5") == "high"
+    assert parse_severity("cvss squaremuscled score 7.5") == "high"
+    assert parse_severity("cvss roundmuscled score 7.5") == "high"
+    assert parse_severity("cvss pointedmuscled score 7.5") == "high"
+    assert parse_severity("cvss strongmuscled score 7.5") == "high"
+    assert parse_severity("cvss weakmuscled score 7.5") == "high"
+    assert parse_severity("cvss firmmuscled score 7.5") == "high"
+    assert parse_severity("cvss broadmuscled score 7.5") == "high"
+    assert parse_severity("cvss narrowmuscled score 7.5") == "high"
+    assert parse_severity("cvss heavymuscled score 7.5") == "high"
+    assert parse_severity("cvss lightmuscled score 7.5") == "high"
+    assert parse_severity("cvss thickmuscled score 7.5") == "high"
+    assert parse_severity("cvss thinmuscled score 7.5") == "high"
+    assert parse_severity("cvss widemuscled score 7.5") == "high"
+    assert parse_severity("cvss juttingmuscled score 7.5") == "high"
+    assert parse_severity("cvss recedingmuscled score 7.5") == "high"
+    assert parse_severity("cvss prominentmuscled score 7.5") == "high"
+    assert parse_severity("cvss lanternmuscled score 7.5") == "high"
+    assert parse_severity("cvss ironmuscled score 7.5") == "high"
+    assert parse_severity("cvss steelmuscled score 7.5") == "high"
+    assert parse_severity("cvss slackmuscled score 7.5") == "high"
+    assert parse_severity("cvss bigsinewed score 7.5") == "high"
+    assert parse_severity("cvss smallsinewed score 7.5") == "high"
+    assert parse_severity("cvss longsinewed score 7.5") == "high"
+    assert parse_severity("cvss shortsinewed score 7.5") == "high"
+    assert parse_severity("cvss squaresinewed score 7.5") == "high"
+    assert parse_severity("cvss roundsinewed score 7.5") == "high"
+    assert parse_severity("cvss pointedsinewed score 7.5") == "high"
+    assert parse_severity("cvss strongsinewed score 7.5") == "high"
+    assert parse_severity("cvss weaksinewed score 7.5") == "high"
+    assert parse_severity("cvss firmsinewed score 7.5") == "high"
+    assert parse_severity("cvss broadsinewed score 7.5") == "high"
+    assert parse_severity("cvss narrowsinewed score 7.5") == "high"
+    assert parse_severity("cvss heavysinewed score 7.5") == "high"
+    assert parse_severity("cvss lightsinewed score 7.5") == "high"
+    assert parse_severity("cvss thicksinewed score 7.5") == "high"
+    assert parse_severity("cvss thinsinewed score 7.5") == "high"
+    assert parse_severity("cvss widesinewed score 7.5") == "high"
+    assert parse_severity("cvss juttingsinewed score 7.5") == "high"
+    assert parse_severity("cvss recedingsinewed score 7.5") == "high"
+    assert parse_severity("cvss prominentsinewed score 7.5") == "high"
+    assert parse_severity("cvss lanternsinewed score 7.5") == "high"
+    assert parse_severity("cvss ironsinewed score 7.5") == "high"
+    assert parse_severity("cvss steelsinewed score 7.5") == "high"
+    assert parse_severity("cvss slacksinewed score 7.5") == "high"
+    assert parse_severity("cvss slacksinewed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigmuscled score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigmuscled score") == "high"
+    assert parse_severity("bigmuscled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallmuscled score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallmuscled score") == "high"
+    assert parse_severity("smallmuscled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longmuscled score 7.5") == "high"
+    assert parse_severity("7.5 cvss longmuscled score") == "high"
+    assert parse_severity("longmuscled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigsinewed score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigsinewed score") == "high"
+    assert parse_severity("bigsinewed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallsinewed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallsinewed score") == "high"
+    assert parse_severity("smallsinewed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longsinewed score 7.5") == "high"
+    assert parse_severity("7.5 cvss longsinewed score") == "high"
+    assert parse_severity("longsinewed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigmuscled score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigmuscled score of 11") is None
+    assert parse_severity("the cvss bigmuscled score is documented") is None
+    assert parse_severity("cvss bigsinewed score of 11") is None
+    assert parse_severity("bigmuscled score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
