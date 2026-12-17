@@ -1590,6 +1590,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigwristed score 7.5") the version number's band
 # instead of the stated score's. A bare bigwristed score with no
 # scale named still records none.
+# The bigelbowed, smallelbowed, longelbowed, shortelbowed, squareelbowed, roundelbowed, pointedelbowed, strongelbowed, weakelbowed, firmelbowed, broadelbowed, narrowelbowed, heavyelbowed, lightelbowed, thickelbowed, thinelbowed, wideelbowed, juttingelbowed, recedingelbowed, prominentelbowed, lanternelbowed, ironelbowed, steelelbowed, slackelbowed, bigkneed, smallkneed, longkneed, shortkneed, squarekneed, roundkneed, pointedkneed, strongkneed, weakkneed, firmkneed, broadkneed, narrowkneed, heavykneed, lightkneed, thickkneed, thinkneed, widekneed, juttingkneed, recedingkneed, prominentkneed, lanternkneed, ironkneed, steelkneed,
+# slackkneed
+# qualifiers state the same band too
+# ("cvss slackankled score 7.5" -> "cvss bigelbowed score 7.5",
+# "cvss slackankled score: 9.1" -> "cvss slackkneed score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigelbowed score 7.5") the version number's band
+# instead of the stated score's. A bare bigelbowed score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2076,7 +2085,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavyankled|lightankled|thickankled|thinankled"
     r"|wideankled|juttingankled|recedingankled|prominentankled"
     r"|lanternankled|ironankled|steelankled|slackankled"
-    r"|slackankled)\s+)?"
+    r"|slackankled"
+    r"|bigelbowed|smallelbowed|longelbowed|shortelbowed"
+    r"|squareelbowed|roundelbowed|pointedelbowed|strongelbowed"
+    r"|weakelbowed|firmelbowed|broadelbowed|narrowelbowed"
+    r"|heavyelbowed|lightelbowed|thickelbowed|thinelbowed"
+    r"|wideelbowed|juttingelbowed|recedingelbowed|prominentelbowed"
+    r"|lanternelbowed|ironelbowed|steelelbowed|slackelbowed"
+    r"|bigkneed|smallkneed|longkneed|shortkneed"
+    r"|squarekneed|roundkneed|pointedkneed|strongkneed"
+    r"|weakkneed|firmkneed|broadkneed|narrowkneed"
+    r"|heavykneed|lightkneed|thickkneed|thinkneed"
+    r"|widekneed|juttingkneed|recedingkneed|prominentkneed"
+    r"|lanternkneed|ironkneed|steelkneed|slackkneed"
+    r"|slackkneed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2489,7 +2511,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavyankled|lightankled|thickankled|thinankled"
     r"|wideankled|juttingankled|recedingankled|prominentankled"
     r"|lanternankled|ironankled|steelankled|slackankled"
-    r"|slackankled)\s+)?"
+    r"|slackankled"
+    r"|bigelbowed|smallelbowed|longelbowed|shortelbowed"
+    r"|squareelbowed|roundelbowed|pointedelbowed|strongelbowed"
+    r"|weakelbowed|firmelbowed|broadelbowed|narrowelbowed"
+    r"|heavyelbowed|lightelbowed|thickelbowed|thinelbowed"
+    r"|wideelbowed|juttingelbowed|recedingelbowed|prominentelbowed"
+    r"|lanternelbowed|ironelbowed|steelelbowed|slackelbowed"
+    r"|bigkneed|smallkneed|longkneed|shortkneed"
+    r"|squarekneed|roundkneed|pointedkneed|strongkneed"
+    r"|weakkneed|firmkneed|broadkneed|narrowkneed"
+    r"|heavykneed|lightkneed|thickkneed|thinkneed"
+    r"|widekneed|juttingkneed|recedingkneed|prominentkneed"
+    r"|lanternkneed|ironkneed|steelkneed|slackkneed"
+    r"|slackkneed)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2904,7 +2939,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavyankled|lightankled|thickankled|thinankled"
     r"|wideankled|juttingankled|recedingankled|prominentankled"
     r"|lanternankled|ironankled|steelankled|slackankled"
-    r"|slackankled)\s+)?"
+    r"|slackankled"
+    r"|bigelbowed|smallelbowed|longelbowed|shortelbowed"
+    r"|squareelbowed|roundelbowed|pointedelbowed|strongelbowed"
+    r"|weakelbowed|firmelbowed|broadelbowed|narrowelbowed"
+    r"|heavyelbowed|lightelbowed|thickelbowed|thinelbowed"
+    r"|wideelbowed|juttingelbowed|recedingelbowed|prominentelbowed"
+    r"|lanternelbowed|ironelbowed|steelelbowed|slackelbowed"
+    r"|bigkneed|smallkneed|longkneed|shortkneed"
+    r"|squarekneed|roundkneed|pointedkneed|strongkneed"
+    r"|weakkneed|firmkneed|broadkneed|narrowkneed"
+    r"|heavykneed|lightkneed|thickkneed|thinkneed"
+    r"|widekneed|juttingkneed|recedingkneed|prominentkneed"
+    r"|lanternkneed|ironkneed|steelkneed|slackkneed"
+    r"|slackkneed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

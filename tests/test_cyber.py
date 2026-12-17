@@ -12064,3 +12064,82 @@ def test_cvss_bigwristed_smallwristed_longwristed_shortwristed_score_forms():
     assert parse_severity("bigwristed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+def test_cvss_bigelbowed_smallelbowed_longelbowed_shortelbowed_score_forms():
+    # Regression: The bigelbowed, smallelbowed, longelbowed, shortelbowed, squareelbowed, roundelbowed, pointedelbowed, strongelbowed, weakelbowed, firmelbowed, broadelbowed, narrowelbowed, heavyelbowed, lightelbowed, thickelbowed, thinelbowed, wideelbowed, juttingelbowed, recedingelbowed, prominentelbowed, lanternelbowed, ironelbowed, steelelbowed, slackelbowed, bigkneed, smallkneed, longkneed, shortkneed, squarekneed, roundkneed, pointedkneed, strongkneed, weakkneed, firmkneed, broadkneed, narrowkneed, heavykneed, lightkneed, thickkneed, thinkneed, widekneed, juttingkneed, recedingkneed, prominentkneed, lanternkneed, ironkneed, steelkneed,
+    # slackkneed qualifiers recorded no severity (0 of the 24 elbowed forms and
+    # 0 of the 24 kneed forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigelbowed score 7.5") == "high"
+    assert parse_severity("cvss smallelbowed score 7.5") == "high"
+    assert parse_severity("cvss longelbowed score 7.5") == "high"
+    assert parse_severity("cvss shortelbowed score 7.5") == "high"
+    assert parse_severity("cvss squareelbowed score 7.5") == "high"
+    assert parse_severity("cvss roundelbowed score 7.5") == "high"
+    assert parse_severity("cvss pointedelbowed score 7.5") == "high"
+    assert parse_severity("cvss strongelbowed score 7.5") == "high"
+    assert parse_severity("cvss weakelbowed score 7.5") == "high"
+    assert parse_severity("cvss firmelbowed score 7.5") == "high"
+    assert parse_severity("cvss broadelbowed score 7.5") == "high"
+    assert parse_severity("cvss narrowelbowed score 7.5") == "high"
+    assert parse_severity("cvss heavyelbowed score 7.5") == "high"
+    assert parse_severity("cvss lightelbowed score 7.5") == "high"
+    assert parse_severity("cvss thickelbowed score 7.5") == "high"
+    assert parse_severity("cvss thinelbowed score 7.5") == "high"
+    assert parse_severity("cvss wideelbowed score 7.5") == "high"
+    assert parse_severity("cvss juttingelbowed score 7.5") == "high"
+    assert parse_severity("cvss recedingelbowed score 7.5") == "high"
+    assert parse_severity("cvss prominentelbowed score 7.5") == "high"
+    assert parse_severity("cvss lanternelbowed score 7.5") == "high"
+    assert parse_severity("cvss ironelbowed score 7.5") == "high"
+    assert parse_severity("cvss steelelbowed score 7.5") == "high"
+    assert parse_severity("cvss slackelbowed score 7.5") == "high"
+    assert parse_severity("cvss bigkneed score 7.5") == "high"
+    assert parse_severity("cvss smallkneed score 7.5") == "high"
+    assert parse_severity("cvss longkneed score 7.5") == "high"
+    assert parse_severity("cvss shortkneed score 7.5") == "high"
+    assert parse_severity("cvss squarekneed score 7.5") == "high"
+    assert parse_severity("cvss roundkneed score 7.5") == "high"
+    assert parse_severity("cvss pointedkneed score 7.5") == "high"
+    assert parse_severity("cvss strongkneed score 7.5") == "high"
+    assert parse_severity("cvss weakkneed score 7.5") == "high"
+    assert parse_severity("cvss firmkneed score 7.5") == "high"
+    assert parse_severity("cvss broadkneed score 7.5") == "high"
+    assert parse_severity("cvss narrowkneed score 7.5") == "high"
+    assert parse_severity("cvss heavykneed score 7.5") == "high"
+    assert parse_severity("cvss lightkneed score 7.5") == "high"
+    assert parse_severity("cvss thickkneed score 7.5") == "high"
+    assert parse_severity("cvss thinkneed score 7.5") == "high"
+    assert parse_severity("cvss widekneed score 7.5") == "high"
+    assert parse_severity("cvss juttingkneed score 7.5") == "high"
+    assert parse_severity("cvss recedingkneed score 7.5") == "high"
+    assert parse_severity("cvss prominentkneed score 7.5") == "high"
+    assert parse_severity("cvss lanternkneed score 7.5") == "high"
+    assert parse_severity("cvss ironkneed score 7.5") == "high"
+    assert parse_severity("cvss steelkneed score 7.5") == "high"
+    assert parse_severity("cvss slackkneed score 7.5") == "high"
+    assert parse_severity("cvss slackkneed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigelbowed score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigelbowed score") == "high"
+    assert parse_severity("bigelbowed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallelbowed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallelbowed score") == "high"
+    assert parse_severity("smallelbowed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longelbowed score 7.5") == "high"
+    assert parse_severity("7.5 cvss longelbowed score") == "high"
+    assert parse_severity("longelbowed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigkneed score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigkneed score") == "high"
+    assert parse_severity("bigkneed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallkneed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallkneed score") == "high"
+    assert parse_severity("smallkneed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigelbowed score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigelbowed score of 11") is None
+    assert parse_severity("the cvss bigelbowed score is documented") is None
+    assert parse_severity("cvss bigkneed score of 11") is None
+    assert parse_severity("bigelbowed score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
