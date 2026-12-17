@@ -12143,3 +12143,82 @@ def test_cvss_bigelbowed_smallelbowed_longelbowed_shortelbowed_score_forms():
     assert parse_severity("bigelbowed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+def test_cvss_bighipped_smallhipped_longhipped_shorthipped_score_forms():
+    # Regression: The bighipped, smallhipped, longhipped, shorthipped, squarehipped, roundhipped, pointedhipped, stronghipped, weakhipped, firmhipped, broadhipped, narrowhipped, heavyhipped, lighthipped, thickhipped, thinhipped, widehipped, juttinghipped, recedinghipped, prominenthipped, lanternhipped, ironhipped, steelhipped, slackhipped, bigwaisted, smallwaisted, longwaisted, shortwaisted, squarewaisted, roundwaisted, pointedwaisted, strongwaisted, weakwaisted, firmwaisted, broadwaisted, narrowwaisted, heavywaisted, lightwaisted, thickwaisted, thinwaisted, widewaisted, juttingwaisted, recedingwaisted, prominentwaisted, lanternwaisted, ironwaisted, steelwaisted,
+    # slackwaisted qualifiers recorded no severity (0 of the 24 hipped forms and
+    # 0 of the 24 waisted forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bighipped score 7.5") == "high"
+    assert parse_severity("cvss smallhipped score 7.5") == "high"
+    assert parse_severity("cvss longhipped score 7.5") == "high"
+    assert parse_severity("cvss shorthipped score 7.5") == "high"
+    assert parse_severity("cvss squarehipped score 7.5") == "high"
+    assert parse_severity("cvss roundhipped score 7.5") == "high"
+    assert parse_severity("cvss pointedhipped score 7.5") == "high"
+    assert parse_severity("cvss stronghipped score 7.5") == "high"
+    assert parse_severity("cvss weakhipped score 7.5") == "high"
+    assert parse_severity("cvss firmhipped score 7.5") == "high"
+    assert parse_severity("cvss broadhipped score 7.5") == "high"
+    assert parse_severity("cvss narrowhipped score 7.5") == "high"
+    assert parse_severity("cvss heavyhipped score 7.5") == "high"
+    assert parse_severity("cvss lighthipped score 7.5") == "high"
+    assert parse_severity("cvss thickhipped score 7.5") == "high"
+    assert parse_severity("cvss thinhipped score 7.5") == "high"
+    assert parse_severity("cvss widehipped score 7.5") == "high"
+    assert parse_severity("cvss juttinghipped score 7.5") == "high"
+    assert parse_severity("cvss recedinghipped score 7.5") == "high"
+    assert parse_severity("cvss prominenthipped score 7.5") == "high"
+    assert parse_severity("cvss lanternhipped score 7.5") == "high"
+    assert parse_severity("cvss ironhipped score 7.5") == "high"
+    assert parse_severity("cvss steelhipped score 7.5") == "high"
+    assert parse_severity("cvss slackhipped score 7.5") == "high"
+    assert parse_severity("cvss bigwaisted score 7.5") == "high"
+    assert parse_severity("cvss smallwaisted score 7.5") == "high"
+    assert parse_severity("cvss longwaisted score 7.5") == "high"
+    assert parse_severity("cvss shortwaisted score 7.5") == "high"
+    assert parse_severity("cvss squarewaisted score 7.5") == "high"
+    assert parse_severity("cvss roundwaisted score 7.5") == "high"
+    assert parse_severity("cvss pointedwaisted score 7.5") == "high"
+    assert parse_severity("cvss strongwaisted score 7.5") == "high"
+    assert parse_severity("cvss weakwaisted score 7.5") == "high"
+    assert parse_severity("cvss firmwaisted score 7.5") == "high"
+    assert parse_severity("cvss broadwaisted score 7.5") == "high"
+    assert parse_severity("cvss narrowwaisted score 7.5") == "high"
+    assert parse_severity("cvss heavywaisted score 7.5") == "high"
+    assert parse_severity("cvss lightwaisted score 7.5") == "high"
+    assert parse_severity("cvss thickwaisted score 7.5") == "high"
+    assert parse_severity("cvss thinwaisted score 7.5") == "high"
+    assert parse_severity("cvss widewaisted score 7.5") == "high"
+    assert parse_severity("cvss juttingwaisted score 7.5") == "high"
+    assert parse_severity("cvss recedingwaisted score 7.5") == "high"
+    assert parse_severity("cvss prominentwaisted score 7.5") == "high"
+    assert parse_severity("cvss lanternwaisted score 7.5") == "high"
+    assert parse_severity("cvss ironwaisted score 7.5") == "high"
+    assert parse_severity("cvss steelwaisted score 7.5") == "high"
+    assert parse_severity("cvss slackwaisted score 7.5") == "high"
+    assert parse_severity("cvss slackwaisted score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bighipped score 7.5") == "high"
+    assert parse_severity("7.5 cvss bighipped score") == "high"
+    assert parse_severity("bighipped score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallhipped score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallhipped score") == "high"
+    assert parse_severity("smallhipped score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longhipped score 7.5") == "high"
+    assert parse_severity("7.5 cvss longhipped score") == "high"
+    assert parse_severity("longhipped score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigwaisted score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigwaisted score") == "high"
+    assert parse_severity("bigwaisted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallwaisted score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallwaisted score") == "high"
+    assert parse_severity("smallwaisted score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bighipped score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bighipped score of 11") is None
+    assert parse_severity("the cvss bighipped score is documented") is None
+    assert parse_severity("cvss bigwaisted score of 11") is None
+    assert parse_severity("bighipped score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
