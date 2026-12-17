@@ -1374,6 +1374,19 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # bigbodied score 7.5") the version number's band instead of the
 # stated score's. A bare bigbodied score with no scale named still
 # records none.
+# The bigchested, smallchested, longchested, shortchested,
+# squarechested, roundchested, pointedchested, strongchested,
+# weakchested, firmchested, broadchested, narrowchested,
+# heavychested, lightchested, thickchested, thinchested,
+# widechested, juttingchested, recedingchested, prominentchested,
+# lanternchested, ironchested, steelchested and
+# slackchested qualifiers state the same band too
+# ("cvss bigbodied score 7.5" -> "cvss bigchested score 7.5",
+# "cvss slackbodied score: 9.1" -> "cvss slackchested score: 9.1"):
+# those recorded none, and with a version stated first ("cvss 3.1
+# bigchested score 7.5") the version number's band instead of the
+# stated score's. A bare bigchested score with no scale named still
+# records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1745,7 +1758,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbodied|firmbodied|broadbodied|narrowbodied"
     r"|heavybodied|lightbodied|thickbodied|thinbodied"
     r"|widebodied|juttingbodied|recedingbodied|prominentbodied"
-    r"|lanternbodied|ironbodied|steelbodied|slackbodied)\s+)?"
+    r"|lanternbodied|ironbodied|steelbodied|slackbodied"
+    r"|bigchested|smallchested|longchested|shortchested"
+    r"|squarechested|roundchested|pointedchested|strongchested"
+    r"|weakchested|firmchested|broadchested|narrowchested"
+    r"|heavychested|lightchested|thickchested|thinchested"
+    r"|widechested|juttingchested|recedingchested|prominentchested"
+    r"|lanternchested|ironchested|steelchested|slackchested)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2043,7 +2062,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbodied|firmbodied|broadbodied|narrowbodied"
     r"|heavybodied|lightbodied|thickbodied|thinbodied"
     r"|widebodied|juttingbodied|recedingbodied|prominentbodied"
-    r"|lanternbodied|ironbodied|steelbodied|slackbodied)\s+)?"
+    r"|lanternbodied|ironbodied|steelbodied|slackbodied"
+    r"|bigchested|smallchested|longchested|shortchested"
+    r"|squarechested|roundchested|pointedchested|strongchested"
+    r"|weakchested|firmchested|broadchested|narrowchested"
+    r"|heavychested|lightchested|thickchested|thinchested"
+    r"|widechested|juttingchested|recedingchested|prominentchested"
+    r"|lanternchested|ironchested|steelchested|slackchested)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2343,7 +2368,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbodied|firmbodied|broadbodied|narrowbodied"
     r"|heavybodied|lightbodied|thickbodied|thinbodied"
     r"|widebodied|juttingbodied|recedingbodied|prominentbodied"
-    r"|lanternbodied|ironbodied|steelbodied|slackbodied)\s+)?"
+    r"|lanternbodied|ironbodied|steelbodied|slackbodied"
+    r"|bigchested|smallchested|longchested|shortchested"
+    r"|squarechested|roundchested|pointedchested|strongchested"
+    r"|weakchested|firmchested|broadchested|narrowchested"
+    r"|heavychested|lightchested|thickchested|thinchested"
+    r"|widechested|juttingchested|recedingchested|prominentchested"
+    r"|lanternchested|ironchested|steelchested|slackchested)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
