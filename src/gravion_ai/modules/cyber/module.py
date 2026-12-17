@@ -1387,6 +1387,19 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # bigchested score 7.5") the version number's band instead of the
 # stated score's. A bare bigchested score with no scale named still
 # records none.
+# The bigshouldered, smallshouldered, longshouldered, shortshouldered,
+# squareshouldered, roundshouldered, pointedshouldered, strongshouldered,
+# weakshouldered, firmshouldered, broadshouldered, narrowshouldered,
+# heavyshouldered, lightshouldered, thickshouldered, thinshouldered,
+# wideshouldered, juttingshouldered, recedingshouldered, prominentshouldered,
+# lanternshouldered, ironshouldered, steelshouldered and
+# slackshouldered qualifiers state the same band too
+# ("cvss bigchested score 7.5" -> "cvss bigshouldered score 7.5",
+# "cvss slackchested score: 9.1" -> "cvss slackshouldered score: 9.1"):
+# those recorded none, and with a version stated first ("cvss 3.1
+# bigshouldered score 7.5") the version number's band instead of the
+# stated score's. A bare bigshouldered score with no scale named still
+# records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1764,7 +1777,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakchested|firmchested|broadchested|narrowchested"
     r"|heavychested|lightchested|thickchested|thinchested"
     r"|widechested|juttingchested|recedingchested|prominentchested"
-    r"|lanternchested|ironchested|steelchested|slackchested)\s+)?"
+    r"|lanternchested|ironchested|steelchested|slackchested"
+    r"|bigshouldered|smallshouldered|longshouldered|shortshouldered"
+    r"|squareshouldered|roundshouldered|pointedshouldered|strongshouldered"
+    r"|weakshouldered|firmshouldered|broadshouldered|narrowshouldered"
+    r"|heavyshouldered|lightshouldered|thickshouldered|thinshouldered"
+    r"|wideshouldered|juttingshouldered|recedingshouldered|prominentshouldered"
+    r"|lanternshouldered|ironshouldered|steelshouldered|slackshouldered)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2068,7 +2087,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakchested|firmchested|broadchested|narrowchested"
     r"|heavychested|lightchested|thickchested|thinchested"
     r"|widechested|juttingchested|recedingchested|prominentchested"
-    r"|lanternchested|ironchested|steelchested|slackchested)\s+)?"
+    r"|lanternchested|ironchested|steelchested|slackchested"
+    r"|bigshouldered|smallshouldered|longshouldered|shortshouldered"
+    r"|squareshouldered|roundshouldered|pointedshouldered|strongshouldered"
+    r"|weakshouldered|firmshouldered|broadshouldered|narrowshouldered"
+    r"|heavyshouldered|lightshouldered|thickshouldered|thinshouldered"
+    r"|wideshouldered|juttingshouldered|recedingshouldered|prominentshouldered"
+    r"|lanternshouldered|ironshouldered|steelshouldered|slackshouldered)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2374,7 +2399,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakchested|firmchested|broadchested|narrowchested"
     r"|heavychested|lightchested|thickchested|thinchested"
     r"|widechested|juttingchested|recedingchested|prominentchested"
-    r"|lanternchested|ironchested|steelchested|slackchested)\s+)?"
+    r"|lanternchested|ironchested|steelchested|slackchested"
+    r"|bigshouldered|smallshouldered|longshouldered|shortshouldered"
+    r"|squareshouldered|roundshouldered|pointedshouldered|strongshouldered"
+    r"|weakshouldered|firmshouldered|broadshouldered|narrowshouldered"
+    r"|heavyshouldered|lightshouldered|thickshouldered|thinshouldered"
+    r"|wideshouldered|juttingshouldered|recedingshouldered|prominentshouldered"
+    r"|lanternshouldered|ironshouldered|steelshouldered|slackshouldered)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

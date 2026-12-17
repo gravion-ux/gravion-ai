@@ -11095,3 +11095,56 @@ def test_cvss_bigchested_smallchested_longchested_shortchested_score_forms():
     assert parse_severity("bigchested score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+def test_cvss_bigshouldered_smallshouldered_longshouldered_shortshouldered_score_forms():
+    # Regression: The bigshouldered, smallshouldered, longshouldered, shortshouldered, squareshouldered, roundshouldered, pointedshouldered, strongshouldered, weakshouldered, firmshouldered, broadshouldered, narrowshouldered, heavyshouldered, lightshouldered, thickshouldered, thinshouldered, wideshouldered, juttingshouldered, recedingshouldered, prominentshouldered, lanternshouldered, ironshouldered, steelshouldered,
+    # slackshouldered qualifiers recorded no severity, and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigshouldered score 7.5") == "high"
+    assert parse_severity("cvss smallshouldered score 7.5") == "high"
+    assert parse_severity("cvss longshouldered score 7.5") == "high"
+    assert parse_severity("cvss shortshouldered score 7.5") == "high"
+    assert parse_severity("cvss squareshouldered score 7.5") == "high"
+    assert parse_severity("cvss roundshouldered score 7.5") == "high"
+    assert parse_severity("cvss pointedshouldered score 7.5") == "high"
+    assert parse_severity("cvss strongshouldered score 7.5") == "high"
+    assert parse_severity("cvss weakshouldered score 7.5") == "high"
+    assert parse_severity("cvss firmshouldered score 7.5") == "high"
+    assert parse_severity("cvss broadshouldered score 7.5") == "high"
+    assert parse_severity("cvss narrowshouldered score 7.5") == "high"
+    assert parse_severity("cvss heavyshouldered score 7.5") == "high"
+    assert parse_severity("cvss lightshouldered score 7.5") == "high"
+    assert parse_severity("cvss thickshouldered score 7.5") == "high"
+    assert parse_severity("cvss thinshouldered score 7.5") == "high"
+    assert parse_severity("cvss wideshouldered score 7.5") == "high"
+    assert parse_severity("cvss juttingshouldered score 7.5") == "high"
+    assert parse_severity("cvss recedingshouldered score 7.5") == "high"
+    assert parse_severity("cvss prominentshouldered score 7.5") == "high"
+    assert parse_severity("cvss lanternshouldered score 7.5") == "high"
+    assert parse_severity("cvss ironshouldered score 7.5") == "high"
+    assert parse_severity("cvss steelshouldered score 7.5") == "high"
+    assert parse_severity("cvss slackshouldered score 7.5") == "high"
+    assert parse_severity("cvss slackshouldered score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigshouldered score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigshouldered score") == "high"
+    assert parse_severity("bigshouldered score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallshouldered score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallshouldered score") == "high"
+    assert parse_severity("smallshouldered score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longshouldered score 7.5") == "high"
+    assert parse_severity("7.5 cvss longshouldered score") == "high"
+    assert parse_severity("longshouldered score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shortshouldered score 7.5") == "high"
+    assert parse_severity("7.5 cvss shortshouldered score") == "high"
+    assert parse_severity("shortshouldered score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 squareshouldered score 7.5") == "high"
+    assert parse_severity("7.5 cvss squareshouldered score") == "high"
+    assert parse_severity("squareshouldered score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigshouldered score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigshouldered score of 11") is None
+    assert parse_severity("the cvss bigshouldered score is documented") is None
+    assert parse_severity("bigshouldered score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
