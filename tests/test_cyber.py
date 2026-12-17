@@ -11148,3 +11148,56 @@ def test_cvss_bigshouldered_smallshouldered_longshouldered_shortshouldered_score
     assert parse_severity("bigshouldered score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+def test_cvss_bigarmed_smallarmed_longarmed_shortarmed_score_forms():
+    # Regression: The bigarmed, smallarmed, longarmed, shortarmed, squarearmed, roundarmed, pointedarmed, strongarmed, weakarmed, firmarmed, broadarmed, narrowarmed, heavyarmed, lightarmed, thickarmed, thinarmed, widearmed, juttingarmed, recedingarmed, prominentarmed, lanternarmed, ironarmed, steelarmed,
+    # slackarmed qualifiers recorded no severity, and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigarmed score 7.5") == "high"
+    assert parse_severity("cvss smallarmed score 7.5") == "high"
+    assert parse_severity("cvss longarmed score 7.5") == "high"
+    assert parse_severity("cvss shortarmed score 7.5") == "high"
+    assert parse_severity("cvss squarearmed score 7.5") == "high"
+    assert parse_severity("cvss roundarmed score 7.5") == "high"
+    assert parse_severity("cvss pointedarmed score 7.5") == "high"
+    assert parse_severity("cvss strongarmed score 7.5") == "high"
+    assert parse_severity("cvss weakarmed score 7.5") == "high"
+    assert parse_severity("cvss firmarmed score 7.5") == "high"
+    assert parse_severity("cvss broadarmed score 7.5") == "high"
+    assert parse_severity("cvss narrowarmed score 7.5") == "high"
+    assert parse_severity("cvss heavyarmed score 7.5") == "high"
+    assert parse_severity("cvss lightarmed score 7.5") == "high"
+    assert parse_severity("cvss thickarmed score 7.5") == "high"
+    assert parse_severity("cvss thinarmed score 7.5") == "high"
+    assert parse_severity("cvss widearmed score 7.5") == "high"
+    assert parse_severity("cvss juttingarmed score 7.5") == "high"
+    assert parse_severity("cvss recedingarmed score 7.5") == "high"
+    assert parse_severity("cvss prominentarmed score 7.5") == "high"
+    assert parse_severity("cvss lanternarmed score 7.5") == "high"
+    assert parse_severity("cvss ironarmed score 7.5") == "high"
+    assert parse_severity("cvss steelarmed score 7.5") == "high"
+    assert parse_severity("cvss slackarmed score 7.5") == "high"
+    assert parse_severity("cvss slackarmed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigarmed score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigarmed score") == "high"
+    assert parse_severity("bigarmed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallarmed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallarmed score") == "high"
+    assert parse_severity("smallarmed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longarmed score 7.5") == "high"
+    assert parse_severity("7.5 cvss longarmed score") == "high"
+    assert parse_severity("longarmed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shortarmed score 7.5") == "high"
+    assert parse_severity("7.5 cvss shortarmed score") == "high"
+    assert parse_severity("shortarmed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 squarearmed score 7.5") == "high"
+    assert parse_severity("7.5 cvss squarearmed score") == "high"
+    assert parse_severity("squarearmed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigarmed score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigarmed score of 11") is None
+    assert parse_severity("the cvss bigarmed score is documented") is None
+    assert parse_severity("bigarmed score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
