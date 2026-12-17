@@ -12470,3 +12470,86 @@ def test_cvss_bigshinned_smallshinned_longshinned_shortshinned_score_forms():
     assert parse_severity("bigshinned score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigsoled_smallsoled_longsoled_shortsoled_score_forms():
+    # Regression: The bigsoled, smallsoled, longsoled, shortsoled, squaresoled, roundsoled, pointedsoled, strongsoled, weaksoled, firmsoled, broadsoled, narrowsoled, heavysoled, lightsoled, thicksoled, thinsoled, widesoled, juttingsoled, recedingsoled, prominentsoled, lanternsoled, ironsoled, steelsoled, slacksoled, bigpalmed, smallpalmed, longpalmed, shortpalmed, squarepalmed, roundpalmed, pointedpalmed, strongpalmed, weakpalmed, firmpalmed, broadpalmed, narrowpalmed, heavypalmed, lightpalmed, thickpalmed, thinpalmed, widepalmed, juttingpalmed, recedingpalmed, prominentpalmed, lanternpalmed, ironpalmed, steelpalmed,
+    # slackpalmed qualifiers recorded no severity (0 of the 24 soled forms and
+    # 0 of the 24 palmed forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigsoled score 7.5") == "high"
+    assert parse_severity("cvss smallsoled score 7.5") == "high"
+    assert parse_severity("cvss longsoled score 7.5") == "high"
+    assert parse_severity("cvss shortsoled score 7.5") == "high"
+    assert parse_severity("cvss squaresoled score 7.5") == "high"
+    assert parse_severity("cvss roundsoled score 7.5") == "high"
+    assert parse_severity("cvss pointedsoled score 7.5") == "high"
+    assert parse_severity("cvss strongsoled score 7.5") == "high"
+    assert parse_severity("cvss weaksoled score 7.5") == "high"
+    assert parse_severity("cvss firmsoled score 7.5") == "high"
+    assert parse_severity("cvss broadsoled score 7.5") == "high"
+    assert parse_severity("cvss narrowsoled score 7.5") == "high"
+    assert parse_severity("cvss heavysoled score 7.5") == "high"
+    assert parse_severity("cvss lightsoled score 7.5") == "high"
+    assert parse_severity("cvss thicksoled score 7.5") == "high"
+    assert parse_severity("cvss thinsoled score 7.5") == "high"
+    assert parse_severity("cvss widesoled score 7.5") == "high"
+    assert parse_severity("cvss juttingsoled score 7.5") == "high"
+    assert parse_severity("cvss recedingsoled score 7.5") == "high"
+    assert parse_severity("cvss prominentsoled score 7.5") == "high"
+    assert parse_severity("cvss lanternsoled score 7.5") == "high"
+    assert parse_severity("cvss ironsoled score 7.5") == "high"
+    assert parse_severity("cvss steelsoled score 7.5") == "high"
+    assert parse_severity("cvss slacksoled score 7.5") == "high"
+    assert parse_severity("cvss bigpalmed score 7.5") == "high"
+    assert parse_severity("cvss smallpalmed score 7.5") == "high"
+    assert parse_severity("cvss longpalmed score 7.5") == "high"
+    assert parse_severity("cvss shortpalmed score 7.5") == "high"
+    assert parse_severity("cvss squarepalmed score 7.5") == "high"
+    assert parse_severity("cvss roundpalmed score 7.5") == "high"
+    assert parse_severity("cvss pointedpalmed score 7.5") == "high"
+    assert parse_severity("cvss strongpalmed score 7.5") == "high"
+    assert parse_severity("cvss weakpalmed score 7.5") == "high"
+    assert parse_severity("cvss firmpalmed score 7.5") == "high"
+    assert parse_severity("cvss broadpalmed score 7.5") == "high"
+    assert parse_severity("cvss narrowpalmed score 7.5") == "high"
+    assert parse_severity("cvss heavypalmed score 7.5") == "high"
+    assert parse_severity("cvss lightpalmed score 7.5") == "high"
+    assert parse_severity("cvss thickpalmed score 7.5") == "high"
+    assert parse_severity("cvss thinpalmed score 7.5") == "high"
+    assert parse_severity("cvss widepalmed score 7.5") == "high"
+    assert parse_severity("cvss juttingpalmed score 7.5") == "high"
+    assert parse_severity("cvss recedingpalmed score 7.5") == "high"
+    assert parse_severity("cvss prominentpalmed score 7.5") == "high"
+    assert parse_severity("cvss lanternpalmed score 7.5") == "high"
+    assert parse_severity("cvss ironpalmed score 7.5") == "high"
+    assert parse_severity("cvss steelpalmed score 7.5") == "high"
+    assert parse_severity("cvss slackpalmed score 7.5") == "high"
+    assert parse_severity("cvss slackpalmed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigsoled score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigsoled score") == "high"
+    assert parse_severity("bigsoled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallsoled score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallsoled score") == "high"
+    assert parse_severity("smallsoled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longsoled score 7.5") == "high"
+    assert parse_severity("7.5 cvss longsoled score") == "high"
+    assert parse_severity("longsoled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigpalmed score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigpalmed score") == "high"
+    assert parse_severity("bigpalmed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallpalmed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallpalmed score") == "high"
+    assert parse_severity("smallpalmed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longpalmed score 7.5") == "high"
+    assert parse_severity("7.5 cvss longpalmed score") == "high"
+    assert parse_severity("longpalmed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigsoled score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigsoled score of 11") is None
+    assert parse_severity("the cvss bigsoled score is documented") is None
+    assert parse_severity("cvss bigpalmed score of 11") is None
+    assert parse_severity("bigsoled score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
