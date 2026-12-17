@@ -11254,3 +11254,56 @@ def test_cvss_biglegged_smalllegged_longlegged_shortlegged_score_forms():
     assert parse_severity("biglegged score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+def test_cvss_bighearted_smallhearted_longhearted_shorthearted_score_forms():
+    # Regression: The bighearted, smallhearted, longhearted, shorthearted, squarehearted, roundhearted, pointedhearted, stronghearted, weakhearted, firmhearted, broadhearted, narrowhearted, heavyhearted, lighthearted, thickhearted, thinhearted, widehearted, juttinghearted, recedinghearted, prominenthearted, lanternhearted, ironhearted, steelhearted,
+    # slackhearted qualifiers recorded no severity, and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bighearted score 7.5") == "high"
+    assert parse_severity("cvss smallhearted score 7.5") == "high"
+    assert parse_severity("cvss longhearted score 7.5") == "high"
+    assert parse_severity("cvss shorthearted score 7.5") == "high"
+    assert parse_severity("cvss squarehearted score 7.5") == "high"
+    assert parse_severity("cvss roundhearted score 7.5") == "high"
+    assert parse_severity("cvss pointedhearted score 7.5") == "high"
+    assert parse_severity("cvss stronghearted score 7.5") == "high"
+    assert parse_severity("cvss weakhearted score 7.5") == "high"
+    assert parse_severity("cvss firmhearted score 7.5") == "high"
+    assert parse_severity("cvss broadhearted score 7.5") == "high"
+    assert parse_severity("cvss narrowhearted score 7.5") == "high"
+    assert parse_severity("cvss heavyhearted score 7.5") == "high"
+    assert parse_severity("cvss lighthearted score 7.5") == "high"
+    assert parse_severity("cvss thickhearted score 7.5") == "high"
+    assert parse_severity("cvss thinhearted score 7.5") == "high"
+    assert parse_severity("cvss widehearted score 7.5") == "high"
+    assert parse_severity("cvss juttinghearted score 7.5") == "high"
+    assert parse_severity("cvss recedinghearted score 7.5") == "high"
+    assert parse_severity("cvss prominenthearted score 7.5") == "high"
+    assert parse_severity("cvss lanternhearted score 7.5") == "high"
+    assert parse_severity("cvss ironhearted score 7.5") == "high"
+    assert parse_severity("cvss steelhearted score 7.5") == "high"
+    assert parse_severity("cvss slackhearted score 7.5") == "high"
+    assert parse_severity("cvss slackhearted score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bighearted score 7.5") == "high"
+    assert parse_severity("7.5 cvss bighearted score") == "high"
+    assert parse_severity("bighearted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallhearted score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallhearted score") == "high"
+    assert parse_severity("smallhearted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longhearted score 7.5") == "high"
+    assert parse_severity("7.5 cvss longhearted score") == "high"
+    assert parse_severity("longhearted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shorthearted score 7.5") == "high"
+    assert parse_severity("7.5 cvss shorthearted score") == "high"
+    assert parse_severity("shorthearted score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 squarehearted score 7.5") == "high"
+    assert parse_severity("7.5 cvss squarehearted score") == "high"
+    assert parse_severity("squarehearted score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bighearted score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bighearted score of 11") is None
+    assert parse_severity("the cvss bighearted score is documented") is None
+    assert parse_severity("bighearted score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
