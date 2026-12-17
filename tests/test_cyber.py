@@ -11307,3 +11307,57 @@ def test_cvss_bighearted_smallhearted_longhearted_shorthearted_score_forms():
     assert parse_severity("bighearted score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bighanded_smallhanded_longhanded_shorthanded_score_forms():
+    # Regression: The bighanded, smallhanded, longhanded, shorthanded, squarehanded, roundhanded, pointedhanded, stronghanded, weakhanded, firmhanded, broadhanded, narrowhanded, heavyhanded, lighthanded, thickhanded, thinhanded, widehanded, juttinghanded, recedinghanded, prominenthanded, lanternhanded, ironhanded, steelhanded, slackhanded,
+    # qualifiers recorded no severity, and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bighanded score 7.5") == "high"
+    assert parse_severity("cvss smallhanded score 7.5") == "high"
+    assert parse_severity("cvss longhanded score 7.5") == "high"
+    assert parse_severity("cvss shorthanded score 7.5") == "high"
+    assert parse_severity("cvss squarehanded score 7.5") == "high"
+    assert parse_severity("cvss roundhanded score 7.5") == "high"
+    assert parse_severity("cvss pointedhanded score 7.5") == "high"
+    assert parse_severity("cvss stronghanded score 7.5") == "high"
+    assert parse_severity("cvss weakhanded score 7.5") == "high"
+    assert parse_severity("cvss firmhanded score 7.5") == "high"
+    assert parse_severity("cvss broadhanded score 7.5") == "high"
+    assert parse_severity("cvss narrowhanded score 7.5") == "high"
+    assert parse_severity("cvss heavyhanded score 7.5") == "high"
+    assert parse_severity("cvss lighthanded score 7.5") == "high"
+    assert parse_severity("cvss thickhanded score 7.5") == "high"
+    assert parse_severity("cvss thinhanded score 7.5") == "high"
+    assert parse_severity("cvss widehanded score 7.5") == "high"
+    assert parse_severity("cvss juttinghanded score 7.5") == "high"
+    assert parse_severity("cvss recedinghanded score 7.5") == "high"
+    assert parse_severity("cvss prominenthanded score 7.5") == "high"
+    assert parse_severity("cvss lanternhanded score 7.5") == "high"
+    assert parse_severity("cvss ironhanded score 7.5") == "high"
+    assert parse_severity("cvss steelhanded score 7.5") == "high"
+    assert parse_severity("cvss slackhanded score 7.5") == "high"
+    assert parse_severity("cvss slackhanded score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bighanded score 7.5") == "high"
+    assert parse_severity("7.5 cvss bighanded score") == "high"
+    assert parse_severity("bighanded score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallhanded score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallhanded score") == "high"
+    assert parse_severity("smallhanded score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longhanded score 7.5") == "high"
+    assert parse_severity("7.5 cvss longhanded score") == "high"
+    assert parse_severity("longhanded score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shorthanded score 7.5") == "high"
+    assert parse_severity("7.5 cvss shorthanded score") == "high"
+    assert parse_severity("shorthanded score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 squarehanded score 7.5") == "high"
+    assert parse_severity("7.5 cvss squarehanded score") == "high"
+    assert parse_severity("squarehanded score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bighanded score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bighanded score of 11") is None
+    assert parse_severity("the cvss bighanded score is documented") is None
+    assert parse_severity("bighanded score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

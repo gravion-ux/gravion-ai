@@ -1439,6 +1439,19 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # bighearted score 7.5") the version number's band instead of the
 # stated score's. A bare bighearted score with no scale named still
 # records none.
+# The bighanded, smallhanded, longhanded, shorthanded,
+# squarehanded, roundhanded, pointedhanded, stronghanded,
+# weakhanded, firmhanded, broadhanded, narrowhanded, heavyhanded,
+# lighthanded, thickhanded, thinhanded, widehanded, juttinghanded,
+# recedinghanded, prominenthanded, lanternhanded, ironhanded,
+# steelhanded, slackhanded
+# qualifiers state the same band too
+# ("cvss bighearted score 7.5" -> "cvss bighanded score 7.5",
+# "cvss slackhearted score: 9.1" -> "cvss slackhanded score: 9.1"):
+# those recorded none, and with a version stated first ("cvss 3.1
+# bighanded score 7.5") the version number's band instead of the
+# stated score's. A bare bighanded score with no scale named still
+# records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1840,7 +1853,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakhearted|firmhearted|broadhearted|narrowhearted"
     r"|heavyhearted|lighthearted|thickhearted|thinhearted"
     r"|widehearted|juttinghearted|recedinghearted|prominenthearted"
-    r"|lanternhearted|ironhearted|steelhearted|slackhearted)\s+)?"
+    r"|lanternhearted|ironhearted|steelhearted|slackhearted"
+    r"|bighanded|smallhanded|longhanded|shorthanded"
+    r"|squarehanded|roundhanded|pointedhanded|stronghanded"
+    r"|weakhanded|firmhanded|broadhanded|narrowhanded"
+    r"|heavyhanded|lighthanded|thickhanded|thinhanded"
+    r"|widehanded|juttinghanded|recedinghanded|prominenthanded"
+    r"|lanternhanded|ironhanded|steelhanded|slackhanded)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2168,7 +2187,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakhearted|firmhearted|broadhearted|narrowhearted"
     r"|heavyhearted|lighthearted|thickhearted|thinhearted"
     r"|widehearted|juttinghearted|recedinghearted|prominenthearted"
-    r"|lanternhearted|ironhearted|steelhearted|slackhearted)\s+)?"
+    r"|lanternhearted|ironhearted|steelhearted|slackhearted"
+    r"|bighanded|smallhanded|longhanded|shorthanded"
+    r"|squarehanded|roundhanded|pointedhanded|stronghanded"
+    r"|weakhanded|firmhanded|broadhanded|narrowhanded"
+    r"|heavyhanded|lighthanded|thickhanded|thinhanded"
+    r"|widehanded|juttinghanded|recedinghanded|prominenthanded"
+    r"|lanternhanded|ironhanded|steelhanded|slackhanded)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2498,7 +2523,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakhearted|firmhearted|broadhearted|narrowhearted"
     r"|heavyhearted|lighthearted|thickhearted|thinhearted"
     r"|widehearted|juttinghearted|recedinghearted|prominenthearted"
-    r"|lanternhearted|ironhearted|steelhearted|slackhearted)\s+)?"
+    r"|lanternhearted|ironhearted|steelhearted|slackhearted"
+    r"|bighanded|smallhanded|longhanded|shorthanded"
+    r"|squarehanded|roundhanded|pointedhanded|stronghanded"
+    r"|weakhanded|firmhanded|broadhanded|narrowhanded"
+    r"|heavyhanded|lighthanded|thickhanded|thinhanded"
+    r"|widehanded|juttinghanded|recedinghanded|prominenthanded"
+    r"|lanternhanded|ironhanded|steelhanded|slackhanded)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
