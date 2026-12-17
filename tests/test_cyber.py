@@ -12764,3 +12764,85 @@ def test_cvss_bigveined_smallveined_longveined_shortveined_score_forms():
     assert parse_severity("bigveined score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigtendoned_smalltendoned_longtendoned_shorttendoned_score_forms():
+    # Regression: The bigtendoned, smalltendoned, longtendoned, shorttendoned, squaretendoned, roundtendoned, pointedtendoned, strongtendoned, weaktendoned, firmtendoned, broadtendoned, narrowtendoned, heavytendoned, lighttendoned, thicktendoned, thintendoned, widetendoned, juttingtendoned, recedingtendoned, prominenttendoned, lanterntendoned, irontendoned, steeltendoned, slacktendoned, bignerved, smallnerved, longnerved, shortnerved, squarenerved, roundnerved, pointednerved, strongnerved, weaknerved, firmnerved, broadnerved, narrownerved, heavynerved, lightnerved, thicknerved, thinnerved, widenerved, juttingnerved, recedingnerved, prominentnerved, lanternnerved, ironnerved, steelnerved, slacknerved qualifiers recorded no severity (0 of the 24 tendoned forms and
+    # 0 of the 24 nerved forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigtendoned score 7.5") == "high"
+    assert parse_severity("cvss smalltendoned score 7.5") == "high"
+    assert parse_severity("cvss longtendoned score 7.5") == "high"
+    assert parse_severity("cvss shorttendoned score 7.5") == "high"
+    assert parse_severity("cvss squaretendoned score 7.5") == "high"
+    assert parse_severity("cvss roundtendoned score 7.5") == "high"
+    assert parse_severity("cvss pointedtendoned score 7.5") == "high"
+    assert parse_severity("cvss strongtendoned score 7.5") == "high"
+    assert parse_severity("cvss weaktendoned score 7.5") == "high"
+    assert parse_severity("cvss firmtendoned score 7.5") == "high"
+    assert parse_severity("cvss broadtendoned score 7.5") == "high"
+    assert parse_severity("cvss narrowtendoned score 7.5") == "high"
+    assert parse_severity("cvss heavytendoned score 7.5") == "high"
+    assert parse_severity("cvss lighttendoned score 7.5") == "high"
+    assert parse_severity("cvss thicktendoned score 7.5") == "high"
+    assert parse_severity("cvss thintendoned score 7.5") == "high"
+    assert parse_severity("cvss widetendoned score 7.5") == "high"
+    assert parse_severity("cvss juttingtendoned score 7.5") == "high"
+    assert parse_severity("cvss recedingtendoned score 7.5") == "high"
+    assert parse_severity("cvss prominenttendoned score 7.5") == "high"
+    assert parse_severity("cvss lanterntendoned score 7.5") == "high"
+    assert parse_severity("cvss irontendoned score 7.5") == "high"
+    assert parse_severity("cvss steeltendoned score 7.5") == "high"
+    assert parse_severity("cvss slacktendoned score 7.5") == "high"
+    assert parse_severity("cvss bignerved score 7.5") == "high"
+    assert parse_severity("cvss smallnerved score 7.5") == "high"
+    assert parse_severity("cvss longnerved score 7.5") == "high"
+    assert parse_severity("cvss shortnerved score 7.5") == "high"
+    assert parse_severity("cvss squarenerved score 7.5") == "high"
+    assert parse_severity("cvss roundnerved score 7.5") == "high"
+    assert parse_severity("cvss pointednerved score 7.5") == "high"
+    assert parse_severity("cvss strongnerved score 7.5") == "high"
+    assert parse_severity("cvss weaknerved score 7.5") == "high"
+    assert parse_severity("cvss firmnerved score 7.5") == "high"
+    assert parse_severity("cvss broadnerved score 7.5") == "high"
+    assert parse_severity("cvss narrownerved score 7.5") == "high"
+    assert parse_severity("cvss heavynerved score 7.5") == "high"
+    assert parse_severity("cvss lightnerved score 7.5") == "high"
+    assert parse_severity("cvss thicknerved score 7.5") == "high"
+    assert parse_severity("cvss thinnerved score 7.5") == "high"
+    assert parse_severity("cvss widenerved score 7.5") == "high"
+    assert parse_severity("cvss juttingnerved score 7.5") == "high"
+    assert parse_severity("cvss recedingnerved score 7.5") == "high"
+    assert parse_severity("cvss prominentnerved score 7.5") == "high"
+    assert parse_severity("cvss lanternnerved score 7.5") == "high"
+    assert parse_severity("cvss ironnerved score 7.5") == "high"
+    assert parse_severity("cvss steelnerved score 7.5") == "high"
+    assert parse_severity("cvss slacknerved score 7.5") == "high"
+    assert parse_severity("cvss slacknerved score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigtendoned score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigtendoned score") == "high"
+    assert parse_severity("bigtendoned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smalltendoned score 7.5") == "high"
+    assert parse_severity("7.5 cvss smalltendoned score") == "high"
+    assert parse_severity("smalltendoned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longtendoned score 7.5") == "high"
+    assert parse_severity("7.5 cvss longtendoned score") == "high"
+    assert parse_severity("longtendoned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bignerved score 7.5") == "high"
+    assert parse_severity("7.5 cvss bignerved score") == "high"
+    assert parse_severity("bignerved score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallnerved score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallnerved score") == "high"
+    assert parse_severity("smallnerved score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longnerved score 7.5") == "high"
+    assert parse_severity("7.5 cvss longnerved score") == "high"
+    assert parse_severity("longnerved score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigtendoned score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigtendoned score of 11") is None
+    assert parse_severity("the cvss bigtendoned score is documented") is None
+    assert parse_severity("cvss bignerved score of 11") is None
+    assert parse_severity("bigtendoned score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
