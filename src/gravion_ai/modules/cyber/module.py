@@ -1680,6 +1680,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigtendoned score 7.5") the version number's band
 # instead of the stated score's. A bare bigtendoned score with no
 # scale named still records none.
+# The bigarteried, smallarteried, longarteried, shortarteried, squarearteried, roundarteried, pointedarteried, strongarteried, weakarteried, firmarteried, broadarteried, narrowarteried, heavyarteried, lightarteried, thickarteried, thinarteried, widearteried, juttingarteried, recedingarteried, prominentarteried, lanternarteried, ironarteried, steelarteried, slackarteried, bigligamented, smallligamented, longligamented, shortligamented, squareligamented, roundligamented, pointedligamented, strongligamented, weakligamented, firmligamented, broadligamented, narrowligamented, heavyligamented, lightligamented, thickligamented, thinligamented, wideligamented, juttingligamented, recedingligamented, prominentligamented, lanternligamented, ironligamented, steelligamented,
+# slackligamented
+# qualifiers state the same band too
+# ("cvss slacknerved score 7.5" -> "cvss bigarteried score 7.5",
+# "cvss slacknerved score: 9.1" -> "cvss slackligamented score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigarteried score 7.5") the version number's band
+# instead of the stated score's. A bare bigarteried score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2285,7 +2294,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaknerved|firmnerved|broadnerved|narrownerved"
     r"|heavynerved|lightnerved|thicknerved|thinnerved"
     r"|widenerved|juttingnerved|recedingnerved|prominentnerved"
-    r"|lanternnerved|ironnerved|steelnerved|slacknerved)\s+)?"
+    r"|lanternnerved|ironnerved|steelnerved|slacknerved"
+    r"|bigarteried|smallarteried|longarteried|shortarteried"
+    r"|squarearteried|roundarteried|pointedarteried|strongarteried"
+    r"|weakarteried|firmarteried|broadarteried|narrowarteried"
+    r"|heavyarteried|lightarteried|thickarteried|thinarteried"
+    r"|widearteried|juttingarteried|recedingarteried|prominentarteried"
+    r"|lanternarteried|ironarteried|steelarteried|slackarteried"
+    r"|bigligamented|smallligamented|longligamented|shortligamented"
+    r"|squareligamented|roundligamented|pointedligamented|strongligamented"
+    r"|weakligamented|firmligamented|broadligamented|narrowligamented"
+    r"|heavyligamented|lightligamented|thickligamented|thinligamented"
+    r"|wideligamented|juttingligamented|recedingligamented|prominentligamented"
+    r"|lanternligamented|ironligamented|steelligamented|slackligamented)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2817,7 +2838,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaknerved|firmnerved|broadnerved|narrownerved"
     r"|heavynerved|lightnerved|thicknerved|thinnerved"
     r"|widenerved|juttingnerved|recedingnerved|prominentnerved"
-    r"|lanternnerved|ironnerved|steelnerved|slacknerved)\s+)?"
+    r"|lanternnerved|ironnerved|steelnerved|slacknerved"
+    r"|bigarteried|smallarteried|longarteried|shortarteried"
+    r"|squarearteried|roundarteried|pointedarteried|strongarteried"
+    r"|weakarteried|firmarteried|broadarteried|narrowarteried"
+    r"|heavyarteried|lightarteried|thickarteried|thinarteried"
+    r"|widearteried|juttingarteried|recedingarteried|prominentarteried"
+    r"|lanternarteried|ironarteried|steelarteried|slackarteried"
+    r"|bigligamented|smallligamented|longligamented|shortligamented"
+    r"|squareligamented|roundligamented|pointedligamented|strongligamented"
+    r"|weakligamented|firmligamented|broadligamented|narrowligamented"
+    r"|heavyligamented|lightligamented|thickligamented|thinligamented"
+    r"|wideligamented|juttingligamented|recedingligamented|prominentligamented"
+    r"|lanternligamented|ironligamented|steelligamented|slackligamented)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3351,7 +3384,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaknerved|firmnerved|broadnerved|narrownerved"
     r"|heavynerved|lightnerved|thicknerved|thinnerved"
     r"|widenerved|juttingnerved|recedingnerved|prominentnerved"
-    r"|lanternnerved|ironnerved|steelnerved|slacknerved)\s+)?"
+    r"|lanternnerved|ironnerved|steelnerved|slacknerved"
+    r"|bigarteried|smallarteried|longarteried|shortarteried"
+    r"|squarearteried|roundarteried|pointedarteried|strongarteried"
+    r"|weakarteried|firmarteried|broadarteried|narrowarteried"
+    r"|heavyarteried|lightarteried|thickarteried|thinarteried"
+    r"|widearteried|juttingarteried|recedingarteried|prominentarteried"
+    r"|lanternarteried|ironarteried|steelarteried|slackarteried"
+    r"|bigligamented|smallligamented|longligamented|shortligamented"
+    r"|squareligamented|roundligamented|pointedligamented|strongligamented"
+    r"|weakligamented|firmligamented|broadligamented|narrowligamented"
+    r"|heavyligamented|lightligamented|thickligamented|thinligamented"
+    r"|wideligamented|juttingligamented|recedingligamented|prominentligamented"
+    r"|lanternligamented|ironligamented|steelligamented|slackligamented)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

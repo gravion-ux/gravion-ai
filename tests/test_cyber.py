@@ -12846,3 +12846,85 @@ def test_cvss_bigtendoned_smalltendoned_longtendoned_shorttendoned_score_forms()
     assert parse_severity("bigtendoned score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigarteried_smallarteried_longarteried_shortarteried_score_forms():
+    # Regression: The bigarteried, smallarteried, longarteried, shortarteried, squarearteried, roundarteried, pointedarteried, strongarteried, weakarteried, firmarteried, broadarteried, narrowarteried, heavyarteried, lightarteried, thickarteried, thinarteried, widearteried, juttingarteried, recedingarteried, prominentarteried, lanternarteried, ironarteried, steelarteried, slackarteried, bigligamented, smallligamented, longligamented, shortligamented, squareligamented, roundligamented, pointedligamented, strongligamented, weakligamented, firmligamented, broadligamented, narrowligamented, heavyligamented, lightligamented, thickligamented, thinligamented, wideligamented, juttingligamented, recedingligamented, prominentligamented, lanternligamented, ironligamented, steelligamented, slackligamented qualifiers recorded no severity (0 of the 24 arteried forms and
+    # 0 of the 24 ligamented forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigarteried score 7.5") == "high"
+    assert parse_severity("cvss smallarteried score 7.5") == "high"
+    assert parse_severity("cvss longarteried score 7.5") == "high"
+    assert parse_severity("cvss shortarteried score 7.5") == "high"
+    assert parse_severity("cvss squarearteried score 7.5") == "high"
+    assert parse_severity("cvss roundarteried score 7.5") == "high"
+    assert parse_severity("cvss pointedarteried score 7.5") == "high"
+    assert parse_severity("cvss strongarteried score 7.5") == "high"
+    assert parse_severity("cvss weakarteried score 7.5") == "high"
+    assert parse_severity("cvss firmarteried score 7.5") == "high"
+    assert parse_severity("cvss broadarteried score 7.5") == "high"
+    assert parse_severity("cvss narrowarteried score 7.5") == "high"
+    assert parse_severity("cvss heavyarteried score 7.5") == "high"
+    assert parse_severity("cvss lightarteried score 7.5") == "high"
+    assert parse_severity("cvss thickarteried score 7.5") == "high"
+    assert parse_severity("cvss thinarteried score 7.5") == "high"
+    assert parse_severity("cvss widearteried score 7.5") == "high"
+    assert parse_severity("cvss juttingarteried score 7.5") == "high"
+    assert parse_severity("cvss recedingarteried score 7.5") == "high"
+    assert parse_severity("cvss prominentarteried score 7.5") == "high"
+    assert parse_severity("cvss lanternarteried score 7.5") == "high"
+    assert parse_severity("cvss ironarteried score 7.5") == "high"
+    assert parse_severity("cvss steelarteried score 7.5") == "high"
+    assert parse_severity("cvss slackarteried score 7.5") == "high"
+    assert parse_severity("cvss bigligamented score 7.5") == "high"
+    assert parse_severity("cvss smallligamented score 7.5") == "high"
+    assert parse_severity("cvss longligamented score 7.5") == "high"
+    assert parse_severity("cvss shortligamented score 7.5") == "high"
+    assert parse_severity("cvss squareligamented score 7.5") == "high"
+    assert parse_severity("cvss roundligamented score 7.5") == "high"
+    assert parse_severity("cvss pointedligamented score 7.5") == "high"
+    assert parse_severity("cvss strongligamented score 7.5") == "high"
+    assert parse_severity("cvss weakligamented score 7.5") == "high"
+    assert parse_severity("cvss firmligamented score 7.5") == "high"
+    assert parse_severity("cvss broadligamented score 7.5") == "high"
+    assert parse_severity("cvss narrowligamented score 7.5") == "high"
+    assert parse_severity("cvss heavyligamented score 7.5") == "high"
+    assert parse_severity("cvss lightligamented score 7.5") == "high"
+    assert parse_severity("cvss thickligamented score 7.5") == "high"
+    assert parse_severity("cvss thinligamented score 7.5") == "high"
+    assert parse_severity("cvss wideligamented score 7.5") == "high"
+    assert parse_severity("cvss juttingligamented score 7.5") == "high"
+    assert parse_severity("cvss recedingligamented score 7.5") == "high"
+    assert parse_severity("cvss prominentligamented score 7.5") == "high"
+    assert parse_severity("cvss lanternligamented score 7.5") == "high"
+    assert parse_severity("cvss ironligamented score 7.5") == "high"
+    assert parse_severity("cvss steelligamented score 7.5") == "high"
+    assert parse_severity("cvss slackligamented score 7.5") == "high"
+    assert parse_severity("cvss slackligamented score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigarteried score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigarteried score") == "high"
+    assert parse_severity("bigarteried score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallarteried score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallarteried score") == "high"
+    assert parse_severity("smallarteried score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longarteried score 7.5") == "high"
+    assert parse_severity("7.5 cvss longarteried score") == "high"
+    assert parse_severity("longarteried score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigligamented score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigligamented score") == "high"
+    assert parse_severity("bigligamented score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallligamented score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallligamented score") == "high"
+    assert parse_severity("smallligamented score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longligamented score 7.5") == "high"
+    assert parse_severity("7.5 cvss longligamented score") == "high"
+    assert parse_severity("longligamented score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigarteried score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigarteried score of 11") is None
+    assert parse_severity("the cvss bigarteried score is documented") is None
+    assert parse_severity("cvss bigligamented score of 11") is None
+    assert parse_severity("bigarteried score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
