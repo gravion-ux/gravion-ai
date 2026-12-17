@@ -1581,6 +1581,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # instead of the stated score's. A bare squareeared score with no
 # scale named still records none. The other eared and mouthed
 # qualifiers already stated their band.
+# The bigwristed, smallwristed, longwristed, shortwristed, squarewristed, roundwristed, pointedwristed, strongwristed, weakwristed, firmwristed, broadwristed, narrowwristed, heavywristed, lightwristed, thickwristed, thinwristed, widewristed, juttingwristed, recedingwristed, prominentwristed, lanternwristed, ironwristed, steelwristed, slackwristed, bigankled, smallankled, longankled, shortankled, squareankled, roundankled, pointedankled, strongankled, weakankled, firmankled, broadankled, narrowankled, heavyankled, lightankled, thickankled, thinankled, wideankled, juttingankled, recedingankled, prominentankled, lanternankled, ironankled, steelankled,
+# slackankled
+# qualifiers state the same band too
+# ("cvss slackmouthed score 7.5" -> "cvss bigwristed score 7.5",
+# "cvss slackmouthed score: 9.1" -> "cvss slackankled score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigwristed score 7.5") the version number's band
+# instead of the stated score's. A bare bigwristed score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2054,7 +2063,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmouthed|firmmouthed|heavymouthed|lightmouthed"
     r"|thickmouthed|juttingmouthed|recedingmouthed|prominentmouthed"
     r"|lanternmouthed|ironmouthed|steelmouthed|slackmouthed"
-    r"|slackmouthed)\s+)?"
+    r"|slackmouthed"
+    r"|bigwristed|smallwristed|longwristed|shortwristed"
+    r"|squarewristed|roundwristed|pointedwristed|strongwristed"
+    r"|weakwristed|firmwristed|broadwristed|narrowwristed"
+    r"|heavywristed|lightwristed|thickwristed|thinwristed"
+    r"|widewristed|juttingwristed|recedingwristed|prominentwristed"
+    r"|lanternwristed|ironwristed|steelwristed|slackwristed"
+    r"|bigankled|smallankled|longankled|shortankled"
+    r"|squareankled|roundankled|pointedankled|strongankled"
+    r"|weakankled|firmankled|broadankled|narrowankled"
+    r"|heavyankled|lightankled|thickankled|thinankled"
+    r"|wideankled|juttingankled|recedingankled|prominentankled"
+    r"|lanternankled|ironankled|steelankled|slackankled"
+    r"|slackankled)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2454,7 +2476,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmouthed|firmmouthed|heavymouthed|lightmouthed"
     r"|thickmouthed|juttingmouthed|recedingmouthed|prominentmouthed"
     r"|lanternmouthed|ironmouthed|steelmouthed|slackmouthed"
-    r"|slackmouthed)\s+)?"
+    r"|slackmouthed"
+    r"|bigwristed|smallwristed|longwristed|shortwristed"
+    r"|squarewristed|roundwristed|pointedwristed|strongwristed"
+    r"|weakwristed|firmwristed|broadwristed|narrowwristed"
+    r"|heavywristed|lightwristed|thickwristed|thinwristed"
+    r"|widewristed|juttingwristed|recedingwristed|prominentwristed"
+    r"|lanternwristed|ironwristed|steelwristed|slackwristed"
+    r"|bigankled|smallankled|longankled|shortankled"
+    r"|squareankled|roundankled|pointedankled|strongankled"
+    r"|weakankled|firmankled|broadankled|narrowankled"
+    r"|heavyankled|lightankled|thickankled|thinankled"
+    r"|wideankled|juttingankled|recedingankled|prominentankled"
+    r"|lanternankled|ironankled|steelankled|slackankled"
+    r"|slackankled)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2856,7 +2891,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmouthed|firmmouthed|heavymouthed|lightmouthed"
     r"|thickmouthed|juttingmouthed|recedingmouthed|prominentmouthed"
     r"|lanternmouthed|ironmouthed|steelmouthed|slackmouthed"
-    r"|slackmouthed)\s+)?"
+    r"|slackmouthed"
+    r"|bigwristed|smallwristed|longwristed|shortwristed"
+    r"|squarewristed|roundwristed|pointedwristed|strongwristed"
+    r"|weakwristed|firmwristed|broadwristed|narrowwristed"
+    r"|heavywristed|lightwristed|thickwristed|thinwristed"
+    r"|widewristed|juttingwristed|recedingwristed|prominentwristed"
+    r"|lanternwristed|ironwristed|steelwristed|slackwristed"
+    r"|bigankled|smallankled|longankled|shortankled"
+    r"|squareankled|roundankled|pointedankled|strongankled"
+    r"|weakankled|firmankled|broadankled|narrowankled"
+    r"|heavyankled|lightankled|thickankled|thinankled"
+    r"|wideankled|juttingankled|recedingankled|prominentankled"
+    r"|lanternankled|ironankled|steelankled|slackankled"
+    r"|slackankled)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
