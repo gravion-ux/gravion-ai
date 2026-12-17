@@ -1322,6 +1322,19 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # bigheaded score 7.5") the version number's band instead of the
 # stated score's. A bare bigheaded score with no scale named still
 # records none.
+# The bighaired, smallhaired, longhaired, shorthaired,
+# squarehaired, roundhaired, pointedhaired, stronghaired,
+# weakhaired, firmhaired, broadhaired, narrowhaired,
+# heavyhaired, lighthaired, thickhaired, thinhaired,
+# widehaired, juttinghaired, recedinghaired, prominenthaired,
+# lanternhaired, ironhaired, steelhaired and
+# slackhaired qualifiers state the same band too
+# ("cvss bigheaded score 7.5" -> "cvss bighaired score 7.5",
+# "cvss slackheaded score: 9.1" -> "cvss slackhaired score: 9.1"):
+# those recorded none, and with a version stated first ("cvss 3.1
+# bighaired score 7.5") the version number's band instead of the
+# stated score's. A bare bighaired score with no scale named still
+# records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1669,7 +1682,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakheaded|firmheaded|broadheaded|narrowheaded"
     r"|heavyheaded|lightheaded|thickheaded|thinheaded"
     r"|wideheaded|juttingheaded|recedingheaded|prominentheaded"
-    r"|lanternheaded|ironheaded|steelheaded|slackheaded)\s+)?"
+    r"|lanternheaded|ironheaded|steelheaded|slackheaded"
+    r"|bighaired|smallhaired|longhaired|shorthaired"
+    r"|squarehaired|roundhaired|pointedhaired|stronghaired"
+    r"|weakhaired|firmhaired|broadhaired|narrowhaired"
+    r"|heavyhaired|lighthaired|thickhaired|thinhaired"
+    r"|widehaired|juttinghaired|recedinghaired|prominenthaired"
+    r"|lanternhaired|ironhaired|steelhaired|slackhaired)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -1943,7 +1962,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakheaded|firmheaded|broadheaded|narrowheaded"
     r"|heavyheaded|lightheaded|thickheaded|thinheaded"
     r"|wideheaded|juttingheaded|recedingheaded|prominentheaded"
-    r"|lanternheaded|ironheaded|steelheaded|slackheaded)\s+)?"
+    r"|lanternheaded|ironheaded|steelheaded|slackheaded"
+    r"|bighaired|smallhaired|longhaired|shorthaired"
+    r"|squarehaired|roundhaired|pointedhaired|stronghaired"
+    r"|weakhaired|firmhaired|broadhaired|narrowhaired"
+    r"|heavyhaired|lighthaired|thickhaired|thinhaired"
+    r"|widehaired|juttinghaired|recedinghaired|prominenthaired"
+    r"|lanternhaired|ironhaired|steelhaired|slackhaired)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2219,7 +2244,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakheaded|firmheaded|broadheaded|narrowheaded"
     r"|heavyheaded|lightheaded|thickheaded|thinheaded"
     r"|wideheaded|juttingheaded|recedingheaded|prominentheaded"
-    r"|lanternheaded|ironheaded|steelheaded|slackheaded)\s+)?"
+    r"|lanternheaded|ironheaded|steelheaded|slackheaded"
+    r"|bighaired|smallhaired|longhaired|shorthaired"
+    r"|squarehaired|roundhaired|pointedhaired|stronghaired"
+    r"|weakhaired|firmhaired|broadhaired|narrowhaired"
+    r"|heavyhaired|lighthaired|thickhaired|thinhaired"
+    r"|widehaired|juttinghaired|recedinghaired|prominenthaired"
+    r"|lanternhaired|ironhaired|steelhaired|slackhaired)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
