@@ -12222,3 +12222,85 @@ def test_cvss_bighipped_smallhipped_longhipped_shorthipped_score_forms():
     assert parse_severity("bighipped score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+def test_cvss_bigfingered_smallfingered_longfingered_shortfingered_score_forms():
+    # Regression: The bigfingered, smallfingered, longfingered, shortfingered, squarefingered, roundfingered, pointedfingered, strongfingered, weakfingered, firmfingered, broadfingered, narrowfingered, heavyfingered, lightfingered, thickfingered, thinfingered, widefingered, juttingfingered, recedingfingered, prominentfingered, lanternfingered, ironfingered, steelfingered, slackfingered, bigtoed, smalltoed, longtoed, shorttoed, squaretoed, roundtoed, pointedtoed, strongtoed, weaktoed, firmtoed, broadtoed, narrowtoed, heavytoed, lighttoed, thicktoed, thintoed, widetoed, juttingtoed, recedingtoed, prominenttoed, lanterntoed, irontoed, steeltoed,
+    # slacktoed qualifiers recorded no severity (0 of the 24 fingered forms and
+    # 0 of the 24 toed forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigfingered score 7.5") == "high"
+    assert parse_severity("cvss smallfingered score 7.5") == "high"
+    assert parse_severity("cvss longfingered score 7.5") == "high"
+    assert parse_severity("cvss shortfingered score 7.5") == "high"
+    assert parse_severity("cvss squarefingered score 7.5") == "high"
+    assert parse_severity("cvss roundfingered score 7.5") == "high"
+    assert parse_severity("cvss pointedfingered score 7.5") == "high"
+    assert parse_severity("cvss strongfingered score 7.5") == "high"
+    assert parse_severity("cvss weakfingered score 7.5") == "high"
+    assert parse_severity("cvss firmfingered score 7.5") == "high"
+    assert parse_severity("cvss broadfingered score 7.5") == "high"
+    assert parse_severity("cvss narrowfingered score 7.5") == "high"
+    assert parse_severity("cvss heavyfingered score 7.5") == "high"
+    assert parse_severity("cvss lightfingered score 7.5") == "high"
+    assert parse_severity("cvss thickfingered score 7.5") == "high"
+    assert parse_severity("cvss thinfingered score 7.5") == "high"
+    assert parse_severity("cvss widefingered score 7.5") == "high"
+    assert parse_severity("cvss juttingfingered score 7.5") == "high"
+    assert parse_severity("cvss recedingfingered score 7.5") == "high"
+    assert parse_severity("cvss prominentfingered score 7.5") == "high"
+    assert parse_severity("cvss lanternfingered score 7.5") == "high"
+    assert parse_severity("cvss ironfingered score 7.5") == "high"
+    assert parse_severity("cvss steelfingered score 7.5") == "high"
+    assert parse_severity("cvss slackfingered score 7.5") == "high"
+    assert parse_severity("cvss bigtoed score 7.5") == "high"
+    assert parse_severity("cvss smalltoed score 7.5") == "high"
+    assert parse_severity("cvss longtoed score 7.5") == "high"
+    assert parse_severity("cvss shorttoed score 7.5") == "high"
+    assert parse_severity("cvss squaretoed score 7.5") == "high"
+    assert parse_severity("cvss roundtoed score 7.5") == "high"
+    assert parse_severity("cvss pointedtoed score 7.5") == "high"
+    assert parse_severity("cvss strongtoed score 7.5") == "high"
+    assert parse_severity("cvss weaktoed score 7.5") == "high"
+    assert parse_severity("cvss firmtoed score 7.5") == "high"
+    assert parse_severity("cvss broadtoed score 7.5") == "high"
+    assert parse_severity("cvss narrowtoed score 7.5") == "high"
+    assert parse_severity("cvss heavytoed score 7.5") == "high"
+    assert parse_severity("cvss lighttoed score 7.5") == "high"
+    assert parse_severity("cvss thicktoed score 7.5") == "high"
+    assert parse_severity("cvss thintoed score 7.5") == "high"
+    assert parse_severity("cvss widetoed score 7.5") == "high"
+    assert parse_severity("cvss juttingtoed score 7.5") == "high"
+    assert parse_severity("cvss recedingtoed score 7.5") == "high"
+    assert parse_severity("cvss prominenttoed score 7.5") == "high"
+    assert parse_severity("cvss lanterntoed score 7.5") == "high"
+    assert parse_severity("cvss irontoed score 7.5") == "high"
+    assert parse_severity("cvss steeltoed score 7.5") == "high"
+    assert parse_severity("cvss slacktoed score 7.5") == "high"
+    assert parse_severity("cvss slacktoed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigfingered score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigfingered score") == "high"
+    assert parse_severity("bigfingered score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallfingered score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallfingered score") == "high"
+    assert parse_severity("smallfingered score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longfingered score 7.5") == "high"
+    assert parse_severity("7.5 cvss longfingered score") == "high"
+    assert parse_severity("longfingered score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigtoed score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigtoed score") == "high"
+    assert parse_severity("bigtoed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smalltoed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smalltoed score") == "high"
+    assert parse_severity("smalltoed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longtoed score 7.5") == "high"
+    assert parse_severity("7.5 cvss longtoed score") == "high"
+    assert parse_severity("longtoed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigfingered score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigfingered score of 11") is None
+    assert parse_severity("the cvss bigfingered score is documented") is None
+    assert parse_severity("cvss bigtoed score of 11") is None
+    assert parse_severity("bigfingered score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

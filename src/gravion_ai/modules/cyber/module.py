@@ -1608,6 +1608,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bighipped score 7.5") the version number's band
 # instead of the stated score's. A bare bighipped score with no
 # scale named still records none.
+# The bigfingered, smallfingered, longfingered, shortfingered, squarefingered, roundfingered, pointedfingered, strongfingered, weakfingered, firmfingered, broadfingered, narrowfingered, heavyfingered, lightfingered, thickfingered, thinfingered, widefingered, juttingfingered, recedingfingered, prominentfingered, lanternfingered, ironfingered, steelfingered, slackfingered, bigtoed, smalltoed, longtoed, shorttoed, squaretoed, roundtoed, pointedtoed, strongtoed, weaktoed, firmtoed, broadtoed, narrowtoed, heavytoed, lighttoed, thicktoed, thintoed, widetoed, juttingtoed, recedingtoed, prominenttoed, lanterntoed, irontoed, steeltoed,
+# slacktoed
+# qualifiers state the same band too
+# ("cvss slackwaisted score 7.5" -> "cvss bigfingered score 7.5",
+# "cvss slackwaisted score: 9.1" -> "cvss slacktoed score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigfingered score 7.5") the version number's band
+# instead of the stated score's. A bare bigfingered score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2120,7 +2129,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavywaisted|lightwaisted|thickwaisted|thinwaisted"
     r"|widewaisted|juttingwaisted|recedingwaisted|prominentwaisted"
     r"|lanternwaisted|ironwaisted|steelwaisted|slackwaisted"
-    r"|slackwaisted)\s+)?"
+    r"|slackwaisted"
+    r"|bigfingered|smallfingered|longfingered|shortfingered"
+    r"|squarefingered|roundfingered|pointedfingered|strongfingered"
+    r"|weakfingered|firmfingered|broadfingered|narrowfingered"
+    r"|heavyfingered|lightfingered|thickfingered|thinfingered"
+    r"|widefingered|juttingfingered|recedingfingered|prominentfingered"
+    r"|lanternfingered|ironfingered|steelfingered|slackfingered"
+    r"|bigtoed|smalltoed|longtoed|shorttoed"
+    r"|squaretoed|roundtoed|pointedtoed|strongtoed"
+    r"|weaktoed|firmtoed|broadtoed|narrowtoed"
+    r"|heavytoed|lighttoed|thicktoed|thintoed"
+    r"|widetoed|juttingtoed|recedingtoed|prominenttoed"
+    r"|lanterntoed|irontoed|steeltoed|slacktoed"
+    r"|slacktoed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2559,7 +2581,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavywaisted|lightwaisted|thickwaisted|thinwaisted"
     r"|widewaisted|juttingwaisted|recedingwaisted|prominentwaisted"
     r"|lanternwaisted|ironwaisted|steelwaisted|slackwaisted"
-    r"|slackwaisted)\s+)?"
+    r"|slackwaisted"
+    r"|bigfingered|smallfingered|longfingered|shortfingered"
+    r"|squarefingered|roundfingered|pointedfingered|strongfingered"
+    r"|weakfingered|firmfingered|broadfingered|narrowfingered"
+    r"|heavyfingered|lightfingered|thickfingered|thinfingered"
+    r"|widefingered|juttingfingered|recedingfingered|prominentfingered"
+    r"|lanternfingered|ironfingered|steelfingered|slackfingered"
+    r"|bigtoed|smalltoed|longtoed|shorttoed"
+    r"|squaretoed|roundtoed|pointedtoed|strongtoed"
+    r"|weaktoed|firmtoed|broadtoed|narrowtoed"
+    r"|heavytoed|lighttoed|thicktoed|thintoed"
+    r"|widetoed|juttingtoed|recedingtoed|prominenttoed"
+    r"|lanterntoed|irontoed|steeltoed|slacktoed"
+    r"|slacktoed)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3000,7 +3035,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavywaisted|lightwaisted|thickwaisted|thinwaisted"
     r"|widewaisted|juttingwaisted|recedingwaisted|prominentwaisted"
     r"|lanternwaisted|ironwaisted|steelwaisted|slackwaisted"
-    r"|slackwaisted)\s+)?"
+    r"|slackwaisted"
+    r"|bigfingered|smallfingered|longfingered|shortfingered"
+    r"|squarefingered|roundfingered|pointedfingered|strongfingered"
+    r"|weakfingered|firmfingered|broadfingered|narrowfingered"
+    r"|heavyfingered|lightfingered|thickfingered|thinfingered"
+    r"|widefingered|juttingfingered|recedingfingered|prominentfingered"
+    r"|lanternfingered|ironfingered|steelfingered|slackfingered"
+    r"|bigtoed|smalltoed|longtoed|shorttoed"
+    r"|squaretoed|roundtoed|pointedtoed|strongtoed"
+    r"|weaktoed|firmtoed|broadtoed|narrowtoed"
+    r"|heavytoed|lighttoed|thicktoed|thintoed"
+    r"|widetoed|juttingtoed|recedingtoed|prominenttoed"
+    r"|lanterntoed|irontoed|steeltoed|slacktoed"
+    r"|slacktoed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
