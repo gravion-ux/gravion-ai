@@ -1626,6 +1626,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigthighed score 7.5") the version number's band
 # instead of the stated score's. A bare bigthighed score with no
 # scale named still records none.
+# The bigshinned, smallshinned, longshinned, shortshinned, squareshinned, roundshinned, pointedshinned, strongshinned, weakshinned, firmshinned, broadshinned, narrowshinned, heavyshinned, lightshinned, thickshinned, thinshinned, wideshinned, juttingshinned, recedingshinned, prominentshinned, lanternshinned, ironshinned, steelshinned, slackshinned, bigheeled, smallheeled, longheeled, shortheeled, squareheeled, roundheeled, pointedheeled, strongheeled, weakheeled, firmheeled, broadheeled, narrowheeled, heavyheeled, lightheeled, thickheeled, thinheeled, wideheeled, juttingheeled, recedingheeled, prominentheeled, lanternheeled, ironheeled, steelheeled,
+# slackheeled
+# qualifiers state the same band too
+# ("cvss slackcalved score 7.5" -> "cvss bigshinned score 7.5",
+# "cvss slackcalved score: 9.1" -> "cvss slackheeled score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigshinned score 7.5") the version number's band
+# instead of the stated score's. A bare bigshinned score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2164,7 +2173,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavycalved|lightcalved|thickcalved|thincalved"
     r"|widecalved|juttingcalved|recedingcalved|prominentcalved"
     r"|lanterncalved|ironcalved|steelcalved"
-    r"|slackcalved)\s+)?"
+    r"|slackcalved"
+    r"|bigshinned|smallshinned|longshinned|shortshinned"
+    r"|squareshinned|roundshinned|pointedshinned|strongshinned"
+    r"|weakshinned|firmshinned|broadshinned|narrowshinned"
+    r"|heavyshinned|lightshinned|thickshinned|thinshinned"
+    r"|wideshinned|juttingshinned|recedingshinned|prominentshinned"
+    r"|lanternshinned|ironshinned|steelshinned|slackshinned"
+    r"|bigheeled|smallheeled|longheeled|shortheeled"
+    r"|squareheeled|roundheeled|pointedheeled|strongheeled"
+    r"|weakheeled|firmheeled|broadheeled|narrowheeled"
+    r"|heavyheeled|lightheeled|thickheeled|thinheeled"
+    r"|wideheeled|juttingheeled|recedingheeled|prominentheeled"
+    r"|lanternheeled|ironheeled|steelheeled"
+    r"|slackheeled)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2629,7 +2651,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavycalved|lightcalved|thickcalved|thincalved"
     r"|widecalved|juttingcalved|recedingcalved|prominentcalved"
     r"|lanterncalved|ironcalved|steelcalved"
-    r"|slackcalved)\s+)?"
+    r"|slackcalved"
+    r"|bigshinned|smallshinned|longshinned|shortshinned"
+    r"|squareshinned|roundshinned|pointedshinned|strongshinned"
+    r"|weakshinned|firmshinned|broadshinned|narrowshinned"
+    r"|heavyshinned|lightshinned|thickshinned|thinshinned"
+    r"|wideshinned|juttingshinned|recedingshinned|prominentshinned"
+    r"|lanternshinned|ironshinned|steelshinned|slackshinned"
+    r"|bigheeled|smallheeled|longheeled|shortheeled"
+    r"|squareheeled|roundheeled|pointedheeled|strongheeled"
+    r"|weakheeled|firmheeled|broadheeled|narrowheeled"
+    r"|heavyheeled|lightheeled|thickheeled|thinheeled"
+    r"|wideheeled|juttingheeled|recedingheeled|prominentheeled"
+    r"|lanternheeled|ironheeled|steelheeled"
+    r"|slackheeled)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3096,7 +3131,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavycalved|lightcalved|thickcalved|thincalved"
     r"|widecalved|juttingcalved|recedingcalved|prominentcalved"
     r"|lanterncalved|ironcalved|steelcalved"
-    r"|slackcalved)\s+)?"
+    r"|slackcalved"
+    r"|bigshinned|smallshinned|longshinned|shortshinned"
+    r"|squareshinned|roundshinned|pointedshinned|strongshinned"
+    r"|weakshinned|firmshinned|broadshinned|narrowshinned"
+    r"|heavyshinned|lightshinned|thickshinned|thinshinned"
+    r"|wideshinned|juttingshinned|recedingshinned|prominentshinned"
+    r"|lanternshinned|ironshinned|steelshinned|slackshinned"
+    r"|bigheeled|smallheeled|longheeled|shortheeled"
+    r"|squareheeled|roundheeled|pointedheeled|strongheeled"
+    r"|weakheeled|firmheeled|broadheeled|narrowheeled"
+    r"|heavyheeled|lightheeled|thickheeled|thinheeled"
+    r"|wideheeled|juttingheeled|recedingheeled|prominentheeled"
+    r"|lanternheeled|ironheeled|steelheeled"
+    r"|slackheeled)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

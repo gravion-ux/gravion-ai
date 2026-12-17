@@ -12387,3 +12387,86 @@ def test_cvss_bigthighed_smallthighed_longthighed_shortthighed_score_forms():
     assert parse_severity("bigthighed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigshinned_smallshinned_longshinned_shortshinned_score_forms():
+    # Regression: The bigshinned, smallshinned, longshinned, shortshinned, squareshinned, roundshinned, pointedshinned, strongshinned, weakshinned, firmshinned, broadshinned, narrowshinned, heavyshinned, lightshinned, thickshinned, thinshinned, wideshinned, juttingshinned, recedingshinned, prominentshinned, prominen
+    # slackheeled qualifiers recorded no severity (0 of the 24 shinned forms and
+    # 0 of the 24 heeled forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigshinned score 7.5") == "high"
+    assert parse_severity("cvss smallshinned score 7.5") == "high"
+    assert parse_severity("cvss longshinned score 7.5") == "high"
+    assert parse_severity("cvss shortshinned score 7.5") == "high"
+    assert parse_severity("cvss squareshinned score 7.5") == "high"
+    assert parse_severity("cvss roundshinned score 7.5") == "high"
+    assert parse_severity("cvss pointedshinned score 7.5") == "high"
+    assert parse_severity("cvss strongshinned score 7.5") == "high"
+    assert parse_severity("cvss weakshinned score 7.5") == "high"
+    assert parse_severity("cvss firmshinned score 7.5") == "high"
+    assert parse_severity("cvss broadshinned score 7.5") == "high"
+    assert parse_severity("cvss narrowshinned score 7.5") == "high"
+    assert parse_severity("cvss heavyshinned score 7.5") == "high"
+    assert parse_severity("cvss lightshinned score 7.5") == "high"
+    assert parse_severity("cvss thickshinned score 7.5") == "high"
+    assert parse_severity("cvss thinshinned score 7.5") == "high"
+    assert parse_severity("cvss wideshinned score 7.5") == "high"
+    assert parse_severity("cvss juttingshinned score 7.5") == "high"
+    assert parse_severity("cvss recedingshinned score 7.5") == "high"
+    assert parse_severity("cvss prominentshinned score 7.5") == "high"
+    assert parse_severity("cvss lanternshinned score 7.5") == "high"
+    assert parse_severity("cvss ironshinned score 7.5") == "high"
+    assert parse_severity("cvss steelshinned score 7.5") == "high"
+    assert parse_severity("cvss slackshinned score 7.5") == "high"
+    assert parse_severity("cvss bigheeled score 7.5") == "high"
+    assert parse_severity("cvss smallheeled score 7.5") == "high"
+    assert parse_severity("cvss longheeled score 7.5") == "high"
+    assert parse_severity("cvss shortheeled score 7.5") == "high"
+    assert parse_severity("cvss squareheeled score 7.5") == "high"
+    assert parse_severity("cvss roundheeled score 7.5") == "high"
+    assert parse_severity("cvss pointedheeled score 7.5") == "high"
+    assert parse_severity("cvss strongheeled score 7.5") == "high"
+    assert parse_severity("cvss weakheeled score 7.5") == "high"
+    assert parse_severity("cvss firmheeled score 7.5") == "high"
+    assert parse_severity("cvss broadheeled score 7.5") == "high"
+    assert parse_severity("cvss narrowheeled score 7.5") == "high"
+    assert parse_severity("cvss heavyheeled score 7.5") == "high"
+    assert parse_severity("cvss lightheeled score 7.5") == "high"
+    assert parse_severity("cvss thickheeled score 7.5") == "high"
+    assert parse_severity("cvss thinheeled score 7.5") == "high"
+    assert parse_severity("cvss wideheeled score 7.5") == "high"
+    assert parse_severity("cvss juttingheeled score 7.5") == "high"
+    assert parse_severity("cvss recedingheeled score 7.5") == "high"
+    assert parse_severity("cvss prominentheeled score 7.5") == "high"
+    assert parse_severity("cvss lanternheeled score 7.5") == "high"
+    assert parse_severity("cvss ironheeled score 7.5") == "high"
+    assert parse_severity("cvss steelheeled score 7.5") == "high"
+    assert parse_severity("cvss slackheeled score 7.5") == "high"
+    assert parse_severity("cvss slackheeled score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigshinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigshinned score") == "high"
+    assert parse_severity("bigshinned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallshinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallshinned score") == "high"
+    assert parse_severity("smallshinned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longshinned score 7.5") == "high"
+    assert parse_severity("7.5 cvss longshinned score") == "high"
+    assert parse_severity("longshinned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigheeled score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigheeled score") == "high"
+    assert parse_severity("bigheeled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallheeled score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallheeled score") == "high"
+    assert parse_severity("smallheeled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longheeled score 7.5") == "high"
+    assert parse_severity("7.5 cvss longheeled score") == "high"
+    assert parse_severity("longheeled score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigshinned score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigshinned score of 11") is None
+    assert parse_severity("the cvss bigshinned score is documented") is None
+    assert parse_severity("cvss bigheeled score of 11") is None
+    assert parse_severity("bigshinned score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
