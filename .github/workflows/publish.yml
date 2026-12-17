@@ -1,0 +1,114 @@
+name: Publish to PyPI
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build slim distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # PyPI package is the slim edition: Canvas + Melody weights only.
+      # Larger module weights stay out of the published distribution.
+      - name: Restrict package data to slim weights
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          path = Path("pyproject.toml")
+          text = path.read_text(encoding="utf-8")
+          old = '"gravion_ai" = ["data/*.json", "data/*.jsonl"]'
+          new = (
+              '"gravion_ai" = ["data/gravion-canvas-weights.json", '
+              '"data/gravion-melody-weights.json"]'
+          )
+          if old not in text:
+              raise SystemExit("package-data line not found; refusing to build")
+          path.write_text(text.replace(old, new), encoding="utf-8")
+          print("package-data restricted to Canvas + Melody weights")
+          PY
+
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+
+      - name: Verify slim distribution contents and size
+        run: |
+          python - <<'PY'
+          import glob
+          import os
+          import sys
+          import tarfile
+          import zipfile
+
+          limit = 2 * 1024 * 1024
+          wheels = glob.glob("dist/*.whl")
+          sdists = glob.glob("dist/*.tar.gz")
+          if len(wheels) != 1 or len(sdists) != 1:
+              sys.exit(f"expected 1 wheel + 1 sdist, got {wheels} {sdists}")
+
+          for artifact in wheels + sdists:
+              size = os.path.getsize(artifact)
+              print(f"{artifact}: {size} bytes")
+              if size > limit:
+                  sys.exit(f"{artifact} exceeds slim limit of {limit} bytes")
+
+          with zipfile.ZipFile(wheels[0]) as zf:
+              names = zf.namelist()
+          weights = [n for n in names if n.endswith("-weights.json")]
+          print("weights in wheel:", weights)
+          expected = {
+              "gravion_ai/data/gravion-canvas-weights.json",
+              "gravion_ai/data/gravion-melody-weights.json",
+          }
+          if set(weights) != expected:
+              sys.exit(f"unexpected weights in wheel: {weights}")
+
+          with tarfile.open(sdists[0]) as tf:
+              sdist_weights = [
+                  n for n in tf.getnames() if n.endswith("-weights.json")
+              ]
+          print("weights in sdist:", sdist_weights)
+          if len(sdist_weights) != 2:
+              sys.exit(f"unexpected weights in sdist: {sdist_weights}")
+          PY
+
+      - name: Install-test the wheel
+        run: |
+          python -m venv /tmp/install-test
+          /tmp/install-test/bin/pip install dist/*.whl
+          /tmp/install-test/bin/python -c "import gravion_ai; print('gravion_ai import ok')"
+          /tmp/install-test/bin/gravion --help > /dev/null
+          echo "install test ok"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
