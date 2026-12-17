@@ -1465,6 +1465,19 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # bigbacked score 7.5") the version number's band instead of the
 # stated score's. A bare bigbacked score with no scale named still
 # records none.
+# The bigfooted, smallfooted, longfooted, shortfooted,
+# squarefooted, roundfooted, pointedfooted, strongfooted,
+# weakfooted, firmfooted, broadfooted, narrowfooted,
+# heavyfooted, lightfooted, thickfooted, thinfooted,
+# widefooted, juttingfooted, recedingfooted, prominentfooted,
+# lanternfooted, ironfooted, steelfooted, slackfooted
+# qualifiers state the same band too
+# ("cvss bigbacked score 7.5" -> "cvss bigfooted score 7.5",
+# "cvss slackbacked score: 9.1" -> "cvss slackfooted score: 9.1"):
+# those recorded none, and with a version stated first ("cvss 3.1
+# bigfooted score 7.5") the version number's band instead of the
+# stated score's. A bare bigfooted score with no scale named still
+# records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1878,7 +1891,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbacked|firmbacked|broadbacked|narrowbacked"
     r"|heavybacked|lightbacked|thickbacked|thinbacked"
     r"|widebacked|juttingbacked|recedingbacked|prominentbacked"
-    r"|lanternbacked|ironbacked|steelbacked|slackbacked)\s+)?"
+    r"|lanternbacked|ironbacked|steelbacked|slackbacked"
+    r"|bigfooted|smallfooted|longfooted|shortfooted"
+    r"|squarefooted|roundfooted|pointedfooted|strongfooted"
+    r"|weakfooted|firmfooted|broadfooted|narrowfooted"
+    r"|heavyfooted|lightfooted|thickfooted|thinfooted"
+    r"|widefooted|juttingfooted|recedingfooted|prominentfooted"
+    r"|lanternfooted|ironfooted|steelfooted|slackfooted)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2218,7 +2237,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbacked|firmbacked|broadbacked|narrowbacked"
     r"|heavybacked|lightbacked|thickbacked|thinbacked"
     r"|widebacked|juttingbacked|recedingbacked|prominentbacked"
-    r"|lanternbacked|ironbacked|steelbacked|slackbacked)\s+)?"
+    r"|lanternbacked|ironbacked|steelbacked|slackbacked"
+    r"|bigfooted|smallfooted|longfooted|shortfooted"
+    r"|squarefooted|roundfooted|pointedfooted|strongfooted"
+    r"|weakfooted|firmfooted|broadfooted|narrowfooted"
+    r"|heavyfooted|lightfooted|thickfooted|thinfooted"
+    r"|widefooted|juttingfooted|recedingfooted|prominentfooted"
+    r"|lanternfooted|ironfooted|steelfooted|slackfooted)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2560,7 +2585,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbacked|firmbacked|broadbacked|narrowbacked"
     r"|heavybacked|lightbacked|thickbacked|thinbacked"
     r"|widebacked|juttingbacked|recedingbacked|prominentbacked"
-    r"|lanternbacked|ironbacked|steelbacked|slackbacked)\s+)?"
+    r"|lanternbacked|ironbacked|steelbacked|slackbacked"
+    r"|bigfooted|smallfooted|longfooted|shortfooted"
+    r"|squarefooted|roundfooted|pointedfooted|strongfooted"
+    r"|weakfooted|firmfooted|broadfooted|narrowfooted"
+    r"|heavyfooted|lightfooted|thickfooted|thinfooted"
+    r"|widefooted|juttingfooted|recedingfooted|prominentfooted"
+    r"|lanternfooted|ironfooted|steelfooted|slackfooted)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
