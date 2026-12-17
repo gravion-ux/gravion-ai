@@ -1644,6 +1644,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigsoled score 7.5") the version number's band
 # instead of the stated score's. A bare bigsoled score with no
 # scale named still records none.
+# The bigknuckled, smallknuckled, longknuckled, shortknuckled, squareknuckled, roundknuckled, pointedknuckled, strongknuckled, weakknuckled, firmknuckled, broadknuckled, narrowknuckled, heavyknuckled, lightknuckled, thickknuckled, thinknuckled, wideknuckled, juttingknuckled, recedingknuckled, prominentknuckled, lanternknuckled, ironknuckled, steelknuckled, slackknuckled, bigjointed, smalljointed, longjointed, shortjointed, squarejointed, roundjointed, pointedjointed, strongjointed, weakjointed, firmjointed, broadjointed, narrowjointed, heavyjointed, lightjointed, thickjointed, thinjointed, widejointed, juttingjointed, recedingjointed, prominentjointed, lanternjointed, ironjointed, steeljointed,
+# slackjointed
+# qualifiers state the same band too
+# ("cvss slackpalmed score 7.5" -> "cvss bigknuckled score 7.5",
+# "cvss slackpalmed score: 9.1" -> "cvss slackjointed score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigknuckled score 7.5") the version number's band
+# instead of the stated score's. A bare bigknuckled score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2207,7 +2216,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakpalmed|firmpalmed|broadpalmed|narrowpalmed"
     r"|heavypalmed|lightpalmed|thickpalmed|thinpalmed"
     r"|widepalmed|juttingpalmed|recedingpalmed|prominentpalmed"
-    r"|lanternpalmed|ironpalmed|steelpalmed|slackpalmed)\s+)?"
+    r"|lanternpalmed|ironpalmed|steelpalmed|slackpalmed"
+    r"|bigknuckled|smallknuckled|longknuckled|shortknuckled"
+    r"|squareknuckled|roundknuckled|pointedknuckled|strongknuckled"
+    r"|weakknuckled|firmknuckled|broadknuckled|narrowknuckled"
+    r"|heavyknuckled|lightknuckled|thickknuckled|thinknuckled"
+    r"|wideknuckled|juttingknuckled|recedingknuckled|prominentknuckled"
+    r"|lanternknuckled|ironknuckled|steelknuckled|slackknuckled"
+    r"|bigjointed|smalljointed|longjointed|shortjointed"
+    r"|squarejointed|roundjointed|pointedjointed|strongjointed"
+    r"|weakjointed|firmjointed|broadjointed|narrowjointed"
+    r"|heavyjointed|lightjointed|thickjointed|thinjointed"
+    r"|widejointed|juttingjointed|recedingjointed|prominentjointed"
+    r"|lanternjointed|ironjointed|steeljointed|slackjointed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2697,7 +2718,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakpalmed|firmpalmed|broadpalmed|narrowpalmed"
     r"|heavypalmed|lightpalmed|thickpalmed|thinpalmed"
     r"|widepalmed|juttingpalmed|recedingpalmed|prominentpalmed"
-    r"|lanternpalmed|ironpalmed|steelpalmed|slackpalmed)\s+)?"
+    r"|lanternpalmed|ironpalmed|steelpalmed|slackpalmed"
+    r"|bigknuckled|smallknuckled|longknuckled|shortknuckled"
+    r"|squareknuckled|roundknuckled|pointedknuckled|strongknuckled"
+    r"|weakknuckled|firmknuckled|broadknuckled|narrowknuckled"
+    r"|heavyknuckled|lightknuckled|thickknuckled|thinknuckled"
+    r"|wideknuckled|juttingknuckled|recedingknuckled|prominentknuckled"
+    r"|lanternknuckled|ironknuckled|steelknuckled|slackknuckled"
+    r"|bigjointed|smalljointed|longjointed|shortjointed"
+    r"|squarejointed|roundjointed|pointedjointed|strongjointed"
+    r"|weakjointed|firmjointed|broadjointed|narrowjointed"
+    r"|heavyjointed|lightjointed|thickjointed|thinjointed"
+    r"|widejointed|juttingjointed|recedingjointed|prominentjointed"
+    r"|lanternjointed|ironjointed|steeljointed|slackjointed)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3189,7 +3222,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakpalmed|firmpalmed|broadpalmed|narrowpalmed"
     r"|heavypalmed|lightpalmed|thickpalmed|thinpalmed"
     r"|widepalmed|juttingpalmed|recedingpalmed|prominentpalmed"
-    r"|lanternpalmed|ironpalmed|steelpalmed|slackpalmed)\s+)?"
+    r"|lanternpalmed|ironpalmed|steelpalmed|slackpalmed"
+    r"|bigknuckled|smallknuckled|longknuckled|shortknuckled"
+    r"|squareknuckled|roundknuckled|pointedknuckled|strongknuckled"
+    r"|weakknuckled|firmknuckled|broadknuckled|narrowknuckled"
+    r"|heavyknuckled|lightknuckled|thickknuckled|thinknuckled"
+    r"|wideknuckled|juttingknuckled|recedingknuckled|prominentknuckled"
+    r"|lanternknuckled|ironknuckled|steelknuckled|slackknuckled"
+    r"|bigjointed|smalljointed|longjointed|shortjointed"
+    r"|squarejointed|roundjointed|pointedjointed|strongjointed"
+    r"|weakjointed|firmjointed|broadjointed|narrowjointed"
+    r"|heavyjointed|lightjointed|thickjointed|thinjointed"
+    r"|widejointed|juttingjointed|recedingjointed|prominentjointed"
+    r"|lanternjointed|ironjointed|steeljointed|slackjointed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

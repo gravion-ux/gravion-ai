@@ -12553,3 +12553,85 @@ def test_cvss_bigsoled_smallsoled_longsoled_shortsoled_score_forms():
     assert parse_severity("bigsoled score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigknuckled_smallknuckled_longknuckled_shortknuckled_score_forms():
+    # Regression: The bigknuckled, smallknuckled, longknuckled, shortknuckled, squareknuckled, roundknuckled, pointedknuckled, strongknuckled, weakknuckled, firmknuckled, broadknuckled, narrowknuckled, heavyknuckled, lightknuckled, thickknuckled, thinknuckled, wideknuckled, juttingknuckled, recedingknuckled, prominentknuckled, lanternknuckled, ironknuckled, steelknuckled, slackknuckled, bigjointed, smalljointed, longjointed, shortjointed, squarejointed, roundjointed, pointedjointed, strongjointed, weakjointed, firmjointed, broadjointed, narrowjointed, heavyjointed, lightjointed, thickjointed, thinjointed, widejointed, juttingjointed, recedingjointed, prominentjointed, lanternjointed, ironjointed, steeljointed, slackjointed qualifiers recorded no severity (0 of the 24 knuckled forms and
+    # 0 of the 24 jointed forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigknuckled score 7.5") == "high"
+    assert parse_severity("cvss smallknuckled score 7.5") == "high"
+    assert parse_severity("cvss longknuckled score 7.5") == "high"
+    assert parse_severity("cvss shortknuckled score 7.5") == "high"
+    assert parse_severity("cvss squareknuckled score 7.5") == "high"
+    assert parse_severity("cvss roundknuckled score 7.5") == "high"
+    assert parse_severity("cvss pointedknuckled score 7.5") == "high"
+    assert parse_severity("cvss strongknuckled score 7.5") == "high"
+    assert parse_severity("cvss weakknuckled score 7.5") == "high"
+    assert parse_severity("cvss firmknuckled score 7.5") == "high"
+    assert parse_severity("cvss broadknuckled score 7.5") == "high"
+    assert parse_severity("cvss narrowknuckled score 7.5") == "high"
+    assert parse_severity("cvss heavyknuckled score 7.5") == "high"
+    assert parse_severity("cvss lightknuckled score 7.5") == "high"
+    assert parse_severity("cvss thickknuckled score 7.5") == "high"
+    assert parse_severity("cvss thinknuckled score 7.5") == "high"
+    assert parse_severity("cvss wideknuckled score 7.5") == "high"
+    assert parse_severity("cvss juttingknuckled score 7.5") == "high"
+    assert parse_severity("cvss recedingknuckled score 7.5") == "high"
+    assert parse_severity("cvss prominentknuckled score 7.5") == "high"
+    assert parse_severity("cvss lanternknuckled score 7.5") == "high"
+    assert parse_severity("cvss ironknuckled score 7.5") == "high"
+    assert parse_severity("cvss steelknuckled score 7.5") == "high"
+    assert parse_severity("cvss slackknuckled score 7.5") == "high"
+    assert parse_severity("cvss bigjointed score 7.5") == "high"
+    assert parse_severity("cvss smalljointed score 7.5") == "high"
+    assert parse_severity("cvss longjointed score 7.5") == "high"
+    assert parse_severity("cvss shortjointed score 7.5") == "high"
+    assert parse_severity("cvss squarejointed score 7.5") == "high"
+    assert parse_severity("cvss roundjointed score 7.5") == "high"
+    assert parse_severity("cvss pointedjointed score 7.5") == "high"
+    assert parse_severity("cvss strongjointed score 7.5") == "high"
+    assert parse_severity("cvss weakjointed score 7.5") == "high"
+    assert parse_severity("cvss firmjointed score 7.5") == "high"
+    assert parse_severity("cvss broadjointed score 7.5") == "high"
+    assert parse_severity("cvss narrowjointed score 7.5") == "high"
+    assert parse_severity("cvss heavyjointed score 7.5") == "high"
+    assert parse_severity("cvss lightjointed score 7.5") == "high"
+    assert parse_severity("cvss thickjointed score 7.5") == "high"
+    assert parse_severity("cvss thinjointed score 7.5") == "high"
+    assert parse_severity("cvss widejointed score 7.5") == "high"
+    assert parse_severity("cvss juttingjointed score 7.5") == "high"
+    assert parse_severity("cvss recedingjointed score 7.5") == "high"
+    assert parse_severity("cvss prominentjointed score 7.5") == "high"
+    assert parse_severity("cvss lanternjointed score 7.5") == "high"
+    assert parse_severity("cvss ironjointed score 7.5") == "high"
+    assert parse_severity("cvss steeljointed score 7.5") == "high"
+    assert parse_severity("cvss slackjointed score 7.5") == "high"
+    assert parse_severity("cvss slackjointed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigknuckled score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigknuckled score") == "high"
+    assert parse_severity("bigknuckled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallknuckled score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallknuckled score") == "high"
+    assert parse_severity("smallknuckled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longknuckled score 7.5") == "high"
+    assert parse_severity("7.5 cvss longknuckled score") == "high"
+    assert parse_severity("longknuckled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigjointed score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigjointed score") == "high"
+    assert parse_severity("bigjointed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smalljointed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smalljointed score") == "high"
+    assert parse_severity("smalljointed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longjointed score 7.5") == "high"
+    assert parse_severity("7.5 cvss longjointed score") == "high"
+    assert parse_severity("longjointed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigknuckled score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigknuckled score of 11") is None
+    assert parse_severity("the cvss bigknuckled score is documented") is None
+    assert parse_severity("cvss bigjointed score of 11") is None
+    assert parse_severity("bigknuckled score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
