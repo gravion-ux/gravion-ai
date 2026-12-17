@@ -11576,3 +11576,57 @@ def test_cvss_bigboned_smallboned_longboned_shortboned_score_forms():
     assert parse_severity("bigboned score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigblooded_smallblooded_longblooded_shortblooded_score_forms():
+    # Regression: The bigblooded, smallblooded, longblooded, shortblooded, squareblooded, roundblooded, pointedblooded, strongblooded, weakblooded, firmblooded, broadblooded, narrowblooded, heavyblooded, lightblooded, thickblooded, thinblooded, wideblooded, juttingblooded, recedingblooded, prominentblooded, lanternblooded, ironblooded, steelblooded, slackblooded,
+    # qualifiers recorded no severity, and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigblooded score 7.5") == "high"
+    assert parse_severity("cvss smallblooded score 7.5") == "high"
+    assert parse_severity("cvss longblooded score 7.5") == "high"
+    assert parse_severity("cvss shortblooded score 7.5") == "high"
+    assert parse_severity("cvss squareblooded score 7.5") == "high"
+    assert parse_severity("cvss roundblooded score 7.5") == "high"
+    assert parse_severity("cvss pointedblooded score 7.5") == "high"
+    assert parse_severity("cvss strongblooded score 7.5") == "high"
+    assert parse_severity("cvss weakblooded score 7.5") == "high"
+    assert parse_severity("cvss firmblooded score 7.5") == "high"
+    assert parse_severity("cvss broadblooded score 7.5") == "high"
+    assert parse_severity("cvss narrowblooded score 7.5") == "high"
+    assert parse_severity("cvss heavyblooded score 7.5") == "high"
+    assert parse_severity("cvss lightblooded score 7.5") == "high"
+    assert parse_severity("cvss thickblooded score 7.5") == "high"
+    assert parse_severity("cvss thinblooded score 7.5") == "high"
+    assert parse_severity("cvss wideblooded score 7.5") == "high"
+    assert parse_severity("cvss juttingblooded score 7.5") == "high"
+    assert parse_severity("cvss recedingblooded score 7.5") == "high"
+    assert parse_severity("cvss prominentblooded score 7.5") == "high"
+    assert parse_severity("cvss lanternblooded score 7.5") == "high"
+    assert parse_severity("cvss ironblooded score 7.5") == "high"
+    assert parse_severity("cvss steelblooded score 7.5") == "high"
+    assert parse_severity("cvss slackblooded score 7.5") == "high"
+    assert parse_severity("cvss slackblooded score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigblooded score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigblooded score") == "high"
+    assert parse_severity("bigblooded score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallblooded score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallblooded score") == "high"
+    assert parse_severity("smallblooded score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longblooded score 7.5") == "high"
+    assert parse_severity("7.5 cvss longblooded score") == "high"
+    assert parse_severity("longblooded score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 shortblooded score 7.5") == "high"
+    assert parse_severity("7.5 cvss shortblooded score") == "high"
+    assert parse_severity("shortblooded score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 squareblooded score 7.5") == "high"
+    assert parse_severity("7.5 cvss squareblooded score") == "high"
+    assert parse_severity("squareblooded score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigblooded score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigblooded score of 11") is None
+    assert parse_severity("the cvss bigblooded score is documented") is None
+    assert parse_severity("bigblooded score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
