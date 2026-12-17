@@ -1662,6 +1662,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigmuscled score 7.5") the version number's band
 # instead of the stated score's. A bare bigmuscled score with no
 # scale named still records none.
+# The bigveined, smallveined, longveined, shortveined, squareveined, roundveined, pointedveined, strongveined, weakveined, firmveined, broadveined, narrowveined, heavyveined, lightveined, thickveined, thinveined, wideveined, juttingveined, recedingveined, prominentveined, lanternveined, ironveined, steelveined,
+# slackveined
+# qualifiers state the same band too
+# ("cvss slacksinewed score 7.5" -> "cvss bigveined score 7.5",
+# "cvss slacksinewed score: 9.1" -> "cvss slackveined score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigveined score 7.5") the version number's band
+# instead of the stated score's. A bare bigveined score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2249,7 +2258,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksinewed|firmsinewed|broadsinewed|narrowsinewed"
     r"|heavysinewed|lightsinewed|thicksinewed|thinsinewed"
     r"|widesinewed|juttingsinewed|recedingsinewed|prominentsinewed"
-    r"|lanternsinewed|ironsinewed|steelsinewed|slacksinewed)\s+)?"
+    r"|lanternsinewed|ironsinewed|steelsinewed|slacksinewed"
+    r"|bigveined|smallveined|longveined|shortveined"
+    r"|squareveined|roundveined|pointedveined|strongveined"
+    r"|weakveined|firmveined|broadveined|narrowveined"
+    r"|heavyveined|lightveined|thickveined|thinveined"
+    r"|wideveined|juttingveined|recedingveined|prominentveined"
+    r"|lanternveined|ironveined|steelveined|slackveined)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2763,7 +2778,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksinewed|firmsinewed|broadsinewed|narrowsinewed"
     r"|heavysinewed|lightsinewed|thicksinewed|thinsinewed"
     r"|widesinewed|juttingsinewed|recedingsinewed|prominentsinewed"
-    r"|lanternsinewed|ironsinewed|steelsinewed|slacksinewed)\s+)?"
+    r"|lanternsinewed|ironsinewed|steelsinewed|slacksinewed"
+    r"|bigveined|smallveined|longveined|shortveined"
+    r"|squareveined|roundveined|pointedveined|strongveined"
+    r"|weakveined|firmveined|broadveined|narrowveined"
+    r"|heavyveined|lightveined|thickveined|thinveined"
+    r"|wideveined|juttingveined|recedingveined|prominentveined"
+    r"|lanternveined|ironveined|steelveined|slackveined)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3279,7 +3300,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksinewed|firmsinewed|broadsinewed|narrowsinewed"
     r"|heavysinewed|lightsinewed|thicksinewed|thinsinewed"
     r"|widesinewed|juttingsinewed|recedingsinewed|prominentsinewed"
-    r"|lanternsinewed|ironsinewed|steelsinewed|slacksinewed)\s+)?"
+    r"|lanternsinewed|ironsinewed|steelsinewed|slacksinewed"
+    r"|bigveined|smallveined|longveined|shortveined"
+    r"|squareveined|roundveined|pointedveined|strongveined"
+    r"|weakveined|firmveined|broadveined|narrowveined"
+    r"|heavyveined|lightveined|thickveined|thinveined"
+    r"|wideveined|juttingveined|recedingveined|prominentveined"
+    r"|lanternveined|ironveined|steelveined|slackveined)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

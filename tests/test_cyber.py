@@ -12717,3 +12717,50 @@ def test_cvss_bigmuscled_smallmuscled_longmuscled_shortmuscled_score_forms():
     assert parse_severity("bigmuscled score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigveined_smallveined_longveined_shortveined_score_forms():
+    # Regression: The bigveined, smallveined, longveined, shortveined, squareveined, roundveined, pointedveined, strongveined, weakveined, firmveined, broadveined, narrowveined, heavyveined, lightveined, thickveined, thinveined, wideveined, juttingveined, recedingveined, prominentveined, lanternveined, ironveined, steelveined, slackveined qualifiers recorded no severity (0 of the 24 veined forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigveined score 7.5") == "high"
+    assert parse_severity("cvss smallveined score 7.5") == "high"
+    assert parse_severity("cvss longveined score 7.5") == "high"
+    assert parse_severity("cvss shortveined score 7.5") == "high"
+    assert parse_severity("cvss squareveined score 7.5") == "high"
+    assert parse_severity("cvss roundveined score 7.5") == "high"
+    assert parse_severity("cvss pointedveined score 7.5") == "high"
+    assert parse_severity("cvss strongveined score 7.5") == "high"
+    assert parse_severity("cvss weakveined score 7.5") == "high"
+    assert parse_severity("cvss firmveined score 7.5") == "high"
+    assert parse_severity("cvss broadveined score 7.5") == "high"
+    assert parse_severity("cvss narrowveined score 7.5") == "high"
+    assert parse_severity("cvss heavyveined score 7.5") == "high"
+    assert parse_severity("cvss lightveined score 7.5") == "high"
+    assert parse_severity("cvss thickveined score 7.5") == "high"
+    assert parse_severity("cvss thinveined score 7.5") == "high"
+    assert parse_severity("cvss wideveined score 7.5") == "high"
+    assert parse_severity("cvss juttingveined score 7.5") == "high"
+    assert parse_severity("cvss recedingveined score 7.5") == "high"
+    assert parse_severity("cvss prominentveined score 7.5") == "high"
+    assert parse_severity("cvss lanternveined score 7.5") == "high"
+    assert parse_severity("cvss ironveined score 7.5") == "high"
+    assert parse_severity("cvss steelveined score 7.5") == "high"
+    assert parse_severity("cvss slackveined score 7.5") == "high"
+    assert parse_severity("cvss slackveined score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigveined score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigveined score") == "high"
+    assert parse_severity("bigveined score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallveined score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallveined score") == "high"
+    assert parse_severity("smallveined score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longveined score 7.5") == "high"
+    assert parse_severity("7.5 cvss longveined score") == "high"
+    assert parse_severity("longveined score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigveined score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigveined score of 11") is None
+    assert parse_severity("the cvss bigveined score is documented") is None
+    assert parse_severity("bigveined score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
