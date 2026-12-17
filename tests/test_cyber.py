@@ -11849,3 +11849,58 @@ def test_cvss_squarelipped_roundlipped_pointedlipped_stronglipped_score_forms():
     assert parse_severity("squarelipped score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_squaretoothed_roundtoothed_pointedtoothed_strongtoothed_score_forms():
+    # Regression: The squaretoothed, roundtoothed, pointedtoothed, strongtoothed, weaktoothed, firmtoothed, broadtoothed, narrowtoothed, heavytoothed, lighttoothed, thicktoothed, thintoothed, widetoothed, juttingtoothed, recedingtoothed, prominenttoothed, lanterntoothed,
+    # slacktoothed qualifiers recorded no severity (the other 6 toothed forms already
+    # stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigtoothed score 7.5") == "high"
+    assert parse_severity("cvss smalltoothed score 7.5") == "high"
+    assert parse_severity("cvss longtoothed score 7.5") == "high"
+    assert parse_severity("cvss shorttoothed score 7.5") == "high"
+    assert parse_severity("cvss squaretoothed score 7.5") == "high"
+    assert parse_severity("cvss roundtoothed score 7.5") == "high"
+    assert parse_severity("cvss pointedtoothed score 7.5") == "high"
+    assert parse_severity("cvss strongtoothed score 7.5") == "high"
+    assert parse_severity("cvss weaktoothed score 7.5") == "high"
+    assert parse_severity("cvss firmtoothed score 7.5") == "high"
+    assert parse_severity("cvss broadtoothed score 7.5") == "high"
+    assert parse_severity("cvss narrowtoothed score 7.5") == "high"
+    assert parse_severity("cvss heavytoothed score 7.5") == "high"
+    assert parse_severity("cvss lighttoothed score 7.5") == "high"
+    assert parse_severity("cvss thicktoothed score 7.5") == "high"
+    assert parse_severity("cvss thintoothed score 7.5") == "high"
+    assert parse_severity("cvss widetoothed score 7.5") == "high"
+    assert parse_severity("cvss juttingtoothed score 7.5") == "high"
+    assert parse_severity("cvss recedingtoothed score 7.5") == "high"
+    assert parse_severity("cvss prominenttoothed score 7.5") == "high"
+    assert parse_severity("cvss lanterntoothed score 7.5") == "high"
+    assert parse_severity("cvss irontoothed score 7.5") == "high"
+    assert parse_severity("cvss steeltoothed score 7.5") == "high"
+    assert parse_severity("cvss slacktoothed score 7.5") == "high"
+    assert parse_severity("cvss slacktoothed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 squaretoothed score 7.5") == "high"
+    assert parse_severity("7.5 cvss squaretoothed score") == "high"
+    assert parse_severity("squaretoothed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 roundtoothed score 7.5") == "high"
+    assert parse_severity("7.5 cvss roundtoothed score") == "high"
+    assert parse_severity("roundtoothed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 pointedtoothed score 7.5") == "high"
+    assert parse_severity("7.5 cvss pointedtoothed score") == "high"
+    assert parse_severity("pointedtoothed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 strongtoothed score 7.5") == "high"
+    assert parse_severity("7.5 cvss strongtoothed score") == "high"
+    assert parse_severity("strongtoothed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 weaktoothed score 7.5") == "high"
+    assert parse_severity("7.5 cvss weaktoothed score") == "high"
+    assert parse_severity("weaktoothed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare squaretoothed score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss squaretoothed score of 11") is None
+    assert parse_severity("the cvss squaretoothed score is documented") is None
+    assert parse_severity("squaretoothed score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

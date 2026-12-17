@@ -1561,6 +1561,16 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # instead of the stated score's. A bare squarelipped score with no
 # scale named still records none. The other lipped qualifiers
 # already stated their band.
+# The squaretoothed, roundtoothed, pointedtoothed, strongtoothed, weaktoothed, firmtoothed, broadtoothed, narrowtoothed, heavytoothed, lighttoothed, thicktoothed, thintoothed, widetoothed, juttingtoothed, recedingtoothed, prominenttoothed, lanterntoothed,
+# slacktoothed
+# qualifiers state the same band too
+# ("cvss squarelipped score 7.5" -> "cvss squaretoothed score 7.5",
+# "cvss slacklipped score: 9.1" -> "cvss slacktoothed score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 squaretoothed score 7.5") the version number's band
+# instead of the stated score's. A bare squaretoothed score with no
+# scale named still records none. The other toothed qualifiers
+# already stated their band.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2018,7 +2028,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaklipped|firmlipped|heavylipped|lightlipped"
     r"|juttinglipped|recedinglipped|prominentlipped|lanternlipped"
     r"|ironlipped|steellipped|slacklipped"
-    r"|slacklipped)\s+)?"
+    r"|slacklipped"
+    r"|squaretoothed|roundtoothed|pointedtoothed|strongtoothed"
+    r"|weaktoothed|firmtoothed|broadtoothed|narrowtoothed"
+    r"|heavytoothed|lighttoothed|thicktoothed|thintoothed"
+    r"|widetoothed|juttingtoothed|recedingtoothed|prominenttoothed"
+    r"|lanterntoothed|slacktoothed"
+    r"|slacktoothed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2402,7 +2418,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaklipped|firmlipped|heavylipped|lightlipped"
     r"|juttinglipped|recedinglipped|prominentlipped|lanternlipped"
     r"|ironlipped|steellipped|slacklipped"
-    r"|slacklipped)\s+)?"
+    r"|slacklipped"
+    r"|squaretoothed|roundtoothed|pointedtoothed|strongtoothed"
+    r"|weaktoothed|firmtoothed|broadtoothed|narrowtoothed"
+    r"|heavytoothed|lighttoothed|thicktoothed|thintoothed"
+    r"|widetoothed|juttingtoothed|recedingtoothed|prominenttoothed"
+    r"|lanterntoothed|slacktoothed"
+    r"|slacktoothed)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2788,7 +2810,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaklipped|firmlipped|heavylipped|lightlipped"
     r"|juttinglipped|recedinglipped|prominentlipped|lanternlipped"
     r"|ironlipped|steellipped|slacklipped"
-    r"|slacklipped)\s+)?"
+    r"|slacklipped"
+    r"|squaretoothed|roundtoothed|pointedtoothed|strongtoothed"
+    r"|weaktoothed|firmtoothed|broadtoothed|narrowtoothed"
+    r"|heavytoothed|lighttoothed|thicktoothed|thintoothed"
+    r"|widetoothed|juttingtoothed|recedingtoothed|prominenttoothed"
+    r"|lanterntoothed|slacktoothed"
+    r"|slacktoothed)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
