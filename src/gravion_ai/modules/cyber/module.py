@@ -1517,6 +1517,19 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # bigblooded score 7.5") the version number's band instead of the
 # stated score's. A bare bigblooded score with no scale named still
 # records none.
+# The bigfaced, smallfaced, longfaced, shortfaced,
+# squarefaced, roundfaced, pointedfaced, strongfaced,
+# weakfaced, firmfaced, broadfaced, narrowfaced,
+# heavyfaced, lightfaced, thickfaced, thinfaced,
+# widefaced, juttingfaced, recedingfaced, prominentfaced,
+# lanternfaced, ironfaced, steelfaced, slackfaced
+# qualifiers state the same band too
+# ("cvss bigblooded score 7.5" -> "cvss bigfaced score 7.5",
+# "cvss slackblooded score: 9.1" -> "cvss slackfaced score: 9.1"):
+# those recorded none, and with a version stated first ("cvss 3.1
+# bigfaced score 7.5") the version number's band instead of the
+# stated score's. A bare bigfaced score with no scale named still
+# records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -1954,7 +1967,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakblooded|firmblooded|broadblooded|narrowblooded"
     r"|heavyblooded|lightblooded|thickblooded|thinblooded"
     r"|wideblooded|juttingblooded|recedingblooded|prominentblooded"
-    r"|lanternblooded|ironblooded|steelblooded|slackblooded)\s+)?"
+    r"|lanternblooded|ironblooded|steelblooded|slackblooded"
+    r"|bigfaced|smallfaced|longfaced|shortfaced"
+    r"|squarefaced|roundfaced|pointedfaced|strongfaced"
+    r"|weakfaced|firmfaced|broadfaced|narrowfaced"
+    r"|heavyfaced|lightfaced|thickfaced|thinfaced"
+    r"|widefaced|juttingfaced|recedingfaced|prominentfaced"
+    r"|lanternfaced|ironfaced|steelfaced|slackfaced)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2318,7 +2337,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakblooded|firmblooded|broadblooded|narrowblooded"
     r"|heavyblooded|lightblooded|thickblooded|thinblooded"
     r"|wideblooded|juttingblooded|recedingblooded|prominentblooded"
-    r"|lanternblooded|ironblooded|steelblooded|slackblooded)\s+)?"
+    r"|lanternblooded|ironblooded|steelblooded|slackblooded"
+    r"|bigfaced|smallfaced|longfaced|shortfaced"
+    r"|squarefaced|roundfaced|pointedfaced|strongfaced"
+    r"|weakfaced|firmfaced|broadfaced|narrowfaced"
+    r"|heavyfaced|lightfaced|thickfaced|thinfaced"
+    r"|widefaced|juttingfaced|recedingfaced|prominentfaced"
+    r"|lanternfaced|ironfaced|steelfaced|slackfaced)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -2684,7 +2709,13 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakblooded|firmblooded|broadblooded|narrowblooded"
     r"|heavyblooded|lightblooded|thickblooded|thinblooded"
     r"|wideblooded|juttingblooded|recedingblooded|prominentblooded"
-    r"|lanternblooded|ironblooded|steelblooded|slackblooded)\s+)?"
+    r"|lanternblooded|ironblooded|steelblooded|slackblooded"
+    r"|bigfaced|smallfaced|longfaced|shortfaced"
+    r"|squarefaced|roundfaced|pointedfaced|strongfaced"
+    r"|weakfaced|firmfaced|broadfaced|narrowfaced"
+    r"|heavyfaced|lightfaced|thickfaced|thinfaced"
+    r"|widefaced|juttingfaced|recedingfaced|prominentfaced"
+    r"|lanternfaced|ironfaced|steelfaced|slackfaced)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
