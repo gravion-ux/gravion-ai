@@ -1617,6 +1617,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigfingered score 7.5") the version number's band
 # instead of the stated score's. A bare bigfingered score with no
 # scale named still records none.
+# The bigthighed, smallthighed, longthighed, shortthighed, squarethighed, roundthighed, pointedthighed, strongthighed, weakthighed, firmthighed, broadthighed, narrowthighed, heavythighed, lightthighed, thickthighed, thinthighed, widethighed, juttingthighed, recedingthighed, prominentthighed, lanternthighed, ironthighed, steelthighed, slackthighed, bigcalved, smallcalved, longcalved, shortcalved, squarecalved, roundcalved, pointedcalved, strongcalved, weakcalved, firmcalved, broadcalved, narrowcalved, heavycalved, lightcalved, thickcalved, thincalved, widecalved, juttingcalved, recedingcalved, prominentcalved, lanterncalved, ironcalved, steelcalved,
+# slackcalved
+# qualifiers state the same band too
+# ("cvss slacktoed score 7.5" -> "cvss bigthighed score 7.5",
+# "cvss slacktoed score: 9.1" -> "cvss slackcalved score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigthighed score 7.5") the version number's band
+# instead of the stated score's. A bare bigthighed score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2142,7 +2151,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavytoed|lighttoed|thicktoed|thintoed"
     r"|widetoed|juttingtoed|recedingtoed|prominenttoed"
     r"|lanterntoed|irontoed|steeltoed|slacktoed"
-    r"|slacktoed)\s+)?"
+    r"|slacktoed"
+    r"|bigthighed|smallthighed|longthighed|shortthighed"
+    r"|squarethighed|roundthighed|pointedthighed|strongthighed"
+    r"|weakthighed|firmthighed|broadthighed|narrowthighed"
+    r"|heavythighed|lightthighed|thickthighed|thinthighed"
+    r"|widethighed|juttingthighed|recedingthighed|prominentthighed"
+    r"|lanternthighed|ironthighed|steelthighed|slackthighed"
+    r"|bigcalved|smallcalved|longcalved|shortcalved"
+    r"|squarecalved|roundcalved|pointedcalved|strongcalved"
+    r"|weakcalved|firmcalved|broadcalved|narrowcalved"
+    r"|heavycalved|lightcalved|thickcalved|thincalved"
+    r"|widecalved|juttingcalved|recedingcalved|prominentcalved"
+    r"|lanterncalved|ironcalved|steelcalved"
+    r"|slackcalved)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2594,7 +2616,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavytoed|lighttoed|thicktoed|thintoed"
     r"|widetoed|juttingtoed|recedingtoed|prominenttoed"
     r"|lanterntoed|irontoed|steeltoed|slacktoed"
-    r"|slacktoed)\s+)?"
+    r"|slacktoed"
+    r"|bigthighed|smallthighed|longthighed|shortthighed"
+    r"|squarethighed|roundthighed|pointedthighed|strongthighed"
+    r"|weakthighed|firmthighed|broadthighed|narrowthighed"
+    r"|heavythighed|lightthighed|thickthighed|thinthighed"
+    r"|widethighed|juttingthighed|recedingthighed|prominentthighed"
+    r"|lanternthighed|ironthighed|steelthighed|slackthighed"
+    r"|bigcalved|smallcalved|longcalved|shortcalved"
+    r"|squarecalved|roundcalved|pointedcalved|strongcalved"
+    r"|weakcalved|firmcalved|broadcalved|narrowcalved"
+    r"|heavycalved|lightcalved|thickcalved|thincalved"
+    r"|widecalved|juttingcalved|recedingcalved|prominentcalved"
+    r"|lanterncalved|ironcalved|steelcalved"
+    r"|slackcalved)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3048,7 +3083,20 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavytoed|lighttoed|thicktoed|thintoed"
     r"|widetoed|juttingtoed|recedingtoed|prominenttoed"
     r"|lanterntoed|irontoed|steeltoed|slacktoed"
-    r"|slacktoed)\s+)?"
+    r"|slacktoed"
+    r"|bigthighed|smallthighed|longthighed|shortthighed"
+    r"|squarethighed|roundthighed|pointedthighed|strongthighed"
+    r"|weakthighed|firmthighed|broadthighed|narrowthighed"
+    r"|heavythighed|lightthighed|thickthighed|thinthighed"
+    r"|widethighed|juttingthighed|recedingthighed|prominentthighed"
+    r"|lanternthighed|ironthighed|steelthighed|slackthighed"
+    r"|bigcalved|smallcalved|longcalved|shortcalved"
+    r"|squarecalved|roundcalved|pointedcalved|strongcalved"
+    r"|weakcalved|firmcalved|broadcalved|narrowcalved"
+    r"|heavycalved|lightcalved|thickcalved|thincalved"
+    r"|widecalved|juttingcalved|recedingcalved|prominentcalved"
+    r"|lanterncalved|ironcalved|steelcalved"
+    r"|slackcalved)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
