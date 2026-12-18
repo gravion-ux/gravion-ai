@@ -12928,3 +12928,85 @@ def test_cvss_bigarteried_smallarteried_longarteried_shortarteried_score_forms()
     assert parse_severity("bigarteried score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigcartilaged_smallcartilaged_longcartilaged_shortcartilaged_score_forms():
+    # Regression: The bigcartilaged, smallcartilaged, longcartilaged, shortcartilaged, squarecartilaged, roundcartilaged, pointedcartilaged, strongcartilaged, weakcartilaged, firmcartilaged, broadcartilaged, narrowcartilaged, heavycartilaged, lightcartilaged, thickcartilaged, thincartilaged, widecartilaged, juttingcartilaged, recedingcartilaged, prominentcartilaged, lanterncartilaged, ironcartilaged, steelcartilaged, slackcartilaged, bigfleshed, smallfleshed, longfleshed, shortfleshed, squarefleshed, roundfleshed, pointedfleshed, strongfleshed, weakfleshed, firmfleshed, broadfleshed, narrowfleshed, heavyfleshed, lightfleshed, thickfleshed, thinfleshed, widefleshed, juttingfleshed, recedingfleshed, prominentfleshed, lanternfleshed, ironfleshed, steelfleshed, slackfleshed qualifiers recorded no severity (0 of the 24 cartilaged forms and
+    # 0 of the 24 fleshed forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigcartilaged score 7.5") == "high"
+    assert parse_severity("cvss smallcartilaged score 7.5") == "high"
+    assert parse_severity("cvss longcartilaged score 7.5") == "high"
+    assert parse_severity("cvss shortcartilaged score 7.5") == "high"
+    assert parse_severity("cvss squarecartilaged score 7.5") == "high"
+    assert parse_severity("cvss roundcartilaged score 7.5") == "high"
+    assert parse_severity("cvss pointedcartilaged score 7.5") == "high"
+    assert parse_severity("cvss strongcartilaged score 7.5") == "high"
+    assert parse_severity("cvss weakcartilaged score 7.5") == "high"
+    assert parse_severity("cvss firmcartilaged score 7.5") == "high"
+    assert parse_severity("cvss broadcartilaged score 7.5") == "high"
+    assert parse_severity("cvss narrowcartilaged score 7.5") == "high"
+    assert parse_severity("cvss heavycartilaged score 7.5") == "high"
+    assert parse_severity("cvss lightcartilaged score 7.5") == "high"
+    assert parse_severity("cvss thickcartilaged score 7.5") == "high"
+    assert parse_severity("cvss thincartilaged score 7.5") == "high"
+    assert parse_severity("cvss widecartilaged score 7.5") == "high"
+    assert parse_severity("cvss juttingcartilaged score 7.5") == "high"
+    assert parse_severity("cvss recedingcartilaged score 7.5") == "high"
+    assert parse_severity("cvss prominentcartilaged score 7.5") == "high"
+    assert parse_severity("cvss lanterncartilaged score 7.5") == "high"
+    assert parse_severity("cvss ironcartilaged score 7.5") == "high"
+    assert parse_severity("cvss steelcartilaged score 7.5") == "high"
+    assert parse_severity("cvss slackcartilaged score 7.5") == "high"
+    assert parse_severity("cvss bigfleshed score 7.5") == "high"
+    assert parse_severity("cvss smallfleshed score 7.5") == "high"
+    assert parse_severity("cvss longfleshed score 7.5") == "high"
+    assert parse_severity("cvss shortfleshed score 7.5") == "high"
+    assert parse_severity("cvss squarefleshed score 7.5") == "high"
+    assert parse_severity("cvss roundfleshed score 7.5") == "high"
+    assert parse_severity("cvss pointedfleshed score 7.5") == "high"
+    assert parse_severity("cvss strongfleshed score 7.5") == "high"
+    assert parse_severity("cvss weakfleshed score 7.5") == "high"
+    assert parse_severity("cvss firmfleshed score 7.5") == "high"
+    assert parse_severity("cvss broadfleshed score 7.5") == "high"
+    assert parse_severity("cvss narrowfleshed score 7.5") == "high"
+    assert parse_severity("cvss heavyfleshed score 7.5") == "high"
+    assert parse_severity("cvss lightfleshed score 7.5") == "high"
+    assert parse_severity("cvss thickfleshed score 7.5") == "high"
+    assert parse_severity("cvss thinfleshed score 7.5") == "high"
+    assert parse_severity("cvss widefleshed score 7.5") == "high"
+    assert parse_severity("cvss juttingfleshed score 7.5") == "high"
+    assert parse_severity("cvss recedingfleshed score 7.5") == "high"
+    assert parse_severity("cvss prominentfleshed score 7.5") == "high"
+    assert parse_severity("cvss lanternfleshed score 7.5") == "high"
+    assert parse_severity("cvss ironfleshed score 7.5") == "high"
+    assert parse_severity("cvss steelfleshed score 7.5") == "high"
+    assert parse_severity("cvss slackfleshed score 7.5") == "high"
+    assert parse_severity("cvss slackfleshed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigcartilaged score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigcartilaged score") == "high"
+    assert parse_severity("bigcartilaged score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallcartilaged score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallcartilaged score") == "high"
+    assert parse_severity("smallcartilaged score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longcartilaged score 7.5") == "high"
+    assert parse_severity("7.5 cvss longcartilaged score") == "high"
+    assert parse_severity("longcartilaged score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigfleshed score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigfleshed score") == "high"
+    assert parse_severity("bigfleshed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallfleshed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallfleshed score") == "high"
+    assert parse_severity("smallfleshed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longfleshed score 7.5") == "high"
+    assert parse_severity("7.5 cvss longfleshed score") == "high"
+    assert parse_severity("longfleshed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigcartilaged score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigcartilaged score of 11") is None
+    assert parse_severity("the cvss bigcartilaged score is documented") is None
+    assert parse_severity("cvss bigfleshed score of 11") is None
+    assert parse_severity("bigcartilaged score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
