@@ -1914,6 +1914,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigchapped-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigchapped-cheeked score with no
 # scale named still records none.
+# The bigbearded-cheeked, smallbearded-cheeked, longbearded-cheeked, shortbearded-cheeked, squarebearded-cheeked, roundbearded-cheeked, pointedbearded-cheeked, strongbearded-cheeked, weakbearded-cheeked, firmbearded-cheeked, broadbearded-cheeked, narrowbearded-cheeked, heavybearded-cheeked, lightbearded-cheeked, thickbearded-cheeked, thinbearded-cheeked, widebearded-cheeked, juttingbearded-cheeked, recedingbearded-cheeked, prominentbearded-cheeked, lanternbearded-cheeked, ironbearded-cheeked, steelbearded-cheeked, slackbearded-cheeked, bigmustached-cheeked, smallmustached-cheeked, longmustached-cheeked, shortmustached-cheeked, squaremustached-cheeked, roundmustached-cheeked, pointedmustached-cheeked, strongmustached-cheeked, weakmustached-cheeked, firmmustached-cheeked, broadmustached-cheeked, narrowmustached-cheeked, heavymustached-cheeked, lightmustached-cheeked, thickmustached-cheeked, thinmustached-cheeked, widemustached-cheeked, juttingmustached-cheeked, recedingmustached-cheeked, prominentmustached-cheeked, lanternmustached-cheeked, ironmustached-cheeked, steelmustached-cheeked,
+# slackmustached-cheeked
+# qualifiers state the same band too
+# ("cvss slackmustached-cheeked score 7.5" -> "cvss bigbearded-cheeked score 7.5",
+# "cvss slackmustached-cheeked score: 9.1" -> "cvss slackmustached-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigbearded-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigbearded-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2831,7 +2840,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstubbled-cheeked|firmstubbled-cheeked|broadstubbled-cheeked|narrowstubbled-cheeked"
     r"|heavystubbled-cheeked|lightstubbled-cheeked|thickstubbled-cheeked|thinstubbled-cheeked"
     r"|widestubbled-cheeked|juttingstubbled-cheeked|recedingstubbled-cheeked|prominentstubbled-cheeked"
-    r"|lanternstubbled-cheeked|ironstubbled-cheeked|steelstubbled-cheeked|slackstubbled-cheeked)\s+)?"
+    r"|lanternstubbled-cheeked|ironstubbled-cheeked|steelstubbled-cheeked|slackstubbled-cheeked"
+    r"|bigbearded-cheeked|smallbearded-cheeked|longbearded-cheeked|shortbearded-cheeked"
+    r"|squarebearded-cheeked|roundbearded-cheeked|pointedbearded-cheeked|strongbearded-cheeked"
+    r"|weakbearded-cheeked|firmbearded-cheeked|broadbearded-cheeked|narrowbearded-cheeked"
+    r"|heavybearded-cheeked|lightbearded-cheeked|thickbearded-cheeked|thinbearded-cheeked"
+    r"|widebearded-cheeked|juttingbearded-cheeked|recedingbearded-cheeked|prominentbearded-cheeked"
+    r"|lanternbearded-cheeked|ironbearded-cheeked|steelbearded-cheeked|slackbearded-cheeked"
+    r"|bigmustached-cheeked|smallmustached-cheeked|longmustached-cheeked|shortmustached-cheeked"
+    r"|squaremustached-cheeked|roundmustached-cheeked|pointedmustached-cheeked|strongmustached-cheeked"
+    r"|weakmustached-cheeked|firmmustached-cheeked|broadmustached-cheeked|narrowmustached-cheeked"
+    r"|heavymustached-cheeked|lightmustached-cheeked|thickmustached-cheeked|thinmustached-cheeked"
+    r"|widemustached-cheeked|juttingmustached-cheeked|recedingmustached-cheeked|prominentmustached-cheeked"
+    r"|lanternmustached-cheeked|ironmustached-cheeked|steelmustached-cheeked|slackmustached-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3675,7 +3696,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstubbled-cheeked|firmstubbled-cheeked|broadstubbled-cheeked|narrowstubbled-cheeked"
     r"|heavystubbled-cheeked|lightstubbled-cheeked|thickstubbled-cheeked|thinstubbled-cheeked"
     r"|widestubbled-cheeked|juttingstubbled-cheeked|recedingstubbled-cheeked|prominentstubbled-cheeked"
-    r"|lanternstubbled-cheeked|ironstubbled-cheeked|steelstubbled-cheeked|slackstubbled-cheeked)\s+)?"
+    r"|lanternstubbled-cheeked|ironstubbled-cheeked|steelstubbled-cheeked|slackstubbled-cheeked"
+    r"|bigbearded-cheeked|smallbearded-cheeked|longbearded-cheeked|shortbearded-cheeked"
+    r"|squarebearded-cheeked|roundbearded-cheeked|pointedbearded-cheeked|strongbearded-cheeked"
+    r"|weakbearded-cheeked|firmbearded-cheeked|broadbearded-cheeked|narrowbearded-cheeked"
+    r"|heavybearded-cheeked|lightbearded-cheeked|thickbearded-cheeked|thinbearded-cheeked"
+    r"|widebearded-cheeked|juttingbearded-cheeked|recedingbearded-cheeked|prominentbearded-cheeked"
+    r"|lanternbearded-cheeked|ironbearded-cheeked|steelbearded-cheeked|slackbearded-cheeked"
+    r"|bigmustached-cheeked|smallmustached-cheeked|longmustached-cheeked|shortmustached-cheeked"
+    r"|squaremustached-cheeked|roundmustached-cheeked|pointedmustached-cheeked|strongmustached-cheeked"
+    r"|weakmustached-cheeked|firmmustached-cheeked|broadmustached-cheeked|narrowmustached-cheeked"
+    r"|heavymustached-cheeked|lightmustached-cheeked|thickmustached-cheeked|thinmustached-cheeked"
+    r"|widemustached-cheeked|juttingmustached-cheeked|recedingmustached-cheeked|prominentmustached-cheeked"
+    r"|lanternmustached-cheeked|ironmustached-cheeked|steelmustached-cheeked|slackmustached-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4521,7 +4554,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstubbled-cheeked|firmstubbled-cheeked|broadstubbled-cheeked|narrowstubbled-cheeked"
     r"|heavystubbled-cheeked|lightstubbled-cheeked|thickstubbled-cheeked|thinstubbled-cheeked"
     r"|widestubbled-cheeked|juttingstubbled-cheeked|recedingstubbled-cheeked|prominentstubbled-cheeked"
-    r"|lanternstubbled-cheeked|ironstubbled-cheeked|steelstubbled-cheeked|slackstubbled-cheeked)\s+)?"
+    r"|lanternstubbled-cheeked|ironstubbled-cheeked|steelstubbled-cheeked|slackstubbled-cheeked"
+    r"|bigbearded-cheeked|smallbearded-cheeked|longbearded-cheeked|shortbearded-cheeked"
+    r"|squarebearded-cheeked|roundbearded-cheeked|pointedbearded-cheeked|strongbearded-cheeked"
+    r"|weakbearded-cheeked|firmbearded-cheeked|broadbearded-cheeked|narrowbearded-cheeked"
+    r"|heavybearded-cheeked|lightbearded-cheeked|thickbearded-cheeked|thinbearded-cheeked"
+    r"|widebearded-cheeked|juttingbearded-cheeked|recedingbearded-cheeked|prominentbearded-cheeked"
+    r"|lanternbearded-cheeked|ironbearded-cheeked|steelbearded-cheeked|slackbearded-cheeked"
+    r"|bigmustached-cheeked|smallmustached-cheeked|longmustached-cheeked|shortmustached-cheeked"
+    r"|squaremustached-cheeked|roundmustached-cheeked|pointedmustached-cheeked|strongmustached-cheeked"
+    r"|weakmustached-cheeked|firmmustached-cheeked|broadmustached-cheeked|narrowmustached-cheeked"
+    r"|heavymustached-cheeked|lightmustached-cheeked|thickmustached-cheeked|thinmustached-cheeked"
+    r"|widemustached-cheeked|juttingmustached-cheeked|recedingmustached-cheeked|prominentmustached-cheeked"
+    r"|lanternmustached-cheeked|ironmustached-cheeked|steelmustached-cheeked|slackmustached-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
