@@ -1770,6 +1770,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigwhiskerless score 7.5") the version number's band
 # instead of the stated score's. A bare bigwhiskerless score with no
 # scale named still records none.
+# The bigsmooth-cheeked, smallsmooth-cheeked, longsmooth-cheeked, shortsmooth-cheeked, squaresmooth-cheeked, roundsmooth-cheeked, pointedsmooth-cheeked, strongsmooth-cheeked, weaksmooth-cheeked, firmsmooth-cheeked, broadsmooth-cheeked, narrowsmooth-cheeked, heavysmooth-cheeked, lightsmooth-cheeked, thicksmooth-cheeked, thinsmooth-cheeked, widesmooth-cheeked, juttingsmooth-cheeked, recedingsmooth-cheeked, prominentsmooth-cheeked, lanternsmooth-cheeked, ironsmooth-cheeked, steelsmooth-cheeked, slacksmooth-cheeked, bigbare-cheeked, smallbare-cheeked, longbare-cheeked, shortbare-cheeked, squarebare-cheeked, roundbare-cheeked, pointedbare-cheeked, strongbare-cheeked, weakbare-cheeked, firmbare-cheeked, broadbare-cheeked, narrowbare-cheeked, heavybare-cheeked, lightbare-cheeked, thickbare-cheeked, thinbare-cheeked, widebare-cheeked, juttingbare-cheeked, recedingbare-cheeked, prominentbare-cheeked, lanternbare-cheeked, ironbare-cheeked, steelbare-cheeked,
+# slackbare-cheeked
+# qualifiers state the same band too
+# ("cvss slackbare-cheeked score 7.5" -> "cvss bigsmooth-cheeked score 7.5",
+# "cvss slackbare-cheeked score: 9.1" -> "cvss slackbare-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigsmooth-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigsmooth-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2495,7 +2504,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmustacheless|firmmustacheless|broadmustacheless|narrowmustacheless"
     r"|heavymustacheless|lightmustacheless|thickmustacheless|thinmustacheless"
     r"|widemustacheless|juttingmustacheless|recedingmustacheless|prominentmustacheless"
-    r"|lanternmustacheless|ironmustacheless|steelmustacheless|slackmustacheless)\s+)?"
+    r"|lanternmustacheless|ironmustacheless|steelmustacheless|slackmustacheless"
+    r"|bigsmooth-cheeked|smallsmooth-cheeked|longsmooth-cheeked|shortsmooth-cheeked"
+    r"|squaresmooth-cheeked|roundsmooth-cheeked|pointedsmooth-cheeked|strongsmooth-cheeked"
+    r"|weaksmooth-cheeked|firmsmooth-cheeked|broadsmooth-cheeked|narrowsmooth-cheeked"
+    r"|heavysmooth-cheeked|lightsmooth-cheeked|thicksmooth-cheeked|thinsmooth-cheeked"
+    r"|widesmooth-cheeked|juttingsmooth-cheeked|recedingsmooth-cheeked|prominentsmooth-cheeked"
+    r"|lanternsmooth-cheeked|ironsmooth-cheeked|steelsmooth-cheeked|slacksmooth-cheeked"
+    r"|bigbare-cheeked|smallbare-cheeked|longbare-cheeked|shortbare-cheeked"
+    r"|squarebare-cheeked|roundbare-cheeked|pointedbare-cheeked|strongbare-cheeked"
+    r"|weakbare-cheeked|firmbare-cheeked|broadbare-cheeked|narrowbare-cheeked"
+    r"|heavybare-cheeked|lightbare-cheeked|thickbare-cheeked|thinbare-cheeked"
+    r"|widebare-cheeked|juttingbare-cheeked|recedingbare-cheeked|prominentbare-cheeked"
+    r"|lanternbare-cheeked|ironbare-cheeked|steelbare-cheeked|slackbare-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3147,7 +3168,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmustacheless|firmmustacheless|broadmustacheless|narrowmustacheless"
     r"|heavymustacheless|lightmustacheless|thickmustacheless|thinmustacheless"
     r"|widemustacheless|juttingmustacheless|recedingmustacheless|prominentmustacheless"
-    r"|lanternmustacheless|ironmustacheless|steelmustacheless|slackmustacheless)\s+)?"
+    r"|lanternmustacheless|ironmustacheless|steelmustacheless|slackmustacheless"
+    r"|bigsmooth-cheeked|smallsmooth-cheeked|longsmooth-cheeked|shortsmooth-cheeked"
+    r"|squaresmooth-cheeked|roundsmooth-cheeked|pointedsmooth-cheeked|strongsmooth-cheeked"
+    r"|weaksmooth-cheeked|firmsmooth-cheeked|broadsmooth-cheeked|narrowsmooth-cheeked"
+    r"|heavysmooth-cheeked|lightsmooth-cheeked|thicksmooth-cheeked|thinsmooth-cheeked"
+    r"|widesmooth-cheeked|juttingsmooth-cheeked|recedingsmooth-cheeked|prominentsmooth-cheeked"
+    r"|lanternsmooth-cheeked|ironsmooth-cheeked|steelsmooth-cheeked|slacksmooth-cheeked"
+    r"|bigbare-cheeked|smallbare-cheeked|longbare-cheeked|shortbare-cheeked"
+    r"|squarebare-cheeked|roundbare-cheeked|pointedbare-cheeked|strongbare-cheeked"
+    r"|weakbare-cheeked|firmbare-cheeked|broadbare-cheeked|narrowbare-cheeked"
+    r"|heavybare-cheeked|lightbare-cheeked|thickbare-cheeked|thinbare-cheeked"
+    r"|widebare-cheeked|juttingbare-cheeked|recedingbare-cheeked|prominentbare-cheeked"
+    r"|lanternbare-cheeked|ironbare-cheeked|steelbare-cheeked|slackbare-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3801,7 +3834,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmustacheless|firmmustacheless|broadmustacheless|narrowmustacheless"
     r"|heavymustacheless|lightmustacheless|thickmustacheless|thinmustacheless"
     r"|widemustacheless|juttingmustacheless|recedingmustacheless|prominentmustacheless"
-    r"|lanternmustacheless|ironmustacheless|steelmustacheless|slackmustacheless)\s+)?"
+    r"|lanternmustacheless|ironmustacheless|steelmustacheless|slackmustacheless"
+    r"|bigsmooth-cheeked|smallsmooth-cheeked|longsmooth-cheeked|shortsmooth-cheeked"
+    r"|squaresmooth-cheeked|roundsmooth-cheeked|pointedsmooth-cheeked|strongsmooth-cheeked"
+    r"|weaksmooth-cheeked|firmsmooth-cheeked|broadsmooth-cheeked|narrowsmooth-cheeked"
+    r"|heavysmooth-cheeked|lightsmooth-cheeked|thicksmooth-cheeked|thinsmooth-cheeked"
+    r"|widesmooth-cheeked|juttingsmooth-cheeked|recedingsmooth-cheeked|prominentsmooth-cheeked"
+    r"|lanternsmooth-cheeked|ironsmooth-cheeked|steelsmooth-cheeked|slacksmooth-cheeked"
+    r"|bigbare-cheeked|smallbare-cheeked|longbare-cheeked|shortbare-cheeked"
+    r"|squarebare-cheeked|roundbare-cheeked|pointedbare-cheeked|strongbare-cheeked"
+    r"|weakbare-cheeked|firmbare-cheeked|broadbare-cheeked|narrowbare-cheeked"
+    r"|heavybare-cheeked|lightbare-cheeked|thickbare-cheeked|thinbare-cheeked"
+    r"|widebare-cheeked|juttingbare-cheeked|recedingbare-cheeked|prominentbare-cheeked"
+    r"|lanternbare-cheeked|ironbare-cheeked|steelbare-cheeked|slackbare-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
