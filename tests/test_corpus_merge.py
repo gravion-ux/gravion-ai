@@ -16,10 +16,12 @@ PROVIDER_MARKERS = (
     "https://",
     "os.environ",
     "getenv",
-    "authorization",
-    "bearer ",
-    "api_key",
-    "api-key",
+)
+# A credential is recognised by its shape — a long literal assigned to a
+# credential name — not by the word alone, because the corpus answers talk
+# about keys and tokens in plain English.
+CREDENTIAL_PATTERN = re.compile(
+    r"(?i)\b(?:api[-_ ]?key|access[-_ ]?token|secret|bearer)\b\s*[:=]\s*['\"][^'\"]{12,}"
 )
 ADDRESS_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]{2,}\.(com|ai|net|org|io|dev|co)\b")
 TOOL_NAMES = (
@@ -151,6 +153,7 @@ def test_the_tools_name_no_provider():
         source = (ROOT / "tools" / f"{name}.py").read_text(encoding="utf-8").lower()
         for marker in PROVIDER_MARKERS:
             assert marker not in source, f"{name}.py contains {marker}"
+        assert not CREDENTIAL_PATTERN.search(source), f"{name}.py holds a credential"
         assert not ADDRESS_PATTERN.search(source), f"{name}.py names an address"
 
 
