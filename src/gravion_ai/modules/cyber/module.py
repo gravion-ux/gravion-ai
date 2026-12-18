@@ -1779,6 +1779,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigsmooth-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigsmooth-cheeked score with no
 # scale named still records none.
+# The bigrosy-cheeked, smallrosy-cheeked, longrosy-cheeked, shortrosy-cheeked, squarerosy-cheeked, roundrosy-cheeked, pointedrosy-cheeked, strongrosy-cheeked, weakrosy-cheeked, firmrosy-cheeked, broadrosy-cheeked, narrowrosy-cheeked, heavyrosy-cheeked, lightrosy-cheeked, thickrosy-cheeked, thinrosy-cheeked, widerosy-cheeked, juttingrosy-cheeked, recedingrosy-cheeked, prominentrosy-cheeked, lanternrosy-cheeked, ironrosy-cheeked, steelrosy-cheeked, slackrosy-cheeked, bigpale-cheeked, smallpale-cheeked, longpale-cheeked, shortpale-cheeked, squarepale-cheeked, roundpale-cheeked, pointedpale-cheeked, strongpale-cheeked, weakpale-cheeked, firmpale-cheeked, broadpale-cheeked, narrowpale-cheeked, heavypale-cheeked, lightpale-cheeked, thickpale-cheeked, thinpale-cheeked, widepale-cheeked, juttingpale-cheeked, recedingpale-cheeked, prominentpale-cheeked, lanternpale-cheeked, ironpale-cheeked, steelpale-cheeked,
+# slackpale-cheeked
+# qualifiers state the same band too
+# ("cvss slackpale-cheeked score 7.5" -> "cvss bigrosy-cheeked score 7.5",
+# "cvss slackpale-cheeked score: 9.1" -> "cvss slackpale-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigrosy-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigrosy-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2516,7 +2525,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbare-cheeked|firmbare-cheeked|broadbare-cheeked|narrowbare-cheeked"
     r"|heavybare-cheeked|lightbare-cheeked|thickbare-cheeked|thinbare-cheeked"
     r"|widebare-cheeked|juttingbare-cheeked|recedingbare-cheeked|prominentbare-cheeked"
-    r"|lanternbare-cheeked|ironbare-cheeked|steelbare-cheeked|slackbare-cheeked)\s+)?"
+    r"|lanternbare-cheeked|ironbare-cheeked|steelbare-cheeked|slackbare-cheeked"
+    r"|bigrosy-cheeked|smallrosy-cheeked|longrosy-cheeked|shortrosy-cheeked"
+    r"|squarerosy-cheeked|roundrosy-cheeked|pointedrosy-cheeked|strongrosy-cheeked"
+    r"|weakrosy-cheeked|firmrosy-cheeked|broadrosy-cheeked|narrowrosy-cheeked"
+    r"|heavyrosy-cheeked|lightrosy-cheeked|thickrosy-cheeked|thinrosy-cheeked"
+    r"|widerosy-cheeked|juttingrosy-cheeked|recedingrosy-cheeked|prominentrosy-cheeked"
+    r"|lanternrosy-cheeked|ironrosy-cheeked|steelrosy-cheeked|slackrosy-cheeked"
+    r"|bigpale-cheeked|smallpale-cheeked|longpale-cheeked|shortpale-cheeked"
+    r"|squarepale-cheeked|roundpale-cheeked|pointedpale-cheeked|strongpale-cheeked"
+    r"|weakpale-cheeked|firmpale-cheeked|broadpale-cheeked|narrowpale-cheeked"
+    r"|heavypale-cheeked|lightpale-cheeked|thickpale-cheeked|thinpale-cheeked"
+    r"|widepale-cheeked|juttingpale-cheeked|recedingpale-cheeked|prominentpale-cheeked"
+    r"|lanternpale-cheeked|ironpale-cheeked|steelpale-cheeked|slackpale-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3180,7 +3201,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbare-cheeked|firmbare-cheeked|broadbare-cheeked|narrowbare-cheeked"
     r"|heavybare-cheeked|lightbare-cheeked|thickbare-cheeked|thinbare-cheeked"
     r"|widebare-cheeked|juttingbare-cheeked|recedingbare-cheeked|prominentbare-cheeked"
-    r"|lanternbare-cheeked|ironbare-cheeked|steelbare-cheeked|slackbare-cheeked)\s+)?"
+    r"|lanternbare-cheeked|ironbare-cheeked|steelbare-cheeked|slackbare-cheeked"
+    r"|bigrosy-cheeked|smallrosy-cheeked|longrosy-cheeked|shortrosy-cheeked"
+    r"|squarerosy-cheeked|roundrosy-cheeked|pointedrosy-cheeked|strongrosy-cheeked"
+    r"|weakrosy-cheeked|firmrosy-cheeked|broadrosy-cheeked|narrowrosy-cheeked"
+    r"|heavyrosy-cheeked|lightrosy-cheeked|thickrosy-cheeked|thinrosy-cheeked"
+    r"|widerosy-cheeked|juttingrosy-cheeked|recedingrosy-cheeked|prominentrosy-cheeked"
+    r"|lanternrosy-cheeked|ironrosy-cheeked|steelrosy-cheeked|slackrosy-cheeked"
+    r"|bigpale-cheeked|smallpale-cheeked|longpale-cheeked|shortpale-cheeked"
+    r"|squarepale-cheeked|roundpale-cheeked|pointedpale-cheeked|strongpale-cheeked"
+    r"|weakpale-cheeked|firmpale-cheeked|broadpale-cheeked|narrowpale-cheeked"
+    r"|heavypale-cheeked|lightpale-cheeked|thickpale-cheeked|thinpale-cheeked"
+    r"|widepale-cheeked|juttingpale-cheeked|recedingpale-cheeked|prominentpale-cheeked"
+    r"|lanternpale-cheeked|ironpale-cheeked|steelpale-cheeked|slackpale-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3846,7 +3879,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbare-cheeked|firmbare-cheeked|broadbare-cheeked|narrowbare-cheeked"
     r"|heavybare-cheeked|lightbare-cheeked|thickbare-cheeked|thinbare-cheeked"
     r"|widebare-cheeked|juttingbare-cheeked|recedingbare-cheeked|prominentbare-cheeked"
-    r"|lanternbare-cheeked|ironbare-cheeked|steelbare-cheeked|slackbare-cheeked)\s+)?"
+    r"|lanternbare-cheeked|ironbare-cheeked|steelbare-cheeked|slackbare-cheeked"
+    r"|bigrosy-cheeked|smallrosy-cheeked|longrosy-cheeked|shortrosy-cheeked"
+    r"|squarerosy-cheeked|roundrosy-cheeked|pointedrosy-cheeked|strongrosy-cheeked"
+    r"|weakrosy-cheeked|firmrosy-cheeked|broadrosy-cheeked|narrowrosy-cheeked"
+    r"|heavyrosy-cheeked|lightrosy-cheeked|thickrosy-cheeked|thinrosy-cheeked"
+    r"|widerosy-cheeked|juttingrosy-cheeked|recedingrosy-cheeked|prominentrosy-cheeked"
+    r"|lanternrosy-cheeked|ironrosy-cheeked|steelrosy-cheeked|slackrosy-cheeked"
+    r"|bigpale-cheeked|smallpale-cheeked|longpale-cheeked|shortpale-cheeked"
+    r"|squarepale-cheeked|roundpale-cheeked|pointedpale-cheeked|strongpale-cheeked"
+    r"|weakpale-cheeked|firmpale-cheeked|broadpale-cheeked|narrowpale-cheeked"
+    r"|heavypale-cheeked|lightpale-cheeked|thickpale-cheeked|thinpale-cheeked"
+    r"|widepale-cheeked|juttingpale-cheeked|recedingpale-cheeked|prominentpale-cheeked"
+    r"|lanternpale-cheeked|ironpale-cheeked|steelpale-cheeked|slackpale-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
