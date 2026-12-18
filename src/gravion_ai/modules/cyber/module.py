@@ -1698,6 +1698,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigcartilaged score 7.5") the version number's band
 # instead of the stated score's. A bare bigcartilaged score with no
 # scale named still records none.
+# The bigribbed, smallribbed, longribbed, shortribbed, squareribbed, roundribbed, pointedribbed, strongribbed, weakribbed, firmribbed, broadribbed, narrowribbed, heavyribbed, lightribbed, thickribbed, thinribbed, wideribbed, juttingribbed, recedingribbed, prominentribbed, lanternribbed, ironribbed, steelribbed, slackribbed, bigspined, smallspined, longspined, shortspined, squarespined, roundspined, pointedspined, strongspined, weakspined, firmspined, broadspined, narrowspined, heavyspined, lightspined, thickspined, thinspined, widespined, juttingspined, recedingspined, prominentspined, lanternspined, ironspined, steelspined,
+# slackspined
+# qualifiers state the same band too
+# ("cvss slackspined score 7.5" -> "cvss bigribbed score 7.5",
+# "cvss slackspined score: 9.1" -> "cvss slackspined score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigribbed score 7.5") the version number's band
+# instead of the stated score's. A bare bigribbed score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2327,7 +2336,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakfleshed|firmfleshed|broadfleshed|narrowfleshed"
     r"|heavyfleshed|lightfleshed|thickfleshed|thinfleshed"
     r"|widefleshed|juttingfleshed|recedingfleshed|prominentfleshed"
-    r"|lanternfleshed|ironfleshed|steelfleshed|slackfleshed)\s+)?"
+    r"|lanternfleshed|ironfleshed|steelfleshed|slackfleshed"
+    r"|bigribbed|smallribbed|longribbed|shortribbed"
+    r"|squareribbed|roundribbed|pointedribbed|strongribbed"
+    r"|weakribbed|firmribbed|broadribbed|narrowribbed"
+    r"|heavyribbed|lightribbed|thickribbed|thinribbed"
+    r"|wideribbed|juttingribbed|recedingribbed|prominentribbed"
+    r"|lanternribbed|ironribbed|steelribbed|slackribbed"
+    r"|bigspined|smallspined|longspined|shortspined"
+    r"|squarespined|roundspined|pointedspined|strongspined"
+    r"|weakspined|firmspined|broadspined|narrowspined"
+    r"|heavyspined|lightspined|thickspined|thinspined"
+    r"|widespined|juttingspined|recedingspined|prominentspined"
+    r"|lanternspined|ironspined|steelspined|slackspined)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2883,7 +2904,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakfleshed|firmfleshed|broadfleshed|narrowfleshed"
     r"|heavyfleshed|lightfleshed|thickfleshed|thinfleshed"
     r"|widefleshed|juttingfleshed|recedingfleshed|prominentfleshed"
-    r"|lanternfleshed|ironfleshed|steelfleshed|slackfleshed)\s+)?"
+    r"|lanternfleshed|ironfleshed|steelfleshed|slackfleshed"
+    r"|bigribbed|smallribbed|longribbed|shortribbed"
+    r"|squareribbed|roundribbed|pointedribbed|strongribbed"
+    r"|weakribbed|firmribbed|broadribbed|narrowribbed"
+    r"|heavyribbed|lightribbed|thickribbed|thinribbed"
+    r"|wideribbed|juttingribbed|recedingribbed|prominentribbed"
+    r"|lanternribbed|ironribbed|steelribbed|slackribbed"
+    r"|bigspined|smallspined|longspined|shortspined"
+    r"|squarespined|roundspined|pointedspined|strongspined"
+    r"|weakspined|firmspined|broadspined|narrowspined"
+    r"|heavyspined|lightspined|thickspined|thinspined"
+    r"|widespined|juttingspined|recedingspined|prominentspined"
+    r"|lanternspined|ironspined|steelspined|slackspined)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3441,7 +3474,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakfleshed|firmfleshed|broadfleshed|narrowfleshed"
     r"|heavyfleshed|lightfleshed|thickfleshed|thinfleshed"
     r"|widefleshed|juttingfleshed|recedingfleshed|prominentfleshed"
-    r"|lanternfleshed|ironfleshed|steelfleshed|slackfleshed)\s+)?"
+    r"|lanternfleshed|ironfleshed|steelfleshed|slackfleshed"
+    r"|bigribbed|smallribbed|longribbed|shortribbed"
+    r"|squareribbed|roundribbed|pointedribbed|strongribbed"
+    r"|weakribbed|firmribbed|broadribbed|narrowribbed"
+    r"|heavyribbed|lightribbed|thickribbed|thinribbed"
+    r"|wideribbed|juttingribbed|recedingribbed|prominentribbed"
+    r"|lanternribbed|ironribbed|steelribbed|slackribbed"
+    r"|bigspined|smallspined|longspined|shortspined"
+    r"|squarespined|roundspined|pointedspined|strongspined"
+    r"|weakspined|firmspined|broadspined|narrowspined"
+    r"|heavyspined|lightspined|thickspined|thinspined"
+    r"|widespined|juttingspined|recedingspined|prominentspined"
+    r"|lanternspined|ironspined|steelspined|slackspined)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
