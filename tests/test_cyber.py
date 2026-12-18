@@ -13338,3 +13338,85 @@ def test_cvss_bigsideburned_smallsideburned_longsideburned_shortsideburned_score
     assert parse_severity("bigsideburned score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigstubbled_smallstubbled_longstubbled_shortstubbled_score_forms():
+    # Regression: The bigstubbled, smallstubbled, longstubbled, shortstubbled, squarestubbled, roundstubbled, pointedstubbled, strongstubbled, weakstubbled, firmstubbled, broadstubbled, narrowstubbled, heavystubbled, lightstubbled, thickstubbled, thinstubbled, widestubbled, juttingstubbled, recedingstubbled, prominentstubbled, lanternstubbled, ironstubbled, steelstubbled, slackstubbled, bigmustached, smallmustached, longmustached, shortmustached, squaremustached, roundmustached, pointedmustached, strongmustached, weakmustached, firmmustached, broadmustached, narrowmustached, heavymustached, lightmustached, thickmustached, thinmustached, widemustached, juttingmustached, recedingmustached, prominentmustached, lanternmustached, ironmustached, steelmustached, slackmustached qualifiers recorded no severity (0 of the 24 stubbled forms and
+    # 0 of the 24 mustached forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigstubbled score 7.5") == "high"
+    assert parse_severity("cvss smallstubbled score 7.5") == "high"
+    assert parse_severity("cvss longstubbled score 7.5") == "high"
+    assert parse_severity("cvss shortstubbled score 7.5") == "high"
+    assert parse_severity("cvss squarestubbled score 7.5") == "high"
+    assert parse_severity("cvss roundstubbled score 7.5") == "high"
+    assert parse_severity("cvss pointedstubbled score 7.5") == "high"
+    assert parse_severity("cvss strongstubbled score 7.5") == "high"
+    assert parse_severity("cvss weakstubbled score 7.5") == "high"
+    assert parse_severity("cvss firmstubbled score 7.5") == "high"
+    assert parse_severity("cvss broadstubbled score 7.5") == "high"
+    assert parse_severity("cvss narrowstubbled score 7.5") == "high"
+    assert parse_severity("cvss heavystubbled score 7.5") == "high"
+    assert parse_severity("cvss lightstubbled score 7.5") == "high"
+    assert parse_severity("cvss thickstubbled score 7.5") == "high"
+    assert parse_severity("cvss thinstubbled score 7.5") == "high"
+    assert parse_severity("cvss widestubbled score 7.5") == "high"
+    assert parse_severity("cvss juttingstubbled score 7.5") == "high"
+    assert parse_severity("cvss recedingstubbled score 7.5") == "high"
+    assert parse_severity("cvss prominentstubbled score 7.5") == "high"
+    assert parse_severity("cvss lanternstubbled score 7.5") == "high"
+    assert parse_severity("cvss ironstubbled score 7.5") == "high"
+    assert parse_severity("cvss steelstubbled score 7.5") == "high"
+    assert parse_severity("cvss slackstubbled score 7.5") == "high"
+    assert parse_severity("cvss bigmustached score 7.5") == "high"
+    assert parse_severity("cvss smallmustached score 7.5") == "high"
+    assert parse_severity("cvss longmustached score 7.5") == "high"
+    assert parse_severity("cvss shortmustached score 7.5") == "high"
+    assert parse_severity("cvss squaremustached score 7.5") == "high"
+    assert parse_severity("cvss roundmustached score 7.5") == "high"
+    assert parse_severity("cvss pointedmustached score 7.5") == "high"
+    assert parse_severity("cvss strongmustached score 7.5") == "high"
+    assert parse_severity("cvss weakmustached score 7.5") == "high"
+    assert parse_severity("cvss firmmustached score 7.5") == "high"
+    assert parse_severity("cvss broadmustached score 7.5") == "high"
+    assert parse_severity("cvss narrowmustached score 7.5") == "high"
+    assert parse_severity("cvss heavymustached score 7.5") == "high"
+    assert parse_severity("cvss lightmustached score 7.5") == "high"
+    assert parse_severity("cvss thickmustached score 7.5") == "high"
+    assert parse_severity("cvss thinmustached score 7.5") == "high"
+    assert parse_severity("cvss widemustached score 7.5") == "high"
+    assert parse_severity("cvss juttingmustached score 7.5") == "high"
+    assert parse_severity("cvss recedingmustached score 7.5") == "high"
+    assert parse_severity("cvss prominentmustached score 7.5") == "high"
+    assert parse_severity("cvss lanternmustached score 7.5") == "high"
+    assert parse_severity("cvss ironmustached score 7.5") == "high"
+    assert parse_severity("cvss steelmustached score 7.5") == "high"
+    assert parse_severity("cvss slackmustached score 7.5") == "high"
+    assert parse_severity("cvss slackmustached score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigstubbled score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigstubbled score") == "high"
+    assert parse_severity("bigstubbled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallstubbled score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallstubbled score") == "high"
+    assert parse_severity("smallstubbled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longstubbled score 7.5") == "high"
+    assert parse_severity("7.5 cvss longstubbled score") == "high"
+    assert parse_severity("longstubbled score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigmustached score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigmustached score") == "high"
+    assert parse_severity("bigmustached score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallmustached score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallmustached score") == "high"
+    assert parse_severity("smallmustached score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longmustached score 7.5") == "high"
+    assert parse_severity("7.5 cvss longmustached score") == "high"
+    assert parse_severity("longmustached score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigstubbled score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigstubbled score of 11") is None
+    assert parse_severity("the cvss bigstubbled score is documented") is None
+    assert parse_severity("cvss bigmustached score of 11") is None
+    assert parse_severity("bigstubbled score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

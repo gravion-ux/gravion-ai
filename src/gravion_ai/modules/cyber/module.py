@@ -1734,6 +1734,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigsideburned score 7.5") the version number's band
 # instead of the stated score's. A bare bigsideburned score with no
 # scale named still records none.
+# The bigstubbled, smallstubbled, longstubbled, shortstubbled, squarestubbled, roundstubbled, pointedstubbled, strongstubbled, weakstubbled, firmstubbled, broadstubbled, narrowstubbled, heavystubbled, lightstubbled, thickstubbled, thinstubbled, widestubbled, juttingstubbled, recedingstubbled, prominentstubbled, lanternstubbled, ironstubbled, steelstubbled, slackstubbled, bigmustached, smallmustached, longmustached, shortmustached, squaremustached, roundmustached, pointedmustached, strongmustached, weakmustached, firmmustached, broadmustached, narrowmustached, heavymustached, lightmustached, thickmustached, thinmustached, widemustached, juttingmustached, recedingmustached, prominentmustached, lanternmustached, ironmustached, steelmustached,
+# slackmustached
+# qualifiers state the same band too
+# ("cvss slackmustached score 7.5" -> "cvss bigstubbled score 7.5",
+# "cvss slackmustached score: 9.1" -> "cvss slackmustached score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigstubbled score 7.5") the version number's band
+# instead of the stated score's. A bare bigstubbled score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2411,7 +2420,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakgoateed|firmgoateed|broadgoateed|narrowgoateed"
     r"|heavygoateed|lightgoateed|thickgoateed|thingoateed"
     r"|widegoateed|juttinggoateed|recedinggoateed|prominentgoateed"
-    r"|lanterngoateed|irongoateed|steelgoateed|slackgoateed)\s+)?"
+    r"|lanterngoateed|irongoateed|steelgoateed|slackgoateed"
+    r"|bigstubbled|smallstubbled|longstubbled|shortstubbled"
+    r"|squarestubbled|roundstubbled|pointedstubbled|strongstubbled"
+    r"|weakstubbled|firmstubbled|broadstubbled|narrowstubbled"
+    r"|heavystubbled|lightstubbled|thickstubbled|thinstubbled"
+    r"|widestubbled|juttingstubbled|recedingstubbled|prominentstubbled"
+    r"|lanternstubbled|ironstubbled|steelstubbled|slackstubbled"
+    r"|bigmustached|smallmustached|longmustached|shortmustached"
+    r"|squaremustached|roundmustached|pointedmustached|strongmustached"
+    r"|weakmustached|firmmustached|broadmustached|narrowmustached"
+    r"|heavymustached|lightmustached|thickmustached|thinmustached"
+    r"|widemustached|juttingmustached|recedingmustached|prominentmustached"
+    r"|lanternmustached|ironmustached|steelmustached|slackmustached)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3015,7 +3036,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakgoateed|firmgoateed|broadgoateed|narrowgoateed"
     r"|heavygoateed|lightgoateed|thickgoateed|thingoateed"
     r"|widegoateed|juttinggoateed|recedinggoateed|prominentgoateed"
-    r"|lanterngoateed|irongoateed|steelgoateed|slackgoateed)\s+)?"
+    r"|lanterngoateed|irongoateed|steelgoateed|slackgoateed"
+    r"|bigstubbled|smallstubbled|longstubbled|shortstubbled"
+    r"|squarestubbled|roundstubbled|pointedstubbled|strongstubbled"
+    r"|weakstubbled|firmstubbled|broadstubbled|narrowstubbled"
+    r"|heavystubbled|lightstubbled|thickstubbled|thinstubbled"
+    r"|widestubbled|juttingstubbled|recedingstubbled|prominentstubbled"
+    r"|lanternstubbled|ironstubbled|steelstubbled|slackstubbled"
+    r"|bigmustached|smallmustached|longmustached|shortmustached"
+    r"|squaremustached|roundmustached|pointedmustached|strongmustached"
+    r"|weakmustached|firmmustached|broadmustached|narrowmustached"
+    r"|heavymustached|lightmustached|thickmustached|thinmustached"
+    r"|widemustached|juttingmustached|recedingmustached|prominentmustached"
+    r"|lanternmustached|ironmustached|steelmustached|slackmustached)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3621,7 +3654,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakgoateed|firmgoateed|broadgoateed|narrowgoateed"
     r"|heavygoateed|lightgoateed|thickgoateed|thingoateed"
     r"|widegoateed|juttinggoateed|recedinggoateed|prominentgoateed"
-    r"|lanterngoateed|irongoateed|steelgoateed|slackgoateed)\s+)?"
+    r"|lanterngoateed|irongoateed|steelgoateed|slackgoateed"
+    r"|bigstubbled|smallstubbled|longstubbled|shortstubbled"
+    r"|squarestubbled|roundstubbled|pointedstubbled|strongstubbled"
+    r"|weakstubbled|firmstubbled|broadstubbled|narrowstubbled"
+    r"|heavystubbled|lightstubbled|thickstubbled|thinstubbled"
+    r"|widestubbled|juttingstubbled|recedingstubbled|prominentstubbled"
+    r"|lanternstubbled|ironstubbled|steelstubbled|slackstubbled"
+    r"|bigmustached|smallmustached|longmustached|shortmustached"
+    r"|squaremustached|roundmustached|pointedmustached|strongmustached"
+    r"|weakmustached|firmmustached|broadmustached|narrowmustached"
+    r"|heavymustached|lightmustached|thickmustached|thinmustached"
+    r"|widemustached|juttingmustached|recedingmustached|prominentmustached"
+    r"|lanternmustached|ironmustached|steelmustached|slackmustached)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
