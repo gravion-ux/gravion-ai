@@ -5475,3 +5475,53 @@ def test_music_makedonikikikikikikikikikikikikikikikikikikikikikikikikikikikikik
     assert infer_route("never write a hasaposervikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikiia") == "chat"
     assert infer_route("compose a estrada") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_music_makedonikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia_servikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia():
+    # a makedonikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a servikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a ikariotikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a kritikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a dodekanisiakikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a kykladiotikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a eptanisiakikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a peloponnisiakikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a thessalikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a pidikhtikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a antikristikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a syrtakikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a karsilamadikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a nisiotikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a hasapikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # a hasaposervikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia,
+    # named no music object, so each
+    # fell through to chat.
+    assert infer_route("compose a makedonikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("write a servikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("generate an ikariotikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("make a kritikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("compose a dodekanisiakikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("write a kykladiotikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("generate an eptanisiakikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("make a peloponnisiakikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("compose a thessalikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("write a pidikhtikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("generate an antikristikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("make a syrtakikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("compose a karsilamadikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("write a nisiotikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("generate an hasapikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    assert infer_route("make a hasaposervikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "music"
+    # Adjacent routing is preserved: an explicit media or code
+    # object keeps its lead, support faults stay support, and
+    # negated music verbs stay chat. Estrada stays out: it also
+    # names a road or a venue.
+    assert infer_route("generate a makedonikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia video") == "video"
+    assert infer_route("create a hasaposervikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia image") == "image"
+    assert infer_route("write code to generate a makedonikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "coder"
+    assert infer_route("help, my makedonikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia app crashes") == "support"
+    assert infer_route("track my order") == "support"
+    assert infer_route("do not compose a makedonikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "chat"
+    assert infer_route("never write a hasaposervikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikiia") == "chat"
+    assert infer_route("compose a estrada") == "chat"
+    assert infer_route("write a poem") == "chat"
