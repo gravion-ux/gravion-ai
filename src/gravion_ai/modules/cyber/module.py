@@ -1761,6 +1761,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigclean-shaven score 7.5") the version number's band
 # instead of the stated score's. A bare bigclean-shaven score with no
 # scale named still records none.
+# The bigwhiskerless, smallwhiskerless, longwhiskerless, shortwhiskerless, squarewhiskerless, roundwhiskerless, pointedwhiskerless, strongwhiskerless, weakwhiskerless, firmwhiskerless, broadwhiskerless, narrowwhiskerless, heavywhiskerless, lightwhiskerless, thickwhiskerless, thinwhiskerless, widewhiskerless, juttingwhiskerless, recedingwhiskerless, prominentwhiskerless, lanternwhiskerless, ironwhiskerless, steelwhiskerless, slackwhiskerless, bigmustacheless, smallmustacheless, longmustacheless, shortmustacheless, squaremustacheless, roundmustacheless, pointedmustacheless, strongmustacheless, weakmustacheless, firmmustacheless, broadmustacheless, narrowmustacheless, heavymustacheless, lightmustacheless, thickmustacheless, thinmustacheless, widemustacheless, juttingmustacheless, recedingmustacheless, prominentmustacheless, lanternmustacheless, ironmustacheless, steelmustacheless,
+# slackmustacheless
+# qualifiers state the same band too
+# ("cvss slackmustacheless score 7.5" -> "cvss bigwhiskerless score 7.5",
+# "cvss slackmustacheless score: 9.1" -> "cvss slackmustacheless score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigwhiskerless score 7.5") the version number's band
+# instead of the stated score's. A bare bigwhiskerless score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2474,7 +2483,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstacheless|firmstacheless|broadstacheless|narrowstacheless"
     r"|heavystacheless|lightstacheless|thickstacheless|thinstacheless"
     r"|widestacheless|juttingstacheless|recedingstacheless|prominentstacheless"
-    r"|lanternstacheless|ironstacheless|steelstacheless|slackstacheless)\s+)?"
+    r"|lanternstacheless|ironstacheless|steelstacheless|slackstacheless"
+    r"|bigwhiskerless|smallwhiskerless|longwhiskerless|shortwhiskerless"
+    r"|squarewhiskerless|roundwhiskerless|pointedwhiskerless|strongwhiskerless"
+    r"|weakwhiskerless|firmwhiskerless|broadwhiskerless|narrowwhiskerless"
+    r"|heavywhiskerless|lightwhiskerless|thickwhiskerless|thinwhiskerless"
+    r"|widewhiskerless|juttingwhiskerless|recedingwhiskerless|prominentwhiskerless"
+    r"|lanternwhiskerless|ironwhiskerless|steelwhiskerless|slackwhiskerless"
+    r"|bigmustacheless|smallmustacheless|longmustacheless|shortmustacheless"
+    r"|squaremustacheless|roundmustacheless|pointedmustacheless|strongmustacheless"
+    r"|weakmustacheless|firmmustacheless|broadmustacheless|narrowmustacheless"
+    r"|heavymustacheless|lightmustacheless|thickmustacheless|thinmustacheless"
+    r"|widemustacheless|juttingmustacheless|recedingmustacheless|prominentmustacheless"
+    r"|lanternmustacheless|ironmustacheless|steelmustacheless|slackmustacheless)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3114,7 +3135,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstacheless|firmstacheless|broadstacheless|narrowstacheless"
     r"|heavystacheless|lightstacheless|thickstacheless|thinstacheless"
     r"|widestacheless|juttingstacheless|recedingstacheless|prominentstacheless"
-    r"|lanternstacheless|ironstacheless|steelstacheless|slackstacheless)\s+)?"
+    r"|lanternstacheless|ironstacheless|steelstacheless|slackstacheless"
+    r"|bigwhiskerless|smallwhiskerless|longwhiskerless|shortwhiskerless"
+    r"|squarewhiskerless|roundwhiskerless|pointedwhiskerless|strongwhiskerless"
+    r"|weakwhiskerless|firmwhiskerless|broadwhiskerless|narrowwhiskerless"
+    r"|heavywhiskerless|lightwhiskerless|thickwhiskerless|thinwhiskerless"
+    r"|widewhiskerless|juttingwhiskerless|recedingwhiskerless|prominentwhiskerless"
+    r"|lanternwhiskerless|ironwhiskerless|steelwhiskerless|slackwhiskerless"
+    r"|bigmustacheless|smallmustacheless|longmustacheless|shortmustacheless"
+    r"|squaremustacheless|roundmustacheless|pointedmustacheless|strongmustacheless"
+    r"|weakmustacheless|firmmustacheless|broadmustacheless|narrowmustacheless"
+    r"|heavymustacheless|lightmustacheless|thickmustacheless|thinmustacheless"
+    r"|widemustacheless|juttingmustacheless|recedingmustacheless|prominentmustacheless"
+    r"|lanternmustacheless|ironmustacheless|steelmustacheless|slackmustacheless)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3756,7 +3789,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstacheless|firmstacheless|broadstacheless|narrowstacheless"
     r"|heavystacheless|lightstacheless|thickstacheless|thinstacheless"
     r"|widestacheless|juttingstacheless|recedingstacheless|prominentstacheless"
-    r"|lanternstacheless|ironstacheless|steelstacheless|slackstacheless)\s+)?"
+    r"|lanternstacheless|ironstacheless|steelstacheless|slackstacheless"
+    r"|bigwhiskerless|smallwhiskerless|longwhiskerless|shortwhiskerless"
+    r"|squarewhiskerless|roundwhiskerless|pointedwhiskerless|strongwhiskerless"
+    r"|weakwhiskerless|firmwhiskerless|broadwhiskerless|narrowwhiskerless"
+    r"|heavywhiskerless|lightwhiskerless|thickwhiskerless|thinwhiskerless"
+    r"|widewhiskerless|juttingwhiskerless|recedingwhiskerless|prominentwhiskerless"
+    r"|lanternwhiskerless|ironwhiskerless|steelwhiskerless|slackwhiskerless"
+    r"|bigmustacheless|smallmustacheless|longmustacheless|shortmustacheless"
+    r"|squaremustacheless|roundmustacheless|pointedmustacheless|strongmustacheless"
+    r"|weakmustacheless|firmmustacheless|broadmustacheless|narrowmustacheless"
+    r"|heavymustacheless|lightmustacheless|thickmustacheless|thinmustacheless"
+    r"|widemustacheless|juttingmustacheless|recedingmustacheless|prominentmustacheless"
+    r"|lanternmustacheless|ironmustacheless|steelmustacheless|slackmustacheless)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
