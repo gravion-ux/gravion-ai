@@ -13256,3 +13256,85 @@ def test_cvss_bigmoustached_smallmoustached_longmoustached_shortmoustached_score
     assert parse_severity("bigmoustached score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigsideburned_smallsideburned_longsideburned_shortsideburned_score_forms():
+    # Regression: The bigsideburned, smallsideburned, longsideburned, shortsideburned, squaresideburned, roundsideburned, pointedsideburned, strongsideburned, weaksideburned, firmsideburned, broadsideburned, narrowsideburned, heavysideburned, lightsideburned, thicksideburned, thinsideburned, widesideburned, juttingsideburned, recedingsideburned, prominentsideburned, lanternsideburned, ironsideburned, steelsideburned, slacksideburned, biggoateed, smallgoateed, longgoateed, shortgoateed, squaregoateed, roundgoateed, pointedgoateed, stronggoateed, weakgoateed, firmgoateed, broadgoateed, narrowgoateed, heavygoateed, lightgoateed, thickgoateed, thingoateed, widegoateed, juttinggoateed, recedinggoateed, prominentgoateed, lanterngoateed, irongoateed, steelgoateed, slackgoateed qualifiers recorded no severity (0 of the 24 sideburned forms and
+    # 0 of the 24 goateed forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigsideburned score 7.5") == "high"
+    assert parse_severity("cvss smallsideburned score 7.5") == "high"
+    assert parse_severity("cvss longsideburned score 7.5") == "high"
+    assert parse_severity("cvss shortsideburned score 7.5") == "high"
+    assert parse_severity("cvss squaresideburned score 7.5") == "high"
+    assert parse_severity("cvss roundsideburned score 7.5") == "high"
+    assert parse_severity("cvss pointedsideburned score 7.5") == "high"
+    assert parse_severity("cvss strongsideburned score 7.5") == "high"
+    assert parse_severity("cvss weaksideburned score 7.5") == "high"
+    assert parse_severity("cvss firmsideburned score 7.5") == "high"
+    assert parse_severity("cvss broadsideburned score 7.5") == "high"
+    assert parse_severity("cvss narrowsideburned score 7.5") == "high"
+    assert parse_severity("cvss heavysideburned score 7.5") == "high"
+    assert parse_severity("cvss lightsideburned score 7.5") == "high"
+    assert parse_severity("cvss thicksideburned score 7.5") == "high"
+    assert parse_severity("cvss thinsideburned score 7.5") == "high"
+    assert parse_severity("cvss widesideburned score 7.5") == "high"
+    assert parse_severity("cvss juttingsideburned score 7.5") == "high"
+    assert parse_severity("cvss recedingsideburned score 7.5") == "high"
+    assert parse_severity("cvss prominentsideburned score 7.5") == "high"
+    assert parse_severity("cvss lanternsideburned score 7.5") == "high"
+    assert parse_severity("cvss ironsideburned score 7.5") == "high"
+    assert parse_severity("cvss steelsideburned score 7.5") == "high"
+    assert parse_severity("cvss slacksideburned score 7.5") == "high"
+    assert parse_severity("cvss biggoateed score 7.5") == "high"
+    assert parse_severity("cvss smallgoateed score 7.5") == "high"
+    assert parse_severity("cvss longgoateed score 7.5") == "high"
+    assert parse_severity("cvss shortgoateed score 7.5") == "high"
+    assert parse_severity("cvss squaregoateed score 7.5") == "high"
+    assert parse_severity("cvss roundgoateed score 7.5") == "high"
+    assert parse_severity("cvss pointedgoateed score 7.5") == "high"
+    assert parse_severity("cvss stronggoateed score 7.5") == "high"
+    assert parse_severity("cvss weakgoateed score 7.5") == "high"
+    assert parse_severity("cvss firmgoateed score 7.5") == "high"
+    assert parse_severity("cvss broadgoateed score 7.5") == "high"
+    assert parse_severity("cvss narrowgoateed score 7.5") == "high"
+    assert parse_severity("cvss heavygoateed score 7.5") == "high"
+    assert parse_severity("cvss lightgoateed score 7.5") == "high"
+    assert parse_severity("cvss thickgoateed score 7.5") == "high"
+    assert parse_severity("cvss thingoateed score 7.5") == "high"
+    assert parse_severity("cvss widegoateed score 7.5") == "high"
+    assert parse_severity("cvss juttinggoateed score 7.5") == "high"
+    assert parse_severity("cvss recedinggoateed score 7.5") == "high"
+    assert parse_severity("cvss prominentgoateed score 7.5") == "high"
+    assert parse_severity("cvss lanterngoateed score 7.5") == "high"
+    assert parse_severity("cvss irongoateed score 7.5") == "high"
+    assert parse_severity("cvss steelgoateed score 7.5") == "high"
+    assert parse_severity("cvss slackgoateed score 7.5") == "high"
+    assert parse_severity("cvss slackgoateed score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigsideburned score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigsideburned score") == "high"
+    assert parse_severity("bigsideburned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallsideburned score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallsideburned score") == "high"
+    assert parse_severity("smallsideburned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longsideburned score 7.5") == "high"
+    assert parse_severity("7.5 cvss longsideburned score") == "high"
+    assert parse_severity("longsideburned score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 biggoateed score 7.5") == "high"
+    assert parse_severity("7.5 cvss biggoateed score") == "high"
+    assert parse_severity("biggoateed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallgoateed score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallgoateed score") == "high"
+    assert parse_severity("smallgoateed score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longgoateed score 7.5") == "high"
+    assert parse_severity("7.5 cvss longgoateed score") == "high"
+    assert parse_severity("longgoateed score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigsideburned score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigsideburned score of 11") is None
+    assert parse_severity("the cvss bigsideburned score is documented") is None
+    assert parse_severity("cvss biggoateed score of 11") is None
+    assert parse_severity("bigsideburned score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
