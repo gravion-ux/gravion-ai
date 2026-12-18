@@ -14649,3 +14649,85 @@ def test_cvss_bigwrinkled_cheeked_smallwrinkled_cheeked_longwrinkled_cheeked_sho
     assert parse_severity("bigwrinkled-cheeked score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigpimpled_cheeked_smallpimpled_cheeked_longpimpled_cheeked_shortpimpled_cheeked_score_forms():
+    # Regression: The bigpimpled-cheeked, smallpimpled-cheeked, longpimpled-cheeked, shortpimpled-cheeked, squarepimpled-cheeked, roundpimpled-cheeked, pointedpimpled-cheeked, strongpimpled-cheeked, weakpimpled-cheeked, firmpimpled-cheeked, broadpimpled-cheeked, narrowpimpled-cheeked, heavypimpled-cheeked, lightpimpled-cheeked, thickpimpled-cheeked, thinpimpled-cheeked, widepimpled-cheeked, juttingpimpled-cheeked, recedingpimpled-cheeked, prominentpimpled-cheeked, lanternpimpled-cheeked, ironpimpled-cheeked, steelpimpled-cheeked, slackpimpled-cheeked, bigspotted-cheeked, smallspotted-cheeked, longspotted-cheeked, shortspotted-cheeked, squarespotted-cheeked, roundspotted-cheeked, pointedspotted-cheeked, strongspotted-cheeked, weakspotted-cheeked, firmspotted-cheeked, broadspotted-cheeked, narrowspotted-cheeked, heavyspotted-cheeked, lightspotted-cheeked, thickspotted-cheeked, thinspotted-cheeked, widespotted-cheeked, juttingspotted-cheeked, recedingspotted-cheeked, prominentspotted-cheeked, lanternspotted-cheeked, ironspotted-cheeked, steelspotted-cheeked, slackspotted-cheeked qualifiers recorded no severity (0 of the 24 pimpled-cheeked forms and
+    # 0 of the 24 spotted-cheeked forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squarepimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavypimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widepimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss bigspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squarespotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavyspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widespotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackspotted-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackspotted-cheeked score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigpimpled-cheeked score") == "high"
+    assert parse_severity("bigpimpled-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallpimpled-cheeked score") == "high"
+    assert parse_severity("smallpimpled-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longpimpled-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longpimpled-cheeked score") == "high"
+    assert parse_severity("longpimpled-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigspotted-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigspotted-cheeked score") == "high"
+    assert parse_severity("bigspotted-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallspotted-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallspotted-cheeked score") == "high"
+    assert parse_severity("smallspotted-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longspotted-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longspotted-cheeked score") == "high"
+    assert parse_severity("longspotted-cheeked score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigpimpled-cheeked score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigpimpled-cheeked score of 11") is None
+    assert parse_severity("the cvss bigpimpled-cheeked score is documented") is None
+    assert parse_severity("cvss bigspotted-cheeked score of 11") is None
+    assert parse_severity("bigpimpled-cheeked score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
