@@ -1851,6 +1851,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigbony-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigbony-cheeked score with no
 # scale named still records none.
+# The bigpudgy-cheeked, smallpudgy-cheeked, longpudgy-cheeked, shortpudgy-cheeked, squarepudgy-cheeked, roundpudgy-cheeked, pointedpudgy-cheeked, strongpudgy-cheeked, weakpudgy-cheeked, firmpudgy-cheeked, broadpudgy-cheeked, narrowpudgy-cheeked, heavypudgy-cheeked, lightpudgy-cheeked, thickpudgy-cheeked, thinpudgy-cheeked, widepudgy-cheeked, juttingpudgy-cheeked, recedingpudgy-cheeked, prominentpudgy-cheeked, lanternpudgy-cheeked, ironpudgy-cheeked, steelpudgy-cheeked, slackpudgy-cheeked, bigskeletal-cheeked, smallskeletal-cheeked, longskeletal-cheeked, shortskeletal-cheeked, squareskeletal-cheeked, roundskeletal-cheeked, pointedskeletal-cheeked, strongskeletal-cheeked, weakskeletal-cheeked, firmskeletal-cheeked, broadskeletal-cheeked, narrowskeletal-cheeked, heavyskeletal-cheeked, lightskeletal-cheeked, thickskeletal-cheeked, thinskeletal-cheeked, wideskeletal-cheeked, juttingskeletal-cheeked, recedingskeletal-cheeked, prominentskeletal-cheeked, lanternskeletal-cheeked, ironskeletal-cheeked, steelskeletal-cheeked,
+# slackskeletal-cheeked
+# qualifiers state the same band too
+# ("cvss slackskeletal-cheeked score 7.5" -> "cvss bigpudgy-cheeked score 7.5",
+# "cvss slackskeletal-cheeked score: 9.1" -> "cvss slackskeletal-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigpudgy-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigpudgy-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2684,7 +2693,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakfleshy-cheeked|firmfleshy-cheeked|broadfleshy-cheeked|narrowfleshy-cheeked"
     r"|heavyfleshy-cheeked|lightfleshy-cheeked|thickfleshy-cheeked|thinfleshy-cheeked"
     r"|widefleshy-cheeked|juttingfleshy-cheeked|recedingfleshy-cheeked|prominentfleshy-cheeked"
-    r"|lanternfleshy-cheeked|ironfleshy-cheeked|steelfleshy-cheeked|slackfleshy-cheeked)\s+)?"
+    r"|lanternfleshy-cheeked|ironfleshy-cheeked|steelfleshy-cheeked|slackfleshy-cheeked"
+    r"|bigpudgy-cheeked|smallpudgy-cheeked|longpudgy-cheeked|shortpudgy-cheeked"
+    r"|squarepudgy-cheeked|roundpudgy-cheeked|pointedpudgy-cheeked|strongpudgy-cheeked"
+    r"|weakpudgy-cheeked|firmpudgy-cheeked|broadpudgy-cheeked|narrowpudgy-cheeked"
+    r"|heavypudgy-cheeked|lightpudgy-cheeked|thickpudgy-cheeked|thinpudgy-cheeked"
+    r"|widepudgy-cheeked|juttingpudgy-cheeked|recedingpudgy-cheeked|prominentpudgy-cheeked"
+    r"|lanternpudgy-cheeked|ironpudgy-cheeked|steelpudgy-cheeked|slackpudgy-cheeked"
+    r"|bigskeletal-cheeked|smallskeletal-cheeked|longskeletal-cheeked|shortskeletal-cheeked"
+    r"|squareskeletal-cheeked|roundskeletal-cheeked|pointedskeletal-cheeked|strongskeletal-cheeked"
+    r"|weakskeletal-cheeked|firmskeletal-cheeked|broadskeletal-cheeked|narrowskeletal-cheeked"
+    r"|heavyskeletal-cheeked|lightskeletal-cheeked|thickskeletal-cheeked|thinskeletal-cheeked"
+    r"|wideskeletal-cheeked|juttingskeletal-cheeked|recedingskeletal-cheeked|prominentskeletal-cheeked"
+    r"|lanternskeletal-cheeked|ironskeletal-cheeked|steelskeletal-cheeked|slackskeletal-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3444,7 +3465,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakfleshy-cheeked|firmfleshy-cheeked|broadfleshy-cheeked|narrowfleshy-cheeked"
     r"|heavyfleshy-cheeked|lightfleshy-cheeked|thickfleshy-cheeked|thinfleshy-cheeked"
     r"|widefleshy-cheeked|juttingfleshy-cheeked|recedingfleshy-cheeked|prominentfleshy-cheeked"
-    r"|lanternfleshy-cheeked|ironfleshy-cheeked|steelfleshy-cheeked|slackfleshy-cheeked)\s+)?"
+    r"|lanternfleshy-cheeked|ironfleshy-cheeked|steelfleshy-cheeked|slackfleshy-cheeked"
+    r"|bigpudgy-cheeked|smallpudgy-cheeked|longpudgy-cheeked|shortpudgy-cheeked"
+    r"|squarepudgy-cheeked|roundpudgy-cheeked|pointedpudgy-cheeked|strongpudgy-cheeked"
+    r"|weakpudgy-cheeked|firmpudgy-cheeked|broadpudgy-cheeked|narrowpudgy-cheeked"
+    r"|heavypudgy-cheeked|lightpudgy-cheeked|thickpudgy-cheeked|thinpudgy-cheeked"
+    r"|widepudgy-cheeked|juttingpudgy-cheeked|recedingpudgy-cheeked|prominentpudgy-cheeked"
+    r"|lanternpudgy-cheeked|ironpudgy-cheeked|steelpudgy-cheeked|slackpudgy-cheeked"
+    r"|bigskeletal-cheeked|smallskeletal-cheeked|longskeletal-cheeked|shortskeletal-cheeked"
+    r"|squareskeletal-cheeked|roundskeletal-cheeked|pointedskeletal-cheeked|strongskeletal-cheeked"
+    r"|weakskeletal-cheeked|firmskeletal-cheeked|broadskeletal-cheeked|narrowskeletal-cheeked"
+    r"|heavyskeletal-cheeked|lightskeletal-cheeked|thickskeletal-cheeked|thinskeletal-cheeked"
+    r"|wideskeletal-cheeked|juttingskeletal-cheeked|recedingskeletal-cheeked|prominentskeletal-cheeked"
+    r"|lanternskeletal-cheeked|ironskeletal-cheeked|steelskeletal-cheeked|slackskeletal-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4206,7 +4239,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakfleshy-cheeked|firmfleshy-cheeked|broadfleshy-cheeked|narrowfleshy-cheeked"
     r"|heavyfleshy-cheeked|lightfleshy-cheeked|thickfleshy-cheeked|thinfleshy-cheeked"
     r"|widefleshy-cheeked|juttingfleshy-cheeked|recedingfleshy-cheeked|prominentfleshy-cheeked"
-    r"|lanternfleshy-cheeked|ironfleshy-cheeked|steelfleshy-cheeked|slackfleshy-cheeked)\s+)?"
+    r"|lanternfleshy-cheeked|ironfleshy-cheeked|steelfleshy-cheeked|slackfleshy-cheeked"
+    r"|bigpudgy-cheeked|smallpudgy-cheeked|longpudgy-cheeked|shortpudgy-cheeked"
+    r"|squarepudgy-cheeked|roundpudgy-cheeked|pointedpudgy-cheeked|strongpudgy-cheeked"
+    r"|weakpudgy-cheeked|firmpudgy-cheeked|broadpudgy-cheeked|narrowpudgy-cheeked"
+    r"|heavypudgy-cheeked|lightpudgy-cheeked|thickpudgy-cheeked|thinpudgy-cheeked"
+    r"|widepudgy-cheeked|juttingpudgy-cheeked|recedingpudgy-cheeked|prominentpudgy-cheeked"
+    r"|lanternpudgy-cheeked|ironpudgy-cheeked|steelpudgy-cheeked|slackpudgy-cheeked"
+    r"|bigskeletal-cheeked|smallskeletal-cheeked|longskeletal-cheeked|shortskeletal-cheeked"
+    r"|squareskeletal-cheeked|roundskeletal-cheeked|pointedskeletal-cheeked|strongskeletal-cheeked"
+    r"|weakskeletal-cheeked|firmskeletal-cheeked|broadskeletal-cheeked|narrowskeletal-cheeked"
+    r"|heavyskeletal-cheeked|lightskeletal-cheeked|thickskeletal-cheeked|thinskeletal-cheeked"
+    r"|wideskeletal-cheeked|juttingskeletal-cheeked|recedingskeletal-cheeked|prominentskeletal-cheeked"
+    r"|lanternskeletal-cheeked|ironskeletal-cheeked|steelskeletal-cheeked|slackskeletal-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"

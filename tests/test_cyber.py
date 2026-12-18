@@ -14403,3 +14403,85 @@ def test_cvss_bigbony_cheeked_smallbony_cheeked_longbony_cheeked_shortbony_cheek
     assert parse_severity("bigbony-cheeked score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigpudgy_cheeked_smallpudgy_cheeked_longpudgy_cheeked_shortpudgy_cheeked_score_forms():
+    # Regression: The bigpudgy-cheeked, smallpudgy-cheeked, longpudgy-cheeked, shortpudgy-cheeked, squarepudgy-cheeked, roundpudgy-cheeked, pointedpudgy-cheeked, strongpudgy-cheeked, weakpudgy-cheeked, firmpudgy-cheeked, broadpudgy-cheeked, narrowpudgy-cheeked, heavypudgy-cheeked, lightpudgy-cheeked, thickpudgy-cheeked, thinpudgy-cheeked, widepudgy-cheeked, juttingpudgy-cheeked, recedingpudgy-cheeked, prominentpudgy-cheeked, lanternpudgy-cheeked, ironpudgy-cheeked, steelpudgy-cheeked, slackpudgy-cheeked, bigskeletal-cheeked, smallskeletal-cheeked, longskeletal-cheeked, shortskeletal-cheeked, squareskeletal-cheeked, roundskeletal-cheeked, pointedskeletal-cheeked, strongskeletal-cheeked, weakskeletal-cheeked, firmskeletal-cheeked, broadskeletal-cheeked, narrowskeletal-cheeked, heavyskeletal-cheeked, lightskeletal-cheeked, thickskeletal-cheeked, thinskeletal-cheeked, wideskeletal-cheeked, juttingskeletal-cheeked, recedingskeletal-cheeked, prominentskeletal-cheeked, lanternskeletal-cheeked, ironskeletal-cheeked, steelskeletal-cheeked, slackskeletal-cheeked qualifiers recorded no severity (0 of the 24 pudgy-cheeked forms and
+    # 0 of the 24 skeletal-cheeked forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squarepudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavypudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widepudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("cvss bigskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squareskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavyskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss wideskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackskeletal-cheeked score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigpudgy-cheeked score") == "high"
+    assert parse_severity("bigpudgy-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallpudgy-cheeked score") == "high"
+    assert parse_severity("smallpudgy-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longpudgy-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longpudgy-cheeked score") == "high"
+    assert parse_severity("longpudgy-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigskeletal-cheeked score") == "high"
+    assert parse_severity("bigskeletal-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallskeletal-cheeked score") == "high"
+    assert parse_severity("smallskeletal-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longskeletal-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longskeletal-cheeked score") == "high"
+    assert parse_severity("longskeletal-cheeked score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigpudgy-cheeked score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigpudgy-cheeked score of 11") is None
+    assert parse_severity("the cvss bigpudgy-cheeked score is documented") is None
+    assert parse_severity("cvss bigskeletal-cheeked score of 11") is None
+    assert parse_severity("bigpudgy-cheeked score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
