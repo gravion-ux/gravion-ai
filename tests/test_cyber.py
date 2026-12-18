@@ -14485,3 +14485,85 @@ def test_cvss_bigpudgy_cheeked_smallpudgy_cheeked_longpudgy_cheeked_shortpudgy_c
     assert parse_severity("bigpudgy-cheeked score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigdimpled_cheeked_smalldimpled_cheeked_longdimpled_cheeked_shortdimpled_cheeked_score_forms():
+    # Regression: The bigdimpled-cheeked, smalldimpled-cheeked, longdimpled-cheeked, shortdimpled-cheeked, squaredimpled-cheeked, rounddimpled-cheeked, pointeddimpled-cheeked, strongdimpled-cheeked, weakdimpled-cheeked, firmdimpled-cheeked, broaddimpled-cheeked, narrowdimpled-cheeked, heavydimpled-cheeked, lightdimpled-cheeked, thickdimpled-cheeked, thindimpled-cheeked, widedimpled-cheeked, juttingdimpled-cheeked, recedingdimpled-cheeked, prominentdimpled-cheeked, lanterndimpled-cheeked, irondimpled-cheeked, steeldimpled-cheeked, slackdimpled-cheeked, bigfreckled-cheeked, smallfreckled-cheeked, longfreckled-cheeked, shortfreckled-cheeked, squarefreckled-cheeked, roundfreckled-cheeked, pointedfreckled-cheeked, strongfreckled-cheeked, weakfreckled-cheeked, firmfreckled-cheeked, broadfreckled-cheeked, narrowfreckled-cheeked, heavyfreckled-cheeked, lightfreckled-cheeked, thickfreckled-cheeked, thinfreckled-cheeked, widefreckled-cheeked, juttingfreckled-cheeked, recedingfreckled-cheeked, prominentfreckled-cheeked, lanternfreckled-cheeked, ironfreckled-cheeked, steelfreckled-cheeked, slackfreckled-cheeked qualifiers recorded no severity (0 of the 24 dimpled-cheeked forms and
+    # 0 of the 24 freckled-cheeked forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smalldimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squaredimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss rounddimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointeddimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broaddimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavydimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thindimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widedimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanterndimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss irondimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steeldimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss bigfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squarefreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavyfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widefreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackfreckled-cheeked score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigdimpled-cheeked score") == "high"
+    assert parse_severity("bigdimpled-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smalldimpled-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smalldimpled-cheeked score") == "high"
+    assert parse_severity("smalldimpled-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longdimpled-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longdimpled-cheeked score") == "high"
+    assert parse_severity("longdimpled-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigfreckled-cheeked score") == "high"
+    assert parse_severity("bigfreckled-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallfreckled-cheeked score") == "high"
+    assert parse_severity("smallfreckled-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longfreckled-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longfreckled-cheeked score") == "high"
+    assert parse_severity("longfreckled-cheeked score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigdimpled-cheeked score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigdimpled-cheeked score of 11") is None
+    assert parse_severity("the cvss bigdimpled-cheeked score is documented") is None
+    assert parse_severity("cvss bigfreckled-cheeked score of 11") is None
+    assert parse_severity("bigdimpled-cheeked score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None

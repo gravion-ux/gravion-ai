@@ -1860,6 +1860,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigpudgy-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigpudgy-cheeked score with no
 # scale named still records none.
+# The bigdimpled-cheeked, smalldimpled-cheeked, longdimpled-cheeked, shortdimpled-cheeked, squaredimpled-cheeked, rounddimpled-cheeked, pointeddimpled-cheeked, strongdimpled-cheeked, weakdimpled-cheeked, firmdimpled-cheeked, broaddimpled-cheeked, narrowdimpled-cheeked, heavydimpled-cheeked, lightdimpled-cheeked, thickdimpled-cheeked, thindimpled-cheeked, widedimpled-cheeked, juttingdimpled-cheeked, recedingdimpled-cheeked, prominentdimpled-cheeked, lanterndimpled-cheeked, irondimpled-cheeked, steeldimpled-cheeked, slackdimpled-cheeked, bigfreckled-cheeked, smallfreckled-cheeked, longfreckled-cheeked, shortfreckled-cheeked, squarefreckled-cheeked, roundfreckled-cheeked, pointedfreckled-cheeked, strongfreckled-cheeked, weakfreckled-cheeked, firmfreckled-cheeked, broadfreckled-cheeked, narrowfreckled-cheeked, heavyfreckled-cheeked, lightfreckled-cheeked, thickfreckled-cheeked, thinfreckled-cheeked, widefreckled-cheeked, juttingfreckled-cheeked, recedingfreckled-cheeked, prominentfreckled-cheeked, lanternfreckled-cheeked, ironfreckled-cheeked, steelfreckled-cheeked,
+# slackfreckled-cheeked
+# qualifiers state the same band too
+# ("cvss slackfreckled-cheeked score 7.5" -> "cvss bigdimpled-cheeked score 7.5",
+# "cvss slackfreckled-cheeked score: 9.1" -> "cvss slackfreckled-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigdimpled-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigdimpled-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2705,7 +2714,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakskeletal-cheeked|firmskeletal-cheeked|broadskeletal-cheeked|narrowskeletal-cheeked"
     r"|heavyskeletal-cheeked|lightskeletal-cheeked|thickskeletal-cheeked|thinskeletal-cheeked"
     r"|wideskeletal-cheeked|juttingskeletal-cheeked|recedingskeletal-cheeked|prominentskeletal-cheeked"
-    r"|lanternskeletal-cheeked|ironskeletal-cheeked|steelskeletal-cheeked|slackskeletal-cheeked)\s+)?"
+    r"|lanternskeletal-cheeked|ironskeletal-cheeked|steelskeletal-cheeked|slackskeletal-cheeked"
+    r"|bigdimpled-cheeked|smalldimpled-cheeked|longdimpled-cheeked|shortdimpled-cheeked"
+    r"|squaredimpled-cheeked|rounddimpled-cheeked|pointeddimpled-cheeked|strongdimpled-cheeked"
+    r"|weakdimpled-cheeked|firmdimpled-cheeked|broaddimpled-cheeked|narrowdimpled-cheeked"
+    r"|heavydimpled-cheeked|lightdimpled-cheeked|thickdimpled-cheeked|thindimpled-cheeked"
+    r"|widedimpled-cheeked|juttingdimpled-cheeked|recedingdimpled-cheeked|prominentdimpled-cheeked"
+    r"|lanterndimpled-cheeked|irondimpled-cheeked|steeldimpled-cheeked|slackdimpled-cheeked"
+    r"|bigfreckled-cheeked|smallfreckled-cheeked|longfreckled-cheeked|shortfreckled-cheeked"
+    r"|squarefreckled-cheeked|roundfreckled-cheeked|pointedfreckled-cheeked|strongfreckled-cheeked"
+    r"|weakfreckled-cheeked|firmfreckled-cheeked|broadfreckled-cheeked|narrowfreckled-cheeked"
+    r"|heavyfreckled-cheeked|lightfreckled-cheeked|thickfreckled-cheeked|thinfreckled-cheeked"
+    r"|widefreckled-cheeked|juttingfreckled-cheeked|recedingfreckled-cheeked|prominentfreckled-cheeked"
+    r"|lanternfreckled-cheeked|ironfreckled-cheeked|steelfreckled-cheeked|slackfreckled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3477,7 +3498,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakskeletal-cheeked|firmskeletal-cheeked|broadskeletal-cheeked|narrowskeletal-cheeked"
     r"|heavyskeletal-cheeked|lightskeletal-cheeked|thickskeletal-cheeked|thinskeletal-cheeked"
     r"|wideskeletal-cheeked|juttingskeletal-cheeked|recedingskeletal-cheeked|prominentskeletal-cheeked"
-    r"|lanternskeletal-cheeked|ironskeletal-cheeked|steelskeletal-cheeked|slackskeletal-cheeked)\s+)?"
+    r"|lanternskeletal-cheeked|ironskeletal-cheeked|steelskeletal-cheeked|slackskeletal-cheeked"
+    r"|bigdimpled-cheeked|smalldimpled-cheeked|longdimpled-cheeked|shortdimpled-cheeked"
+    r"|squaredimpled-cheeked|rounddimpled-cheeked|pointeddimpled-cheeked|strongdimpled-cheeked"
+    r"|weakdimpled-cheeked|firmdimpled-cheeked|broaddimpled-cheeked|narrowdimpled-cheeked"
+    r"|heavydimpled-cheeked|lightdimpled-cheeked|thickdimpled-cheeked|thindimpled-cheeked"
+    r"|widedimpled-cheeked|juttingdimpled-cheeked|recedingdimpled-cheeked|prominentdimpled-cheeked"
+    r"|lanterndimpled-cheeked|irondimpled-cheeked|steeldimpled-cheeked|slackdimpled-cheeked"
+    r"|bigfreckled-cheeked|smallfreckled-cheeked|longfreckled-cheeked|shortfreckled-cheeked"
+    r"|squarefreckled-cheeked|roundfreckled-cheeked|pointedfreckled-cheeked|strongfreckled-cheeked"
+    r"|weakfreckled-cheeked|firmfreckled-cheeked|broadfreckled-cheeked|narrowfreckled-cheeked"
+    r"|heavyfreckled-cheeked|lightfreckled-cheeked|thickfreckled-cheeked|thinfreckled-cheeked"
+    r"|widefreckled-cheeked|juttingfreckled-cheeked|recedingfreckled-cheeked|prominentfreckled-cheeked"
+    r"|lanternfreckled-cheeked|ironfreckled-cheeked|steelfreckled-cheeked|slackfreckled-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4251,7 +4284,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakskeletal-cheeked|firmskeletal-cheeked|broadskeletal-cheeked|narrowskeletal-cheeked"
     r"|heavyskeletal-cheeked|lightskeletal-cheeked|thickskeletal-cheeked|thinskeletal-cheeked"
     r"|wideskeletal-cheeked|juttingskeletal-cheeked|recedingskeletal-cheeked|prominentskeletal-cheeked"
-    r"|lanternskeletal-cheeked|ironskeletal-cheeked|steelskeletal-cheeked|slackskeletal-cheeked)\s+)?"
+    r"|lanternskeletal-cheeked|ironskeletal-cheeked|steelskeletal-cheeked|slackskeletal-cheeked"
+    r"|bigdimpled-cheeked|smalldimpled-cheeked|longdimpled-cheeked|shortdimpled-cheeked"
+    r"|squaredimpled-cheeked|rounddimpled-cheeked|pointeddimpled-cheeked|strongdimpled-cheeked"
+    r"|weakdimpled-cheeked|firmdimpled-cheeked|broaddimpled-cheeked|narrowdimpled-cheeked"
+    r"|heavydimpled-cheeked|lightdimpled-cheeked|thickdimpled-cheeked|thindimpled-cheeked"
+    r"|widedimpled-cheeked|juttingdimpled-cheeked|recedingdimpled-cheeked|prominentdimpled-cheeked"
+    r"|lanterndimpled-cheeked|irondimpled-cheeked|steeldimpled-cheeked|slackdimpled-cheeked"
+    r"|bigfreckled-cheeked|smallfreckled-cheeked|longfreckled-cheeked|shortfreckled-cheeked"
+    r"|squarefreckled-cheeked|roundfreckled-cheeked|pointedfreckled-cheeked|strongfreckled-cheeked"
+    r"|weakfreckled-cheeked|firmfreckled-cheeked|broadfreckled-cheeked|narrowfreckled-cheeked"
+    r"|heavyfreckled-cheeked|lightfreckled-cheeked|thickfreckled-cheeked|thinfreckled-cheeked"
+    r"|widefreckled-cheeked|juttingfreckled-cheeked|recedingfreckled-cheeked|prominentfreckled-cheeked"
+    r"|lanternfreckled-cheeked|ironfreckled-cheeked|steelfreckled-cheeked|slackfreckled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
