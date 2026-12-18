@@ -14812,3 +14812,84 @@ def test_cvss_bigblotched_cheeked_smallblotched_cheeked_longblotched_cheeked_sho
     assert parse_severity("bigblotched-cheeked score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+def test_cvss_bigweathered_cheeked_smallweathered_cheeked_longweathered_cheeked_shortweathered_cheeked_score_forms():
+    # Regression: The bigweathered-cheeked, smallweathered-cheeked, longweathered-cheeked, shortweathered-cheeked, squareweathered-cheeked, roundweathered-cheeked, pointedweathered-cheeked, strongweathered-cheeked, weakweathered-cheeked, firmweathered-cheeked, broadweathered-cheeked, narrowweathered-cheeked, heavyweathered-cheeked, lightweathered-cheeked, thickweathered-cheeked, thinweathered-cheeked, wideweathered-cheeked, juttingweathered-cheeked, recedingweathered-cheeked, prominentweathered-cheeked, lanternweathered-cheeked, ironweathered-cheeked, steelweathered-cheeked, slackweathered-cheeked, bigtanned-cheeked, smalltanned-cheeked, longtanned-cheeked, shorttanned-cheeked, squaretanned-cheeked, roundtanned-cheeked, pointedtanned-cheeked, strongtanned-cheeked, weaktanned-cheeked, firmtanned-cheeked, broadtanned-cheeked, narrowtanned-cheeked, heavytanned-cheeked, lighttanned-cheeked, thicktanned-cheeked, thintanned-cheeked, widetanned-cheeked, juttingtanned-cheeked, recedingtanned-cheeked, prominenttanned-cheeked, lanterntanned-cheeked, irontanned-cheeked, steeltanned-cheeked, slacktanned-cheeked qualifiers recorded no severity (0 of the 24 weathered-cheeked forms and
+    # 0 of the 24 tanned-cheeked forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squareweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavyweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss wideweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackweathered-cheeked score 7.5") == "high"
+    assert parse_severity("cvss bigtanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smalltanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longtanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shorttanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squaretanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundtanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedtanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongtanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weaktanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmtanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadtanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowtanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavytanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lighttanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thicktanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thintanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widetanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingtanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingtanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominenttanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanterntanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss irontanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steeltanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slacktanned-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slacktanned-cheeked score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigweathered-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigweathered-cheeked score") == "high"
+    assert parse_severity("bigweathered-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallweathered-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallweathered-cheeked score") == "high"
+    assert parse_severity("smallweathered-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longweathered-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longweathered-cheeked score") == "high"
+    assert parse_severity("longweathered-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigtanned-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigtanned-cheeked score") == "high"
+    assert parse_severity("bigtanned-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smalltanned-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smalltanned-cheeked score") == "high"
+    assert parse_severity("smalltanned-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longtanned-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longtanned-cheeked score") == "high"
+    assert parse_severity("longtanned-cheeked score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigweathered-cheeked score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigweathered-cheeked score of 11") is None
+    assert parse_severity("the cvss bigweathered-cheeked score is documented") is None
+    assert parse_severity("cvss bigtanned-cheeked score of 11") is None
+    assert parse_severity("bigweathered-cheeked score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
