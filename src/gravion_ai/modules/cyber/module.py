@@ -1824,6 +1824,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigchubby-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigchubby-cheeked score with no
 # scale named still records none.
+# The bigplump-cheeked, smallplump-cheeked, longplump-cheeked, shortplump-cheeked, squareplump-cheeked, roundplump-cheeked, pointedplump-cheeked, strongplump-cheeked, weakplump-cheeked, firmplump-cheeked, broadplump-cheeked, narrowplump-cheeked, heavyplump-cheeked, lightplump-cheeked, thickplump-cheeked, thinplump-cheeked, wideplump-cheeked, juttingplump-cheeked, recedingplump-cheeked, prominentplump-cheeked, lanternplump-cheeked, ironplump-cheeked, steelplump-cheeked, slackplump-cheeked, biglean-cheeked, smalllean-cheeked, longlean-cheeked, shortlean-cheeked, squarelean-cheeked, roundlean-cheeked, pointedlean-cheeked, stronglean-cheeked, weaklean-cheeked, firmlean-cheeked, broadlean-cheeked, narrowlean-cheeked, heavylean-cheeked, lightlean-cheeked, thicklean-cheeked, thinlean-cheeked, widelean-cheeked, juttinglean-cheeked, recedinglean-cheeked, prominentlean-cheeked, lanternlean-cheeked, ironlean-cheeked, steellean-cheeked,
+# slacklean-cheeked
+# qualifiers state the same band too
+# ("cvss slacklean-cheeked score 7.5" -> "cvss bigplump-cheeked score 7.5",
+# "cvss slacklean-cheeked score: 9.1" -> "cvss slacklean-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigplump-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigplump-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2621,7 +2630,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakgaunt-cheeked|firmgaunt-cheeked|broadgaunt-cheeked|narrowgaunt-cheeked"
     r"|heavygaunt-cheeked|lightgaunt-cheeked|thickgaunt-cheeked|thingaunt-cheeked"
     r"|widegaunt-cheeked|juttinggaunt-cheeked|recedinggaunt-cheeked|prominentgaunt-cheeked"
-    r"|lanterngaunt-cheeked|irongaunt-cheeked|steelgaunt-cheeked|slackgaunt-cheeked)\s+)?"
+    r"|lanterngaunt-cheeked|irongaunt-cheeked|steelgaunt-cheeked|slackgaunt-cheeked"
+    r"|bigplump-cheeked|smallplump-cheeked|longplump-cheeked|shortplump-cheeked"
+    r"|squareplump-cheeked|roundplump-cheeked|pointedplump-cheeked|strongplump-cheeked"
+    r"|weakplump-cheeked|firmplump-cheeked|broadplump-cheeked|narrowplump-cheeked"
+    r"|heavyplump-cheeked|lightplump-cheeked|thickplump-cheeked|thinplump-cheeked"
+    r"|wideplump-cheeked|juttingplump-cheeked|recedingplump-cheeked|prominentplump-cheeked"
+    r"|lanternplump-cheeked|ironplump-cheeked|steelplump-cheeked|slackplump-cheeked"
+    r"|biglean-cheeked|smalllean-cheeked|longlean-cheeked|shortlean-cheeked"
+    r"|squarelean-cheeked|roundlean-cheeked|pointedlean-cheeked|stronglean-cheeked"
+    r"|weaklean-cheeked|firmlean-cheeked|broadlean-cheeked|narrowlean-cheeked"
+    r"|heavylean-cheeked|lightlean-cheeked|thicklean-cheeked|thinlean-cheeked"
+    r"|widelean-cheeked|juttinglean-cheeked|recedinglean-cheeked|prominentlean-cheeked"
+    r"|lanternlean-cheeked|ironlean-cheeked|steellean-cheeked|slacklean-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3345,7 +3366,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakgaunt-cheeked|firmgaunt-cheeked|broadgaunt-cheeked|narrowgaunt-cheeked"
     r"|heavygaunt-cheeked|lightgaunt-cheeked|thickgaunt-cheeked|thingaunt-cheeked"
     r"|widegaunt-cheeked|juttinggaunt-cheeked|recedinggaunt-cheeked|prominentgaunt-cheeked"
-    r"|lanterngaunt-cheeked|irongaunt-cheeked|steelgaunt-cheeked|slackgaunt-cheeked)\s+)?"
+    r"|lanterngaunt-cheeked|irongaunt-cheeked|steelgaunt-cheeked|slackgaunt-cheeked"
+    r"|bigplump-cheeked|smallplump-cheeked|longplump-cheeked|shortplump-cheeked"
+    r"|squareplump-cheeked|roundplump-cheeked|pointedplump-cheeked|strongplump-cheeked"
+    r"|weakplump-cheeked|firmplump-cheeked|broadplump-cheeked|narrowplump-cheeked"
+    r"|heavyplump-cheeked|lightplump-cheeked|thickplump-cheeked|thinplump-cheeked"
+    r"|wideplump-cheeked|juttingplump-cheeked|recedingplump-cheeked|prominentplump-cheeked"
+    r"|lanternplump-cheeked|ironplump-cheeked|steelplump-cheeked|slackplump-cheeked"
+    r"|biglean-cheeked|smalllean-cheeked|longlean-cheeked|shortlean-cheeked"
+    r"|squarelean-cheeked|roundlean-cheeked|pointedlean-cheeked|stronglean-cheeked"
+    r"|weaklean-cheeked|firmlean-cheeked|broadlean-cheeked|narrowlean-cheeked"
+    r"|heavylean-cheeked|lightlean-cheeked|thicklean-cheeked|thinlean-cheeked"
+    r"|widelean-cheeked|juttinglean-cheeked|recedinglean-cheeked|prominentlean-cheeked"
+    r"|lanternlean-cheeked|ironlean-cheeked|steellean-cheeked|slacklean-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4071,7 +4104,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakgaunt-cheeked|firmgaunt-cheeked|broadgaunt-cheeked|narrowgaunt-cheeked"
     r"|heavygaunt-cheeked|lightgaunt-cheeked|thickgaunt-cheeked|thingaunt-cheeked"
     r"|widegaunt-cheeked|juttinggaunt-cheeked|recedinggaunt-cheeked|prominentgaunt-cheeked"
-    r"|lanterngaunt-cheeked|irongaunt-cheeked|steelgaunt-cheeked|slackgaunt-cheeked)\s+)?"
+    r"|lanterngaunt-cheeked|irongaunt-cheeked|steelgaunt-cheeked|slackgaunt-cheeked"
+    r"|bigplump-cheeked|smallplump-cheeked|longplump-cheeked|shortplump-cheeked"
+    r"|squareplump-cheeked|roundplump-cheeked|pointedplump-cheeked|strongplump-cheeked"
+    r"|weakplump-cheeked|firmplump-cheeked|broadplump-cheeked|narrowplump-cheeked"
+    r"|heavyplump-cheeked|lightplump-cheeked|thickplump-cheeked|thinplump-cheeked"
+    r"|wideplump-cheeked|juttingplump-cheeked|recedingplump-cheeked|prominentplump-cheeked"
+    r"|lanternplump-cheeked|ironplump-cheeked|steelplump-cheeked|slackplump-cheeked"
+    r"|biglean-cheeked|smalllean-cheeked|longlean-cheeked|shortlean-cheeked"
+    r"|squarelean-cheeked|roundlean-cheeked|pointedlean-cheeked|stronglean-cheeked"
+    r"|weaklean-cheeked|firmlean-cheeked|broadlean-cheeked|narrowlean-cheeked"
+    r"|heavylean-cheeked|lightlean-cheeked|thicklean-cheeked|thinlean-cheeked"
+    r"|widelean-cheeked|juttinglean-cheeked|recedinglean-cheeked|prominentlean-cheeked"
+    r"|lanternlean-cheeked|ironlean-cheeked|steellean-cheeked|slacklean-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
