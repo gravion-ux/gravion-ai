@@ -1833,6 +1833,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigplump-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigplump-cheeked score with no
 # scale named still records none.
+# The bigfat-cheeked, smallfat-cheeked, longfat-cheeked, shortfat-cheeked, squarefat-cheeked, roundfat-cheeked, pointedfat-cheeked, strongfat-cheeked, weakfat-cheeked, firmfat-cheeked, broadfat-cheeked, narrowfat-cheeked, heavyfat-cheeked, lightfat-cheeked, thickfat-cheeked, thinfat-cheeked, widefat-cheeked, juttingfat-cheeked, recedingfat-cheeked, prominentfat-cheeked, lanternfat-cheeked, ironfat-cheeked, steelfat-cheeked, slackfat-cheeked, bigskinny-cheeked, smallskinny-cheeked, longskinny-cheeked, shortskinny-cheeked, squareskinny-cheeked, roundskinny-cheeked, pointedskinny-cheeked, strongskinny-cheeked, weakskinny-cheeked, firmskinny-cheeked, broadskinny-cheeked, narrowskinny-cheeked, heavyskinny-cheeked, lightskinny-cheeked, thickskinny-cheeked, thinskinny-cheeked, wideskinny-cheeked, juttingskinny-cheeked, recedingskinny-cheeked, prominentskinny-cheeked, lanternskinny-cheeked, ironskinny-cheeked, steelskinny-cheeked,
+# slackskinny-cheeked
+# qualifiers state the same band too
+# ("cvss slackskinny-cheeked score 7.5" -> "cvss bigfat-cheeked score 7.5",
+# "cvss slackskinny-cheeked score: 9.1" -> "cvss slackskinny-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigfat-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigfat-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2642,7 +2651,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaklean-cheeked|firmlean-cheeked|broadlean-cheeked|narrowlean-cheeked"
     r"|heavylean-cheeked|lightlean-cheeked|thicklean-cheeked|thinlean-cheeked"
     r"|widelean-cheeked|juttinglean-cheeked|recedinglean-cheeked|prominentlean-cheeked"
-    r"|lanternlean-cheeked|ironlean-cheeked|steellean-cheeked|slacklean-cheeked)\s+)?"
+    r"|lanternlean-cheeked|ironlean-cheeked|steellean-cheeked|slacklean-cheeked"
+    r"|bigfat-cheeked|smallfat-cheeked|longfat-cheeked|shortfat-cheeked"
+    r"|squarefat-cheeked|roundfat-cheeked|pointedfat-cheeked|strongfat-cheeked"
+    r"|weakfat-cheeked|firmfat-cheeked|broadfat-cheeked|narrowfat-cheeked"
+    r"|heavyfat-cheeked|lightfat-cheeked|thickfat-cheeked|thinfat-cheeked"
+    r"|widefat-cheeked|juttingfat-cheeked|recedingfat-cheeked|prominentfat-cheeked"
+    r"|lanternfat-cheeked|ironfat-cheeked|steelfat-cheeked|slackfat-cheeked"
+    r"|bigskinny-cheeked|smallskinny-cheeked|longskinny-cheeked|shortskinny-cheeked"
+    r"|squareskinny-cheeked|roundskinny-cheeked|pointedskinny-cheeked|strongskinny-cheeked"
+    r"|weakskinny-cheeked|firmskinny-cheeked|broadskinny-cheeked|narrowskinny-cheeked"
+    r"|heavyskinny-cheeked|lightskinny-cheeked|thickskinny-cheeked|thinskinny-cheeked"
+    r"|wideskinny-cheeked|juttingskinny-cheeked|recedingskinny-cheeked|prominentskinny-cheeked"
+    r"|lanternskinny-cheeked|ironskinny-cheeked|steelskinny-cheeked|slackskinny-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3378,7 +3399,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaklean-cheeked|firmlean-cheeked|broadlean-cheeked|narrowlean-cheeked"
     r"|heavylean-cheeked|lightlean-cheeked|thicklean-cheeked|thinlean-cheeked"
     r"|widelean-cheeked|juttinglean-cheeked|recedinglean-cheeked|prominentlean-cheeked"
-    r"|lanternlean-cheeked|ironlean-cheeked|steellean-cheeked|slacklean-cheeked)\s+)?"
+    r"|lanternlean-cheeked|ironlean-cheeked|steellean-cheeked|slacklean-cheeked"
+    r"|bigfat-cheeked|smallfat-cheeked|longfat-cheeked|shortfat-cheeked"
+    r"|squarefat-cheeked|roundfat-cheeked|pointedfat-cheeked|strongfat-cheeked"
+    r"|weakfat-cheeked|firmfat-cheeked|broadfat-cheeked|narrowfat-cheeked"
+    r"|heavyfat-cheeked|lightfat-cheeked|thickfat-cheeked|thinfat-cheeked"
+    r"|widefat-cheeked|juttingfat-cheeked|recedingfat-cheeked|prominentfat-cheeked"
+    r"|lanternfat-cheeked|ironfat-cheeked|steelfat-cheeked|slackfat-cheeked"
+    r"|bigskinny-cheeked|smallskinny-cheeked|longskinny-cheeked|shortskinny-cheeked"
+    r"|squareskinny-cheeked|roundskinny-cheeked|pointedskinny-cheeked|strongskinny-cheeked"
+    r"|weakskinny-cheeked|firmskinny-cheeked|broadskinny-cheeked|narrowskinny-cheeked"
+    r"|heavyskinny-cheeked|lightskinny-cheeked|thickskinny-cheeked|thinskinny-cheeked"
+    r"|wideskinny-cheeked|juttingskinny-cheeked|recedingskinny-cheeked|prominentskinny-cheeked"
+    r"|lanternskinny-cheeked|ironskinny-cheeked|steelskinny-cheeked|slackskinny-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4116,7 +4149,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaklean-cheeked|firmlean-cheeked|broadlean-cheeked|narrowlean-cheeked"
     r"|heavylean-cheeked|lightlean-cheeked|thicklean-cheeked|thinlean-cheeked"
     r"|widelean-cheeked|juttinglean-cheeked|recedinglean-cheeked|prominentlean-cheeked"
-    r"|lanternlean-cheeked|ironlean-cheeked|steellean-cheeked|slacklean-cheeked)\s+)?"
+    r"|lanternlean-cheeked|ironlean-cheeked|steellean-cheeked|slacklean-cheeked"
+    r"|bigfat-cheeked|smallfat-cheeked|longfat-cheeked|shortfat-cheeked"
+    r"|squarefat-cheeked|roundfat-cheeked|pointedfat-cheeked|strongfat-cheeked"
+    r"|weakfat-cheeked|firmfat-cheeked|broadfat-cheeked|narrowfat-cheeked"
+    r"|heavyfat-cheeked|lightfat-cheeked|thickfat-cheeked|thinfat-cheeked"
+    r"|widefat-cheeked|juttingfat-cheeked|recedingfat-cheeked|prominentfat-cheeked"
+    r"|lanternfat-cheeked|ironfat-cheeked|steelfat-cheeked|slackfat-cheeked"
+    r"|bigskinny-cheeked|smallskinny-cheeked|longskinny-cheeked|shortskinny-cheeked"
+    r"|squareskinny-cheeked|roundskinny-cheeked|pointedskinny-cheeked|strongskinny-cheeked"
+    r"|weakskinny-cheeked|firmskinny-cheeked|broadskinny-cheeked|narrowskinny-cheeked"
+    r"|heavyskinny-cheeked|lightskinny-cheeked|thickskinny-cheeked|thinskinny-cheeked"
+    r"|wideskinny-cheeked|juttingskinny-cheeked|recedingskinny-cheeked|prominentskinny-cheeked"
+    r"|lanternskinny-cheeked|ironskinny-cheeked|steelskinny-cheeked|slackskinny-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
