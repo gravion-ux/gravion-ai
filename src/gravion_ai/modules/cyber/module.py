@@ -1887,6 +1887,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigpimpled-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigpimpled-cheeked score with no
 # scale named still records none.
+# The bigblotched-cheeked, smallblotched-cheeked, longblotched-cheeked, shortblotched-cheeked, squareblotched-cheeked, roundblotched-cheeked, pointedblotched-cheeked, strongblotched-cheeked, weakblotched-cheeked, firmblotched-cheeked, broadblotched-cheeked, narrowblotched-cheeked, heavyblotched-cheeked, lightblotched-cheeked, thickblotched-cheeked, thinblotched-cheeked, wideblotched-cheeked, juttingblotched-cheeked, recedingblotched-cheeked, prominentblotched-cheeked, lanternblotched-cheeked, ironblotched-cheeked, steelblotched-cheeked, slackblotched-cheeked, bigsunburnt-cheeked, smallsunburnt-cheeked, longsunburnt-cheeked, shortsunburnt-cheeked, squaresunburnt-cheeked, roundsunburnt-cheeked, pointedsunburnt-cheeked, strongsunburnt-cheeked, weaksunburnt-cheeked, firmsunburnt-cheeked, broadsunburnt-cheeked, narrowsunburnt-cheeked, heavysunburnt-cheeked, lightsunburnt-cheeked, thicksunburnt-cheeked, thinsunburnt-cheeked, widesunburnt-cheeked, juttingsunburnt-cheeked, recedingsunburnt-cheeked, prominentsunburnt-cheeked, lanternsunburnt-cheeked, ironsunburnt-cheeked, steelsunburnt-cheeked,
+# slacksunburnt-cheeked
+# qualifiers state the same band too
+# ("cvss slacksunburnt-cheeked score 7.5" -> "cvss bigblotched-cheeked score 7.5",
+# "cvss slacksunburnt-cheeked score: 9.1" -> "cvss slacksunburnt-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigblotched-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigblotched-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2768,7 +2777,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakspotted-cheeked|firmspotted-cheeked|broadspotted-cheeked|narrowspotted-cheeked"
     r"|heavyspotted-cheeked|lightspotted-cheeked|thickspotted-cheeked|thinspotted-cheeked"
     r"|widespotted-cheeked|juttingspotted-cheeked|recedingspotted-cheeked|prominentspotted-cheeked"
-    r"|lanternspotted-cheeked|ironspotted-cheeked|steelspotted-cheeked|slackspotted-cheeked)\s+)?"
+    r"|lanternspotted-cheeked|ironspotted-cheeked|steelspotted-cheeked|slackspotted-cheeked"
+    r"|bigblotched-cheeked|smallblotched-cheeked|longblotched-cheeked|shortblotched-cheeked"
+    r"|squareblotched-cheeked|roundblotched-cheeked|pointedblotched-cheeked|strongblotched-cheeked"
+    r"|weakblotched-cheeked|firmblotched-cheeked|broadblotched-cheeked|narrowblotched-cheeked"
+    r"|heavyblotched-cheeked|lightblotched-cheeked|thickblotched-cheeked|thinblotched-cheeked"
+    r"|wideblotched-cheeked|juttingblotched-cheeked|recedingblotched-cheeked|prominentblotched-cheeked"
+    r"|lanternblotched-cheeked|ironblotched-cheeked|steelblotched-cheeked|slackblotched-cheeked"
+    r"|bigsunburnt-cheeked|smallsunburnt-cheeked|longsunburnt-cheeked|shortsunburnt-cheeked"
+    r"|squaresunburnt-cheeked|roundsunburnt-cheeked|pointedsunburnt-cheeked|strongsunburnt-cheeked"
+    r"|weaksunburnt-cheeked|firmsunburnt-cheeked|broadsunburnt-cheeked|narrowsunburnt-cheeked"
+    r"|heavysunburnt-cheeked|lightsunburnt-cheeked|thicksunburnt-cheeked|thinsunburnt-cheeked"
+    r"|widesunburnt-cheeked|juttingsunburnt-cheeked|recedingsunburnt-cheeked|prominentsunburnt-cheeked"
+    r"|lanternsunburnt-cheeked|ironsunburnt-cheeked|steelsunburnt-cheeked|slacksunburnt-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3576,7 +3597,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakspotted-cheeked|firmspotted-cheeked|broadspotted-cheeked|narrowspotted-cheeked"
     r"|heavyspotted-cheeked|lightspotted-cheeked|thickspotted-cheeked|thinspotted-cheeked"
     r"|widespotted-cheeked|juttingspotted-cheeked|recedingspotted-cheeked|prominentspotted-cheeked"
-    r"|lanternspotted-cheeked|ironspotted-cheeked|steelspotted-cheeked|slackspotted-cheeked)\s+)?"
+    r"|lanternspotted-cheeked|ironspotted-cheeked|steelspotted-cheeked|slackspotted-cheeked"
+    r"|bigblotched-cheeked|smallblotched-cheeked|longblotched-cheeked|shortblotched-cheeked"
+    r"|squareblotched-cheeked|roundblotched-cheeked|pointedblotched-cheeked|strongblotched-cheeked"
+    r"|weakblotched-cheeked|firmblotched-cheeked|broadblotched-cheeked|narrowblotched-cheeked"
+    r"|heavyblotched-cheeked|lightblotched-cheeked|thickblotched-cheeked|thinblotched-cheeked"
+    r"|wideblotched-cheeked|juttingblotched-cheeked|recedingblotched-cheeked|prominentblotched-cheeked"
+    r"|lanternblotched-cheeked|ironblotched-cheeked|steelblotched-cheeked|slackblotched-cheeked"
+    r"|bigsunburnt-cheeked|smallsunburnt-cheeked|longsunburnt-cheeked|shortsunburnt-cheeked"
+    r"|squaresunburnt-cheeked|roundsunburnt-cheeked|pointedsunburnt-cheeked|strongsunburnt-cheeked"
+    r"|weaksunburnt-cheeked|firmsunburnt-cheeked|broadsunburnt-cheeked|narrowsunburnt-cheeked"
+    r"|heavysunburnt-cheeked|lightsunburnt-cheeked|thicksunburnt-cheeked|thinsunburnt-cheeked"
+    r"|widesunburnt-cheeked|juttingsunburnt-cheeked|recedingsunburnt-cheeked|prominentsunburnt-cheeked"
+    r"|lanternsunburnt-cheeked|ironsunburnt-cheeked|steelsunburnt-cheeked|slacksunburnt-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4386,7 +4419,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakspotted-cheeked|firmspotted-cheeked|broadspotted-cheeked|narrowspotted-cheeked"
     r"|heavyspotted-cheeked|lightspotted-cheeked|thickspotted-cheeked|thinspotted-cheeked"
     r"|widespotted-cheeked|juttingspotted-cheeked|recedingspotted-cheeked|prominentspotted-cheeked"
-    r"|lanternspotted-cheeked|ironspotted-cheeked|steelspotted-cheeked|slackspotted-cheeked)\s+)?"
+    r"|lanternspotted-cheeked|ironspotted-cheeked|steelspotted-cheeked|slackspotted-cheeked"
+    r"|bigblotched-cheeked|smallblotched-cheeked|longblotched-cheeked|shortblotched-cheeked"
+    r"|squareblotched-cheeked|roundblotched-cheeked|pointedblotched-cheeked|strongblotched-cheeked"
+    r"|weakblotched-cheeked|firmblotched-cheeked|broadblotched-cheeked|narrowblotched-cheeked"
+    r"|heavyblotched-cheeked|lightblotched-cheeked|thickblotched-cheeked|thinblotched-cheeked"
+    r"|wideblotched-cheeked|juttingblotched-cheeked|recedingblotched-cheeked|prominentblotched-cheeked"
+    r"|lanternblotched-cheeked|ironblotched-cheeked|steelblotched-cheeked|slackblotched-cheeked"
+    r"|bigsunburnt-cheeked|smallsunburnt-cheeked|longsunburnt-cheeked|shortsunburnt-cheeked"
+    r"|squaresunburnt-cheeked|roundsunburnt-cheeked|pointedsunburnt-cheeked|strongsunburnt-cheeked"
+    r"|weaksunburnt-cheeked|firmsunburnt-cheeked|broadsunburnt-cheeked|narrowsunburnt-cheeked"
+    r"|heavysunburnt-cheeked|lightsunburnt-cheeked|thicksunburnt-cheeked|thinsunburnt-cheeked"
+    r"|widesunburnt-cheeked|juttingsunburnt-cheeked|recedingsunburnt-cheeked|prominentsunburnt-cheeked"
+    r"|lanternsunburnt-cheeked|ironsunburnt-cheeked|steelsunburnt-cheeked|slacksunburnt-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
