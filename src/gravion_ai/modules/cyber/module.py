@@ -1797,6 +1797,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigflushed-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigflushed-cheeked score with no
 # scale named still records none.
+# The bigsunken-cheeked, smallsunken-cheeked, longsunken-cheeked, shortsunken-cheeked, squaresunken-cheeked, roundsunken-cheeked, pointedsunken-cheeked, strongsunken-cheeked, weaksunken-cheeked, firmsunken-cheeked, broadsunken-cheeked, narrowsunken-cheeked, heavysunken-cheeked, lightsunken-cheeked, thicksunken-cheeked, thinsunken-cheeked, widesunken-cheeked, juttingsunken-cheeked, recedingsunken-cheeked, prominentsunken-cheeked, lanternsunken-cheeked, ironsunken-cheeked, steelsunken-cheeked, slacksunken-cheeked, bighollow-cheeked, smallhollow-cheeked, longhollow-cheeked, shorthollow-cheeked, squarehollow-cheeked, roundhollow-cheeked, pointedhollow-cheeked, stronghollow-cheeked, weakhollow-cheeked, firmhollow-cheeked, broadhollow-cheeked, narrowhollow-cheeked, heavyhollow-cheeked, lighthollow-cheeked, thickhollow-cheeked, thinhollow-cheeked, widehollow-cheeked, juttinghollow-cheeked, recedinghollow-cheeked, prominenthollow-cheeked, lanternhollow-cheeked, ironhollow-cheeked, steelhollow-cheeked,
+# slackhollow-cheeked
+# qualifiers state the same band too
+# ("cvss slackhollow-cheeked score 7.5" -> "cvss bigsunken-cheeked score 7.5",
+# "cvss slackhollow-cheeked score: 9.1" -> "cvss slackhollow-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigsunken-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigsunken-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2558,7 +2567,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksallow-cheeked|firmsallow-cheeked|broadsallow-cheeked|narrowsallow-cheeked"
     r"|heavysallow-cheeked|lightsallow-cheeked|thicksallow-cheeked|thinsallow-cheeked"
     r"|widesallow-cheeked|juttingsallow-cheeked|recedingsallow-cheeked|prominentsallow-cheeked"
-    r"|lanternsallow-cheeked|ironsallow-cheeked|steelsallow-cheeked|slacksallow-cheeked)\s+)?"
+    r"|lanternsallow-cheeked|ironsallow-cheeked|steelsallow-cheeked|slacksallow-cheeked"
+    r"|bigsunken-cheeked|smallsunken-cheeked|longsunken-cheeked|shortsunken-cheeked"
+    r"|squaresunken-cheeked|roundsunken-cheeked|pointedsunken-cheeked|strongsunken-cheeked"
+    r"|weaksunken-cheeked|firmsunken-cheeked|broadsunken-cheeked|narrowsunken-cheeked"
+    r"|heavysunken-cheeked|lightsunken-cheeked|thicksunken-cheeked|thinsunken-cheeked"
+    r"|widesunken-cheeked|juttingsunken-cheeked|recedingsunken-cheeked|prominentsunken-cheeked"
+    r"|lanternsunken-cheeked|ironsunken-cheeked|steelsunken-cheeked|slacksunken-cheeked"
+    r"|bighollow-cheeked|smallhollow-cheeked|longhollow-cheeked|shorthollow-cheeked"
+    r"|squarehollow-cheeked|roundhollow-cheeked|pointedhollow-cheeked|stronghollow-cheeked"
+    r"|weakhollow-cheeked|firmhollow-cheeked|broadhollow-cheeked|narrowhollow-cheeked"
+    r"|heavyhollow-cheeked|lighthollow-cheeked|thickhollow-cheeked|thinhollow-cheeked"
+    r"|widehollow-cheeked|juttinghollow-cheeked|recedinghollow-cheeked|prominenthollow-cheeked"
+    r"|lanternhollow-cheeked|ironhollow-cheeked|steelhollow-cheeked|slackhollow-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3246,7 +3267,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksallow-cheeked|firmsallow-cheeked|broadsallow-cheeked|narrowsallow-cheeked"
     r"|heavysallow-cheeked|lightsallow-cheeked|thicksallow-cheeked|thinsallow-cheeked"
     r"|widesallow-cheeked|juttingsallow-cheeked|recedingsallow-cheeked|prominentsallow-cheeked"
-    r"|lanternsallow-cheeked|ironsallow-cheeked|steelsallow-cheeked|slacksallow-cheeked)\s+)?"
+    r"|lanternsallow-cheeked|ironsallow-cheeked|steelsallow-cheeked|slacksallow-cheeked"
+    r"|bigsunken-cheeked|smallsunken-cheeked|longsunken-cheeked|shortsunken-cheeked"
+    r"|squaresunken-cheeked|roundsunken-cheeked|pointedsunken-cheeked|strongsunken-cheeked"
+    r"|weaksunken-cheeked|firmsunken-cheeked|broadsunken-cheeked|narrowsunken-cheeked"
+    r"|heavysunken-cheeked|lightsunken-cheeked|thicksunken-cheeked|thinsunken-cheeked"
+    r"|widesunken-cheeked|juttingsunken-cheeked|recedingsunken-cheeked|prominentsunken-cheeked"
+    r"|lanternsunken-cheeked|ironsunken-cheeked|steelsunken-cheeked|slacksunken-cheeked"
+    r"|bighollow-cheeked|smallhollow-cheeked|longhollow-cheeked|shorthollow-cheeked"
+    r"|squarehollow-cheeked|roundhollow-cheeked|pointedhollow-cheeked|stronghollow-cheeked"
+    r"|weakhollow-cheeked|firmhollow-cheeked|broadhollow-cheeked|narrowhollow-cheeked"
+    r"|heavyhollow-cheeked|lighthollow-cheeked|thickhollow-cheeked|thinhollow-cheeked"
+    r"|widehollow-cheeked|juttinghollow-cheeked|recedinghollow-cheeked|prominenthollow-cheeked"
+    r"|lanternhollow-cheeked|ironhollow-cheeked|steelhollow-cheeked|slackhollow-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3936,7 +3969,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksallow-cheeked|firmsallow-cheeked|broadsallow-cheeked|narrowsallow-cheeked"
     r"|heavysallow-cheeked|lightsallow-cheeked|thicksallow-cheeked|thinsallow-cheeked"
     r"|widesallow-cheeked|juttingsallow-cheeked|recedingsallow-cheeked|prominentsallow-cheeked"
-    r"|lanternsallow-cheeked|ironsallow-cheeked|steelsallow-cheeked|slacksallow-cheeked)\s+)?"
+    r"|lanternsallow-cheeked|ironsallow-cheeked|steelsallow-cheeked|slacksallow-cheeked"
+    r"|bigsunken-cheeked|smallsunken-cheeked|longsunken-cheeked|shortsunken-cheeked"
+    r"|squaresunken-cheeked|roundsunken-cheeked|pointedsunken-cheeked|strongsunken-cheeked"
+    r"|weaksunken-cheeked|firmsunken-cheeked|broadsunken-cheeked|narrowsunken-cheeked"
+    r"|heavysunken-cheeked|lightsunken-cheeked|thicksunken-cheeked|thinsunken-cheeked"
+    r"|widesunken-cheeked|juttingsunken-cheeked|recedingsunken-cheeked|prominentsunken-cheeked"
+    r"|lanternsunken-cheeked|ironsunken-cheeked|steelsunken-cheeked|slacksunken-cheeked"
+    r"|bighollow-cheeked|smallhollow-cheeked|longhollow-cheeked|shorthollow-cheeked"
+    r"|squarehollow-cheeked|roundhollow-cheeked|pointedhollow-cheeked|stronghollow-cheeked"
+    r"|weakhollow-cheeked|firmhollow-cheeked|broadhollow-cheeked|narrowhollow-cheeked"
+    r"|heavyhollow-cheeked|lighthollow-cheeked|thickhollow-cheeked|thinhollow-cheeked"
+    r"|widehollow-cheeked|juttinghollow-cheeked|recedinghollow-cheeked|prominenthollow-cheeked"
+    r"|lanternhollow-cheeked|ironhollow-cheeked|steelhollow-cheeked|slackhollow-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
