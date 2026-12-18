@@ -13420,3 +13420,85 @@ def test_cvss_bigstubbled_smallstubbled_longstubbled_shortstubbled_score_forms()
     assert parse_severity("bigstubbled score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigshaven_smallshaven_longshaven_shortshaven_score_forms():
+    # Regression: The bigshaven, smallshaven, longshaven, shortshaven, squareshaven, roundshaven, pointedshaven, strongshaven, weakshaven, firmshaven, broadshaven, narrowshaven, heavyshaven, lightshaven, thickshaven, thinshaven, wideshaven, juttingshaven, recedingshaven, prominentshaven, lanternshaven, ironshaven, steelshaven, slackshaven, bigbeardless, smallbeardless, longbeardless, shortbeardless, squarebeardless, roundbeardless, pointedbeardless, strongbeardless, weakbeardless, firmbeardless, broadbeardless, narrowbeardless, heavybeardless, lightbeardless, thickbeardless, thinbeardless, widebeardless, juttingbeardless, recedingbeardless, prominentbeardless, lanternbeardless, ironbeardless, steelbeardless, slackbeardless qualifiers recorded no severity (0 of the 24 shaven forms and
+    # 0 of the 24 beardless forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigshaven score 7.5") == "high"
+    assert parse_severity("cvss smallshaven score 7.5") == "high"
+    assert parse_severity("cvss longshaven score 7.5") == "high"
+    assert parse_severity("cvss shortshaven score 7.5") == "high"
+    assert parse_severity("cvss squareshaven score 7.5") == "high"
+    assert parse_severity("cvss roundshaven score 7.5") == "high"
+    assert parse_severity("cvss pointedshaven score 7.5") == "high"
+    assert parse_severity("cvss strongshaven score 7.5") == "high"
+    assert parse_severity("cvss weakshaven score 7.5") == "high"
+    assert parse_severity("cvss firmshaven score 7.5") == "high"
+    assert parse_severity("cvss broadshaven score 7.5") == "high"
+    assert parse_severity("cvss narrowshaven score 7.5") == "high"
+    assert parse_severity("cvss heavyshaven score 7.5") == "high"
+    assert parse_severity("cvss lightshaven score 7.5") == "high"
+    assert parse_severity("cvss thickshaven score 7.5") == "high"
+    assert parse_severity("cvss thinshaven score 7.5") == "high"
+    assert parse_severity("cvss wideshaven score 7.5") == "high"
+    assert parse_severity("cvss juttingshaven score 7.5") == "high"
+    assert parse_severity("cvss recedingshaven score 7.5") == "high"
+    assert parse_severity("cvss prominentshaven score 7.5") == "high"
+    assert parse_severity("cvss lanternshaven score 7.5") == "high"
+    assert parse_severity("cvss ironshaven score 7.5") == "high"
+    assert parse_severity("cvss steelshaven score 7.5") == "high"
+    assert parse_severity("cvss slackshaven score 7.5") == "high"
+    assert parse_severity("cvss bigbeardless score 7.5") == "high"
+    assert parse_severity("cvss smallbeardless score 7.5") == "high"
+    assert parse_severity("cvss longbeardless score 7.5") == "high"
+    assert parse_severity("cvss shortbeardless score 7.5") == "high"
+    assert parse_severity("cvss squarebeardless score 7.5") == "high"
+    assert parse_severity("cvss roundbeardless score 7.5") == "high"
+    assert parse_severity("cvss pointedbeardless score 7.5") == "high"
+    assert parse_severity("cvss strongbeardless score 7.5") == "high"
+    assert parse_severity("cvss weakbeardless score 7.5") == "high"
+    assert parse_severity("cvss firmbeardless score 7.5") == "high"
+    assert parse_severity("cvss broadbeardless score 7.5") == "high"
+    assert parse_severity("cvss narrowbeardless score 7.5") == "high"
+    assert parse_severity("cvss heavybeardless score 7.5") == "high"
+    assert parse_severity("cvss lightbeardless score 7.5") == "high"
+    assert parse_severity("cvss thickbeardless score 7.5") == "high"
+    assert parse_severity("cvss thinbeardless score 7.5") == "high"
+    assert parse_severity("cvss widebeardless score 7.5") == "high"
+    assert parse_severity("cvss juttingbeardless score 7.5") == "high"
+    assert parse_severity("cvss recedingbeardless score 7.5") == "high"
+    assert parse_severity("cvss prominentbeardless score 7.5") == "high"
+    assert parse_severity("cvss lanternbeardless score 7.5") == "high"
+    assert parse_severity("cvss ironbeardless score 7.5") == "high"
+    assert parse_severity("cvss steelbeardless score 7.5") == "high"
+    assert parse_severity("cvss slackbeardless score 7.5") == "high"
+    assert parse_severity("cvss slackbeardless score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigshaven score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigshaven score") == "high"
+    assert parse_severity("bigshaven score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallshaven score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallshaven score") == "high"
+    assert parse_severity("smallshaven score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longshaven score 7.5") == "high"
+    assert parse_severity("7.5 cvss longshaven score") == "high"
+    assert parse_severity("longshaven score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigbeardless score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigbeardless score") == "high"
+    assert parse_severity("bigbeardless score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallbeardless score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallbeardless score") == "high"
+    assert parse_severity("smallbeardless score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longbeardless score 7.5") == "high"
+    assert parse_severity("7.5 cvss longbeardless score") == "high"
+    assert parse_severity("longbeardless score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigshaven score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigshaven score of 11") is None
+    assert parse_severity("the cvss bigshaven score is documented") is None
+    assert parse_severity("cvss bigbeardless score of 11") is None
+    assert parse_severity("bigshaven score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
