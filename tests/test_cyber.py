@@ -13502,3 +13502,85 @@ def test_cvss_bigshaven_smallshaven_longshaven_shortshaven_score_forms():
     assert parse_severity("bigshaven score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigclean_shaven_smallclean_shaven_longclean_shaven_shortclean_shaven_score_forms():
+    # Regression: The bigclean-shaven, smallclean-shaven, longclean-shaven, shortclean-shaven, squareclean-shaven, roundclean-shaven, pointedclean-shaven, strongclean-shaven, weakclean-shaven, firmclean-shaven, broadclean-shaven, narrowclean-shaven, heavyclean-shaven, lightclean-shaven, thickclean-shaven, thinclean-shaven, wideclean-shaven, juttingclean-shaven, recedingclean-shaven, prominentclean-shaven, lanternclean-shaven, ironclean-shaven, steelclean-shaven, slackclean-shaven, bigstacheless, smallstacheless, longstacheless, shortstacheless, squarestacheless, roundstacheless, pointedstacheless, strongstacheless, weakstacheless, firmstacheless, broadstacheless, narrowstacheless, heavystacheless, lightstacheless, thickstacheless, thinstacheless, widestacheless, juttingstacheless, recedingstacheless, prominentstacheless, lanternstacheless, ironstacheless, steelstacheless, slackstacheless qualifiers recorded no severity (0 of the 24 clean-shaven forms and
+    # 0 of the 24 stacheless forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss smallclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss longclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss shortclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss squareclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss roundclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss pointedclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss strongclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss weakclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss firmclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss broadclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss narrowclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss heavyclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss lightclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss thickclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss thinclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss wideclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss juttingclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss recedingclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss prominentclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss lanternclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss ironclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss steelclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss slackclean-shaven score 7.5") == "high"
+    assert parse_severity("cvss bigstacheless score 7.5") == "high"
+    assert parse_severity("cvss smallstacheless score 7.5") == "high"
+    assert parse_severity("cvss longstacheless score 7.5") == "high"
+    assert parse_severity("cvss shortstacheless score 7.5") == "high"
+    assert parse_severity("cvss squarestacheless score 7.5") == "high"
+    assert parse_severity("cvss roundstacheless score 7.5") == "high"
+    assert parse_severity("cvss pointedstacheless score 7.5") == "high"
+    assert parse_severity("cvss strongstacheless score 7.5") == "high"
+    assert parse_severity("cvss weakstacheless score 7.5") == "high"
+    assert parse_severity("cvss firmstacheless score 7.5") == "high"
+    assert parse_severity("cvss broadstacheless score 7.5") == "high"
+    assert parse_severity("cvss narrowstacheless score 7.5") == "high"
+    assert parse_severity("cvss heavystacheless score 7.5") == "high"
+    assert parse_severity("cvss lightstacheless score 7.5") == "high"
+    assert parse_severity("cvss thickstacheless score 7.5") == "high"
+    assert parse_severity("cvss thinstacheless score 7.5") == "high"
+    assert parse_severity("cvss widestacheless score 7.5") == "high"
+    assert parse_severity("cvss juttingstacheless score 7.5") == "high"
+    assert parse_severity("cvss recedingstacheless score 7.5") == "high"
+    assert parse_severity("cvss prominentstacheless score 7.5") == "high"
+    assert parse_severity("cvss lanternstacheless score 7.5") == "high"
+    assert parse_severity("cvss ironstacheless score 7.5") == "high"
+    assert parse_severity("cvss steelstacheless score 7.5") == "high"
+    assert parse_severity("cvss slackstacheless score 7.5") == "high"
+    assert parse_severity("cvss slackstacheless score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigclean-shaven score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigclean-shaven score") == "high"
+    assert parse_severity("bigclean-shaven score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallclean-shaven score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallclean-shaven score") == "high"
+    assert parse_severity("smallclean-shaven score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longclean-shaven score 7.5") == "high"
+    assert parse_severity("7.5 cvss longclean-shaven score") == "high"
+    assert parse_severity("longclean-shaven score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigstacheless score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigstacheless score") == "high"
+    assert parse_severity("bigstacheless score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallstacheless score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallstacheless score") == "high"
+    assert parse_severity("smallstacheless score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longstacheless score 7.5") == "high"
+    assert parse_severity("7.5 cvss longstacheless score") == "high"
+    assert parse_severity("longstacheless score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigclean-shaven score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigclean-shaven score of 11") is None
+    assert parse_severity("the cvss bigclean-shaven score is documented") is None
+    assert parse_severity("cvss bigstacheless score of 11") is None
+    assert parse_severity("bigclean-shaven score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
