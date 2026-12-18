@@ -1707,6 +1707,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigribbed score 7.5") the version number's band
 # instead of the stated score's. A bare bigribbed score with no
 # scale named still records none.
+# The bignailed, smallnailed, longnailed, shortnailed, squarenailed, roundnailed, pointednailed, strongnailed, weaknailed, firmnailed, broadnailed, narrownailed, heavynailed, lightnailed, thicknailed, thinnailed, widenailed, juttingnailed, recedingnailed, prominentnailed, lanternnailed, ironnailed, steelnailed, slacknailed, bigbearded, smallbearded, longbearded, shortbearded, squarebearded, roundbearded, pointedbearded, strongbearded, weakbearded, firmbearded, broadbearded, narrowbearded, heavybearded, lightbearded, thickbearded, thinbearded, widebearded, juttingbearded, recedingbearded, prominentbearded, lanternbearded, ironbearded, steelbearded,
+# slackbearded
+# qualifiers state the same band too
+# ("cvss slackbearded score 7.5" -> "cvss bignailed score 7.5",
+# "cvss slackbearded score: 9.1" -> "cvss slackbearded score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bignailed score 7.5") the version number's band
+# instead of the stated score's. A bare bignailed score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2348,7 +2357,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakspined|firmspined|broadspined|narrowspined"
     r"|heavyspined|lightspined|thickspined|thinspined"
     r"|widespined|juttingspined|recedingspined|prominentspined"
-    r"|lanternspined|ironspined|steelspined|slackspined)\s+)?"
+    r"|lanternspined|ironspined|steelspined|slackspined"
+    r"|bignailed|smallnailed|longnailed|shortnailed"
+    r"|squarenailed|roundnailed|pointednailed|strongnailed"
+    r"|weaknailed|firmnailed|broadnailed|narrownailed"
+    r"|heavynailed|lightnailed|thicknailed|thinnailed"
+    r"|widenailed|juttingnailed|recedingnailed|prominentnailed"
+    r"|lanternnailed|ironnailed|steelnailed|slacknailed"
+    r"|bigbearded|smallbearded|longbearded|shortbearded"
+    r"|squarebearded|roundbearded|pointedbearded|strongbearded"
+    r"|weakbearded|firmbearded|broadbearded|narrowbearded"
+    r"|heavybearded|lightbearded|thickbearded|thinbearded"
+    r"|widebearded|juttingbearded|recedingbearded|prominentbearded"
+    r"|lanternbearded|ironbearded|steelbearded|slackbearded)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -2916,7 +2937,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakspined|firmspined|broadspined|narrowspined"
     r"|heavyspined|lightspined|thickspined|thinspined"
     r"|widespined|juttingspined|recedingspined|prominentspined"
-    r"|lanternspined|ironspined|steelspined|slackspined)\s+)?"
+    r"|lanternspined|ironspined|steelspined|slackspined"
+    r"|bignailed|smallnailed|longnailed|shortnailed"
+    r"|squarenailed|roundnailed|pointednailed|strongnailed"
+    r"|weaknailed|firmnailed|broadnailed|narrownailed"
+    r"|heavynailed|lightnailed|thicknailed|thinnailed"
+    r"|widenailed|juttingnailed|recedingnailed|prominentnailed"
+    r"|lanternnailed|ironnailed|steelnailed|slacknailed"
+    r"|bigbearded|smallbearded|longbearded|shortbearded"
+    r"|squarebearded|roundbearded|pointedbearded|strongbearded"
+    r"|weakbearded|firmbearded|broadbearded|narrowbearded"
+    r"|heavybearded|lightbearded|thickbearded|thinbearded"
+    r"|widebearded|juttingbearded|recedingbearded|prominentbearded"
+    r"|lanternbearded|ironbearded|steelbearded|slackbearded)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -3486,7 +3519,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakspined|firmspined|broadspined|narrowspined"
     r"|heavyspined|lightspined|thickspined|thinspined"
     r"|widespined|juttingspined|recedingspined|prominentspined"
-    r"|lanternspined|ironspined|steelspined|slackspined)\s+)?"
+    r"|lanternspined|ironspined|steelspined|slackspined"
+    r"|bignailed|smallnailed|longnailed|shortnailed"
+    r"|squarenailed|roundnailed|pointednailed|strongnailed"
+    r"|weaknailed|firmnailed|broadnailed|narrownailed"
+    r"|heavynailed|lightnailed|thicknailed|thinnailed"
+    r"|widenailed|juttingnailed|recedingnailed|prominentnailed"
+    r"|lanternnailed|ironnailed|steelnailed|slacknailed"
+    r"|bigbearded|smallbearded|longbearded|shortbearded"
+    r"|squarebearded|roundbearded|pointedbearded|strongbearded"
+    r"|weakbearded|firmbearded|broadbearded|narrowbearded"
+    r"|heavybearded|lightbearded|thickbearded|thinbearded"
+    r"|widebearded|juttingbearded|recedingbearded|prominentbearded"
+    r"|lanternbearded|ironbearded|steelbearded|slackbearded)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
