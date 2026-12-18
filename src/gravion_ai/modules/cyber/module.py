@@ -1815,6 +1815,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigfull-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigfull-cheeked score with no
 # scale named still records none.
+# The bigchubby-cheeked, smallchubby-cheeked, longchubby-cheeked, shortchubby-cheeked, squarechubby-cheeked, roundchubby-cheeked, pointedchubby-cheeked, strongchubby-cheeked, weakchubby-cheeked, firmchubby-cheeked, broadchubby-cheeked, narrowchubby-cheeked, heavychubby-cheeked, lightchubby-cheeked, thickchubby-cheeked, thinchubby-cheeked, widechubby-cheeked, juttingchubby-cheeked, recedingchubby-cheeked, prominentchubby-cheeked, lanternchubby-cheeked, ironchubby-cheeked, steelchubby-cheeked, slackchubby-cheeked, biggaunt-cheeked, smallgaunt-cheeked, longgaunt-cheeked, shortgaunt-cheeked, squaregaunt-cheeked, roundgaunt-cheeked, pointedgaunt-cheeked, stronggaunt-cheeked, weakgaunt-cheeked, firmgaunt-cheeked, broadgaunt-cheeked, narrowgaunt-cheeked, heavygaunt-cheeked, lightgaunt-cheeked, thickgaunt-cheeked, thingaunt-cheeked, widegaunt-cheeked, juttinggaunt-cheeked, recedinggaunt-cheeked, prominentgaunt-cheeked, lanterngaunt-cheeked, irongaunt-cheeked, steelgaunt-cheeked,
+# slackgaunt-cheeked
+# qualifiers state the same band too
+# ("cvss slackgaunt-cheeked score 7.5" -> "cvss bigchubby-cheeked score 7.5",
+# "cvss slackgaunt-cheeked score: 9.1" -> "cvss slackgaunt-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigchubby-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigchubby-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2600,7 +2609,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakthin-cheeked|firmthin-cheeked|broadthin-cheeked|narrowthin-cheeked"
     r"|heavythin-cheeked|lightthin-cheeked|thickthin-cheeked|thinthin-cheeked"
     r"|widethin-cheeked|juttingthin-cheeked|recedingthin-cheeked|prominentthin-cheeked"
-    r"|lanternthin-cheeked|ironthin-cheeked|steelthin-cheeked|slackthin-cheeked)\s+)?"
+    r"|lanternthin-cheeked|ironthin-cheeked|steelthin-cheeked|slackthin-cheeked"
+    r"|bigchubby-cheeked|smallchubby-cheeked|longchubby-cheeked|shortchubby-cheeked"
+    r"|squarechubby-cheeked|roundchubby-cheeked|pointedchubby-cheeked|strongchubby-cheeked"
+    r"|weakchubby-cheeked|firmchubby-cheeked|broadchubby-cheeked|narrowchubby-cheeked"
+    r"|heavychubby-cheeked|lightchubby-cheeked|thickchubby-cheeked|thinchubby-cheeked"
+    r"|widechubby-cheeked|juttingchubby-cheeked|recedingchubby-cheeked|prominentchubby-cheeked"
+    r"|lanternchubby-cheeked|ironchubby-cheeked|steelchubby-cheeked|slackchubby-cheeked"
+    r"|biggaunt-cheeked|smallgaunt-cheeked|longgaunt-cheeked|shortgaunt-cheeked"
+    r"|squaregaunt-cheeked|roundgaunt-cheeked|pointedgaunt-cheeked|stronggaunt-cheeked"
+    r"|weakgaunt-cheeked|firmgaunt-cheeked|broadgaunt-cheeked|narrowgaunt-cheeked"
+    r"|heavygaunt-cheeked|lightgaunt-cheeked|thickgaunt-cheeked|thingaunt-cheeked"
+    r"|widegaunt-cheeked|juttinggaunt-cheeked|recedinggaunt-cheeked|prominentgaunt-cheeked"
+    r"|lanterngaunt-cheeked|irongaunt-cheeked|steelgaunt-cheeked|slackgaunt-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3312,7 +3333,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakthin-cheeked|firmthin-cheeked|broadthin-cheeked|narrowthin-cheeked"
     r"|heavythin-cheeked|lightthin-cheeked|thickthin-cheeked|thinthin-cheeked"
     r"|widethin-cheeked|juttingthin-cheeked|recedingthin-cheeked|prominentthin-cheeked"
-    r"|lanternthin-cheeked|ironthin-cheeked|steelthin-cheeked|slackthin-cheeked)\s+)?"
+    r"|lanternthin-cheeked|ironthin-cheeked|steelthin-cheeked|slackthin-cheeked"
+    r"|bigchubby-cheeked|smallchubby-cheeked|longchubby-cheeked|shortchubby-cheeked"
+    r"|squarechubby-cheeked|roundchubby-cheeked|pointedchubby-cheeked|strongchubby-cheeked"
+    r"|weakchubby-cheeked|firmchubby-cheeked|broadchubby-cheeked|narrowchubby-cheeked"
+    r"|heavychubby-cheeked|lightchubby-cheeked|thickchubby-cheeked|thinchubby-cheeked"
+    r"|widechubby-cheeked|juttingchubby-cheeked|recedingchubby-cheeked|prominentchubby-cheeked"
+    r"|lanternchubby-cheeked|ironchubby-cheeked|steelchubby-cheeked|slackchubby-cheeked"
+    r"|biggaunt-cheeked|smallgaunt-cheeked|longgaunt-cheeked|shortgaunt-cheeked"
+    r"|squaregaunt-cheeked|roundgaunt-cheeked|pointedgaunt-cheeked|stronggaunt-cheeked"
+    r"|weakgaunt-cheeked|firmgaunt-cheeked|broadgaunt-cheeked|narrowgaunt-cheeked"
+    r"|heavygaunt-cheeked|lightgaunt-cheeked|thickgaunt-cheeked|thingaunt-cheeked"
+    r"|widegaunt-cheeked|juttinggaunt-cheeked|recedinggaunt-cheeked|prominentgaunt-cheeked"
+    r"|lanterngaunt-cheeked|irongaunt-cheeked|steelgaunt-cheeked|slackgaunt-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4026,7 +4059,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakthin-cheeked|firmthin-cheeked|broadthin-cheeked|narrowthin-cheeked"
     r"|heavythin-cheeked|lightthin-cheeked|thickthin-cheeked|thinthin-cheeked"
     r"|widethin-cheeked|juttingthin-cheeked|recedingthin-cheeked|prominentthin-cheeked"
-    r"|lanternthin-cheeked|ironthin-cheeked|steelthin-cheeked|slackthin-cheeked)\s+)?"
+    r"|lanternthin-cheeked|ironthin-cheeked|steelthin-cheeked|slackthin-cheeked"
+    r"|bigchubby-cheeked|smallchubby-cheeked|longchubby-cheeked|shortchubby-cheeked"
+    r"|squarechubby-cheeked|roundchubby-cheeked|pointedchubby-cheeked|strongchubby-cheeked"
+    r"|weakchubby-cheeked|firmchubby-cheeked|broadchubby-cheeked|narrowchubby-cheeked"
+    r"|heavychubby-cheeked|lightchubby-cheeked|thickchubby-cheeked|thinchubby-cheeked"
+    r"|widechubby-cheeked|juttingchubby-cheeked|recedingchubby-cheeked|prominentchubby-cheeked"
+    r"|lanternchubby-cheeked|ironchubby-cheeked|steelchubby-cheeked|slackchubby-cheeked"
+    r"|biggaunt-cheeked|smallgaunt-cheeked|longgaunt-cheeked|shortgaunt-cheeked"
+    r"|squaregaunt-cheeked|roundgaunt-cheeked|pointedgaunt-cheeked|stronggaunt-cheeked"
+    r"|weakgaunt-cheeked|firmgaunt-cheeked|broadgaunt-cheeked|narrowgaunt-cheeked"
+    r"|heavygaunt-cheeked|lightgaunt-cheeked|thickgaunt-cheeked|thingaunt-cheeked"
+    r"|widegaunt-cheeked|juttinggaunt-cheeked|recedinggaunt-cheeked|prominentgaunt-cheeked"
+    r"|lanterngaunt-cheeked|irongaunt-cheeked|steelgaunt-cheeked|slackgaunt-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
