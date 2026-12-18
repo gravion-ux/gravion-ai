@@ -1905,6 +1905,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigweathered-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigweathered-cheeked score with no
 # scale named still records none.
+# The bigchapped-cheeked, smallchapped-cheeked, longchapped-cheeked, shortchapped-cheeked, squarechapped-cheeked, roundchapped-cheeked, pointedchapped-cheeked, strongchapped-cheeked, weakchapped-cheeked, firmchapped-cheeked, broadchapped-cheeked, narrowchapped-cheeked, heavychapped-cheeked, lightchapped-cheeked, thickchapped-cheeked, thinchapped-cheeked, widechapped-cheeked, juttingchapped-cheeked, recedingchapped-cheeked, prominentchapped-cheeked, lanternchapped-cheeked, ironchapped-cheeked, steelchapped-cheeked, slackchapped-cheeked, bigstubbled-cheeked, smallstubbled-cheeked, longstubbled-cheeked, shortstubbled-cheeked, squarestubbled-cheeked, roundstubbled-cheeked, pointedstubbled-cheeked, strongstubbled-cheeked, weakstubbled-cheeked, firmstubbled-cheeked, broadstubbled-cheeked, narrowstubbled-cheeked, heavystubbled-cheeked, lightstubbled-cheeked, thickstubbled-cheeked, thinstubbled-cheeked, widestubbled-cheeked, juttingstubbled-cheeked, recedingstubbled-cheeked, prominentstubbled-cheeked, lanternstubbled-cheeked, ironstubbled-cheeked, steelstubbled-cheeked,
+# slackstubbled-cheeked
+# qualifiers state the same band too
+# ("cvss slackstubbled-cheeked score 7.5" -> "cvss bigchapped-cheeked score 7.5",
+# "cvss slackstubbled-cheeked score: 9.1" -> "cvss slackstubbled-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigchapped-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigchapped-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2810,7 +2819,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktanned-cheeked|firmtanned-cheeked|broadtanned-cheeked|narrowtanned-cheeked"
     r"|heavytanned-cheeked|lighttanned-cheeked|thicktanned-cheeked|thintanned-cheeked"
     r"|widetanned-cheeked|juttingtanned-cheeked|recedingtanned-cheeked|prominenttanned-cheeked"
-    r"|lanterntanned-cheeked|irontanned-cheeked|steeltanned-cheeked|slacktanned-cheeked)\s+)?"
+    r"|lanterntanned-cheeked|irontanned-cheeked|steeltanned-cheeked|slacktanned-cheeked"
+    r"|bigchapped-cheeked|smallchapped-cheeked|longchapped-cheeked|shortchapped-cheeked"
+    r"|squarechapped-cheeked|roundchapped-cheeked|pointedchapped-cheeked|strongchapped-cheeked"
+    r"|weakchapped-cheeked|firmchapped-cheeked|broadchapped-cheeked|narrowchapped-cheeked"
+    r"|heavychapped-cheeked|lightchapped-cheeked|thickchapped-cheeked|thinchapped-cheeked"
+    r"|widechapped-cheeked|juttingchapped-cheeked|recedingchapped-cheeked|prominentchapped-cheeked"
+    r"|lanternchapped-cheeked|ironchapped-cheeked|steelchapped-cheeked|slackchapped-cheeked"
+    r"|bigstubbled-cheeked|smallstubbled-cheeked|longstubbled-cheeked|shortstubbled-cheeked"
+    r"|squarestubbled-cheeked|roundstubbled-cheeked|pointedstubbled-cheeked|strongstubbled-cheeked"
+    r"|weakstubbled-cheeked|firmstubbled-cheeked|broadstubbled-cheeked|narrowstubbled-cheeked"
+    r"|heavystubbled-cheeked|lightstubbled-cheeked|thickstubbled-cheeked|thinstubbled-cheeked"
+    r"|widestubbled-cheeked|juttingstubbled-cheeked|recedingstubbled-cheeked|prominentstubbled-cheeked"
+    r"|lanternstubbled-cheeked|ironstubbled-cheeked|steelstubbled-cheeked|slackstubbled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3642,7 +3663,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktanned-cheeked|firmtanned-cheeked|broadtanned-cheeked|narrowtanned-cheeked"
     r"|heavytanned-cheeked|lighttanned-cheeked|thicktanned-cheeked|thintanned-cheeked"
     r"|widetanned-cheeked|juttingtanned-cheeked|recedingtanned-cheeked|prominenttanned-cheeked"
-    r"|lanterntanned-cheeked|irontanned-cheeked|steeltanned-cheeked|slacktanned-cheeked)\s+)?"
+    r"|lanterntanned-cheeked|irontanned-cheeked|steeltanned-cheeked|slacktanned-cheeked"
+    r"|bigchapped-cheeked|smallchapped-cheeked|longchapped-cheeked|shortchapped-cheeked"
+    r"|squarechapped-cheeked|roundchapped-cheeked|pointedchapped-cheeked|strongchapped-cheeked"
+    r"|weakchapped-cheeked|firmchapped-cheeked|broadchapped-cheeked|narrowchapped-cheeked"
+    r"|heavychapped-cheeked|lightchapped-cheeked|thickchapped-cheeked|thinchapped-cheeked"
+    r"|widechapped-cheeked|juttingchapped-cheeked|recedingchapped-cheeked|prominentchapped-cheeked"
+    r"|lanternchapped-cheeked|ironchapped-cheeked|steelchapped-cheeked|slackchapped-cheeked"
+    r"|bigstubbled-cheeked|smallstubbled-cheeked|longstubbled-cheeked|shortstubbled-cheeked"
+    r"|squarestubbled-cheeked|roundstubbled-cheeked|pointedstubbled-cheeked|strongstubbled-cheeked"
+    r"|weakstubbled-cheeked|firmstubbled-cheeked|broadstubbled-cheeked|narrowstubbled-cheeked"
+    r"|heavystubbled-cheeked|lightstubbled-cheeked|thickstubbled-cheeked|thinstubbled-cheeked"
+    r"|widestubbled-cheeked|juttingstubbled-cheeked|recedingstubbled-cheeked|prominentstubbled-cheeked"
+    r"|lanternstubbled-cheeked|ironstubbled-cheeked|steelstubbled-cheeked|slackstubbled-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4476,7 +4509,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktanned-cheeked|firmtanned-cheeked|broadtanned-cheeked|narrowtanned-cheeked"
     r"|heavytanned-cheeked|lighttanned-cheeked|thicktanned-cheeked|thintanned-cheeked"
     r"|widetanned-cheeked|juttingtanned-cheeked|recedingtanned-cheeked|prominenttanned-cheeked"
-    r"|lanterntanned-cheeked|irontanned-cheeked|steeltanned-cheeked|slacktanned-cheeked)\s+)?"
+    r"|lanterntanned-cheeked|irontanned-cheeked|steeltanned-cheeked|slacktanned-cheeked"
+    r"|bigchapped-cheeked|smallchapped-cheeked|longchapped-cheeked|shortchapped-cheeked"
+    r"|squarechapped-cheeked|roundchapped-cheeked|pointedchapped-cheeked|strongchapped-cheeked"
+    r"|weakchapped-cheeked|firmchapped-cheeked|broadchapped-cheeked|narrowchapped-cheeked"
+    r"|heavychapped-cheeked|lightchapped-cheeked|thickchapped-cheeked|thinchapped-cheeked"
+    r"|widechapped-cheeked|juttingchapped-cheeked|recedingchapped-cheeked|prominentchapped-cheeked"
+    r"|lanternchapped-cheeked|ironchapped-cheeked|steelchapped-cheeked|slackchapped-cheeked"
+    r"|bigstubbled-cheeked|smallstubbled-cheeked|longstubbled-cheeked|shortstubbled-cheeked"
+    r"|squarestubbled-cheeked|roundstubbled-cheeked|pointedstubbled-cheeked|strongstubbled-cheeked"
+    r"|weakstubbled-cheeked|firmstubbled-cheeked|broadstubbled-cheeked|narrowstubbled-cheeked"
+    r"|heavystubbled-cheeked|lightstubbled-cheeked|thickstubbled-cheeked|thinstubbled-cheeked"
+    r"|widestubbled-cheeked|juttingstubbled-cheeked|recedingstubbled-cheeked|prominentstubbled-cheeked"
+    r"|lanternstubbled-cheeked|ironstubbled-cheeked|steelstubbled-cheeked|slackstubbled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
