@@ -1,10 +1,34 @@
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# The markers a provider name would travel with: an address, an environment
+# lookup or a credential. The check is structural on purpose — a list of
+# provider names inside this test would put those names into the repository,
+# which is the very thing the check exists to prevent.
+PROVIDER_MARKERS = (
+    "http://",
+    "https://",
+    "os.environ",
+    "getenv",
+    "authorization",
+    "bearer ",
+    "api_key",
+    "api-key",
+)
+ADDRESS_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]{2,}\.(com|ai|net|org|io|dev|co)\b")
+TOOL_NAMES = (
+    "build_core_corpus",
+    "train_specialists",
+    "train_core",
+    "generate_paraphrases",
+    "eval_local_models",
+)
 
 
 def _load(name):
@@ -123,22 +147,20 @@ def test_a_missing_held_out_set_is_created(tmp_path):
 
 
 def test_the_tools_name_no_provider():
+    for name in TOOL_NAMES:
+        source = (ROOT / "tools" / f"{name}.py").read_text(encoding="utf-8").lower()
+        for marker in PROVIDER_MARKERS:
+            assert marker not in source, f"{name}.py contains {marker}"
+        assert not ADDRESS_PATTERN.search(source), f"{name}.py names an address"
+
+
+def test_the_tools_write_no_provider_field():
+    # A generated row carries a class id and a source digest, and nothing
+    # that says which generator produced it.
     for name in ("build_core_corpus", "train_specialists"):
         source = (ROOT / "tools" / f"{name}.py").read_text(encoding="utf-8").lower()
-        for word in (
-            "openai",
-            "anthropic",
-            "gemini",
-            "google",
-            "nvidia",
-            "openrouter",
-            "minimax",
-            "mistral",
-            "llama",
-            "gpt-",
-            "claude",
-        ):
-            assert word not in source, f"{name}.py names {word}"
+        for field in ('"provider"', "'provider'", '"endpoint"', "'endpoint'", '"model"', "'model'"):
+            assert field not in source, f"{name}.py writes a {field} field"
 
 
 @pytest.mark.parametrize("name", ["build_core_corpus", "train_specialists"])
