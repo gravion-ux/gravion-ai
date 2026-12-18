@@ -13174,3 +13174,85 @@ def test_cvss_bignailed_smallnailed_longnailed_shortnailed_score_forms():
     assert parse_severity("bignailed score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bigmoustached_smallmoustached_longmoustached_shortmoustached_score_forms():
+    # Regression: The bigmoustached, smallmoustached, longmoustached, shortmoustached, squaremoustached, roundmoustached, pointedmoustached, strongmoustached, weakmoustached, firmmoustached, broadmoustached, narrowmoustached, heavymoustached, lightmoustached, thickmoustached, thinmoustached, widemoustached, juttingmoustached, recedingmoustached, prominentmoustached, lanternmoustached, ironmoustached, steelmoustached, slackmoustached, bigwhiskered, smallwhiskered, longwhiskered, shortwhiskered, squarewhiskered, roundwhiskered, pointedwhiskered, strongwhiskered, weakwhiskered, firmwhiskered, broadwhiskered, narrowwhiskered, heavywhiskered, lightwhiskered, thickwhiskered, thinwhiskered, widewhiskered, juttingwhiskered, recedingwhiskered, prominentwhiskered, lanternwhiskered, ironwhiskered, steelwhiskered, slackwhiskered qualifiers recorded no severity (0 of the 24 moustached forms and
+    # 0 of the 24 whiskered forms stated high), and a version
+    # stated first recorded the version number's band instead of the stated score's.
+    assert parse_severity("cvss bigmoustached score 7.5") == "high"
+    assert parse_severity("cvss smallmoustached score 7.5") == "high"
+    assert parse_severity("cvss longmoustached score 7.5") == "high"
+    assert parse_severity("cvss shortmoustached score 7.5") == "high"
+    assert parse_severity("cvss squaremoustached score 7.5") == "high"
+    assert parse_severity("cvss roundmoustached score 7.5") == "high"
+    assert parse_severity("cvss pointedmoustached score 7.5") == "high"
+    assert parse_severity("cvss strongmoustached score 7.5") == "high"
+    assert parse_severity("cvss weakmoustached score 7.5") == "high"
+    assert parse_severity("cvss firmmoustached score 7.5") == "high"
+    assert parse_severity("cvss broadmoustached score 7.5") == "high"
+    assert parse_severity("cvss narrowmoustached score 7.5") == "high"
+    assert parse_severity("cvss heavymoustached score 7.5") == "high"
+    assert parse_severity("cvss lightmoustached score 7.5") == "high"
+    assert parse_severity("cvss thickmoustached score 7.5") == "high"
+    assert parse_severity("cvss thinmoustached score 7.5") == "high"
+    assert parse_severity("cvss widemoustached score 7.5") == "high"
+    assert parse_severity("cvss juttingmoustached score 7.5") == "high"
+    assert parse_severity("cvss recedingmoustached score 7.5") == "high"
+    assert parse_severity("cvss prominentmoustached score 7.5") == "high"
+    assert parse_severity("cvss lanternmoustached score 7.5") == "high"
+    assert parse_severity("cvss ironmoustached score 7.5") == "high"
+    assert parse_severity("cvss steelmoustached score 7.5") == "high"
+    assert parse_severity("cvss slackmoustached score 7.5") == "high"
+    assert parse_severity("cvss bigwhiskered score 7.5") == "high"
+    assert parse_severity("cvss smallwhiskered score 7.5") == "high"
+    assert parse_severity("cvss longwhiskered score 7.5") == "high"
+    assert parse_severity("cvss shortwhiskered score 7.5") == "high"
+    assert parse_severity("cvss squarewhiskered score 7.5") == "high"
+    assert parse_severity("cvss roundwhiskered score 7.5") == "high"
+    assert parse_severity("cvss pointedwhiskered score 7.5") == "high"
+    assert parse_severity("cvss strongwhiskered score 7.5") == "high"
+    assert parse_severity("cvss weakwhiskered score 7.5") == "high"
+    assert parse_severity("cvss firmwhiskered score 7.5") == "high"
+    assert parse_severity("cvss broadwhiskered score 7.5") == "high"
+    assert parse_severity("cvss narrowwhiskered score 7.5") == "high"
+    assert parse_severity("cvss heavywhiskered score 7.5") == "high"
+    assert parse_severity("cvss lightwhiskered score 7.5") == "high"
+    assert parse_severity("cvss thickwhiskered score 7.5") == "high"
+    assert parse_severity("cvss thinwhiskered score 7.5") == "high"
+    assert parse_severity("cvss widewhiskered score 7.5") == "high"
+    assert parse_severity("cvss juttingwhiskered score 7.5") == "high"
+    assert parse_severity("cvss recedingwhiskered score 7.5") == "high"
+    assert parse_severity("cvss prominentwhiskered score 7.5") == "high"
+    assert parse_severity("cvss lanternwhiskered score 7.5") == "high"
+    assert parse_severity("cvss ironwhiskered score 7.5") == "high"
+    assert parse_severity("cvss steelwhiskered score 7.5") == "high"
+    assert parse_severity("cvss slackwhiskered score 7.5") == "high"
+    assert parse_severity("cvss slackwhiskered score: 9.1") == "critical"
+    assert parse_severity("cvss 3.1 bigmoustached score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigmoustached score") == "high"
+    assert parse_severity("bigmoustached score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallmoustached score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallmoustached score") == "high"
+    assert parse_severity("smallmoustached score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longmoustached score 7.5") == "high"
+    assert parse_severity("7.5 cvss longmoustached score") == "high"
+    assert parse_severity("longmoustached score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigwhiskered score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigwhiskered score") == "high"
+    assert parse_severity("bigwhiskered score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallwhiskered score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallwhiskered score") == "high"
+    assert parse_severity("smallwhiskered score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longwhiskered score 7.5") == "high"
+    assert parse_severity("7.5 cvss longwhiskered score") == "high"
+    assert parse_severity("longwhiskered score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigmoustached score, a negative score
+    # and a lone version.
+    assert parse_severity("cvss bigmoustached score of 11") is None
+    assert parse_severity("the cvss bigmoustached score is documented") is None
+    assert parse_severity("cvss bigwhiskered score of 11") is None
+    assert parse_severity("bigmoustached score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
