@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.1
+
+- Listing numbers refreshed to the verified 18 Dec 2026 catalog: 19 specialist models and 64,001,285 catalog parameters counted from stored weights.
+
 ## Unreleased
 
 - Gravion Canvas scale-up: the conditional latent decoder now paints natively at 64x64 (was 16x16) with 391,731 stored parameters (was 102,274, ~3.8x), trained on CPU from 9,600 Gravion-owned procedural scenes (was 2,400) across 16 palettes (was 8; aurora, autumn, coral, glacier, lavender, rose, teal and amber added to the procedural renderer too). The decoder is latent 32 + palette -> 256 -> 256 -> a rank-24 low-rank spatial basis head, so inference stays a few hundred thousand multiply-adds in pure Python; first-generation artifacts still load. A palette named outright in a prompt now wins over subject keywords ("glacier valley" is glacier, not meadow), which also stops training scenes being mislabelled. Registry, model specs and the image module manifest hash refreshed from the retrained weights; `tools/train_generative.py canvas|melody` can now retrain one model without touching the other.

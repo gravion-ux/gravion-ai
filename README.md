@@ -12,10 +12,10 @@
 
 **Gravion AI — one modular AI platform, every kind of AI a startup needs, ready to rename, re-policy and run as your own.**
 
-**At a glance (verified 9 Dec 2026):** 17 specialist models · 15 modules
+**At a glance (verified 18 Dec 2026):** 19 specialist models · 15 modules
 (chat, support, coder, cyber, agentic, website-builder, image, music,
 video, translation, summarization, retrieval, data-analysis, document-qa,
-all-in-one) · 63,387,877 catalog parameters counted from stored weights ·
+all-in-one) · 64,001,285 catalog parameters counted from stored weights ·
 3,031 tests · live browser demo:
 <https://gravion-ux.github.io/gravion-ai/> · built by Priyanshu Kumar Thakur.
 Open to investors and acquisition interest — see the demo, then the code.
