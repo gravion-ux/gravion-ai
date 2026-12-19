@@ -72,6 +72,7 @@ from .licensing import (
 from .licensing.gate import LICENSE_FILENAME
 from .licensing.modules_sig import build_manifest, sign_manifest, write_signed_manifest
 from .model_spec import format_parameters, load_specs
+from .periodic import PeriodicTable
 from .registry import default_registry
 from .runtime import GravionRuntime
 from .tiers import TIERS
@@ -278,6 +279,61 @@ def cmd_models_spec(args) -> int:
     payload = spec.to_dict()
     payload["parameters_display"] = format_parameters(spec.parameter_count)
     print(json.dumps(payload, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_models_periodic(args) -> int:
+    home = _home(args)
+    catalog = (
+        ModelCatalog.load_for_home(home)
+        if (home / "gravion.json").exists()
+        else ModelCatalog.load()
+    )
+    table = PeriodicTable.from_catalog(catalog)
+    if args.html:
+        Path(args.html).write_text(table.render_html(), encoding="utf-8")
+        print(f"wrote {args.html}")
+        return 0
+    if args.svg:
+        Path(args.svg).write_text(table.render_svg(), encoding="utf-8")
+        print(f"wrote {args.svg}")
+        return 0
+    if args.compare:
+        print(json.dumps(table.compare(*args.compare), indent=2, sort_keys=True))
+        return 0
+    if args.symbol:
+        print(
+            json.dumps(table.lookup(args.symbol).to_dict(), indent=2, sort_keys=True)
+        )
+        return 0
+    if args.suggest:
+        for slot in table.suggest():
+            print(
+                f"group {slot.group} {slot.group_title}, period {slot.period}: "
+                f"{slot.suggestion}"
+            )
+        return 0
+    if args.group or args.period:
+        elements = table.elements()
+        if args.group:
+            group = int(args.group) if args.group.isdigit() else args.group
+            elements = [e for e in elements if e in table.by_group(group)]
+        if args.period:
+            elements = [e for e in elements if e.period == args.period]
+        if not elements:
+            print("no element matches that group/period")
+            return 0
+        for e in elements:
+            print(
+                f"{e.atomic_number:>2} {e.symbol:<3} {e.entry.name:<18} "
+                f"group {e.group} {e.group_title:<18} period {e.period} "
+                f"params={e.mass}"
+            )
+        return 0
+    if args.json:
+        print(json.dumps(table.to_dict(), indent=2, sort_keys=True))
+        return 0
+    print(table.render_text(), end="")
     return 0
 
 
@@ -666,6 +722,32 @@ def build_parser() -> argparse.ArgumentParser:
     p_spec = p_sub.add_parser("spec", help="show a model's measured specification")
     p_spec.add_argument("model_id", help="registry model id (e.g. gravion-core)")
     p_spec.set_defaults(func=cmd_models_spec)
+    p_periodic = p_sub.add_parser(
+        "periodic", help="the catalog as a periodic table of models"
+    )
+    p_periodic.add_argument(
+        "--symbol", help="show one element by symbol or model id (e.g. Om)"
+    )
+    p_periodic.add_argument("--group", help="only this group (number, key or title)")
+    p_periodic.add_argument("--period", type=int, help="only this period (1-4)")
+    p_periodic.add_argument(
+        "--compare", nargs=2, metavar=("A", "B"),
+        help="compare two elements by symbol or model id",
+    )
+    p_periodic.add_argument(
+        "--suggest", action="store_true",
+        help="predicted empty slots, lightest first",
+    )
+    p_periodic.add_argument(
+        "--html", metavar="FILE", help="write the table as an HTML page"
+    )
+    p_periodic.add_argument(
+        "--svg", metavar="FILE", help="write the table as an SVG grid"
+    )
+    p_periodic.add_argument(
+        "--json", action="store_true", help="print the table as JSON"
+    )
+    p_periodic.set_defaults(func=cmd_models_periodic)
 
     p = sub.add_parser("chat", help="run the chat module")
     p.add_argument("prompt", nargs="+")

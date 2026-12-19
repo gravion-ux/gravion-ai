@@ -217,6 +217,36 @@ gravion models list --min-parameters 1000000 # only models at least this large
 gravion models spec gravion-core            # the measured specification
 ```
 
+### The periodic table of models
+
+The catalog also reads as a periodic table (`src/gravion_ai/periodic.py`):
+every model is an element with its own unique element-style name and
+two-letter symbol derived from it (Core **Gravium** `Gv`, Chat
+**Vaadium** `Va`, Shield **Rakshium** `Rk`, Omni **Sarvium** `Sv`,
+Canvas **Chitrium** `Ci`, Melody **Surium** `Su`, … — each name tied
+to what the model does, checked against all 118 real element names
+and symbols with no collision), an atomic
+number (catalog order) and an atomic mass (its counted parameter
+count, exactly as registered). The **group** column is the capability
+family — Language, Code, Security & Agents, Media, Knowledge, and
+Omni for models serving many families at once — and the **period**
+row is the size band (period 1 under 100k parameters, period 4 at 10M
+and above). Empty cells are *predicted slots*: the places a future
+model would sit, each with a suggestion for what could fill it. It is
+a view over the registry, not a second registry, so a deployment's
+own `models.json` gets its own table.
+
+```bash
+gravion models periodic                     # terminal grid + legend
+gravion models periodic --symbol Sv         # one element
+gravion models periodic --group media       # one family column
+gravion models periodic --period 1          # one size-band row
+gravion models periodic --compare Sv Gv     # two elements side by side
+gravion models periodic --suggest           # predicted empty slots
+gravion models periodic --html table.html   # standalone HTML grid
+gravion models periodic --svg table.svg     # standalone SVG grid
+```
+
 ## Quickstart
 
 Requires Python 3.10+.

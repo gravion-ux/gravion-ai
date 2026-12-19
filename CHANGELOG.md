@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Periodic table of models (`gravion models periodic`): the catalog
+  arranged element-style — symbol, atomic number (catalog order),
+  atomic mass (counted parameters), group by capability family,
+  period by size band, and empty cells shown as predicted future
+  model slots with suggestions. Symbol/group/period lookup, two-model
+  comparison, and standalone HTML/SVG grid rendering. A view over the
+  registry, so custom catalogs get their own table.
+
 ## 0.12.0 — 19 Dec 2026
 
 - Public release of the current Gravion AI platform: 19 specialist models
