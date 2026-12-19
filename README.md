@@ -322,7 +322,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-1,292 tests cover the licensing subsystem end-to-end (identity, signed
+Of the 3,031 tests, 1,292 cover the licensing subsystem end-to-end (identity, signed
 licenses, tamper rejection, audit-chain verification, the entitlement
 protocol and its pinned privacy field set, gate states, suspension,
 export-while-suspended), the Piece 2 support and coder modules
