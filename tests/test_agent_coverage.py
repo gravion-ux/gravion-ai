@@ -155,10 +155,21 @@ class AgentRunToolsTest(unittest.TestCase):
             ]
             agent = GravionAgent(base=Path(d), backend=ScriptedBackend(actions),
                                  approve=lambda a: True)
-            try:
-                replies = [agent.handle(f"msg {i}") for i in range(len(actions))]
-            finally:
-                agent.computer.close()
+            # CI runners par chrome/node pakka nahi hota — driver mock karo,
+            # asal browser test test_agent_integration me hai.
+            fake = {
+                "open": {"title": "Demo", "url": "file:///p.html"},
+                "elements": [{"index": 0, "tag": "button", "type": "", "id": "go",
+                              "text": "Go", "x": 1, "y": 2, "visible": True}],
+                "summary": {"title": "Demo", "url": "file:///p.html",
+                            "text": "hello", "links": []},
+                "screenshot": {"bytes": 123},
+                "type": {"value": "Priyanshu"},
+                "click": {"clicked": "Go", "x": 1, "y": 2, "url": "file:///p.html"},
+                "fill": {"filled": ["#name"], "url": "file:///p.html"},
+            }
+            agent.computer._call = lambda cmd, args: fake[cmd]
+            replies = [agent.handle(f"msg {i}") for i in range(len(actions))]
             self.assertIn("reminder note", replies[0])
             self.assertIn("kuch yaad nahi", replies[1])
             self.assertIn("hello", replies[3])
