@@ -1950,6 +1950,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigbristled-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigbristled-cheeked score with no
 # scale named still records none.
+# The bigwhiskery-cheeked, smallwhiskery-cheeked, longwhiskery-cheeked, shortwhiskery-cheeked, squarewhiskery-cheeked, roundwhiskery-cheeked, pointedwhiskery-cheeked, strongwhiskery-cheeked, weakwhiskery-cheeked, firmwhiskery-cheeked, broadwhiskery-cheeked, narrowwhiskery-cheeked, heavywhiskery-cheeked, lightwhiskery-cheeked, thickwhiskery-cheeked, thinwhiskery-cheeked, widewhiskery-cheeked, juttingwhiskery-cheeked, recedingwhiskery-cheeked, prominentwhiskery-cheeked, lanternwhiskery-cheeked, ironwhiskery-cheeked, steelwhiskery-cheeked, slackwhiskery-cheeked, bigbeardless-cheeked, smallbeardless-cheeked, longbeardless-cheeked, shortbeardless-cheeked, squarebeardless-cheeked, roundbeardless-cheeked, pointedbeardless-cheeked, strongbeardless-cheeked, weakbeardless-cheeked, firmbeardless-cheeked, broadbeardless-cheeked, narrowbeardless-cheeked, heavybeardless-cheeked, lightbeardless-cheeked, thickbeardless-cheeked, thinbeardless-cheeked, widebeardless-cheeked, juttingbeardless-cheeked, recedingbeardless-cheeked, prominentbeardless-cheeked, lanternbeardless-cheeked, ironbeardless-cheeked, steelbeardless-cheeked,
+# slackbeardless-cheeked
+# qualifiers state the same band too
+# ("cvss slackbeardless-cheeked score 7.5" -> "cvss bigwhiskery-cheeked score 7.5",
+# "cvss slackbeardless-cheeked score: 9.1" -> "cvss slackbeardless-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigwhiskery-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigwhiskery-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2915,7 +2924,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbristly-cheeked|firmbristly-cheeked|broadbristly-cheeked|narrowbristly-cheeked"
     r"|heavybristly-cheeked|lightbristly-cheeked|thickbristly-cheeked|thinbristly-cheeked"
     r"|widebristly-cheeked|juttingbristly-cheeked|recedingbristly-cheeked|prominentbristly-cheeked"
-    r"|lanternbristly-cheeked|ironbristly-cheeked|steelbristly-cheeked|slackbristly-cheeked)\s+)?"
+    r"|lanternbristly-cheeked|ironbristly-cheeked|steelbristly-cheeked|slackbristly-cheeked"
+    r"|bigwhiskery-cheeked|smallwhiskery-cheeked|longwhiskery-cheeked|shortwhiskery-cheeked"
+    r"|squarewhiskery-cheeked|roundwhiskery-cheeked|pointedwhiskery-cheeked|strongwhiskery-cheeked"
+    r"|weakwhiskery-cheeked|firmwhiskery-cheeked|broadwhiskery-cheeked|narrowwhiskery-cheeked"
+    r"|heavywhiskery-cheeked|lightwhiskery-cheeked|thickwhiskery-cheeked|thinwhiskery-cheeked"
+    r"|widewhiskery-cheeked|juttingwhiskery-cheeked|recedingwhiskery-cheeked|prominentwhiskery-cheeked"
+    r"|lanternwhiskery-cheeked|ironwhiskery-cheeked|steelwhiskery-cheeked|slackwhiskery-cheeked"
+    r"|bigbeardless-cheeked|smallbeardless-cheeked|longbeardless-cheeked|shortbeardless-cheeked"
+    r"|squarebeardless-cheeked|roundbeardless-cheeked|pointedbeardless-cheeked|strongbeardless-cheeked"
+    r"|weakbeardless-cheeked|firmbeardless-cheeked|broadbeardless-cheeked|narrowbeardless-cheeked"
+    r"|heavybeardless-cheeked|lightbeardless-cheeked|thickbeardless-cheeked|thinbeardless-cheeked"
+    r"|widebeardless-cheeked|juttingbeardless-cheeked|recedingbeardless-cheeked|prominentbeardless-cheeked"
+    r"|lanternbeardless-cheeked|ironbeardless-cheeked|steelbeardless-cheeked|slackbeardless-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3807,7 +3828,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbristly-cheeked|firmbristly-cheeked|broadbristly-cheeked|narrowbristly-cheeked"
     r"|heavybristly-cheeked|lightbristly-cheeked|thickbristly-cheeked|thinbristly-cheeked"
     r"|widebristly-cheeked|juttingbristly-cheeked|recedingbristly-cheeked|prominentbristly-cheeked"
-    r"|lanternbristly-cheeked|ironbristly-cheeked|steelbristly-cheeked|slackbristly-cheeked)\s+)?"
+    r"|lanternbristly-cheeked|ironbristly-cheeked|steelbristly-cheeked|slackbristly-cheeked"
+    r"|bigwhiskery-cheeked|smallwhiskery-cheeked|longwhiskery-cheeked|shortwhiskery-cheeked"
+    r"|squarewhiskery-cheeked|roundwhiskery-cheeked|pointedwhiskery-cheeked|strongwhiskery-cheeked"
+    r"|weakwhiskery-cheeked|firmwhiskery-cheeked|broadwhiskery-cheeked|narrowwhiskery-cheeked"
+    r"|heavywhiskery-cheeked|lightwhiskery-cheeked|thickwhiskery-cheeked|thinwhiskery-cheeked"
+    r"|widewhiskery-cheeked|juttingwhiskery-cheeked|recedingwhiskery-cheeked|prominentwhiskery-cheeked"
+    r"|lanternwhiskery-cheeked|ironwhiskery-cheeked|steelwhiskery-cheeked|slackwhiskery-cheeked"
+    r"|bigbeardless-cheeked|smallbeardless-cheeked|longbeardless-cheeked|shortbeardless-cheeked"
+    r"|squarebeardless-cheeked|roundbeardless-cheeked|pointedbeardless-cheeked|strongbeardless-cheeked"
+    r"|weakbeardless-cheeked|firmbeardless-cheeked|broadbeardless-cheeked|narrowbeardless-cheeked"
+    r"|heavybeardless-cheeked|lightbeardless-cheeked|thickbeardless-cheeked|thinbeardless-cheeked"
+    r"|widebeardless-cheeked|juttingbeardless-cheeked|recedingbeardless-cheeked|prominentbeardless-cheeked"
+    r"|lanternbeardless-cheeked|ironbeardless-cheeked|steelbeardless-cheeked|slackbeardless-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4701,7 +4734,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbristly-cheeked|firmbristly-cheeked|broadbristly-cheeked|narrowbristly-cheeked"
     r"|heavybristly-cheeked|lightbristly-cheeked|thickbristly-cheeked|thinbristly-cheeked"
     r"|widebristly-cheeked|juttingbristly-cheeked|recedingbristly-cheeked|prominentbristly-cheeked"
-    r"|lanternbristly-cheeked|ironbristly-cheeked|steelbristly-cheeked|slackbristly-cheeked)\s+)?"
+    r"|lanternbristly-cheeked|ironbristly-cheeked|steelbristly-cheeked|slackbristly-cheeked"
+    r"|bigwhiskery-cheeked|smallwhiskery-cheeked|longwhiskery-cheeked|shortwhiskery-cheeked"
+    r"|squarewhiskery-cheeked|roundwhiskery-cheeked|pointedwhiskery-cheeked|strongwhiskery-cheeked"
+    r"|weakwhiskery-cheeked|firmwhiskery-cheeked|broadwhiskery-cheeked|narrowwhiskery-cheeked"
+    r"|heavywhiskery-cheeked|lightwhiskery-cheeked|thickwhiskery-cheeked|thinwhiskery-cheeked"
+    r"|widewhiskery-cheeked|juttingwhiskery-cheeked|recedingwhiskery-cheeked|prominentwhiskery-cheeked"
+    r"|lanternwhiskery-cheeked|ironwhiskery-cheeked|steelwhiskery-cheeked|slackwhiskery-cheeked"
+    r"|bigbeardless-cheeked|smallbeardless-cheeked|longbeardless-cheeked|shortbeardless-cheeked"
+    r"|squarebeardless-cheeked|roundbeardless-cheeked|pointedbeardless-cheeked|strongbeardless-cheeked"
+    r"|weakbeardless-cheeked|firmbeardless-cheeked|broadbeardless-cheeked|narrowbeardless-cheeked"
+    r"|heavybeardless-cheeked|lightbeardless-cheeked|thickbeardless-cheeked|thinbeardless-cheeked"
+    r"|widebeardless-cheeked|juttingbeardless-cheeked|recedingbeardless-cheeked|prominentbeardless-cheeked"
+    r"|lanternbeardless-cheeked|ironbeardless-cheeked|steelbeardless-cheeked|slackbeardless-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
