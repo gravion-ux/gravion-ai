@@ -2069,6 +2069,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigflabby-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigflabby-cheeked
 # score with no scale named still records none.
+# The wobbly-cheeked and trembling-cheeked qualifier forms
+# (bigwobbly-cheeked through slacktrembling-cheeked, same 24
+# prefixes as the flabby/jowly forms above) state the same band too
+# ("cvss bigwobbly-cheeked score 7.5", "cvss slacktrembling-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigwobbly-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigwobbly-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -3202,7 +3210,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakjowly-cheeked|firmjowly-cheeked|broadjowly-cheeked|narrowjowly-cheeked"
     r"|heavyjowly-cheeked|lightjowly-cheeked|thickjowly-cheeked|thinjowly-cheeked"
     r"|widejowly-cheeked|juttingjowly-cheeked|recedingjowly-cheeked|prominentjowly-cheeked"
-    r"|lanternjowly-cheeked|ironjowly-cheeked|steeljowly-cheeked|slackjowly-cheeked)\s+)?"
+    r"|lanternjowly-cheeked|ironjowly-cheeked|steeljowly-cheeked|slackjowly-cheeked"
+    r"|bigwobbly-cheeked|smallwobbly-cheeked|longwobbly-cheeked|shortwobbly-cheeked"
+    r"|squarewobbly-cheeked|roundwobbly-cheeked|pointedwobbly-cheeked|strongwobbly-cheeked"
+    r"|weakwobbly-cheeked|firmwobbly-cheeked|broadwobbly-cheeked|narrowwobbly-cheeked"
+    r"|heavywobbly-cheeked|lightwobbly-cheeked|thickwobbly-cheeked|thinwobbly-cheeked"
+    r"|widewobbly-cheeked|juttingwobbly-cheeked|recedingwobbly-cheeked|prominentwobbly-cheeked"
+    r"|lanternwobbly-cheeked|ironwobbly-cheeked|steelwobbly-cheeked|slackwobbly-cheeked"
+    r"|bigtrembling-cheeked|smalltrembling-cheeked|longtrembling-cheeked|shorttrembling-cheeked"
+    r"|squaretrembling-cheeked|roundtrembling-cheeked|pointedtrembling-cheeked|strongtrembling-cheeked"
+    r"|weaktrembling-cheeked|firmtrembling-cheeked|broadtrembling-cheeked|narrowtrembling-cheeked"
+    r"|heavytrembling-cheeked|lighttrembling-cheeked|thicktrembling-cheeked|thintrembling-cheeked"
+    r"|widetrembling-cheeked|juttingtrembling-cheeked|recedingtrembling-cheeked|prominenttrembling-cheeked"
+    r"|lanterntrembling-cheeked|irontrembling-cheeked|steeltrembling-cheeked|slacktrembling-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -4262,7 +4282,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakjowly-cheeked|firmjowly-cheeked|broadjowly-cheeked|narrowjowly-cheeked"
     r"|heavyjowly-cheeked|lightjowly-cheeked|thickjowly-cheeked|thinjowly-cheeked"
     r"|widejowly-cheeked|juttingjowly-cheeked|recedingjowly-cheeked|prominentjowly-cheeked"
-    r"|lanternjowly-cheeked|ironjowly-cheeked|steeljowly-cheeked|slackjowly-cheeked)\s+)?"
+    r"|lanternjowly-cheeked|ironjowly-cheeked|steeljowly-cheeked|slackjowly-cheeked"
+    r"|bigwobbly-cheeked|smallwobbly-cheeked|longwobbly-cheeked|shortwobbly-cheeked"
+    r"|squarewobbly-cheeked|roundwobbly-cheeked|pointedwobbly-cheeked|strongwobbly-cheeked"
+    r"|weakwobbly-cheeked|firmwobbly-cheeked|broadwobbly-cheeked|narrowwobbly-cheeked"
+    r"|heavywobbly-cheeked|lightwobbly-cheeked|thickwobbly-cheeked|thinwobbly-cheeked"
+    r"|widewobbly-cheeked|juttingwobbly-cheeked|recedingwobbly-cheeked|prominentwobbly-cheeked"
+    r"|lanternwobbly-cheeked|ironwobbly-cheeked|steelwobbly-cheeked|slackwobbly-cheeked"
+    r"|bigtrembling-cheeked|smalltrembling-cheeked|longtrembling-cheeked|shorttrembling-cheeked"
+    r"|squaretrembling-cheeked|roundtrembling-cheeked|pointedtrembling-cheeked|strongtrembling-cheeked"
+    r"|weaktrembling-cheeked|firmtrembling-cheeked|broadtrembling-cheeked|narrowtrembling-cheeked"
+    r"|heavytrembling-cheeked|lighttrembling-cheeked|thicktrembling-cheeked|thintrembling-cheeked"
+    r"|widetrembling-cheeked|juttingtrembling-cheeked|recedingtrembling-cheeked|prominenttrembling-cheeked"
+    r"|lanterntrembling-cheeked|irontrembling-cheeked|steeltrembling-cheeked|slacktrembling-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -5324,7 +5356,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakjowly-cheeked|firmjowly-cheeked|broadjowly-cheeked|narrowjowly-cheeked"
     r"|heavyjowly-cheeked|lightjowly-cheeked|thickjowly-cheeked|thinjowly-cheeked"
     r"|widejowly-cheeked|juttingjowly-cheeked|recedingjowly-cheeked|prominentjowly-cheeked"
-    r"|lanternjowly-cheeked|ironjowly-cheeked|steeljowly-cheeked|slackjowly-cheeked)\s+)?"
+    r"|lanternjowly-cheeked|ironjowly-cheeked|steeljowly-cheeked|slackjowly-cheeked"
+    r"|bigwobbly-cheeked|smallwobbly-cheeked|longwobbly-cheeked|shortwobbly-cheeked"
+    r"|squarewobbly-cheeked|roundwobbly-cheeked|pointedwobbly-cheeked|strongwobbly-cheeked"
+    r"|weakwobbly-cheeked|firmwobbly-cheeked|broadwobbly-cheeked|narrowwobbly-cheeked"
+    r"|heavywobbly-cheeked|lightwobbly-cheeked|thickwobbly-cheeked|thinwobbly-cheeked"
+    r"|widewobbly-cheeked|juttingwobbly-cheeked|recedingwobbly-cheeked|prominentwobbly-cheeked"
+    r"|lanternwobbly-cheeked|ironwobbly-cheeked|steelwobbly-cheeked|slackwobbly-cheeked"
+    r"|bigtrembling-cheeked|smalltrembling-cheeked|longtrembling-cheeked|shorttrembling-cheeked"
+    r"|squaretrembling-cheeked|roundtrembling-cheeked|pointedtrembling-cheeked|strongtrembling-cheeked"
+    r"|weaktrembling-cheeked|firmtrembling-cheeked|broadtrembling-cheeked|narrowtrembling-cheeked"
+    r"|heavytrembling-cheeked|lighttrembling-cheeked|thicktrembling-cheeked|thintrembling-cheeked"
+    r"|widetrembling-cheeked|juttingtrembling-cheeked|recedingtrembling-cheeked|prominenttrembling-cheeked"
+    r"|lanterntrembling-cheeked|irontrembling-cheeked|steeltrembling-cheeked|slacktrembling-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
