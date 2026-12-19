@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/gravion-ux/gravion-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/gravion-ux/gravion-ai/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-3031%20passed-brightgreen.svg)](#testing)
+[![Tests](https://img.shields.io/badge/tests-4000%2B%20passed-brightgreen.svg)](#testing)
 [![codecov](https://codecov.io/gh/gravion-ux/gravion-ai/branch/main/graph/badge.svg)](https://codecov.io/gh/gravion-ux/gravion-ai)
 
 > **Status: Active** — actively developed flagship platform. The detailed
@@ -12,11 +12,11 @@
 
 **Gravion AI — one modular AI platform, every kind of AI a startup needs, ready to rename, re-policy and run as your own.**
 
-**At a glance (verified 18 Dec 2026):** 19 specialist models · 15 modules
+**At a glance (verified 19 Dec 2026):** 19 specialist models · 15 modules
 (chat, support, coder, cyber, agentic, website-builder, image, music,
 video, translation, summarization, retrieval, data-analysis, document-qa,
 all-in-one) · 64,001,285 catalog parameters counted from stored weights ·
-3,031 tests · live browser demo:
+4,000+ tests · live browser demo:
 <https://gravion-ux.github.io/gravion-ai/> · built by Priyanshu Kumar Thakur.
 Open to investors and acquisition interest — see the demo, then the code.
 

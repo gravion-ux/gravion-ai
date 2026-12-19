@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.12.0 — 19 Dec 2026
+
+- Public release of the current Gravion AI platform: 19 specialist models
+  and 15 modules (chat, support, coder, cyber, agentic, website-builder,
+  image, music, video, translation, summarization, retrieval,
+  data-analysis, document-qa, all-in-one), 64,001,285 catalog parameters
+  counted from stored weights, four readiness tiers, and a local CLI,
+  browser dashboard and licensing/identity layer.
+- Gravion Canvas paints abstract palette scenes natively at 128x128
+  offline (185,470 parameters counted from stored quantized weights),
+  with per-palette conditioning; the procedural renderer remains the
+  high-resolution image path.
+- Measured model specifications (`data/model_specs.json`): architecture,
+  vocabulary and class counts, storage dtype, quantization method and
+  per-dtype parameter counts computed from the shipped weights, with a
+  SHA-256 digest; the test suite fails if the specs drift from the weights.
+  New `gravion models spec <id>` command.
+- Catalog verification, mistake learning with regression tests, and broad
+  routing/correctness improvements across chat, support, coder, cyber,
+  agentic, website-builder, image, music, video, translation, retrieval,
+  summarization and data-analysis modules.
+- Honest scope: Gravion AI is a small local model platform (SLM). It runs
+  offline on modest hardware and is not a replacement for large hosted
+  models. The PyPI distribution is the slim edition (Canvas + Melody
+  weights); the full catalog ships in this repository.
+
 ## 0.11.1
 
 - Listing numbers refreshed to the verified 18 Dec 2026 catalog: 19 specialist models and 64,001,285 catalog parameters counted from stored weights.

@@ -7,6 +7,6 @@ licenses, signed module verification, tamper-evident audit log,
 server-side entitlement enforcement, safe suspension + data export).
 """
 
-__version__ = "0.11.1"
+__version__ = "0.12.0"
 
 __all__ = ["__version__"]
