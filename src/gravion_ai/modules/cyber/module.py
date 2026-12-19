@@ -2004,6 +2004,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigfuzzy-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigfuzzy-cheeked score with no
 # scale named still records none.
+# The bigwispy-cheeked, smallwispy-cheeked, longwispy-cheeked, shortwispy-cheeked, squarewispy-cheeked, roundwispy-cheeked, pointedwispy-cheeked, strongwispy-cheeked, weakwispy-cheeked, firmwispy-cheeked, broadwispy-cheeked, narrowwispy-cheeked, heavywispy-cheeked, lightwispy-cheeked, thickwispy-cheeked, thinwispy-cheeked, widewispy-cheeked, juttingwispy-cheeked, recedingwispy-cheeked, prominentwispy-cheeked, lanternwispy-cheeked, ironwispy-cheeked, steelwispy-cheeked, slackwispy-cheeked, bigscruffy-cheeked, smallscruffy-cheeked, longscruffy-cheeked, shortscruffy-cheeked, squarescruffy-cheeked, roundscruffy-cheeked, pointedscruffy-cheeked, strongscruffy-cheeked, weakscruffy-cheeked, firmscruffy-cheeked, broadscruffy-cheeked, narrowscruffy-cheeked, heavyscruffy-cheeked, lightscruffy-cheeked, thickscruffy-cheeked, thinscruffy-cheeked, widescruffy-cheeked, juttingscruffy-cheeked, recedingscruffy-cheeked, prominentscruffy-cheeked, lanternscruffy-cheeked, ironscruffy-cheeked, steelscruffy-cheeked,
+# slackscruffy-cheeked
+# qualifiers state the same band too
+# ("cvss slackscruffy-cheeked score 7.5" -> "cvss bigwispy-cheeked score 7.5",
+# "cvss slackscruffy-cheeked score: 9.1" -> "cvss slackscruffy-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigwispy-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigwispy-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -3041,7 +3050,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakdowny-cheeked|firmdowny-cheeked|broaddowny-cheeked|narrowdowny-cheeked"
     r"|heavydowny-cheeked|lightdowny-cheeked|thickdowny-cheeked|thindowny-cheeked"
     r"|widedowny-cheeked|juttingdowny-cheeked|recedingdowny-cheeked|prominentdowny-cheeked"
-    r"|lanterndowny-cheeked|irondowny-cheeked|steeldowny-cheeked|slackdowny-cheeked)\s+)?"
+    r"|lanterndowny-cheeked|irondowny-cheeked|steeldowny-cheeked|slackdowny-cheeked"
+    r"|bigwispy-cheeked|smallwispy-cheeked|longwispy-cheeked|shortwispy-cheeked"
+    r"|squarewispy-cheeked|roundwispy-cheeked|pointedwispy-cheeked|strongwispy-cheeked"
+    r"|weakwispy-cheeked|firmwispy-cheeked|broadwispy-cheeked|narrowwispy-cheeked"
+    r"|heavywispy-cheeked|lightwispy-cheeked|thickwispy-cheeked|thinwispy-cheeked"
+    r"|widewispy-cheeked|juttingwispy-cheeked|recedingwispy-cheeked|prominentwispy-cheeked"
+    r"|lanternwispy-cheeked|ironwispy-cheeked|steelwispy-cheeked|slackwispy-cheeked"
+    r"|bigscruffy-cheeked|smallscruffy-cheeked|longscruffy-cheeked|shortscruffy-cheeked"
+    r"|squarescruffy-cheeked|roundscruffy-cheeked|pointedscruffy-cheeked|strongscruffy-cheeked"
+    r"|weakscruffy-cheeked|firmscruffy-cheeked|broadscruffy-cheeked|narrowscruffy-cheeked"
+    r"|heavyscruffy-cheeked|lightscruffy-cheeked|thickscruffy-cheeked|thinscruffy-cheeked"
+    r"|widescruffy-cheeked|juttingscruffy-cheeked|recedingscruffy-cheeked|prominentscruffy-cheeked"
+    r"|lanternscruffy-cheeked|ironscruffy-cheeked|steelscruffy-cheeked|slackscruffy-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -4005,7 +4026,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakdowny-cheeked|firmdowny-cheeked|broaddowny-cheeked|narrowdowny-cheeked"
     r"|heavydowny-cheeked|lightdowny-cheeked|thickdowny-cheeked|thindowny-cheeked"
     r"|widedowny-cheeked|juttingdowny-cheeked|recedingdowny-cheeked|prominentdowny-cheeked"
-    r"|lanterndowny-cheeked|irondowny-cheeked|steeldowny-cheeked|slackdowny-cheeked)\s+)?"
+    r"|lanterndowny-cheeked|irondowny-cheeked|steeldowny-cheeked|slackdowny-cheeked"
+    r"|bigwispy-cheeked|smallwispy-cheeked|longwispy-cheeked|shortwispy-cheeked"
+    r"|squarewispy-cheeked|roundwispy-cheeked|pointedwispy-cheeked|strongwispy-cheeked"
+    r"|weakwispy-cheeked|firmwispy-cheeked|broadwispy-cheeked|narrowwispy-cheeked"
+    r"|heavywispy-cheeked|lightwispy-cheeked|thickwispy-cheeked|thinwispy-cheeked"
+    r"|widewispy-cheeked|juttingwispy-cheeked|recedingwispy-cheeked|prominentwispy-cheeked"
+    r"|lanternwispy-cheeked|ironwispy-cheeked|steelwispy-cheeked|slackwispy-cheeked"
+    r"|bigscruffy-cheeked|smallscruffy-cheeked|longscruffy-cheeked|shortscruffy-cheeked"
+    r"|squarescruffy-cheeked|roundscruffy-cheeked|pointedscruffy-cheeked|strongscruffy-cheeked"
+    r"|weakscruffy-cheeked|firmscruffy-cheeked|broadscruffy-cheeked|narrowscruffy-cheeked"
+    r"|heavyscruffy-cheeked|lightscruffy-cheeked|thickscruffy-cheeked|thinscruffy-cheeked"
+    r"|widescruffy-cheeked|juttingscruffy-cheeked|recedingscruffy-cheeked|prominentscruffy-cheeked"
+    r"|lanternscruffy-cheeked|ironscruffy-cheeked|steelscruffy-cheeked|slackscruffy-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4971,7 +5004,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakdowny-cheeked|firmdowny-cheeked|broaddowny-cheeked|narrowdowny-cheeked"
     r"|heavydowny-cheeked|lightdowny-cheeked|thickdowny-cheeked|thindowny-cheeked"
     r"|widedowny-cheeked|juttingdowny-cheeked|recedingdowny-cheeked|prominentdowny-cheeked"
-    r"|lanterndowny-cheeked|irondowny-cheeked|steeldowny-cheeked|slackdowny-cheeked)\s+)?"
+    r"|lanterndowny-cheeked|irondowny-cheeked|steeldowny-cheeked|slackdowny-cheeked"
+    r"|bigwispy-cheeked|smallwispy-cheeked|longwispy-cheeked|shortwispy-cheeked"
+    r"|squarewispy-cheeked|roundwispy-cheeked|pointedwispy-cheeked|strongwispy-cheeked"
+    r"|weakwispy-cheeked|firmwispy-cheeked|broadwispy-cheeked|narrowwispy-cheeked"
+    r"|heavywispy-cheeked|lightwispy-cheeked|thickwispy-cheeked|thinwispy-cheeked"
+    r"|widewispy-cheeked|juttingwispy-cheeked|recedingwispy-cheeked|prominentwispy-cheeked"
+    r"|lanternwispy-cheeked|ironwispy-cheeked|steelwispy-cheeked|slackwispy-cheeked"
+    r"|bigscruffy-cheeked|smallscruffy-cheeked|longscruffy-cheeked|shortscruffy-cheeked"
+    r"|squarescruffy-cheeked|roundscruffy-cheeked|pointedscruffy-cheeked|strongscruffy-cheeked"
+    r"|weakscruffy-cheeked|firmscruffy-cheeked|broadscruffy-cheeked|narrowscruffy-cheeked"
+    r"|heavyscruffy-cheeked|lightscruffy-cheeked|thickscruffy-cheeked|thinscruffy-cheeked"
+    r"|widescruffy-cheeked|juttingscruffy-cheeked|recedingscruffy-cheeked|prominentscruffy-cheeked"
+    r"|lanternscruffy-cheeked|ironscruffy-cheeked|steelscruffy-cheeked|slackscruffy-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
