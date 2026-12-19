@@ -16660,3 +16660,81 @@ def test_cvss_jittery_twitchy_cheeked_score_forms_state_severity():
     assert parse_severity("bigjittery-cheeked score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_trembly_fidgety_cheeked_score_forms_state_severity():
+    assert parse_severity("cvss bigtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smalltrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shorttrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squaretrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weaktrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavytrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lighttrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thicktrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thintrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widetrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominenttrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanterntrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss irontrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steeltrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slacktrembly-cheeked score 7.5") == "high"
+    assert parse_severity("cvss bigfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squarefidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavyfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widefidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 bigtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigtrembly-cheeked score") == "high"
+    assert parse_severity("bigtrembly-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smalltrembly-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smalltrembly-cheeked score") == "high"
+    assert parse_severity("smalltrembly-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longtrembly-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longtrembly-cheeked score") == "high"
+    assert parse_severity("longtrembly-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigfidgety-cheeked score") == "high"
+    assert parse_severity("bigfidgety-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallfidgety-cheeked score") == "high"
+    assert parse_severity("smallfidgety-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longfidgety-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longfidgety-cheeked score") == "high"
+    assert parse_severity("longfidgety-cheeked score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigtrembly-cheeked score, a negative
+    # score and a lone version.
+    assert parse_severity("cvss bigtrembly-cheeked score of 11") is None
+    assert parse_severity("the cvss bigtrembly-cheeked score is documented") is None
+    assert parse_severity("cvss bigfidgety-cheeked score of 11") is None
+    assert parse_severity("bigtrembly-cheeked score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
