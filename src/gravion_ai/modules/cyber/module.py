@@ -2029,6 +2029,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # version stated first ("cvss 3.1 bigsalted-cheeked score 7.5") the version
 # number's band instead of the stated score's. A bare bigsalted-cheeked
 # score with no scale named still records none.
+# The windburnt-cheeked and chiseled-cheeked qualifier forms
+# (bigwindburnt-cheeked through slackchiseled-cheeked, same 24
+# prefixes as the salted/ruddy forms above) state the same band too
+# ("cvss bigwindburnt-cheeked score 7.5", "cvss slackchiseled-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigwindburnt-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigwindburnt-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -3102,7 +3110,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakruddy-cheeked|firmruddy-cheeked|broadruddy-cheeked|narrowruddy-cheeked"
     r"|heavyruddy-cheeked|lightruddy-cheeked|thickruddy-cheeked|thinruddy-cheeked"
     r"|wideruddy-cheeked|juttingruddy-cheeked|recedingruddy-cheeked|prominentruddy-cheeked"
-    r"|lanternruddy-cheeked|ironruddy-cheeked|steelruddy-cheeked|slackruddy-cheeked)\s+)?"
+    r"|lanternruddy-cheeked|ironruddy-cheeked|steelruddy-cheeked|slackruddy-cheeked"
+    r"|bigwindburnt-cheeked|smallwindburnt-cheeked|longwindburnt-cheeked|shortwindburnt-cheeked"
+    r"|squarewindburnt-cheeked|roundwindburnt-cheeked|pointedwindburnt-cheeked|strongwindburnt-cheeked"
+    r"|weakwindburnt-cheeked|firmwindburnt-cheeked|broadwindburnt-cheeked|narrowwindburnt-cheeked"
+    r"|heavywindburnt-cheeked|lightwindburnt-cheeked|thickwindburnt-cheeked|thinwindburnt-cheeked"
+    r"|widewindburnt-cheeked|juttingwindburnt-cheeked|recedingwindburnt-cheeked|prominentwindburnt-cheeked"
+    r"|lanternwindburnt-cheeked|ironwindburnt-cheeked|steelwindburnt-cheeked|slackwindburnt-cheeked"
+    r"|bigchiseled-cheeked|smallchiseled-cheeked|longchiseled-cheeked|shortchiseled-cheeked"
+    r"|squarechiseled-cheeked|roundchiseled-cheeked|pointedchiseled-cheeked|strongchiseled-cheeked"
+    r"|weakchiseled-cheeked|firmchiseled-cheeked|broadchiseled-cheeked|narrowchiseled-cheeked"
+    r"|heavychiseled-cheeked|lightchiseled-cheeked|thickchiseled-cheeked|thinchiseled-cheeked"
+    r"|widechiseled-cheeked|juttingchiseled-cheeked|recedingchiseled-cheeked|prominentchiseled-cheeked"
+    r"|lanternchiseled-cheeked|ironchiseled-cheeked|steelchiseled-cheeked|slackchiseled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -4102,7 +4122,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakruddy-cheeked|firmruddy-cheeked|broadruddy-cheeked|narrowruddy-cheeked"
     r"|heavyruddy-cheeked|lightruddy-cheeked|thickruddy-cheeked|thinruddy-cheeked"
     r"|wideruddy-cheeked|juttingruddy-cheeked|recedingruddy-cheeked|prominentruddy-cheeked"
-    r"|lanternruddy-cheeked|ironruddy-cheeked|steelruddy-cheeked|slackruddy-cheeked)\s+)?"
+    r"|lanternruddy-cheeked|ironruddy-cheeked|steelruddy-cheeked|slackruddy-cheeked"
+    r"|bigwindburnt-cheeked|smallwindburnt-cheeked|longwindburnt-cheeked|shortwindburnt-cheeked"
+    r"|squarewindburnt-cheeked|roundwindburnt-cheeked|pointedwindburnt-cheeked|strongwindburnt-cheeked"
+    r"|weakwindburnt-cheeked|firmwindburnt-cheeked|broadwindburnt-cheeked|narrowwindburnt-cheeked"
+    r"|heavywindburnt-cheeked|lightwindburnt-cheeked|thickwindburnt-cheeked|thinwindburnt-cheeked"
+    r"|widewindburnt-cheeked|juttingwindburnt-cheeked|recedingwindburnt-cheeked|prominentwindburnt-cheeked"
+    r"|lanternwindburnt-cheeked|ironwindburnt-cheeked|steelwindburnt-cheeked|slackwindburnt-cheeked"
+    r"|bigchiseled-cheeked|smallchiseled-cheeked|longchiseled-cheeked|shortchiseled-cheeked"
+    r"|squarechiseled-cheeked|roundchiseled-cheeked|pointedchiseled-cheeked|strongchiseled-cheeked"
+    r"|weakchiseled-cheeked|firmchiseled-cheeked|broadchiseled-cheeked|narrowchiseled-cheeked"
+    r"|heavychiseled-cheeked|lightchiseled-cheeked|thickchiseled-cheeked|thinchiseled-cheeked"
+    r"|widechiseled-cheeked|juttingchiseled-cheeked|recedingchiseled-cheeked|prominentchiseled-cheeked"
+    r"|lanternchiseled-cheeked|ironchiseled-cheeked|steelchiseled-cheeked|slackchiseled-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -5104,7 +5136,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakruddy-cheeked|firmruddy-cheeked|broadruddy-cheeked|narrowruddy-cheeked"
     r"|heavyruddy-cheeked|lightruddy-cheeked|thickruddy-cheeked|thinruddy-cheeked"
     r"|wideruddy-cheeked|juttingruddy-cheeked|recedingruddy-cheeked|prominentruddy-cheeked"
-    r"|lanternruddy-cheeked|ironruddy-cheeked|steelruddy-cheeked|slackruddy-cheeked)\s+)?"
+    r"|lanternruddy-cheeked|ironruddy-cheeked|steelruddy-cheeked|slackruddy-cheeked"
+    r"|bigwindburnt-cheeked|smallwindburnt-cheeked|longwindburnt-cheeked|shortwindburnt-cheeked"
+    r"|squarewindburnt-cheeked|roundwindburnt-cheeked|pointedwindburnt-cheeked|strongwindburnt-cheeked"
+    r"|weakwindburnt-cheeked|firmwindburnt-cheeked|broadwindburnt-cheeked|narrowwindburnt-cheeked"
+    r"|heavywindburnt-cheeked|lightwindburnt-cheeked|thickwindburnt-cheeked|thinwindburnt-cheeked"
+    r"|widewindburnt-cheeked|juttingwindburnt-cheeked|recedingwindburnt-cheeked|prominentwindburnt-cheeked"
+    r"|lanternwindburnt-cheeked|ironwindburnt-cheeked|steelwindburnt-cheeked|slackwindburnt-cheeked"
+    r"|bigchiseled-cheeked|smallchiseled-cheeked|longchiseled-cheeked|shortchiseled-cheeked"
+    r"|squarechiseled-cheeked|roundchiseled-cheeked|pointedchiseled-cheeked|strongchiseled-cheeked"
+    r"|weakchiseled-cheeked|firmchiseled-cheeked|broadchiseled-cheeked|narrowchiseled-cheeked"
+    r"|heavychiseled-cheeked|lightchiseled-cheeked|thickchiseled-cheeked|thinchiseled-cheeked"
+    r"|widechiseled-cheeked|juttingchiseled-cheeked|recedingchiseled-cheeked|prominentchiseled-cheeked"
+    r"|lanternchiseled-cheeked|ironchiseled-cheeked|steelchiseled-cheeked|slackchiseled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
