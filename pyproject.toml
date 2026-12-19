@@ -61,6 +61,7 @@ where = ["src"]
 "gravion_ai.modules.data_analysis" = ["manifest.json"]
 "gravion_ai.modules.document_qa" = ["manifest.json"]
 "gravion_ai.modules.all_in_one" = ["manifest.json"]
+"gravion_ai.agent" = ["browser_driver.mjs", "web_ui.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
