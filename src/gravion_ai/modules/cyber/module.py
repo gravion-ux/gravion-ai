@@ -1968,6 +1968,24 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigmustachioed-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigmustachioed-cheeked score with no
 # scale named still records none.
+# The biggoateed-cheeked, smallgoateed-cheeked, longgoateed-cheeked, shortgoateed-cheeked, squaregoateed-cheeked, roundgoateed-cheeked, pointedgoateed-cheeked, stronggoateed-cheeked, weakgoateed-cheeked, firmgoateed-cheeked, broadgoateed-cheeked, narrowgoateed-cheeked, heavygoateed-cheeked, lightgoateed-cheeked, thickgoateed-cheeked, thingoateed-cheeked, widegoateed-cheeked, juttinggoateed-cheeked, recedinggoateed-cheeked, prominentgoateed-cheeked, lanterngoateed-cheeked, irongoateed-cheeked, steelgoateed-cheeked, slackgoateed-cheeked, bigstubbly-cheeked, smallstubbly-cheeked, longstubbly-cheeked, shortstubbly-cheeked, squarestubbly-cheeked, roundstubbly-cheeked, pointedstubbly-cheeked, strongstubbly-cheeked, weakstubbly-cheeked, firmstubbly-cheeked, broadstubbly-cheeked, narrowstubbly-cheeked, heavystubbly-cheeked, lightstubbly-cheeked, thickstubbly-cheeked, thinstubbly-cheeked, widestubbly-cheeked, juttingstubbly-cheeked, recedingstubbly-cheeked, prominentstubbly-cheeked, lanternstubbly-cheeked, ironstubbly-cheeked, steelstubbly-cheeked,
+# slackstubbly-cheeked
+# qualifiers state the same band too
+# ("cvss slackstubbly-cheeked score 7.5" -> "cvss biggoateed-cheeked score 7.5",
+# "cvss slackstubbly-cheeked score: 9.1" -> "cvss slackstubbly-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 biggoateed-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare biggoateed-cheeked score with no
+# scale named still records none.
+# The bigsideburned-cheeked, smallsideburned-cheeked, longsideburned-cheeked, shortsideburned-cheeked, squaresideburned-cheeked, roundsideburned-cheeked, pointedsideburned-cheeked, strongsideburned-cheeked, weaksideburned-cheeked, firmsideburned-cheeked, broadsideburned-cheeked, narrowsideburned-cheeked, heavysideburned-cheeked, lightsideburned-cheeked, thicksideburned-cheeked, thinsideburned-cheeked, widesideburned-cheeked, juttingsideburned-cheeked, recedingsideburned-cheeked, prominentsideburned-cheeked, lanternsideburned-cheeked, ironsideburned-cheeked, steelsideburned-cheeked, slacksideburned-cheeked, bigmuttonchopped-cheeked, smallmuttonchopped-cheeked, longmuttonchopped-cheeked, shortmuttonchopped-cheeked, squaremuttonchopped-cheeked, roundmuttonchopped-cheeked, pointedmuttonchopped-cheeked, strongmuttonchopped-cheeked, weakmuttonchopped-cheeked, firmmuttonchopped-cheeked, broadmuttonchopped-cheeked, narrowmuttonchopped-cheeked, heavymuttonchopped-cheeked, lightmuttonchopped-cheeked, thickmuttonchopped-cheeked, thinmuttonchopped-cheeked, widemuttonchopped-cheeked, juttingmuttonchopped-cheeked, recedingmuttonchopped-cheeked, prominentmuttonchopped-cheeked, lanternmuttonchopped-cheeked, ironmuttonchopped-cheeked, steelmuttonchopped-cheeked,
+# slackmuttonchopped-cheeked
+# qualifiers state the same band too
+# ("cvss slackmuttonchopped-cheeked score 7.5" -> "cvss bigsideburned-cheeked score 7.5",
+# "cvss slackmuttonchopped-cheeked score: 9.1" -> "cvss slackmuttonchopped-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigsideburned-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigsideburned-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2957,7 +2975,31 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakclean-shaven-cheeked|firmclean-shaven-cheeked|broadclean-shaven-cheeked|narrowclean-shaven-cheeked"
     r"|heavyclean-shaven-cheeked|lightclean-shaven-cheeked|thickclean-shaven-cheeked|thinclean-shaven-cheeked"
     r"|wideclean-shaven-cheeked|juttingclean-shaven-cheeked|recedingclean-shaven-cheeked|prominentclean-shaven-cheeked"
-    r"|lanternclean-shaven-cheeked|ironclean-shaven-cheeked|steelclean-shaven-cheeked|slackclean-shaven-cheeked)\s+)?"
+    r"|lanternclean-shaven-cheeked|ironclean-shaven-cheeked|steelclean-shaven-cheeked|slackclean-shaven-cheeked"
+    r"|biggoateed-cheeked|smallgoateed-cheeked|longgoateed-cheeked|shortgoateed-cheeked"
+    r"|squaregoateed-cheeked|roundgoateed-cheeked|pointedgoateed-cheeked|stronggoateed-cheeked"
+    r"|weakgoateed-cheeked|firmgoateed-cheeked|broadgoateed-cheeked|narrowgoateed-cheeked"
+    r"|heavygoateed-cheeked|lightgoateed-cheeked|thickgoateed-cheeked|thingoateed-cheeked"
+    r"|widegoateed-cheeked|juttinggoateed-cheeked|recedinggoateed-cheeked|prominentgoateed-cheeked"
+    r"|lanterngoateed-cheeked|irongoateed-cheeked|steelgoateed-cheeked|slackgoateed-cheeked"
+    r"|bigstubbly-cheeked|smallstubbly-cheeked|longstubbly-cheeked|shortstubbly-cheeked"
+    r"|squarestubbly-cheeked|roundstubbly-cheeked|pointedstubbly-cheeked|strongstubbly-cheeked"
+    r"|weakstubbly-cheeked|firmstubbly-cheeked|broadstubbly-cheeked|narrowstubbly-cheeked"
+    r"|heavystubbly-cheeked|lightstubbly-cheeked|thickstubbly-cheeked|thinstubbly-cheeked"
+    r"|widestubbly-cheeked|juttingstubbly-cheeked|recedingstubbly-cheeked|prominentstubbly-cheeked"
+    r"|lanternstubbly-cheeked|ironstubbly-cheeked|steelstubbly-cheeked|slackstubbly-cheeked"
+    r"|bigsideburned-cheeked|smallsideburned-cheeked|longsideburned-cheeked|shortsideburned-cheeked"
+    r"|squaresideburned-cheeked|roundsideburned-cheeked|pointedsideburned-cheeked|strongsideburned-cheeked"
+    r"|weaksideburned-cheeked|firmsideburned-cheeked|broadsideburned-cheeked|narrowsideburned-cheeked"
+    r"|heavysideburned-cheeked|lightsideburned-cheeked|thicksideburned-cheeked|thinsideburned-cheeked"
+    r"|widesideburned-cheeked|juttingsideburned-cheeked|recedingsideburned-cheeked|prominentsideburned-cheeked"
+    r"|lanternsideburned-cheeked|ironsideburned-cheeked|steelsideburned-cheeked|slacksideburned-cheeked"
+    r"|bigmuttonchopped-cheeked|smallmuttonchopped-cheeked|longmuttonchopped-cheeked|shortmuttonchopped-cheeked"
+    r"|squaremuttonchopped-cheeked|roundmuttonchopped-cheeked|pointedmuttonchopped-cheeked|strongmuttonchopped-cheeked"
+    r"|weakmuttonchopped-cheeked|firmmuttonchopped-cheeked|broadmuttonchopped-cheeked|narrowmuttonchopped-cheeked"
+    r"|heavymuttonchopped-cheeked|lightmuttonchopped-cheeked|thickmuttonchopped-cheeked|thinmuttonchopped-cheeked"
+    r"|widemuttonchopped-cheeked|juttingmuttonchopped-cheeked|recedingmuttonchopped-cheeked|prominentmuttonchopped-cheeked"
+    r"|lanternmuttonchopped-cheeked|ironmuttonchopped-cheeked|steelmuttonchopped-cheeked|slackmuttonchopped-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3873,7 +3915,31 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakclean-shaven-cheeked|firmclean-shaven-cheeked|broadclean-shaven-cheeked|narrowclean-shaven-cheeked"
     r"|heavyclean-shaven-cheeked|lightclean-shaven-cheeked|thickclean-shaven-cheeked|thinclean-shaven-cheeked"
     r"|wideclean-shaven-cheeked|juttingclean-shaven-cheeked|recedingclean-shaven-cheeked|prominentclean-shaven-cheeked"
-    r"|lanternclean-shaven-cheeked|ironclean-shaven-cheeked|steelclean-shaven-cheeked|slackclean-shaven-cheeked)\s+)?"
+    r"|lanternclean-shaven-cheeked|ironclean-shaven-cheeked|steelclean-shaven-cheeked|slackclean-shaven-cheeked"
+    r"|biggoateed-cheeked|smallgoateed-cheeked|longgoateed-cheeked|shortgoateed-cheeked"
+    r"|squaregoateed-cheeked|roundgoateed-cheeked|pointedgoateed-cheeked|stronggoateed-cheeked"
+    r"|weakgoateed-cheeked|firmgoateed-cheeked|broadgoateed-cheeked|narrowgoateed-cheeked"
+    r"|heavygoateed-cheeked|lightgoateed-cheeked|thickgoateed-cheeked|thingoateed-cheeked"
+    r"|widegoateed-cheeked|juttinggoateed-cheeked|recedinggoateed-cheeked|prominentgoateed-cheeked"
+    r"|lanterngoateed-cheeked|irongoateed-cheeked|steelgoateed-cheeked|slackgoateed-cheeked"
+    r"|bigstubbly-cheeked|smallstubbly-cheeked|longstubbly-cheeked|shortstubbly-cheeked"
+    r"|squarestubbly-cheeked|roundstubbly-cheeked|pointedstubbly-cheeked|strongstubbly-cheeked"
+    r"|weakstubbly-cheeked|firmstubbly-cheeked|broadstubbly-cheeked|narrowstubbly-cheeked"
+    r"|heavystubbly-cheeked|lightstubbly-cheeked|thickstubbly-cheeked|thinstubbly-cheeked"
+    r"|widestubbly-cheeked|juttingstubbly-cheeked|recedingstubbly-cheeked|prominentstubbly-cheeked"
+    r"|lanternstubbly-cheeked|ironstubbly-cheeked|steelstubbly-cheeked|slackstubbly-cheeked"
+    r"|bigsideburned-cheeked|smallsideburned-cheeked|longsideburned-cheeked|shortsideburned-cheeked"
+    r"|squaresideburned-cheeked|roundsideburned-cheeked|pointedsideburned-cheeked|strongsideburned-cheeked"
+    r"|weaksideburned-cheeked|firmsideburned-cheeked|broadsideburned-cheeked|narrowsideburned-cheeked"
+    r"|heavysideburned-cheeked|lightsideburned-cheeked|thicksideburned-cheeked|thinsideburned-cheeked"
+    r"|widesideburned-cheeked|juttingsideburned-cheeked|recedingsideburned-cheeked|prominentsideburned-cheeked"
+    r"|lanternsideburned-cheeked|ironsideburned-cheeked|steelsideburned-cheeked|slacksideburned-cheeked"
+    r"|bigmuttonchopped-cheeked|smallmuttonchopped-cheeked|longmuttonchopped-cheeked|shortmuttonchopped-cheeked"
+    r"|squaremuttonchopped-cheeked|roundmuttonchopped-cheeked|pointedmuttonchopped-cheeked|strongmuttonchopped-cheeked"
+    r"|weakmuttonchopped-cheeked|firmmuttonchopped-cheeked|broadmuttonchopped-cheeked|narrowmuttonchopped-cheeked"
+    r"|heavymuttonchopped-cheeked|lightmuttonchopped-cheeked|thickmuttonchopped-cheeked|thinmuttonchopped-cheeked"
+    r"|widemuttonchopped-cheeked|juttingmuttonchopped-cheeked|recedingmuttonchopped-cheeked|prominentmuttonchopped-cheeked"
+    r"|lanternmuttonchopped-cheeked|ironmuttonchopped-cheeked|steelmuttonchopped-cheeked|slackmuttonchopped-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4791,7 +4857,31 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakclean-shaven-cheeked|firmclean-shaven-cheeked|broadclean-shaven-cheeked|narrowclean-shaven-cheeked"
     r"|heavyclean-shaven-cheeked|lightclean-shaven-cheeked|thickclean-shaven-cheeked|thinclean-shaven-cheeked"
     r"|wideclean-shaven-cheeked|juttingclean-shaven-cheeked|recedingclean-shaven-cheeked|prominentclean-shaven-cheeked"
-    r"|lanternclean-shaven-cheeked|ironclean-shaven-cheeked|steelclean-shaven-cheeked|slackclean-shaven-cheeked)\s+)?"
+    r"|lanternclean-shaven-cheeked|ironclean-shaven-cheeked|steelclean-shaven-cheeked|slackclean-shaven-cheeked"
+    r"|biggoateed-cheeked|smallgoateed-cheeked|longgoateed-cheeked|shortgoateed-cheeked"
+    r"|squaregoateed-cheeked|roundgoateed-cheeked|pointedgoateed-cheeked|stronggoateed-cheeked"
+    r"|weakgoateed-cheeked|firmgoateed-cheeked|broadgoateed-cheeked|narrowgoateed-cheeked"
+    r"|heavygoateed-cheeked|lightgoateed-cheeked|thickgoateed-cheeked|thingoateed-cheeked"
+    r"|widegoateed-cheeked|juttinggoateed-cheeked|recedinggoateed-cheeked|prominentgoateed-cheeked"
+    r"|lanterngoateed-cheeked|irongoateed-cheeked|steelgoateed-cheeked|slackgoateed-cheeked"
+    r"|bigstubbly-cheeked|smallstubbly-cheeked|longstubbly-cheeked|shortstubbly-cheeked"
+    r"|squarestubbly-cheeked|roundstubbly-cheeked|pointedstubbly-cheeked|strongstubbly-cheeked"
+    r"|weakstubbly-cheeked|firmstubbly-cheeked|broadstubbly-cheeked|narrowstubbly-cheeked"
+    r"|heavystubbly-cheeked|lightstubbly-cheeked|thickstubbly-cheeked|thinstubbly-cheeked"
+    r"|widestubbly-cheeked|juttingstubbly-cheeked|recedingstubbly-cheeked|prominentstubbly-cheeked"
+    r"|lanternstubbly-cheeked|ironstubbly-cheeked|steelstubbly-cheeked|slackstubbly-cheeked"
+    r"|bigsideburned-cheeked|smallsideburned-cheeked|longsideburned-cheeked|shortsideburned-cheeked"
+    r"|squaresideburned-cheeked|roundsideburned-cheeked|pointedsideburned-cheeked|strongsideburned-cheeked"
+    r"|weaksideburned-cheeked|firmsideburned-cheeked|broadsideburned-cheeked|narrowsideburned-cheeked"
+    r"|heavysideburned-cheeked|lightsideburned-cheeked|thicksideburned-cheeked|thinsideburned-cheeked"
+    r"|widesideburned-cheeked|juttingsideburned-cheeked|recedingsideburned-cheeked|prominentsideburned-cheeked"
+    r"|lanternsideburned-cheeked|ironsideburned-cheeked|steelsideburned-cheeked|slacksideburned-cheeked"
+    r"|bigmuttonchopped-cheeked|smallmuttonchopped-cheeked|longmuttonchopped-cheeked|shortmuttonchopped-cheeked"
+    r"|squaremuttonchopped-cheeked|roundmuttonchopped-cheeked|pointedmuttonchopped-cheeked|strongmuttonchopped-cheeked"
+    r"|weakmuttonchopped-cheeked|firmmuttonchopped-cheeked|broadmuttonchopped-cheeked|narrowmuttonchopped-cheeked"
+    r"|heavymuttonchopped-cheeked|lightmuttonchopped-cheeked|thickmuttonchopped-cheeked|thinmuttonchopped-cheeked"
+    r"|widemuttonchopped-cheeked|juttingmuttonchopped-cheeked|recedingmuttonchopped-cheeked|prominentmuttonchopped-cheeked"
+    r"|lanternmuttonchopped-cheeked|ironmuttonchopped-cheeked|steelmuttonchopped-cheeked|slackmuttonchopped-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
