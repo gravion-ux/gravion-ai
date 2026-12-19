@@ -221,10 +221,11 @@ gravion models spec gravion-core            # the measured specification
 
 The catalog also reads as a periodic table (`src/gravion_ai/periodic.py`):
 every model is an element with its own unique element-style name and
-two-letter symbol derived from it (Core **Gravium** `Gv`, Chat
-**Vaadium** `Va`, Shield **Rakshium** `Rk`, Omni **Sarvium** `Sv`,
-Canvas **Chitrium** `Ci`, Melody **Surium** `Su`, … — each name tied
-to what the model does, checked against all 118 real element names
+two-letter symbol derived from it, named from Greek mythology and
+Latin roots so each is remembered at first hearing (Core **Zeusium**
+`Zy`, Chat **Hermium** `Hr`, Shield **Aegium** `Ae`, Omni **Pantium**
+`Pn`, Canvas **Pictorium** `Pi`, Melody **Orphium** `Or`, … — each
+name tied to what the model does, checked against all 118 real element names
 and symbols with no collision), an atomic
 number (catalog order) and an atomic mass (its counted parameter
 count, exactly as registered). The **group** column is the capability

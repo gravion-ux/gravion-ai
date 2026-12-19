@@ -56,32 +56,34 @@ PERIODS: tuple[tuple[int, int | None, str], ...] = (
     (4, None, "10M parameters and above"),
 )
 
-# Unique element-style names for the bundled catalog, each tied to
-# what the model does and easy to say. Checked 19 Dec 2026 against
-# all 118 real element names and symbols: no name and no symbol
-# collides with a real element. The symbol is derived from the
-# element name. Custom catalogs fall back to deterministic derivation.
+# Unique element-style names for the bundled catalog, from Greek
+# mythology and Latin roots -- international, tied to what each
+# model does, easy to say and remember at first hearing. Checked
+# 19 Dec 2026 against all 118 real element names and symbols: no
+# name and no symbol collides with a real element; coined -ium
+# forms avoid existing product names. The symbol is derived from
+# the element name. Custom catalogs fall back to derivation.
 # id -> (element name, symbol, meaning)
 ELEMENT_NAMES = {
-    "gravion-core": ("Gravium", "Gv", "the gravity core everything orbits"),
-    "gravion-chat": ("Vaadium", "Va", "vaad, dialogue"),
-    "gravion-code": ("Lekhium", "Le", "lekh, writing code"),
-    "gravion-builder": ("Nirmanium", "Nr", "nirman, building sites"),
-    "gravion-vision": ("Drishtium", "Dr", "drishti, sight"),
-    "gravion-video": ("Chalium", "Ch", "chal, moving pictures"),
-    "gravion-audio": ("Shravanium", "Sh", "shravan, listening"),
-    "gravion-shield": ("Rakshium", "Rk", "raksha, protection"),
-    "gravion-agent": ("Karmium", "Ka", "karma, action"),
-    "gravion-omni": ("Sarvium", "Sv", "sarva, everything"),
-    "gravion-support": ("Sahayium", "Sy", "sahay, help"),
-    "gravion-review": ("Samikshium", "Sk", "samiksha, review"),
-    "gravion-translate": ("Anuvaadium", "An", "anuvaad, translation"),
-    "gravion-summary": ("Saaranshium", "Sa", "saaransh, summary"),
-    "gravion-search": ("Khojium", "Kh", "khoj, search"),
-    "gravion-analyst": ("Vishleshium", "Vi", "vishleshan, analysis"),
-    "gravion-docqa": ("Dastavejium", "Da", "dastavej, documents"),
-    "gravion-canvas": ("Chitrium", "Ci", "chitra, picture"),
-    "gravion-melody": ("Surium", "Su", "sur, melody"),
+    "gravion-core": ("Zeusium", "Zy", "Zeus, king of Olympus — the core everything orbits"),
+    "gravion-chat": ("Hermium", "Hr", "Hermes, messenger of the gods — dialogue"),
+    "gravion-code": ("Hephaestium", "Hp", "Hephaestus, smith of Olympus — forging code"),
+    "gravion-builder": ("Daedalium", "Da", "Daedalus, master builder of the labyrinth — building sites"),
+    "gravion-vision": ("Oculium", "Oc", "oculus, Latin for eye — sight"),
+    "gravion-video": ("Kinemium", "Ki", "kinema, Greek for motion — moving pictures"),
+    "gravion-audio": ("Echium", "Ec", "Echo, the nymph whose voice returns — listening"),
+    "gravion-shield": ("Aegium", "Ae", "the aegis, shield of Athena — protection"),
+    "gravion-agent": ("Ergonium", "Eg", "ergon, Greek for work and action — the agent that acts"),
+    "gravion-omni": ("Pantium", "Pn", "pan, Greek for all — everything at once"),
+    "gravion-support": ("Auxilium", "Ax", "auxilium, Latin for help — support"),
+    "gravion-review": ("Kritium", "Kt", "kritikos, Greek for judging — review"),
+    "gravion-translate": ("Linguium", "Ln", "lingua, Latin for tongue and language — translation"),
+    "gravion-summary": ("Brevium", "Bv", "brevis, Latin for brief — summary"),
+    "gravion-search": ("Quaerium", "Qa", "quaero, Latin for I seek — search"),
+    "gravion-analyst": ("Logium", "Lo", "logos, Greek for reason — analysis"),
+    "gravion-docqa": ("Biblium", "Bb", "biblion, Greek for book — documents"),
+    "gravion-canvas": ("Pictorium", "Pi", "pictor, Latin for painter — picture"),
+    "gravion-melody": ("Orphium", "Or", "Orpheus, whose lyre charmed the world — melody"),
 }
 
 KNOWN_SYMBOLS = {mid: sym for mid, (_n, sym, _m) in ELEMENT_NAMES.items()}

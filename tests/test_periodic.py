@@ -36,9 +36,9 @@ def test_symbols_are_unique_two_letter(table):
 
 
 def test_known_symbols(table):
-    assert table.by_symbol("Sv").entry.id == "gravion-omni"
-    assert table.by_symbol("gv").entry.id == "gravion-core"
-    assert table.by_symbol("Su").entry.id == "gravion-melody"
+    assert table.by_symbol("Pn").entry.id == "gravion-omni"
+    assert table.by_symbol("zy").entry.id == "gravion-core"
+    assert table.by_symbol("Or").entry.id == "gravion-melody"
     assert table.by_symbol("Xx") is None
 
 
@@ -49,21 +49,21 @@ def test_mass_is_the_registered_parameter_count(table):
 
 
 def test_groups_by_capability_family(table):
-    assert table.by_symbol("Va").group_key == "language"
-    assert table.by_symbol("Le").group_key == "code"
-    assert table.by_symbol("Rk").group_key == "security-agents"
-    assert table.by_symbol("Ci").group_key == "media"
-    assert table.by_symbol("Kh").group_key == "knowledge"
+    assert table.by_symbol("Hr").group_key == "language"
+    assert table.by_symbol("Hp").group_key == "code"
+    assert table.by_symbol("Ae").group_key == "security-agents"
+    assert table.by_symbol("Pi").group_key == "media"
+    assert table.by_symbol("Qa").group_key == "knowledge"
     # Omni serves many families: the noble-gas column.
-    assert table.by_symbol("Sv").group_key == "omni"
-    assert table.by_symbol("Gv").group_key == "language"
+    assert table.by_symbol("Pn").group_key == "omni"
+    assert table.by_symbol("Zy").group_key == "language"
 
 
 def test_periods_by_size_band(table):
-    assert table.by_symbol("Dr").period == 1  # 28,439
-    assert table.by_symbol("Le").period == 2  # 598,934
-    assert table.by_symbol("Va").period == 3  # 3,336,214
-    assert table.by_symbol("Sv").period == 4  # 45,967,737
+    assert table.by_symbol("Oc").period == 1  # 28,439
+    assert table.by_symbol("Hp").period == 2  # 598,934
+    assert table.by_symbol("Hr").period == 3  # 3,336,214
+    assert table.by_symbol("Pn").period == 4  # 45,967,737
     assert period_of(None) == 1
     assert period_of(99_999) == 1
     assert period_of(100_000) == 2
@@ -73,9 +73,9 @@ def test_periods_by_size_band(table):
 
 def test_group_and_period_filters(table):
     media = table.by_group("media")
-    assert {e.symbol for e in media} == {"Dr", "Ch", "Sh", "Ci", "Su"}
+    assert {e.symbol for e in media} == {"Oc", "Ki", "Ec", "Pi", "Or"}
     assert table.by_group(4) == media
-    assert {e.symbol for e in table.by_period(4)} == {"Gv", "Sv"}
+    assert {e.symbol for e in table.by_period(4)} == {"Zy", "Pn"}
     assert table.by_group("nope") == []
 
 
@@ -99,8 +99,8 @@ def test_suggest_lightest_first(table):
 
 
 def test_compare(table):
-    result = table.compare("Sv", "gravion-core")
-    assert result["heavier"] == "Sv"
+    result = table.compare("Pn", "gravion-core")
+    assert result["heavier"] == "Pn"
     assert result["same_period"] is True
     assert result["same_group"] is False
     assert "chat" in result["shared_capabilities"]
@@ -122,7 +122,7 @@ def test_format_mass():
 def test_render_text_grid(table):
     text = table.render_text()
     assert "Gravion periodic table of models" in text
-    assert "10Sv" in text
+    assert "10Pn" in text
     assert "predicted" in text
     assert "Gravion Omni" in text
 
@@ -134,7 +134,7 @@ def test_render_html_and_svg_are_standalone(table):
     assert "http://" not in page and "https://" not in page
     svg = table.render_svg()
     assert svg.startswith("<svg")
-    assert ">Sv<" in svg
+    assert ">Pn<" in svg
     assert "predicted" in svg
 
 
@@ -228,7 +228,7 @@ def test_element_names_unique_and_no_real_element_clash(table):
 
 
 def test_element_names_tied_to_work(table):
-    assert table.by_symbol("Gv").element_name == "Gravium"
-    assert table.by_symbol("Sv").element_name == "Sarvium"
-    assert table.by_symbol("Rk").element_name == "Rakshium"
-    assert table.by_symbol("Su").element_name == "Surium"
+    assert table.by_symbol("Zy").element_name == "Zeusium"
+    assert table.by_symbol("Pn").element_name == "Pantium"
+    assert table.by_symbol("Ae").element_name == "Aegium"
+    assert table.by_symbol("Or").element_name == "Orphium"
