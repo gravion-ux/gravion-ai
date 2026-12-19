@@ -16,7 +16,7 @@
 (chat, support, coder, cyber, agentic, website-builder, image, music,
 video, translation, summarization, retrieval, data-analysis, document-qa,
 all-in-one) · 64,001,285 catalog parameters counted from stored weights ·
-4,000+ tests · live browser demo:
+4,143 tests · live browser demo:
 <https://gravion-ux.github.io/gravion-ai/> · built by Priyanshu Kumar Thakur.
 Open to investors and acquisition interest — see the demo, then the code.
 
@@ -357,7 +357,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-1,292 tests cover the licensing subsystem end-to-end (identity, signed
+Of the 4,143 tests, 1,292 cover the licensing subsystem end-to-end (identity, signed
 licenses, tamper rejection, audit-chain verification, the entitlement
 protocol and its pinned privacy field set, gate states, suspension,
 export-while-suspended), the Piece 2 support and coder modules
