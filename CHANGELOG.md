@@ -1,10 +1,38 @@
 # Changelog
 
+## 0.12.0 — 19 Dec 2026
+
+- Public release of the current Gravion AI platform: 19 specialist models
+  and 15 modules (chat, support, coder, cyber, agentic, website-builder,
+  image, music, video, translation, summarization, retrieval,
+  data-analysis, document-qa, all-in-one), 64,001,285 catalog parameters
+  counted from stored weights, four readiness tiers, and a local CLI,
+  browser dashboard and licensing/identity layer.
+- Gravion Canvas paints abstract palette scenes natively at 128x128
+  offline (185,470 parameters counted from stored quantized weights),
+  with per-palette conditioning; the procedural renderer remains the
+  high-resolution image path.
+- Measured model specifications (`data/model_specs.json`): architecture,
+  vocabulary and class counts, storage dtype, quantization method and
+  per-dtype parameter counts computed from the shipped weights, with a
+  SHA-256 digest; the test suite fails if the specs drift from the weights.
+  New `gravion models spec <id>` command.
+- Catalog verification, mistake learning with regression tests, and broad
+  routing/correctness improvements across chat, support, coder, cyber,
+  agentic, website-builder, image, music, video, translation, retrieval,
+  summarization and data-analysis modules.
+- Honest scope: Gravion AI is a small local model platform (SLM). It runs
+  offline on modest hardware and is not a replacement for large hosted
+  models. The PyPI distribution is the slim edition (Canvas + Melody
+  weights); the full catalog ships in this repository.
+
 ## 0.11.1
 
 - Listing numbers refreshed to the verified 18 Dec 2026 catalog: 19 specialist models and 64,001,285 catalog parameters counted from stored weights.
 
 ## Unreleased
+
+- Gravion Agent integrated (`gravion_ai.agent`): clean-room personal agent with chat/plan/tool loop, local memory, sandbox files, allowlisted shell, public web fetch, headless-browser screen click/type behind an approval gate with an action log, Gravion Core as the local chat backend, custom API (BYOK) endpoint support with keys from the environment only, and a local HTTP API + web UI. Policy: open, direct answers with no fake refusals; protector hard limits stay on actions (other people's data, payments, deletion, illegal harm need approval; no mail/payment/delete tools exist). The agent is a package, not a new catalog model or module, so catalog counts are unchanged. 13 integration tests added.
 
 - Gravion Canvas scale-up: the conditional latent decoder now paints natively at 64x64 (was 16x16) with 391,731 stored parameters (was 102,274, ~3.8x), trained on CPU from 9,600 Gravion-owned procedural scenes (was 2,400) across 16 palettes (was 8; aurora, autumn, coral, glacier, lavender, rose, teal and amber added to the procedural renderer too). The decoder is latent 32 + palette -> 256 -> 256 -> a rank-24 low-rank spatial basis head, so inference stays a few hundred thousand multiply-adds in pure Python; first-generation artifacts still load. A palette named outright in a prompt now wins over subject keywords ("glacier valley" is glacier, not meadow), which also stops training scenes being mislabelled. Registry, model specs and the image module manifest hash refreshed from the retrained weights; `tools/train_generative.py canvas|melody` can now retrain one model without touching the other.
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gravion-ai"
-version = "0.11.1"
+version = "0.12.0"
 description = "Gravion AI: a modular AI platform framework — many AI types, four tiers, one module system, with a cryptographic licensing and entitlement layer for commercial deployments."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -61,6 +61,7 @@ where = ["src"]
 "gravion_ai.modules.data_analysis" = ["manifest.json"]
 "gravion_ai.modules.document_qa" = ["manifest.json"]
 "gravion_ai.modules.all_in_one" = ["manifest.json"]
+"gravion_ai.agent" = ["browser_driver.mjs", "web_ui.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

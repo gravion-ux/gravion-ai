@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravion Agent</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0f1115;color:#e8eaf0}
+header{padding:14px 18px;background:#171a21;border-bottom:1px solid #262b36;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:18px;margin:0}header span{color:#9aa3b2;font-size:13px}
+main{display:grid;grid-template-columns:1fr 320px;gap:14px;padding:14px;max-width:1200px;margin:0 auto}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:#171a21;border:1px solid #262b36;border-radius:12px;padding:14px}
+#chat{height:52vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.msg{padding:9px 12px;border-radius:10px;max-width:88%;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.45}
+.me{align-self:flex-end;background:#2b4acb;color:#fff}
+.bot{align-self:flex-start;background:#222733}
+.ev{align-self:flex-start;background:#1b2a1e;border:1px solid #2c4a33;color:#b7e4c7;font-size:12px;font-family:monospace}
+form{display:flex;gap:8px;margin-top:10px}
+input[type=text]{flex:1;padding:11px;border-radius:9px;border:1px solid #333a48;background:#0f1115;color:#e8eaf0;font-size:15px}
+button{padding:11px 16px;border:0;border-radius:9px;background:#2b4acb;color:#fff;font-size:15px;cursor:pointer}
+button.no{background:#8a2b2b}button.yes{background:#2c7a3f}
+h2{font-size:15px;margin:0 0 10px}
+.file{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #222733;font-size:13px}
+.file a{color:#8ab4ff;text-decoration:none;word-break:break-all}
+#fileview{white-space:pre-wrap;font-size:12px;background:#0f1115;border-radius:8px;padding:10px;max-height:200px;overflow:auto;display:none}
+#actions{font-size:12px;font-family:monospace;color:#9aa3b2;white-space:pre-wrap;max-height:180px;overflow:auto}
+#approval{display:none;background:#3a2c14;border:1px solid #8a6d2b;border-radius:12px;padding:14px;margin:14px auto 0;max-width:1200px;width:calc(100% - 28px)}
+#approval .row{display:flex;gap:10px;margin-top:10px}
+.hint{color:#9aa3b2;font-size:12px;margin-top:8px}
+</style></head><body>
+<header><h1>Gravion Agent</h1><span id="backend">…</span></header>
+<div id="approval"><b>Approval chahiye</b><div id="approval-text"></div>
+<div class="row"><button class="yes" onclick="decide(true)">Haa, karo</button>
+<button class="no" onclick="decide(false)">Nahi</button></div></div>
+<main>
+<section class="card"><div id="chat"></div>
+<form id="f"><input type="text" id="m" placeholder="Likho… jaise: yaad rakho kal call hai" autocomplete="off">
+<button type="submit">Bhejo</button></form>
+<div class="hint">Try: yaad rakho … · kya yaad hai · files dikhao · file banao note.txt: hello · chalao date · koi URL</div>
+</section>
+<aside>
+<section class="card"><h2>Files (sandbox)</h2><div id="files"></div><div id="fileview"></div></section>
+<section class="card" style="margin-top:14px"><h2>Tool actions</h2><div id="actions">—</div></section>
+</aside></main>
+<script>
+const chat=document.getElementById('chat');
+function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+async function loadFiles(){const r=await fetch('/api/files');const d=await r.json();
+ document.getElementById('files').innerHTML=d.files.length?d.files.map(f=>
+ `<div class="file"><a href="#" onclick="viewFile('${encodeURIComponent(f.name)}');return false">${f.name}</a>
+ <span>${f.size} B · <a href="/api/files/${encodeURIComponent(f.name)}?download=1">download</a></span></div>`).join(''):'<div class="hint">sandbox khaali hai</div>';}
+async function viewFile(name){const r=await fetch('/api/files/'+name);const d=await r.json();
+ const v=document.getElementById('fileview');v.style.display='block';v.textContent=d.content||d.error||'';}
+async function loadActions(){const r=await fetch('/api/actions');const d=await r.json();
+ document.getElementById('actions').textContent=d.actions.length?d.actions.map(a=>
+ `${a.time} ${a.action} approved=${a.approved}`).join('\n'):'—';}
+let pendingId=null;
+async function pollApproval(){try{const r=await fetch('/api/pending');const d=await r.json();
+ const box=document.getElementById('approval');
+ if(d.pending){pendingId=d.pending.id;box.style.display='block';
+  document.getElementById('approval-text').textContent=JSON.stringify(d.pending.action);}
+ else{box.style.display='none';pendingId=null;}}catch(e){}}
+async function decide(ok){if(pendingId===null)return;
+ await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({id:pendingId,approved:ok})});
+ document.getElementById('approval').style.display='none';}
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+ const input=document.getElementById('m');const msg=input.value.trim();if(!msg)return;
+ add(msg,'me');input.value='';
+ const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({message:msg})});
+ const d=await r.json();
+ (d.events||[]).forEach(ev=>add('tool: '+ev.tool+' '+JSON.stringify(ev.args),'ev'));
+ add(d.reply||d.error||'(khaali jawab)','bot');loadFiles();loadActions();};
+fetch('/health').then(r=>r.json()).then(d=>document.getElementById('backend').textContent=d.backend);
+add('Namaste! Main Gravion Agent hu. Kuch kaam bolo.','bot');
+loadFiles();loadActions();setInterval(pollApproval,1000);
+</script></body></html>
