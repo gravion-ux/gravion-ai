@@ -55,6 +55,10 @@ class ToolsTest(unittest.TestCase):
         with self.assertRaises(ToolError):
             self.tools.web_fetch("file:///etc/passwd")
 
+    def test_web_fetch_blocks_private_host(self):
+        with self.assertRaises(ToolError):
+            self.tools.web_fetch("http://127.0.0.1:8765/health")
+
     def test_browser_read_rejects_non_http(self):
         with self.assertRaises(ToolError):
             self.tools.browser_read("file:///etc/passwd")

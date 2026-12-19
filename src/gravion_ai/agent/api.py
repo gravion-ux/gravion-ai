@@ -71,6 +71,12 @@ class ApprovalManager:
             return True
 
 
+def _safe_filename(name: str) -> str:
+    import re
+    cleaned = re.sub(r"[^A-Za-z0-9._-]", "_", Path(name).name)
+    return cleaned or "download"
+
+
 approvals = ApprovalManager()
 agent = GravionAgent(approve=approvals.request)
 
@@ -92,7 +98,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         if filename:
             self.send_header("Content-Disposition",
-                             f'attachment; filename="{Path(filename).name}"')
+                             f'attachment; filename="{_safe_filename(filename)}"')
         self.end_headers()
         self.wfile.write(body)
 

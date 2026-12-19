@@ -8,7 +8,10 @@
 from __future__ import annotations
 
 import html
+import ipaddress
+import os
 import re
+import socket
 import shutil
 import subprocess
 import urllib.request
@@ -31,7 +34,7 @@ class Tools:
     # ---- files (sandbox only) ----
     def _safe_path(self, name: str) -> Path:
         p = (self.sandbox / name).resolve()
-        if self.sandbox not in p.parents and p != self.sandbox:
+        if os.path.commonpath([str(self.sandbox), str(p)]) != str(self.sandbox):
             raise ToolError(f"blocked: '{name}' sandbox ke bahar hai")
         return p
 
@@ -73,6 +76,8 @@ class Tools:
         if any(c in SHELL_BLOCKED_CHARS for c in command):
             raise ToolError("blocked: shell metacharacter allowed nahi")
         parts = command.split()
+        if any(not re.fullmatch(r"[\w%+./=:-]+", part) for part in parts):
+            raise ToolError("blocked: command argument me unsafe character hai")
         if not parts or parts[0] not in SHELL_ALLOWLIST:
             raise ToolError(f"blocked: '{parts[0] if parts else ''}' allowlist me nahi hai "
                             f"(allowed: {', '.join(sorted(SHELL_ALLOWLIST))})")
@@ -83,6 +88,7 @@ class Tools:
     def web_fetch(self, url: str) -> str:
         if not url.startswith(("http://", "https://")):
             raise ToolError("blocked: sirf http/https URL chalega")
+        self._check_public_host(url)
         req = urllib.request.Request(url, headers={"User-Agent": "GravionAgent/0.1"})
         with urllib.request.urlopen(req, timeout=20) as resp:
             raw = resp.read(MAX_WEB_BYTES).decode("utf-8", errors="ignore")
@@ -95,6 +101,7 @@ class Tools:
     def browser_read(self, url: str) -> str:
         if not url.startswith(("http://", "https://")):
             raise ToolError("blocked: sirf http/https URL chalega")
+        self._check_public_host(url)
         binary = self._find_chromium()
         if not binary:
             raise ToolError("browser binary nahi mila is machine par")
@@ -111,6 +118,11 @@ class Tools:
         return html.unescape(re.sub(r"\s+", " ", text)).strip()[:4000]
 
     @staticmethod
+    def _check_public_host(url: str) -> None:
+        if not _is_public_host(url):
+            raise ToolError("blocked: sirf public host chalega, private/local nahi")
+
+    @staticmethod
     def _find_chromium() -> str | None:
         for name in ("chromium", "chromium-browser", "google-chrome"):
             found = shutil.which(name)
@@ -123,3 +135,20 @@ class Tools:
             for cand in sorted(cache.glob("chromium_headless_shell-*/**/chrome-headless-shell"), reverse=True):
                 return str(cand)
         return None
+
+
+def _is_public_host(url: str) -> bool:
+    """SSRF guard: sirf public host, private/loopback/reserved blocked."""
+    from urllib.parse import urlparse
+    host = urlparse(url).hostname or ""
+    if not host or host == "localhost":
+        return False
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except OSError:
+        return False
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0])
+        if ip.is_private or ip.is_loopback or ip.is_reserved or ip.is_link_local:
+            return False
+    return True

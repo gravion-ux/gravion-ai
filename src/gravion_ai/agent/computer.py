@@ -69,7 +69,9 @@ class ComputerUse:
         return "\n".join(lines) or "koi visible element nahi."
 
     def screenshot(self, name: str = "screen.png") -> str:
-        path = self.base / "sandbox" / Path(name).name
+        import re as _re
+        safe = _re.sub(r"[^A-Za-z0-9._-]", "_", Path(name).name) or "screen.png"
+        path = self.base / "sandbox" / safe
         path.parent.mkdir(parents=True, exist_ok=True)
         result = self._call("screenshot", {"path": str(path)})
         self._log("screenshot", {"path": str(path)}, None)
