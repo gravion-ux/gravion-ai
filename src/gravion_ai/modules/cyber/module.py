@@ -1959,6 +1959,15 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigwhiskery-cheeked score 7.5") the version number's band
 # instead of the stated score's. A bare bigwhiskery-cheeked score with no
 # scale named still records none.
+# The bigmustachioed-cheeked, smallmustachioed-cheeked, longmustachioed-cheeked, shortmustachioed-cheeked, squaremustachioed-cheeked, roundmustachioed-cheeked, pointedmustachioed-cheeked, strongmustachioed-cheeked, weakmustachioed-cheeked, firmmustachioed-cheeked, broadmustachioed-cheeked, narrowmustachioed-cheeked, heavymustachioed-cheeked, lightmustachioed-cheeked, thickmustachioed-cheeked, thinmustachioed-cheeked, widemustachioed-cheeked, juttingmustachioed-cheeked, recedingmustachioed-cheeked, prominentmustachioed-cheeked, lanternmustachioed-cheeked, ironmustachioed-cheeked, steelmustachioed-cheeked, slackmustachioed-cheeked, bigclean-shaven-cheeked, smallclean-shaven-cheeked, longclean-shaven-cheeked, shortclean-shaven-cheeked, squareclean-shaven-cheeked, roundclean-shaven-cheeked, pointedclean-shaven-cheeked, strongclean-shaven-cheeked, weakclean-shaven-cheeked, firmclean-shaven-cheeked, broadclean-shaven-cheeked, narrowclean-shaven-cheeked, heavyclean-shaven-cheeked, lightclean-shaven-cheeked, thickclean-shaven-cheeked, thinclean-shaven-cheeked, wideclean-shaven-cheeked, juttingclean-shaven-cheeked, recedingclean-shaven-cheeked, prominentclean-shaven-cheeked, lanternclean-shaven-cheeked, ironclean-shaven-cheeked, steelclean-shaven-cheeked,
+# slackclean-shaven-cheeked
+# qualifiers state the same band too
+# ("cvss slackclean-shaven-cheeked score 7.5" -> "cvss bigmustachioed-cheeked score 7.5",
+# "cvss slackclean-shaven-cheeked score: 9.1" -> "cvss slackclean-shaven-cheeked score: 9.1"):
+# those recorded none, and with a version stated first
+# ("cvss 3.1 bigmustachioed-cheeked score 7.5") the version number's band
+# instead of the stated score's. A bare bigmustachioed-cheeked score with no
+# scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -2936,7 +2945,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbeardless-cheeked|firmbeardless-cheeked|broadbeardless-cheeked|narrowbeardless-cheeked"
     r"|heavybeardless-cheeked|lightbeardless-cheeked|thickbeardless-cheeked|thinbeardless-cheeked"
     r"|widebeardless-cheeked|juttingbeardless-cheeked|recedingbeardless-cheeked|prominentbeardless-cheeked"
-    r"|lanternbeardless-cheeked|ironbeardless-cheeked|steelbeardless-cheeked|slackbeardless-cheeked)\s+)?"
+    r"|lanternbeardless-cheeked|ironbeardless-cheeked|steelbeardless-cheeked|slackbeardless-cheeked"
+    r"|bigmustachioed-cheeked|smallmustachioed-cheeked|longmustachioed-cheeked|shortmustachioed-cheeked"
+    r"|squaremustachioed-cheeked|roundmustachioed-cheeked|pointedmustachioed-cheeked|strongmustachioed-cheeked"
+    r"|weakmustachioed-cheeked|firmmustachioed-cheeked|broadmustachioed-cheeked|narrowmustachioed-cheeked"
+    r"|heavymustachioed-cheeked|lightmustachioed-cheeked|thickmustachioed-cheeked|thinmustachioed-cheeked"
+    r"|widemustachioed-cheeked|juttingmustachioed-cheeked|recedingmustachioed-cheeked|prominentmustachioed-cheeked"
+    r"|lanternmustachioed-cheeked|ironmustachioed-cheeked|steelmustachioed-cheeked|slackmustachioed-cheeked"
+    r"|bigclean-shaven-cheeked|smallclean-shaven-cheeked|longclean-shaven-cheeked|shortclean-shaven-cheeked"
+    r"|squareclean-shaven-cheeked|roundclean-shaven-cheeked|pointedclean-shaven-cheeked|strongclean-shaven-cheeked"
+    r"|weakclean-shaven-cheeked|firmclean-shaven-cheeked|broadclean-shaven-cheeked|narrowclean-shaven-cheeked"
+    r"|heavyclean-shaven-cheeked|lightclean-shaven-cheeked|thickclean-shaven-cheeked|thinclean-shaven-cheeked"
+    r"|wideclean-shaven-cheeked|juttingclean-shaven-cheeked|recedingclean-shaven-cheeked|prominentclean-shaven-cheeked"
+    r"|lanternclean-shaven-cheeked|ironclean-shaven-cheeked|steelclean-shaven-cheeked|slackclean-shaven-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -3840,7 +3861,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbeardless-cheeked|firmbeardless-cheeked|broadbeardless-cheeked|narrowbeardless-cheeked"
     r"|heavybeardless-cheeked|lightbeardless-cheeked|thickbeardless-cheeked|thinbeardless-cheeked"
     r"|widebeardless-cheeked|juttingbeardless-cheeked|recedingbeardless-cheeked|prominentbeardless-cheeked"
-    r"|lanternbeardless-cheeked|ironbeardless-cheeked|steelbeardless-cheeked|slackbeardless-cheeked)\s+)?"
+    r"|lanternbeardless-cheeked|ironbeardless-cheeked|steelbeardless-cheeked|slackbeardless-cheeked"
+    r"|bigmustachioed-cheeked|smallmustachioed-cheeked|longmustachioed-cheeked|shortmustachioed-cheeked"
+    r"|squaremustachioed-cheeked|roundmustachioed-cheeked|pointedmustachioed-cheeked|strongmustachioed-cheeked"
+    r"|weakmustachioed-cheeked|firmmustachioed-cheeked|broadmustachioed-cheeked|narrowmustachioed-cheeked"
+    r"|heavymustachioed-cheeked|lightmustachioed-cheeked|thickmustachioed-cheeked|thinmustachioed-cheeked"
+    r"|widemustachioed-cheeked|juttingmustachioed-cheeked|recedingmustachioed-cheeked|prominentmustachioed-cheeked"
+    r"|lanternmustachioed-cheeked|ironmustachioed-cheeked|steelmustachioed-cheeked|slackmustachioed-cheeked"
+    r"|bigclean-shaven-cheeked|smallclean-shaven-cheeked|longclean-shaven-cheeked|shortclean-shaven-cheeked"
+    r"|squareclean-shaven-cheeked|roundclean-shaven-cheeked|pointedclean-shaven-cheeked|strongclean-shaven-cheeked"
+    r"|weakclean-shaven-cheeked|firmclean-shaven-cheeked|broadclean-shaven-cheeked|narrowclean-shaven-cheeked"
+    r"|heavyclean-shaven-cheeked|lightclean-shaven-cheeked|thickclean-shaven-cheeked|thinclean-shaven-cheeked"
+    r"|wideclean-shaven-cheeked|juttingclean-shaven-cheeked|recedingclean-shaven-cheeked|prominentclean-shaven-cheeked"
+    r"|lanternclean-shaven-cheeked|ironclean-shaven-cheeked|steelclean-shaven-cheeked|slackclean-shaven-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -4746,7 +4779,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakbeardless-cheeked|firmbeardless-cheeked|broadbeardless-cheeked|narrowbeardless-cheeked"
     r"|heavybeardless-cheeked|lightbeardless-cheeked|thickbeardless-cheeked|thinbeardless-cheeked"
     r"|widebeardless-cheeked|juttingbeardless-cheeked|recedingbeardless-cheeked|prominentbeardless-cheeked"
-    r"|lanternbeardless-cheeked|ironbeardless-cheeked|steelbeardless-cheeked|slackbeardless-cheeked)\s+)?"
+    r"|lanternbeardless-cheeked|ironbeardless-cheeked|steelbeardless-cheeked|slackbeardless-cheeked"
+    r"|bigmustachioed-cheeked|smallmustachioed-cheeked|longmustachioed-cheeked|shortmustachioed-cheeked"
+    r"|squaremustachioed-cheeked|roundmustachioed-cheeked|pointedmustachioed-cheeked|strongmustachioed-cheeked"
+    r"|weakmustachioed-cheeked|firmmustachioed-cheeked|broadmustachioed-cheeked|narrowmustachioed-cheeked"
+    r"|heavymustachioed-cheeked|lightmustachioed-cheeked|thickmustachioed-cheeked|thinmustachioed-cheeked"
+    r"|widemustachioed-cheeked|juttingmustachioed-cheeked|recedingmustachioed-cheeked|prominentmustachioed-cheeked"
+    r"|lanternmustachioed-cheeked|ironmustachioed-cheeked|steelmustachioed-cheeked|slackmustachioed-cheeked"
+    r"|bigclean-shaven-cheeked|smallclean-shaven-cheeked|longclean-shaven-cheeked|shortclean-shaven-cheeked"
+    r"|squareclean-shaven-cheeked|roundclean-shaven-cheeked|pointedclean-shaven-cheeked|strongclean-shaven-cheeked"
+    r"|weakclean-shaven-cheeked|firmclean-shaven-cheeked|broadclean-shaven-cheeked|narrowclean-shaven-cheeked"
+    r"|heavyclean-shaven-cheeked|lightclean-shaven-cheeked|thickclean-shaven-cheeked|thinclean-shaven-cheeked"
+    r"|wideclean-shaven-cheeked|juttingclean-shaven-cheeked|recedingclean-shaven-cheeked|prominentclean-shaven-cheeked"
+    r"|lanternclean-shaven-cheeked|ironclean-shaven-cheeked|steelclean-shaven-cheeked|slackclean-shaven-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
