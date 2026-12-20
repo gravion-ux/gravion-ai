@@ -2277,6 +2277,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigsitting-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigsitting-cheeked
 # score with no scale named still records none.
+# The lying-cheeked and reclining-cheeked qualifier forms
+# (biglying-cheeked through slackreclining-cheeked, same 24
+# prefixes as the sitting/standing forms above) state the same band too
+# ("cvss biglying-cheeked score 7.5", "cvss slackreclining-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 biglying-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare biglying-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -3722,7 +3730,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstanding-cheeked|firmstanding-cheeked|broadstanding-cheeked|narrowstanding-cheeked"
     r"|heavystanding-cheeked|lightstanding-cheeked|thickstanding-cheeked|thinstanding-cheeked"
     r"|widestanding-cheeked|juttingstanding-cheeked|recedingstanding-cheeked|prominentstanding-cheeked"
-    r"|lanternstanding-cheeked|ironstanding-cheeked|steelstanding-cheeked|slackstanding-cheeked)\s+)?"
+    r"|lanternstanding-cheeked|ironstanding-cheeked|steelstanding-cheeked|slackstanding-cheeked"
+    r"|biglying-cheeked|smalllying-cheeked|longlying-cheeked|shortlying-cheeked"
+    r"|squarelying-cheeked|roundlying-cheeked|pointedlying-cheeked|stronglying-cheeked"
+    r"|weaklying-cheeked|firmlying-cheeked|broadlying-cheeked|narrowlying-cheeked"
+    r"|heavylying-cheeked|lightlying-cheeked|thicklying-cheeked|thinlying-cheeked"
+    r"|widelying-cheeked|juttinglying-cheeked|recedinglying-cheeked|prominentlying-cheeked"
+    r"|lanternlying-cheeked|ironlying-cheeked|steellying-cheeked|slacklying-cheeked"
+    r"|bigreclining-cheeked|smallreclining-cheeked|longreclining-cheeked|shortreclining-cheeked"
+    r"|squarereclining-cheeked|roundreclining-cheeked|pointedreclining-cheeked|strongreclining-cheeked"
+    r"|weakreclining-cheeked|firmreclining-cheeked|broadreclining-cheeked|narrowreclining-cheeked"
+    r"|heavyreclining-cheeked|lightreclining-cheeked|thickreclining-cheeked|thinreclining-cheeked"
+    r"|widereclining-cheeked|juttingreclining-cheeked|recedingreclining-cheeked|prominentreclining-cheeked"
+    r"|lanternreclining-cheeked|ironreclining-cheeked|steelreclining-cheeked|slackreclining-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -5094,7 +5114,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstanding-cheeked|firmstanding-cheeked|broadstanding-cheeked|narrowstanding-cheeked"
     r"|heavystanding-cheeked|lightstanding-cheeked|thickstanding-cheeked|thinstanding-cheeked"
     r"|widestanding-cheeked|juttingstanding-cheeked|recedingstanding-cheeked|prominentstanding-cheeked"
-    r"|lanternstanding-cheeked|ironstanding-cheeked|steelstanding-cheeked|slackstanding-cheeked)\s+)?"
+    r"|lanternstanding-cheeked|ironstanding-cheeked|steelstanding-cheeked|slackstanding-cheeked"
+    r"|biglying-cheeked|smalllying-cheeked|longlying-cheeked|shortlying-cheeked"
+    r"|squarelying-cheeked|roundlying-cheeked|pointedlying-cheeked|stronglying-cheeked"
+    r"|weaklying-cheeked|firmlying-cheeked|broadlying-cheeked|narrowlying-cheeked"
+    r"|heavylying-cheeked|lightlying-cheeked|thicklying-cheeked|thinlying-cheeked"
+    r"|widelying-cheeked|juttinglying-cheeked|recedinglying-cheeked|prominentlying-cheeked"
+    r"|lanternlying-cheeked|ironlying-cheeked|steellying-cheeked|slacklying-cheeked"
+    r"|bigreclining-cheeked|smallreclining-cheeked|longreclining-cheeked|shortreclining-cheeked"
+    r"|squarereclining-cheeked|roundreclining-cheeked|pointedreclining-cheeked|strongreclining-cheeked"
+    r"|weakreclining-cheeked|firmreclining-cheeked|broadreclining-cheeked|narrowreclining-cheeked"
+    r"|heavyreclining-cheeked|lightreclining-cheeked|thickreclining-cheeked|thinreclining-cheeked"
+    r"|widereclining-cheeked|juttingreclining-cheeked|recedingreclining-cheeked|prominentreclining-cheeked"
+    r"|lanternreclining-cheeked|ironreclining-cheeked|steelreclining-cheeked|slackreclining-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -6468,7 +6500,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstanding-cheeked|firmstanding-cheeked|broadstanding-cheeked|narrowstanding-cheeked"
     r"|heavystanding-cheeked|lightstanding-cheeked|thickstanding-cheeked|thinstanding-cheeked"
     r"|widestanding-cheeked|juttingstanding-cheeked|recedingstanding-cheeked|prominentstanding-cheeked"
-    r"|lanternstanding-cheeked|ironstanding-cheeked|steelstanding-cheeked|slackstanding-cheeked)\s+)?"
+    r"|lanternstanding-cheeked|ironstanding-cheeked|steelstanding-cheeked|slackstanding-cheeked"
+    r"|biglying-cheeked|smalllying-cheeked|longlying-cheeked|shortlying-cheeked"
+    r"|squarelying-cheeked|roundlying-cheeked|pointedlying-cheeked|stronglying-cheeked"
+    r"|weaklying-cheeked|firmlying-cheeked|broadlying-cheeked|narrowlying-cheeked"
+    r"|heavylying-cheeked|lightlying-cheeked|thicklying-cheeked|thinlying-cheeked"
+    r"|widelying-cheeked|juttinglying-cheeked|recedinglying-cheeked|prominentlying-cheeked"
+    r"|lanternlying-cheeked|ironlying-cheeked|steellying-cheeked|slacklying-cheeked"
+    r"|bigreclining-cheeked|smallreclining-cheeked|longreclining-cheeked|shortreclining-cheeked"
+    r"|squarereclining-cheeked|roundreclining-cheeked|pointedreclining-cheeked|strongreclining-cheeked"
+    r"|weakreclining-cheeked|firmreclining-cheeked|broadreclining-cheeked|narrowreclining-cheeked"
+    r"|heavyreclining-cheeked|lightreclining-cheeked|thickreclining-cheeked|thinreclining-cheeked"
+    r"|widereclining-cheeked|juttingreclining-cheeked|recedingreclining-cheeked|prominentreclining-cheeked"
+    r"|lanternreclining-cheeked|ironreclining-cheeked|steelreclining-cheeked|slackreclining-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
