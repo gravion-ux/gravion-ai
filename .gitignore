@@ -20,3 +20,8 @@ entitlement-token.json
 
 # Test run logs belong in docs/run-logs/, not the repo root.
 *.log
+
+# Improve-loop run summaries belong in docs/run-logs/, not the repo root.
+run-summary-*.md
+full-suite-*.log
+smoke-*.log
