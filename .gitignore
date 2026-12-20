@@ -17,3 +17,6 @@ gravion-home/
 identity.json
 license.json
 entitlement-token.json
+
+# Test run logs belong in docs/run-logs/, not the repo root.
+*.log
