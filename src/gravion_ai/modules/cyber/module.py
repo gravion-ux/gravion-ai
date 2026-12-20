@@ -2357,6 +2357,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigdrowsy-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigdrowsy-cheeked
 # score with no scale named still records none.
+# The dozing-cheeked and snoring-cheeked qualifier forms
+# (bigdozing-cheeked through slacksnoring-cheeked, same 24
+# prefixes as the drowsy/snoozing forms above) state the same band too
+# ("cvss bigdozing-cheeked score 7.5", "cvss slacksnoring-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigdozing-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigdozing-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -3923,7 +3931,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavysnoozing-cheeked|lightsnoozing-cheeked|thicksnoozing-cheeked|thinsnoozing-cheeked"
     r"|widesnoozing-cheeked|juttingsnoozing-cheeked|recedingsnoozing-cheeked|prominentsnoozing-cheeked"
     r"|lanternsnoozing-cheeked|ironsnoozing-cheeked|steelsnoozing-cheeked"
-    r"|slacksnoozing-cheeked)\s+)?"
+    r"|slacksnoozing-cheeked"
+    r"|bigdozing-cheeked|smalldozing-cheeked|longdozing-cheeked|shortdozing-cheeked"
+    r"|squaredozing-cheeked|rounddozing-cheeked|pointeddozing-cheeked|strongdozing-cheeked"
+    r"|weakdozing-cheeked|firmdozing-cheeked|broaddozing-cheeked|narrowdozing-cheeked"
+    r"|heavydozing-cheeked|lightdozing-cheeked|thickdozing-cheeked|thindozing-cheeked"
+    r"|widedozing-cheeked|juttingdozing-cheeked|recedingdozing-cheeked|prominentdozing-cheeked"
+    r"|lanterndozing-cheeked|irondozing-cheeked|steeldozing-cheeked|slackdozing-cheeked"
+    r"|bigsnoring-cheeked|smallsnoring-cheeked|longsnoring-cheeked|shortsnoring-cheeked"
+    r"|squaresnoring-cheeked|roundsnoring-cheeked|pointedsnoring-cheeked|strongsnoring-cheeked"
+    r"|weaksnoring-cheeked|firmsnoring-cheeked|broadsnoring-cheeked|narrowsnoring-cheeked"
+    r"|heavysnoring-cheeked|lightsnoring-cheeked|thicksnoring-cheeked|thinsnoring-cheeked"
+    r"|widesnoring-cheeked|juttingsnoring-cheeked|recedingsnoring-cheeked|prominentsnoring-cheeked"
+    r"|lanternsnoring-cheeked|ironsnoring-cheeked|steelsnoring-cheeked|slacksnoring-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -5416,7 +5436,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavysnoozing-cheeked|lightsnoozing-cheeked|thicksnoozing-cheeked|thinsnoozing-cheeked"
     r"|widesnoozing-cheeked|juttingsnoozing-cheeked|recedingsnoozing-cheeked|prominentsnoozing-cheeked"
     r"|lanternsnoozing-cheeked|ironsnoozing-cheeked|steelsnoozing-cheeked"
-    r"|slacksnoozing-cheeked)\s+)?"
+    r"|slacksnoozing-cheeked"
+    r"|bigdozing-cheeked|smalldozing-cheeked|longdozing-cheeked|shortdozing-cheeked"
+    r"|squaredozing-cheeked|rounddozing-cheeked|pointeddozing-cheeked|strongdozing-cheeked"
+    r"|weakdozing-cheeked|firmdozing-cheeked|broaddozing-cheeked|narrowdozing-cheeked"
+    r"|heavydozing-cheeked|lightdozing-cheeked|thickdozing-cheeked|thindozing-cheeked"
+    r"|widedozing-cheeked|juttingdozing-cheeked|recedingdozing-cheeked|prominentdozing-cheeked"
+    r"|lanterndozing-cheeked|irondozing-cheeked|steeldozing-cheeked|slackdozing-cheeked"
+    r"|bigsnoring-cheeked|smallsnoring-cheeked|longsnoring-cheeked|shortsnoring-cheeked"
+    r"|squaresnoring-cheeked|roundsnoring-cheeked|pointedsnoring-cheeked|strongsnoring-cheeked"
+    r"|weaksnoring-cheeked|firmsnoring-cheeked|broadsnoring-cheeked|narrowsnoring-cheeked"
+    r"|heavysnoring-cheeked|lightsnoring-cheeked|thicksnoring-cheeked|thinsnoring-cheeked"
+    r"|widesnoring-cheeked|juttingsnoring-cheeked|recedingsnoring-cheeked|prominentsnoring-cheeked"
+    r"|lanternsnoring-cheeked|ironsnoring-cheeked|steelsnoring-cheeked|slacksnoring-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -6911,7 +6943,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|heavysnoozing-cheeked|lightsnoozing-cheeked|thicksnoozing-cheeked|thinsnoozing-cheeked"
     r"|widesnoozing-cheeked|juttingsnoozing-cheeked|recedingsnoozing-cheeked|prominentsnoozing-cheeked"
     r"|lanternsnoozing-cheeked|ironsnoozing-cheeked|steelsnoozing-cheeked"
-    r"|slacksnoozing-cheeked)\s+)?"
+    r"|slacksnoozing-cheeked"
+    r"|bigdozing-cheeked|smalldozing-cheeked|longdozing-cheeked|shortdozing-cheeked"
+    r"|squaredozing-cheeked|rounddozing-cheeked|pointeddozing-cheeked|strongdozing-cheeked"
+    r"|weakdozing-cheeked|firmdozing-cheeked|broaddozing-cheeked|narrowdozing-cheeked"
+    r"|heavydozing-cheeked|lightdozing-cheeked|thickdozing-cheeked|thindozing-cheeked"
+    r"|widedozing-cheeked|juttingdozing-cheeked|recedingdozing-cheeked|prominentdozing-cheeked"
+    r"|lanterndozing-cheeked|irondozing-cheeked|steeldozing-cheeked|slackdozing-cheeked"
+    r"|bigsnoring-cheeked|smallsnoring-cheeked|longsnoring-cheeked|shortsnoring-cheeked"
+    r"|squaresnoring-cheeked|roundsnoring-cheeked|pointedsnoring-cheeked|strongsnoring-cheeked"
+    r"|weaksnoring-cheeked|firmsnoring-cheeked|broadsnoring-cheeked|narrowsnoring-cheeked"
+    r"|heavysnoring-cheeked|lightsnoring-cheeked|thicksnoring-cheeked|thinsnoring-cheeked"
+    r"|widesnoring-cheeked|juttingsnoring-cheeked|recedingsnoring-cheeked|prominentsnoring-cheeked"
+    r"|lanternsnoring-cheeked|ironsnoring-cheeked|steelsnoring-cheeked|slacksnoring-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
