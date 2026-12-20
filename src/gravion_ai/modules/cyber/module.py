@@ -2221,6 +2221,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 biggyrating-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare biggyrating-cheeked
 # score with no scale named still records none.
+# The tumbling-cheeked and pivoting-cheeked qualifier forms
+# (bigtumbling-cheeked through slackpivoting-cheeked, same 24
+# prefixes as the gyrating/spiraling forms above) state the same band too
+# ("cvss bigtumbling-cheeked score 7.5", "cvss slackpivoting-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigtumbling-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigtumbling-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -3582,7 +3590,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakspiraling-cheeked|firmspiraling-cheeked|broadspiraling-cheeked|narrowspiraling-cheeked"
     r"|heavyspiraling-cheeked|lightspiraling-cheeked|thickspiraling-cheeked|thinspiraling-cheeked"
     r"|widespiraling-cheeked|juttingspiraling-cheeked|recedingspiraling-cheeked|prominentspiraling-cheeked"
-    r"|lanternspiraling-cheeked|ironspiraling-cheeked|steelspiraling-cheeked|slackspiraling-cheeked)\s+)?"
+    r"|lanternspiraling-cheeked|ironspiraling-cheeked|steelspiraling-cheeked|slackspiraling-cheeked"
+    r"|bigtumbling-cheeked|smalltumbling-cheeked|longtumbling-cheeked|shorttumbling-cheeked"
+    r"|squaretumbling-cheeked|roundtumbling-cheeked|pointedtumbling-cheeked|strongtumbling-cheeked"
+    r"|weaktumbling-cheeked|firmtumbling-cheeked|broadtumbling-cheeked|narrowtumbling-cheeked"
+    r"|heavytumbling-cheeked|lighttumbling-cheeked|thicktumbling-cheeked|thintumbling-cheeked"
+    r"|widetumbling-cheeked|juttingtumbling-cheeked|recedingtumbling-cheeked|prominenttumbling-cheeked"
+    r"|lanterntumbling-cheeked|irontumbling-cheeked|steeltumbling-cheeked|slacktumbling-cheeked"
+    r"|bigpivoting-cheeked|smallpivoting-cheeked|longpivoting-cheeked|shortpivoting-cheeked"
+    r"|squarepivoting-cheeked|roundpivoting-cheeked|pointedpivoting-cheeked|strongpivoting-cheeked"
+    r"|weakpivoting-cheeked|firmpivoting-cheeked|broadpivoting-cheeked|narrowpivoting-cheeked"
+    r"|heavypivoting-cheeked|lightpivoting-cheeked|thickpivoting-cheeked|thinpivoting-cheeked"
+    r"|widepivoting-cheeked|juttingpivoting-cheeked|recedingpivoting-cheeked|prominentpivoting-cheeked"
+    r"|lanternpivoting-cheeked|ironpivoting-cheeked|steelpivoting-cheeked|slackpivoting-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -4870,7 +4890,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakspiraling-cheeked|firmspiraling-cheeked|broadspiraling-cheeked|narrowspiraling-cheeked"
     r"|heavyspiraling-cheeked|lightspiraling-cheeked|thickspiraling-cheeked|thinspiraling-cheeked"
     r"|widespiraling-cheeked|juttingspiraling-cheeked|recedingspiraling-cheeked|prominentspiraling-cheeked"
-    r"|lanternspiraling-cheeked|ironspiraling-cheeked|steelspiraling-cheeked|slackspiraling-cheeked)\s+)?"
+    r"|lanternspiraling-cheeked|ironspiraling-cheeked|steelspiraling-cheeked|slackspiraling-cheeked"
+    r"|bigtumbling-cheeked|smalltumbling-cheeked|longtumbling-cheeked|shorttumbling-cheeked"
+    r"|squaretumbling-cheeked|roundtumbling-cheeked|pointedtumbling-cheeked|strongtumbling-cheeked"
+    r"|weaktumbling-cheeked|firmtumbling-cheeked|broadtumbling-cheeked|narrowtumbling-cheeked"
+    r"|heavytumbling-cheeked|lighttumbling-cheeked|thicktumbling-cheeked|thintumbling-cheeked"
+    r"|widetumbling-cheeked|juttingtumbling-cheeked|recedingtumbling-cheeked|prominenttumbling-cheeked"
+    r"|lanterntumbling-cheeked|irontumbling-cheeked|steeltumbling-cheeked|slacktumbling-cheeked"
+    r"|bigpivoting-cheeked|smallpivoting-cheeked|longpivoting-cheeked|shortpivoting-cheeked"
+    r"|squarepivoting-cheeked|roundpivoting-cheeked|pointedpivoting-cheeked|strongpivoting-cheeked"
+    r"|weakpivoting-cheeked|firmpivoting-cheeked|broadpivoting-cheeked|narrowpivoting-cheeked"
+    r"|heavypivoting-cheeked|lightpivoting-cheeked|thickpivoting-cheeked|thinpivoting-cheeked"
+    r"|widepivoting-cheeked|juttingpivoting-cheeked|recedingpivoting-cheeked|prominentpivoting-cheeked"
+    r"|lanternpivoting-cheeked|ironpivoting-cheeked|steelpivoting-cheeked|slackpivoting-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -6160,7 +6192,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakspiraling-cheeked|firmspiraling-cheeked|broadspiraling-cheeked|narrowspiraling-cheeked"
     r"|heavyspiraling-cheeked|lightspiraling-cheeked|thickspiraling-cheeked|thinspiraling-cheeked"
     r"|widespiraling-cheeked|juttingspiraling-cheeked|recedingspiraling-cheeked|prominentspiraling-cheeked"
-    r"|lanternspiraling-cheeked|ironspiraling-cheeked|steelspiraling-cheeked|slackspiraling-cheeked)\s+)?"
+    r"|lanternspiraling-cheeked|ironspiraling-cheeked|steelspiraling-cheeked|slackspiraling-cheeked"
+    r"|bigtumbling-cheeked|smalltumbling-cheeked|longtumbling-cheeked|shorttumbling-cheeked"
+    r"|squaretumbling-cheeked|roundtumbling-cheeked|pointedtumbling-cheeked|strongtumbling-cheeked"
+    r"|weaktumbling-cheeked|firmtumbling-cheeked|broadtumbling-cheeked|narrowtumbling-cheeked"
+    r"|heavytumbling-cheeked|lighttumbling-cheeked|thicktumbling-cheeked|thintumbling-cheeked"
+    r"|widetumbling-cheeked|juttingtumbling-cheeked|recedingtumbling-cheeked|prominenttumbling-cheeked"
+    r"|lanterntumbling-cheeked|irontumbling-cheeked|steeltumbling-cheeked|slacktumbling-cheeked"
+    r"|bigpivoting-cheeked|smallpivoting-cheeked|longpivoting-cheeked|shortpivoting-cheeked"
+    r"|squarepivoting-cheeked|roundpivoting-cheeked|pointedpivoting-cheeked|strongpivoting-cheeked"
+    r"|weakpivoting-cheeked|firmpivoting-cheeked|broadpivoting-cheeked|narrowpivoting-cheeked"
+    r"|heavypivoting-cheeked|lightpivoting-cheeked|thickpivoting-cheeked|thinpivoting-cheeked"
+    r"|widepivoting-cheeked|juttingpivoting-cheeked|recedingpivoting-cheeked|prominentpivoting-cheeked"
+    r"|lanternpivoting-cheeked|ironpivoting-cheeked|steelpivoting-cheeked|slackpivoting-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
