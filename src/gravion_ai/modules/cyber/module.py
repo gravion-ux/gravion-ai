@@ -2213,6 +2213,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigcircling-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigcircling-cheeked
 # score with no scale named still records none.
+# The gyrating-cheeked and spiraling-cheeked qualifier forms
+# (biggyrating-cheeked through slackspiraling-cheeked, same 24
+# prefixes as the circling/orbiting forms above) state the same band too
+# ("cvss biggyrating-cheeked score 7.5", "cvss slackspiraling-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 biggyrating-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare biggyrating-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -3562,7 +3570,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakorbiting-cheeked|firmorbiting-cheeked|broadorbiting-cheeked|narroworbiting-cheeked"
     r"|heavyorbiting-cheeked|lightorbiting-cheeked|thickorbiting-cheeked|thinorbiting-cheeked"
     r"|wideorbiting-cheeked|juttingorbiting-cheeked|recedingorbiting-cheeked|prominentorbiting-cheeked"
-    r"|lanternorbiting-cheeked|ironorbiting-cheeked|steelorbiting-cheeked|slackorbiting-cheeked)\s+)?"
+    r"|lanternorbiting-cheeked|ironorbiting-cheeked|steelorbiting-cheeked|slackorbiting-cheeked"
+    r"|biggyrating-cheeked|smallgyrating-cheeked|longgyrating-cheeked|shortgyrating-cheeked"
+    r"|squaregyrating-cheeked|roundgyrating-cheeked|pointedgyrating-cheeked|stronggyrating-cheeked"
+    r"|weakgyrating-cheeked|firmgyrating-cheeked|broadgyrating-cheeked|narrowgyrating-cheeked"
+    r"|heavygyrating-cheeked|lightgyrating-cheeked|thickgyrating-cheeked|thingyrating-cheeked"
+    r"|widegyrating-cheeked|juttinggyrating-cheeked|recedinggyrating-cheeked|prominentgyrating-cheeked"
+    r"|lanterngyrating-cheeked|irongyrating-cheeked|steelgyrating-cheeked|slackgyrating-cheeked"
+    r"|bigspiraling-cheeked|smallspiraling-cheeked|longspiraling-cheeked|shortspiraling-cheeked"
+    r"|squarespiraling-cheeked|roundspiraling-cheeked|pointedspiraling-cheeked|strongspiraling-cheeked"
+    r"|weakspiraling-cheeked|firmspiraling-cheeked|broadspiraling-cheeked|narrowspiraling-cheeked"
+    r"|heavyspiraling-cheeked|lightspiraling-cheeked|thickspiraling-cheeked|thinspiraling-cheeked"
+    r"|widespiraling-cheeked|juttingspiraling-cheeked|recedingspiraling-cheeked|prominentspiraling-cheeked"
+    r"|lanternspiraling-cheeked|ironspiraling-cheeked|steelspiraling-cheeked|slackspiraling-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -4838,7 +4858,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakorbiting-cheeked|firmorbiting-cheeked|broadorbiting-cheeked|narroworbiting-cheeked"
     r"|heavyorbiting-cheeked|lightorbiting-cheeked|thickorbiting-cheeked|thinorbiting-cheeked"
     r"|wideorbiting-cheeked|juttingorbiting-cheeked|recedingorbiting-cheeked|prominentorbiting-cheeked"
-    r"|lanternorbiting-cheeked|ironorbiting-cheeked|steelorbiting-cheeked|slackorbiting-cheeked)\s+)?"
+    r"|lanternorbiting-cheeked|ironorbiting-cheeked|steelorbiting-cheeked|slackorbiting-cheeked"
+    r"|biggyrating-cheeked|smallgyrating-cheeked|longgyrating-cheeked|shortgyrating-cheeked"
+    r"|squaregyrating-cheeked|roundgyrating-cheeked|pointedgyrating-cheeked|stronggyrating-cheeked"
+    r"|weakgyrating-cheeked|firmgyrating-cheeked|broadgyrating-cheeked|narrowgyrating-cheeked"
+    r"|heavygyrating-cheeked|lightgyrating-cheeked|thickgyrating-cheeked|thingyrating-cheeked"
+    r"|widegyrating-cheeked|juttinggyrating-cheeked|recedinggyrating-cheeked|prominentgyrating-cheeked"
+    r"|lanterngyrating-cheeked|irongyrating-cheeked|steelgyrating-cheeked|slackgyrating-cheeked"
+    r"|bigspiraling-cheeked|smallspiraling-cheeked|longspiraling-cheeked|shortspiraling-cheeked"
+    r"|squarespiraling-cheeked|roundspiraling-cheeked|pointedspiraling-cheeked|strongspiraling-cheeked"
+    r"|weakspiraling-cheeked|firmspiraling-cheeked|broadspiraling-cheeked|narrowspiraling-cheeked"
+    r"|heavyspiraling-cheeked|lightspiraling-cheeked|thickspiraling-cheeked|thinspiraling-cheeked"
+    r"|widespiraling-cheeked|juttingspiraling-cheeked|recedingspiraling-cheeked|prominentspiraling-cheeked"
+    r"|lanternspiraling-cheeked|ironspiraling-cheeked|steelspiraling-cheeked|slackspiraling-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -6116,7 +6148,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakorbiting-cheeked|firmorbiting-cheeked|broadorbiting-cheeked|narroworbiting-cheeked"
     r"|heavyorbiting-cheeked|lightorbiting-cheeked|thickorbiting-cheeked|thinorbiting-cheeked"
     r"|wideorbiting-cheeked|juttingorbiting-cheeked|recedingorbiting-cheeked|prominentorbiting-cheeked"
-    r"|lanternorbiting-cheeked|ironorbiting-cheeked|steelorbiting-cheeked|slackorbiting-cheeked)\s+)?"
+    r"|lanternorbiting-cheeked|ironorbiting-cheeked|steelorbiting-cheeked|slackorbiting-cheeked"
+    r"|biggyrating-cheeked|smallgyrating-cheeked|longgyrating-cheeked|shortgyrating-cheeked"
+    r"|squaregyrating-cheeked|roundgyrating-cheeked|pointedgyrating-cheeked|stronggyrating-cheeked"
+    r"|weakgyrating-cheeked|firmgyrating-cheeked|broadgyrating-cheeked|narrowgyrating-cheeked"
+    r"|heavygyrating-cheeked|lightgyrating-cheeked|thickgyrating-cheeked|thingyrating-cheeked"
+    r"|widegyrating-cheeked|juttinggyrating-cheeked|recedinggyrating-cheeked|prominentgyrating-cheeked"
+    r"|lanterngyrating-cheeked|irongyrating-cheeked|steelgyrating-cheeked|slackgyrating-cheeked"
+    r"|bigspiraling-cheeked|smallspiraling-cheeked|longspiraling-cheeked|shortspiraling-cheeked"
+    r"|squarespiraling-cheeked|roundspiraling-cheeked|pointedspiraling-cheeked|strongspiraling-cheeked"
+    r"|weakspiraling-cheeked|firmspiraling-cheeked|broadspiraling-cheeked|narrowspiraling-cheeked"
+    r"|heavyspiraling-cheeked|lightspiraling-cheeked|thickspiraling-cheeked|thinspiraling-cheeked"
+    r"|widespiraling-cheeked|juttingspiraling-cheeked|recedingspiraling-cheeked|prominentspiraling-cheeked"
+    r"|lanternspiraling-cheeked|ironspiraling-cheeked|steelspiraling-cheeked|slackspiraling-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
