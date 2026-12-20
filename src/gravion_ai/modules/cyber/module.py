@@ -2269,6 +2269,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigkneeling-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigkneeling-cheeked
 # score with no scale named still records none.
+# The sitting-cheeked and standing-cheeked qualifier forms
+# (bigsitting-cheeked through slackstanding-cheeked, same 24
+# prefixes as the kneeling/squatting forms above) state the same band too
+# ("cvss bigsitting-cheeked score 7.5", "cvss slackstanding-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigsitting-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigsitting-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -3702,7 +3710,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksquatting-cheeked|firmsquatting-cheeked|broadsquatting-cheeked|narrowsquatting-cheeked"
     r"|heavysquatting-cheeked|lightsquatting-cheeked|thicksquatting-cheeked|thinsquatting-cheeked"
     r"|widesquatting-cheeked|juttingsquatting-cheeked|recedingsquatting-cheeked|prominentsquatting-cheeked"
-    r"|lanternsquatting-cheeked|ironsquatting-cheeked|steelsquatting-cheeked|slacksquatting-cheeked)\s+)?"
+    r"|lanternsquatting-cheeked|ironsquatting-cheeked|steelsquatting-cheeked|slacksquatting-cheeked"
+    r"|bigsitting-cheeked|smallsitting-cheeked|longsitting-cheeked|shortsitting-cheeked"
+    r"|squaresitting-cheeked|roundsitting-cheeked|pointedsitting-cheeked|strongsitting-cheeked"
+    r"|weaksitting-cheeked|firmsitting-cheeked|broadsitting-cheeked|narrowsitting-cheeked"
+    r"|heavysitting-cheeked|lightsitting-cheeked|thicksitting-cheeked|thinsitting-cheeked"
+    r"|widesitting-cheeked|juttingsitting-cheeked|recedingsitting-cheeked|prominentsitting-cheeked"
+    r"|lanternsitting-cheeked|ironsitting-cheeked|steelsitting-cheeked|slacksitting-cheeked"
+    r"|bigstanding-cheeked|smallstanding-cheeked|longstanding-cheeked|shortstanding-cheeked"
+    r"|squarestanding-cheeked|roundstanding-cheeked|pointedstanding-cheeked|strongstanding-cheeked"
+    r"|weakstanding-cheeked|firmstanding-cheeked|broadstanding-cheeked|narrowstanding-cheeked"
+    r"|heavystanding-cheeked|lightstanding-cheeked|thickstanding-cheeked|thinstanding-cheeked"
+    r"|widestanding-cheeked|juttingstanding-cheeked|recedingstanding-cheeked|prominentstanding-cheeked"
+    r"|lanternstanding-cheeked|ironstanding-cheeked|steelstanding-cheeked|slackstanding-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -5062,7 +5082,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksquatting-cheeked|firmsquatting-cheeked|broadsquatting-cheeked|narrowsquatting-cheeked"
     r"|heavysquatting-cheeked|lightsquatting-cheeked|thicksquatting-cheeked|thinsquatting-cheeked"
     r"|widesquatting-cheeked|juttingsquatting-cheeked|recedingsquatting-cheeked|prominentsquatting-cheeked"
-    r"|lanternsquatting-cheeked|ironsquatting-cheeked|steelsquatting-cheeked|slacksquatting-cheeked)\s+)?"
+    r"|lanternsquatting-cheeked|ironsquatting-cheeked|steelsquatting-cheeked|slacksquatting-cheeked"
+    r"|bigsitting-cheeked|smallsitting-cheeked|longsitting-cheeked|shortsitting-cheeked"
+    r"|squaresitting-cheeked|roundsitting-cheeked|pointedsitting-cheeked|strongsitting-cheeked"
+    r"|weaksitting-cheeked|firmsitting-cheeked|broadsitting-cheeked|narrowsitting-cheeked"
+    r"|heavysitting-cheeked|lightsitting-cheeked|thicksitting-cheeked|thinsitting-cheeked"
+    r"|widesitting-cheeked|juttingsitting-cheeked|recedingsitting-cheeked|prominentsitting-cheeked"
+    r"|lanternsitting-cheeked|ironsitting-cheeked|steelsitting-cheeked|slacksitting-cheeked"
+    r"|bigstanding-cheeked|smallstanding-cheeked|longstanding-cheeked|shortstanding-cheeked"
+    r"|squarestanding-cheeked|roundstanding-cheeked|pointedstanding-cheeked|strongstanding-cheeked"
+    r"|weakstanding-cheeked|firmstanding-cheeked|broadstanding-cheeked|narrowstanding-cheeked"
+    r"|heavystanding-cheeked|lightstanding-cheeked|thickstanding-cheeked|thinstanding-cheeked"
+    r"|widestanding-cheeked|juttingstanding-cheeked|recedingstanding-cheeked|prominentstanding-cheeked"
+    r"|lanternstanding-cheeked|ironstanding-cheeked|steelstanding-cheeked|slackstanding-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -6424,7 +6456,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksquatting-cheeked|firmsquatting-cheeked|broadsquatting-cheeked|narrowsquatting-cheeked"
     r"|heavysquatting-cheeked|lightsquatting-cheeked|thicksquatting-cheeked|thinsquatting-cheeked"
     r"|widesquatting-cheeked|juttingsquatting-cheeked|recedingsquatting-cheeked|prominentsquatting-cheeked"
-    r"|lanternsquatting-cheeked|ironsquatting-cheeked|steelsquatting-cheeked|slacksquatting-cheeked)\s+)?"
+    r"|lanternsquatting-cheeked|ironsquatting-cheeked|steelsquatting-cheeked|slacksquatting-cheeked"
+    r"|bigsitting-cheeked|smallsitting-cheeked|longsitting-cheeked|shortsitting-cheeked"
+    r"|squaresitting-cheeked|roundsitting-cheeked|pointedsitting-cheeked|strongsitting-cheeked"
+    r"|weaksitting-cheeked|firmsitting-cheeked|broadsitting-cheeked|narrowsitting-cheeked"
+    r"|heavysitting-cheeked|lightsitting-cheeked|thicksitting-cheeked|thinsitting-cheeked"
+    r"|widesitting-cheeked|juttingsitting-cheeked|recedingsitting-cheeked|prominentsitting-cheeked"
+    r"|lanternsitting-cheeked|ironsitting-cheeked|steelsitting-cheeked|slacksitting-cheeked"
+    r"|bigstanding-cheeked|smallstanding-cheeked|longstanding-cheeked|shortstanding-cheeked"
+    r"|squarestanding-cheeked|roundstanding-cheeked|pointedstanding-cheeked|strongstanding-cheeked"
+    r"|weakstanding-cheeked|firmstanding-cheeked|broadstanding-cheeked|narrowstanding-cheeked"
+    r"|heavystanding-cheeked|lightstanding-cheeked|thickstanding-cheeked|thinstanding-cheeked"
+    r"|widestanding-cheeked|juttingstanding-cheeked|recedingstanding-cheeked|prominentstanding-cheeked"
+    r"|lanternstanding-cheeked|ironstanding-cheeked|steelstanding-cheeked|slackstanding-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
