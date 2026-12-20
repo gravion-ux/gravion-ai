@@ -2365,6 +2365,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigdozing-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigdozing-cheeked
 # score with no scale named still records none.
+# The resting-cheeked and dreaming-cheeked qualifier forms
+# (bigresting-cheeked through slackdreaming-cheeked, same 24
+# prefixes as the dozing/snoring forms above) state the same band too
+# ("cvss bigresting-cheeked score 7.5", "cvss slackdreaming-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigresting-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigresting-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -3943,7 +3951,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksnoring-cheeked|firmsnoring-cheeked|broadsnoring-cheeked|narrowsnoring-cheeked"
     r"|heavysnoring-cheeked|lightsnoring-cheeked|thicksnoring-cheeked|thinsnoring-cheeked"
     r"|widesnoring-cheeked|juttingsnoring-cheeked|recedingsnoring-cheeked|prominentsnoring-cheeked"
-    r"|lanternsnoring-cheeked|ironsnoring-cheeked|steelsnoring-cheeked|slacksnoring-cheeked)\s+)?"
+    r"|lanternsnoring-cheeked|ironsnoring-cheeked|steelsnoring-cheeked|slacksnoring-cheeked"
+    r"|bigresting-cheeked|smallresting-cheeked|longresting-cheeked|shortresting-cheeked"
+    r"|squareresting-cheeked|roundresting-cheeked|pointedresting-cheeked|strongresting-cheeked"
+    r"|weakresting-cheeked|firmresting-cheeked|broadresting-cheeked|narrowresting-cheeked"
+    r"|heavyresting-cheeked|lightresting-cheeked|thickresting-cheeked|thinresting-cheeked"
+    r"|wideresting-cheeked|juttingresting-cheeked|recedingresting-cheeked|prominentresting-cheeked"
+    r"|lanternresting-cheeked|ironresting-cheeked|steelresting-cheeked|slackresting-cheeked"
+    r"|bigdreaming-cheeked|smalldreaming-cheeked|longdreaming-cheeked|shortdreaming-cheeked"
+    r"|squaredreaming-cheeked|rounddreaming-cheeked|pointeddreaming-cheeked|strongdreaming-cheeked"
+    r"|weakdreaming-cheeked|firmdreaming-cheeked|broaddreaming-cheeked|narrowdreaming-cheeked"
+    r"|heavydreaming-cheeked|lightdreaming-cheeked|thickdreaming-cheeked|thindreaming-cheeked"
+    r"|widedreaming-cheeked|juttingdreaming-cheeked|recedingdreaming-cheeked|prominentdreaming-cheeked"
+    r"|lanterndreaming-cheeked|irondreaming-cheeked|steeldreaming-cheeked|slackdreaming-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -5448,7 +5468,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksnoring-cheeked|firmsnoring-cheeked|broadsnoring-cheeked|narrowsnoring-cheeked"
     r"|heavysnoring-cheeked|lightsnoring-cheeked|thicksnoring-cheeked|thinsnoring-cheeked"
     r"|widesnoring-cheeked|juttingsnoring-cheeked|recedingsnoring-cheeked|prominentsnoring-cheeked"
-    r"|lanternsnoring-cheeked|ironsnoring-cheeked|steelsnoring-cheeked|slacksnoring-cheeked)\s+)?"
+    r"|lanternsnoring-cheeked|ironsnoring-cheeked|steelsnoring-cheeked|slacksnoring-cheeked"
+    r"|bigresting-cheeked|smallresting-cheeked|longresting-cheeked|shortresting-cheeked"
+    r"|squareresting-cheeked|roundresting-cheeked|pointedresting-cheeked|strongresting-cheeked"
+    r"|weakresting-cheeked|firmresting-cheeked|broadresting-cheeked|narrowresting-cheeked"
+    r"|heavyresting-cheeked|lightresting-cheeked|thickresting-cheeked|thinresting-cheeked"
+    r"|wideresting-cheeked|juttingresting-cheeked|recedingresting-cheeked|prominentresting-cheeked"
+    r"|lanternresting-cheeked|ironresting-cheeked|steelresting-cheeked|slackresting-cheeked"
+    r"|bigdreaming-cheeked|smalldreaming-cheeked|longdreaming-cheeked|shortdreaming-cheeked"
+    r"|squaredreaming-cheeked|rounddreaming-cheeked|pointeddreaming-cheeked|strongdreaming-cheeked"
+    r"|weakdreaming-cheeked|firmdreaming-cheeked|broaddreaming-cheeked|narrowdreaming-cheeked"
+    r"|heavydreaming-cheeked|lightdreaming-cheeked|thickdreaming-cheeked|thindreaming-cheeked"
+    r"|widedreaming-cheeked|juttingdreaming-cheeked|recedingdreaming-cheeked|prominentdreaming-cheeked"
+    r"|lanterndreaming-cheeked|irondreaming-cheeked|steeldreaming-cheeked|slackdreaming-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -6955,7 +6987,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaksnoring-cheeked|firmsnoring-cheeked|broadsnoring-cheeked|narrowsnoring-cheeked"
     r"|heavysnoring-cheeked|lightsnoring-cheeked|thicksnoring-cheeked|thinsnoring-cheeked"
     r"|widesnoring-cheeked|juttingsnoring-cheeked|recedingsnoring-cheeked|prominentsnoring-cheeked"
-    r"|lanternsnoring-cheeked|ironsnoring-cheeked|steelsnoring-cheeked|slacksnoring-cheeked)\s+)?"
+    r"|lanternsnoring-cheeked|ironsnoring-cheeked|steelsnoring-cheeked|slacksnoring-cheeked"
+    r"|bigresting-cheeked|smallresting-cheeked|longresting-cheeked|shortresting-cheeked"
+    r"|squareresting-cheeked|roundresting-cheeked|pointedresting-cheeked|strongresting-cheeked"
+    r"|weakresting-cheeked|firmresting-cheeked|broadresting-cheeked|narrowresting-cheeked"
+    r"|heavyresting-cheeked|lightresting-cheeked|thickresting-cheeked|thinresting-cheeked"
+    r"|wideresting-cheeked|juttingresting-cheeked|recedingresting-cheeked|prominentresting-cheeked"
+    r"|lanternresting-cheeked|ironresting-cheeked|steelresting-cheeked|slackresting-cheeked"
+    r"|bigdreaming-cheeked|smalldreaming-cheeked|longdreaming-cheeked|shortdreaming-cheeked"
+    r"|squaredreaming-cheeked|rounddreaming-cheeked|pointeddreaming-cheeked|strongdreaming-cheeked"
+    r"|weakdreaming-cheeked|firmdreaming-cheeked|broaddreaming-cheeked|narrowdreaming-cheeked"
+    r"|heavydreaming-cheeked|lightdreaming-cheeked|thickdreaming-cheeked|thindreaming-cheeked"
+    r"|widedreaming-cheeked|juttingdreaming-cheeked|recedingdreaming-cheeked|prominentdreaming-cheeked"
+    r"|lanterndreaming-cheeked|irondreaming-cheeked|steeldreaming-cheeked|slackdreaming-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
