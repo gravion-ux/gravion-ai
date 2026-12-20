@@ -502,7 +502,6 @@ class PeriodicTable:
     def render_svg(self, tile: int = 118, gap: int = 8) -> str:
         """Standalone SVG grid, one tile per element."""
         cols = len(GROUPS)
-        rows = len(PERIODS)
         # Stacked members grow a cell; size rows by the tallest cell.
         heights = []
         for period, _b, _l in PERIODS:
