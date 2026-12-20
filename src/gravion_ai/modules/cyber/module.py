@@ -2181,6 +2181,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigturning-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigturning-cheeked
 # score with no scale named still records none.
+# The rotating-cheeked and spinning-cheeked qualifier forms
+# (bigrotating-cheeked through slackspinning-cheeked, same 24
+# prefixes as the turning/twisting forms above) state the same band too
+# ("cvss bigrotating-cheeked score 7.5", "cvss slackspinning-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigrotating-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigrotating-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -3482,7 +3490,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktwisting-cheeked|firmtwisting-cheeked|broadtwisting-cheeked|narrowtwisting-cheeked"
     r"|heavytwisting-cheeked|lighttwisting-cheeked|thicktwisting-cheeked|thintwisting-cheeked"
     r"|widetwisting-cheeked|juttingtwisting-cheeked|recedingtwisting-cheeked|prominenttwisting-cheeked"
-    r"|lanterntwisting-cheeked|irontwisting-cheeked|steeltwisting-cheeked|slacktwisting-cheeked)\s+)?"
+    r"|lanterntwisting-cheeked|irontwisting-cheeked|steeltwisting-cheeked|slacktwisting-cheeked"
+    r"|bigrotating-cheeked|smallrotating-cheeked|longrotating-cheeked|shortrotating-cheeked"
+    r"|squarerotating-cheeked|roundrotating-cheeked|pointedrotating-cheeked|strongrotating-cheeked"
+    r"|weakrotating-cheeked|firmrotating-cheeked|broadrotating-cheeked|narrowrotating-cheeked"
+    r"|heavyrotating-cheeked|lightrotating-cheeked|thickrotating-cheeked|thinrotating-cheeked"
+    r"|widerotating-cheeked|juttingrotating-cheeked|recedingrotating-cheeked|prominentrotating-cheeked"
+    r"|lanternrotating-cheeked|ironrotating-cheeked|steelrotating-cheeked|slackrotating-cheeked"
+    r"|bigspinning-cheeked|smallspinning-cheeked|longspinning-cheeked|shortspinning-cheeked"
+    r"|squarespinning-cheeked|roundspinning-cheeked|pointedspinning-cheeked|strongspinning-cheeked"
+    r"|weakspinning-cheeked|firmspinning-cheeked|broadspinning-cheeked|narrowspinning-cheeked"
+    r"|heavyspinning-cheeked|lightspinning-cheeked|thickspinning-cheeked|thinspinning-cheeked"
+    r"|widespinning-cheeked|juttingspinning-cheeked|recedingspinning-cheeked|prominentspinning-cheeked"
+    r"|lanternspinning-cheeked|ironspinning-cheeked|steelspinning-cheeked|slackspinning-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -4710,7 +4730,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktwisting-cheeked|firmtwisting-cheeked|broadtwisting-cheeked|narrowtwisting-cheeked"
     r"|heavytwisting-cheeked|lighttwisting-cheeked|thicktwisting-cheeked|thintwisting-cheeked"
     r"|widetwisting-cheeked|juttingtwisting-cheeked|recedingtwisting-cheeked|prominenttwisting-cheeked"
-    r"|lanterntwisting-cheeked|irontwisting-cheeked|steeltwisting-cheeked|slacktwisting-cheeked)\s+)?"
+    r"|lanterntwisting-cheeked|irontwisting-cheeked|steeltwisting-cheeked|slacktwisting-cheeked"
+    r"|bigrotating-cheeked|smallrotating-cheeked|longrotating-cheeked|shortrotating-cheeked"
+    r"|squarerotating-cheeked|roundrotating-cheeked|pointedrotating-cheeked|strongrotating-cheeked"
+    r"|weakrotating-cheeked|firmrotating-cheeked|broadrotating-cheeked|narrowrotating-cheeked"
+    r"|heavyrotating-cheeked|lightrotating-cheeked|thickrotating-cheeked|thinrotating-cheeked"
+    r"|widerotating-cheeked|juttingrotating-cheeked|recedingrotating-cheeked|prominentrotating-cheeked"
+    r"|lanternrotating-cheeked|ironrotating-cheeked|steelrotating-cheeked|slackrotating-cheeked"
+    r"|bigspinning-cheeked|smallspinning-cheeked|longspinning-cheeked|shortspinning-cheeked"
+    r"|squarespinning-cheeked|roundspinning-cheeked|pointedspinning-cheeked|strongspinning-cheeked"
+    r"|weakspinning-cheeked|firmspinning-cheeked|broadspinning-cheeked|narrowspinning-cheeked"
+    r"|heavyspinning-cheeked|lightspinning-cheeked|thickspinning-cheeked|thinspinning-cheeked"
+    r"|widespinning-cheeked|juttingspinning-cheeked|recedingspinning-cheeked|prominentspinning-cheeked"
+    r"|lanternspinning-cheeked|ironspinning-cheeked|steelspinning-cheeked|slackspinning-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -5940,7 +5972,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktwisting-cheeked|firmtwisting-cheeked|broadtwisting-cheeked|narrowtwisting-cheeked"
     r"|heavytwisting-cheeked|lighttwisting-cheeked|thicktwisting-cheeked|thintwisting-cheeked"
     r"|widetwisting-cheeked|juttingtwisting-cheeked|recedingtwisting-cheeked|prominenttwisting-cheeked"
-    r"|lanterntwisting-cheeked|irontwisting-cheeked|steeltwisting-cheeked|slacktwisting-cheeked)\s+)?"
+    r"|lanterntwisting-cheeked|irontwisting-cheeked|steeltwisting-cheeked|slacktwisting-cheeked"
+    r"|bigrotating-cheeked|smallrotating-cheeked|longrotating-cheeked|shortrotating-cheeked"
+    r"|squarerotating-cheeked|roundrotating-cheeked|pointedrotating-cheeked|strongrotating-cheeked"
+    r"|weakrotating-cheeked|firmrotating-cheeked|broadrotating-cheeked|narrowrotating-cheeked"
+    r"|heavyrotating-cheeked|lightrotating-cheeked|thickrotating-cheeked|thinrotating-cheeked"
+    r"|widerotating-cheeked|juttingrotating-cheeked|recedingrotating-cheeked|prominentrotating-cheeked"
+    r"|lanternrotating-cheeked|ironrotating-cheeked|steelrotating-cheeked|slackrotating-cheeked"
+    r"|bigspinning-cheeked|smallspinning-cheeked|longspinning-cheeked|shortspinning-cheeked"
+    r"|squarespinning-cheeked|roundspinning-cheeked|pointedspinning-cheeked|strongspinning-cheeked"
+    r"|weakspinning-cheeked|firmspinning-cheeked|broadspinning-cheeked|narrowspinning-cheeked"
+    r"|heavyspinning-cheeked|lightspinning-cheeked|thickspinning-cheeked|thinspinning-cheeked"
+    r"|widespinning-cheeked|juttingspinning-cheeked|recedingspinning-cheeked|prominentspinning-cheeked"
+    r"|lanternspinning-cheeked|ironspinning-cheeked|steelspinning-cheeked|slackspinning-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
