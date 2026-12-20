@@ -2397,6 +2397,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigstirring-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigstirring-cheeked
 # score with no scale named still records none.
+# The rousing-cheeked and arousing-cheeked qualifier forms
+# (bigrousing-cheeked through slackarousing-cheeked, same 24
+# prefixes as the stirring/awaking forms above) state the same band too
+# ("cvss bigrousing-cheeked score 7.5", "cvss slackarousing-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigrousing-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigrousing-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -4023,7 +4031,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakawaking-cheeked|firmawaking-cheeked|broadawaking-cheeked|narrowawaking-cheeked"
     r"|heavyawaking-cheeked|lightawaking-cheeked|thickawaking-cheeked|thinawaking-cheeked"
     r"|wideawaking-cheeked|juttingawaking-cheeked|recedingawaking-cheeked|prominentawaking-cheeked"
-    r"|lanternawaking-cheeked|ironawaking-cheeked|steelawaking-cheeked|slackawaking-cheeked)\s+)?"
+    r"|lanternawaking-cheeked|ironawaking-cheeked|steelawaking-cheeked|slackawaking-cheeked"
+    r"|bigrousing-cheeked|smallrousing-cheeked|longrousing-cheeked|shortrousing-cheeked"
+    r"|squarerousing-cheeked|roundrousing-cheeked|pointedrousing-cheeked|strongrousing-cheeked"
+    r"|weakrousing-cheeked|firmrousing-cheeked|broadrousing-cheeked|narrowrousing-cheeked"
+    r"|heavyrousing-cheeked|lightrousing-cheeked|thickrousing-cheeked|thinrousing-cheeked"
+    r"|widerousing-cheeked|juttingrousing-cheeked|recedingrousing-cheeked|prominentrousing-cheeked"
+    r"|lanternrousing-cheeked|ironrousing-cheeked|steelrousing-cheeked|slackrousing-cheeked"
+    r"|bigarousing-cheeked|smallarousing-cheeked|longarousing-cheeked|shortarousing-cheeked"
+    r"|squarearousing-cheeked|roundarousing-cheeked|pointedarousing-cheeked|strongarousing-cheeked"
+    r"|weakarousing-cheeked|firmarousing-cheeked|broadarousing-cheeked|narrowarousing-cheeked"
+    r"|heavyarousing-cheeked|lightarousing-cheeked|thickarousing-cheeked|thinarousing-cheeked"
+    r"|widearousing-cheeked|juttingarousing-cheeked|recedingarousing-cheeked|prominentarousing-cheeked"
+    r"|lanternarousing-cheeked|ironarousing-cheeked|steelarousing-cheeked|slackarousing-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -5576,7 +5596,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakawaking-cheeked|firmawaking-cheeked|broadawaking-cheeked|narrowawaking-cheeked"
     r"|heavyawaking-cheeked|lightawaking-cheeked|thickawaking-cheeked|thinawaking-cheeked"
     r"|wideawaking-cheeked|juttingawaking-cheeked|recedingawaking-cheeked|prominentawaking-cheeked"
-    r"|lanternawaking-cheeked|ironawaking-cheeked|steelawaking-cheeked|slackawaking-cheeked)\s+)?"
+    r"|lanternawaking-cheeked|ironawaking-cheeked|steelawaking-cheeked|slackawaking-cheeked"
+    r"|bigrousing-cheeked|smallrousing-cheeked|longrousing-cheeked|shortrousing-cheeked"
+    r"|squarerousing-cheeked|roundrousing-cheeked|pointedrousing-cheeked|strongrousing-cheeked"
+    r"|weakrousing-cheeked|firmrousing-cheeked|broadrousing-cheeked|narrowrousing-cheeked"
+    r"|heavyrousing-cheeked|lightrousing-cheeked|thickrousing-cheeked|thinrousing-cheeked"
+    r"|widerousing-cheeked|juttingrousing-cheeked|recedingrousing-cheeked|prominentrousing-cheeked"
+    r"|lanternrousing-cheeked|ironrousing-cheeked|steelrousing-cheeked|slackrousing-cheeked"
+    r"|bigarousing-cheeked|smallarousing-cheeked|longarousing-cheeked|shortarousing-cheeked"
+    r"|squarearousing-cheeked|roundarousing-cheeked|pointedarousing-cheeked|strongarousing-cheeked"
+    r"|weakarousing-cheeked|firmarousing-cheeked|broadarousing-cheeked|narrowarousing-cheeked"
+    r"|heavyarousing-cheeked|lightarousing-cheeked|thickarousing-cheeked|thinarousing-cheeked"
+    r"|widearousing-cheeked|juttingarousing-cheeked|recedingarousing-cheeked|prominentarousing-cheeked"
+    r"|lanternarousing-cheeked|ironarousing-cheeked|steelarousing-cheeked|slackarousing-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -7131,7 +7163,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakawaking-cheeked|firmawaking-cheeked|broadawaking-cheeked|narrowawaking-cheeked"
     r"|heavyawaking-cheeked|lightawaking-cheeked|thickawaking-cheeked|thinawaking-cheeked"
     r"|wideawaking-cheeked|juttingawaking-cheeked|recedingawaking-cheeked|prominentawaking-cheeked"
-    r"|lanternawaking-cheeked|ironawaking-cheeked|steelawaking-cheeked|slackawaking-cheeked)\s+)?"
+    r"|lanternawaking-cheeked|ironawaking-cheeked|steelawaking-cheeked|slackawaking-cheeked"
+    r"|bigrousing-cheeked|smallrousing-cheeked|longrousing-cheeked|shortrousing-cheeked"
+    r"|squarerousing-cheeked|roundrousing-cheeked|pointedrousing-cheeked|strongrousing-cheeked"
+    r"|weakrousing-cheeked|firmrousing-cheeked|broadrousing-cheeked|narrowrousing-cheeked"
+    r"|heavyrousing-cheeked|lightrousing-cheeked|thickrousing-cheeked|thinrousing-cheeked"
+    r"|widerousing-cheeked|juttingrousing-cheeked|recedingrousing-cheeked|prominentrousing-cheeked"
+    r"|lanternrousing-cheeked|ironrousing-cheeked|steelrousing-cheeked|slackrousing-cheeked"
+    r"|bigarousing-cheeked|smallarousing-cheeked|longarousing-cheeked|shortarousing-cheeked"
+    r"|squarearousing-cheeked|roundarousing-cheeked|pointedarousing-cheeked|strongarousing-cheeked"
+    r"|weakarousing-cheeked|firmarousing-cheeked|broadarousing-cheeked|narrowarousing-cheeked"
+    r"|heavyarousing-cheeked|lightarousing-cheeked|thickarousing-cheeked|thinarousing-cheeked"
+    r"|widearousing-cheeked|juttingarousing-cheeked|recedingarousing-cheeked|prominentarousing-cheeked"
+    r"|lanternarousing-cheeked|ironarousing-cheeked|steelarousing-cheeked|slackarousing-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
