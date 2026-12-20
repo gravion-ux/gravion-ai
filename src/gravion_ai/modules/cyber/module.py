@@ -2285,6 +2285,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 biglying-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare biglying-cheeked
 # score with no scale named still records none.
+# The hunching-cheeked and perching-cheeked qualifier forms
+# (bighunching-cheeked through slackperching-cheeked, same 24
+# prefixes as the lying/reclining forms above) state the same band too
+# ("cvss bighunching-cheeked score 7.5", "cvss slackperching-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bighunching-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bighunching-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -3742,7 +3750,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakreclining-cheeked|firmreclining-cheeked|broadreclining-cheeked|narrowreclining-cheeked"
     r"|heavyreclining-cheeked|lightreclining-cheeked|thickreclining-cheeked|thinreclining-cheeked"
     r"|widereclining-cheeked|juttingreclining-cheeked|recedingreclining-cheeked|prominentreclining-cheeked"
-    r"|lanternreclining-cheeked|ironreclining-cheeked|steelreclining-cheeked|slackreclining-cheeked)\s+)?"
+    r"|lanternreclining-cheeked|ironreclining-cheeked|steelreclining-cheeked|slackreclining-cheeked"
+    r"|bighunching-cheeked|smallhunching-cheeked|longhunching-cheeked|shorthunching-cheeked"
+    r"|squarehunching-cheeked|roundhunching-cheeked|pointedhunching-cheeked|stronghunching-cheeked"
+    r"|weakhunching-cheeked|firmhunching-cheeked|broadhunching-cheeked|narrowhunching-cheeked"
+    r"|heavyhunching-cheeked|lighthunching-cheeked|thickhunching-cheeked|thinhunching-cheeked"
+    r"|widehunching-cheeked|juttinghunching-cheeked|recedinghunching-cheeked|prominenthunching-cheeked"
+    r"|lanternhunching-cheeked|ironhunching-cheeked|steelhunching-cheeked|slackhunching-cheeked"
+    r"|bigperching-cheeked|smallperching-cheeked|longperching-cheeked|shortperching-cheeked"
+    r"|squareperching-cheeked|roundperching-cheeked|pointedperching-cheeked|strongperching-cheeked"
+    r"|weakperching-cheeked|firmperching-cheeked|broadperching-cheeked|narrowperching-cheeked"
+    r"|heavyperching-cheeked|lightperching-cheeked|thickperching-cheeked|thinperching-cheeked"
+    r"|wideperching-cheeked|juttingperching-cheeked|recedingperching-cheeked|prominentperching-cheeked"
+    r"|lanternperching-cheeked|ironperching-cheeked|steelperching-cheeked|slackperching-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -5126,7 +5146,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakreclining-cheeked|firmreclining-cheeked|broadreclining-cheeked|narrowreclining-cheeked"
     r"|heavyreclining-cheeked|lightreclining-cheeked|thickreclining-cheeked|thinreclining-cheeked"
     r"|widereclining-cheeked|juttingreclining-cheeked|recedingreclining-cheeked|prominentreclining-cheeked"
-    r"|lanternreclining-cheeked|ironreclining-cheeked|steelreclining-cheeked|slackreclining-cheeked)\s+)?"
+    r"|lanternreclining-cheeked|ironreclining-cheeked|steelreclining-cheeked|slackreclining-cheeked"
+    r"|bighunching-cheeked|smallhunching-cheeked|longhunching-cheeked|shorthunching-cheeked"
+    r"|squarehunching-cheeked|roundhunching-cheeked|pointedhunching-cheeked|stronghunching-cheeked"
+    r"|weakhunching-cheeked|firmhunching-cheeked|broadhunching-cheeked|narrowhunching-cheeked"
+    r"|heavyhunching-cheeked|lighthunching-cheeked|thickhunching-cheeked|thinhunching-cheeked"
+    r"|widehunching-cheeked|juttinghunching-cheeked|recedinghunching-cheeked|prominenthunching-cheeked"
+    r"|lanternhunching-cheeked|ironhunching-cheeked|steelhunching-cheeked|slackhunching-cheeked"
+    r"|bigperching-cheeked|smallperching-cheeked|longperching-cheeked|shortperching-cheeked"
+    r"|squareperching-cheeked|roundperching-cheeked|pointedperching-cheeked|strongperching-cheeked"
+    r"|weakperching-cheeked|firmperching-cheeked|broadperching-cheeked|narrowperching-cheeked"
+    r"|heavyperching-cheeked|lightperching-cheeked|thickperching-cheeked|thinperching-cheeked"
+    r"|wideperching-cheeked|juttingperching-cheeked|recedingperching-cheeked|prominentperching-cheeked"
+    r"|lanternperching-cheeked|ironperching-cheeked|steelperching-cheeked|slackperching-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -6512,7 +6544,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakreclining-cheeked|firmreclining-cheeked|broadreclining-cheeked|narrowreclining-cheeked"
     r"|heavyreclining-cheeked|lightreclining-cheeked|thickreclining-cheeked|thinreclining-cheeked"
     r"|widereclining-cheeked|juttingreclining-cheeked|recedingreclining-cheeked|prominentreclining-cheeked"
-    r"|lanternreclining-cheeked|ironreclining-cheeked|steelreclining-cheeked|slackreclining-cheeked)\s+)?"
+    r"|lanternreclining-cheeked|ironreclining-cheeked|steelreclining-cheeked|slackreclining-cheeked"
+    r"|bighunching-cheeked|smallhunching-cheeked|longhunching-cheeked|shorthunching-cheeked"
+    r"|squarehunching-cheeked|roundhunching-cheeked|pointedhunching-cheeked|stronghunching-cheeked"
+    r"|weakhunching-cheeked|firmhunching-cheeked|broadhunching-cheeked|narrowhunching-cheeked"
+    r"|heavyhunching-cheeked|lighthunching-cheeked|thickhunching-cheeked|thinhunching-cheeked"
+    r"|widehunching-cheeked|juttinghunching-cheeked|recedinghunching-cheeked|prominenthunching-cheeked"
+    r"|lanternhunching-cheeked|ironhunching-cheeked|steelhunching-cheeked|slackhunching-cheeked"
+    r"|bigperching-cheeked|smallperching-cheeked|longperching-cheeked|shortperching-cheeked"
+    r"|squareperching-cheeked|roundperching-cheeked|pointedperching-cheeked|strongperching-cheeked"
+    r"|weakperching-cheeked|firmperching-cheeked|broadperching-cheeked|narrowperching-cheeked"
+    r"|heavyperching-cheeked|lightperching-cheeked|thickperching-cheeked|thinperching-cheeked"
+    r"|wideperching-cheeked|juttingperching-cheeked|recedingperching-cheeked|prominentperching-cheeked"
+    r"|lanternperching-cheeked|ironperching-cheeked|steelperching-cheeked|slackperching-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
