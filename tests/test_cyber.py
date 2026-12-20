@@ -17361,3 +17361,81 @@ def test_cvss_pitching_rolling_cheeked_score_forms_state_severity():
     assert parse_severity("bigpitching-cheeked score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_tilting_swiveling_cheeked_score_forms_state_severity():
+    assert parse_severity("cvss bigtilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smalltilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longtilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shorttilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squaretilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundtilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedtilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongtilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weaktilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmtilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadtilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowtilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavytilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lighttilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thicktilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thintilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widetilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingtilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingtilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominenttilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanterntilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss irontilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steeltilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slacktilting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss bigswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squareswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavyswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss wideswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 bigtilting-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigtilting-cheeked score") == "high"
+    assert parse_severity("bigtilting-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smalltilting-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smalltilting-cheeked score") == "high"
+    assert parse_severity("smalltilting-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longtilting-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longtilting-cheeked score") == "high"
+    assert parse_severity("longtilting-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 bigswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss bigswiveling-cheeked score") == "high"
+    assert parse_severity("bigswiveling-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 smallswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss smallswiveling-cheeked score") == "high"
+    assert parse_severity("smallswiveling-cheeked score 7.5 cvss") == "high"
+    assert parse_severity("cvss 3.1 longswiveling-cheeked score 7.5") == "high"
+    assert parse_severity("7.5 cvss longswiveling-cheeked score") == "high"
+    assert parse_severity("longswiveling-cheeked score 7.5 cvss") == "high"
+    # Adjacent forms stay unrecorded: an out-of-range or merely
+    # documented score, a bare bigtilting-cheeked score, a negative
+    # score and a lone version.
+    assert parse_severity("cvss bigtilting-cheeked score of 11") is None
+    assert parse_severity("the cvss bigtilting-cheeked score is documented") is None
+    assert parse_severity("cvss bigswiveling-cheeked score of 11") is None
+    assert parse_severity("bigtilting-cheeked score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
