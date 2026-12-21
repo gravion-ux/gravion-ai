@@ -2677,6 +2677,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigvoiceless-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigvoiceless-cheeked
 # score with no scale named still records none.
+# The toneless-cheeked and speechless-cheeked qualifier forms
+# (bigtoneless-cheeked through slackspeechless-cheeked, same 24
+# prefixes as the voiceless/wordless forms above) state the same band too
+# ("cvss bigtoneless-cheeked score 7.5", "cvss slackspeechless-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigtoneless-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigtoneless-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -4723,7 +4731,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakwordless-cheeked|firmwordless-cheeked|broadwordless-cheeked|narrowwordless-cheeked"
     r"|heavywordless-cheeked|lightwordless-cheeked|thickwordless-cheeked|thinwordless-cheeked"
     r"|widewordless-cheeked|juttingwordless-cheeked|recedingwordless-cheeked|prominentwordless-cheeked"
-    r"|lanternwordless-cheeked|ironwordless-cheeked|steelwordless-cheeked|slackwordless-cheeked)\s+)?"
+    r"|lanternwordless-cheeked|ironwordless-cheeked|steelwordless-cheeked|slackwordless-cheeked"
+    r"|bigtoneless-cheeked|smalltoneless-cheeked|longtoneless-cheeked|shorttoneless-cheeked"
+    r"|squaretoneless-cheeked|roundtoneless-cheeked|pointedtoneless-cheeked|strongtoneless-cheeked"
+    r"|weaktoneless-cheeked|firmtoneless-cheeked|broadtoneless-cheeked|narrowtoneless-cheeked"
+    r"|heavytoneless-cheeked|lighttoneless-cheeked|thicktoneless-cheeked|thintoneless-cheeked"
+    r"|widetoneless-cheeked|juttingtoneless-cheeked|recedingtoneless-cheeked|prominenttoneless-cheeked"
+    r"|lanterntoneless-cheeked|irontoneless-cheeked|steeltoneless-cheeked|slacktoneless-cheeked"
+    r"|bigspeechless-cheeked|smallspeechless-cheeked|longspeechless-cheeked|shortspeechless-cheeked"
+    r"|squarespeechless-cheeked|roundspeechless-cheeked|pointedspeechless-cheeked|strongspeechless-cheeked"
+    r"|weakspeechless-cheeked|firmspeechless-cheeked|broadspeechless-cheeked|narrowspeechless-cheeked"
+    r"|heavyspeechless-cheeked|lightspeechless-cheeked|thickspeechless-cheeked|thinspeechless-cheeked"
+    r"|widespeechless-cheeked|juttingspeechless-cheeked|recedingspeechless-cheeked|prominentspeechless-cheeked"
+    r"|lanternspeechless-cheeked|ironspeechless-cheeked|steelspeechless-cheeked|slackspeechless-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -6696,7 +6716,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakwordless-cheeked|firmwordless-cheeked|broadwordless-cheeked|narrowwordless-cheeked"
     r"|heavywordless-cheeked|lightwordless-cheeked|thickwordless-cheeked|thinwordless-cheeked"
     r"|widewordless-cheeked|juttingwordless-cheeked|recedingwordless-cheeked|prominentwordless-cheeked"
-    r"|lanternwordless-cheeked|ironwordless-cheeked|steelwordless-cheeked|slackwordless-cheeked)\s+)?"
+    r"|lanternwordless-cheeked|ironwordless-cheeked|steelwordless-cheeked|slackwordless-cheeked"
+    r"|bigtoneless-cheeked|smalltoneless-cheeked|longtoneless-cheeked|shorttoneless-cheeked"
+    r"|squaretoneless-cheeked|roundtoneless-cheeked|pointedtoneless-cheeked|strongtoneless-cheeked"
+    r"|weaktoneless-cheeked|firmtoneless-cheeked|broadtoneless-cheeked|narrowtoneless-cheeked"
+    r"|heavytoneless-cheeked|lighttoneless-cheeked|thicktoneless-cheeked|thintoneless-cheeked"
+    r"|widetoneless-cheeked|juttingtoneless-cheeked|recedingtoneless-cheeked|prominenttoneless-cheeked"
+    r"|lanterntoneless-cheeked|irontoneless-cheeked|steeltoneless-cheeked|slacktoneless-cheeked"
+    r"|bigspeechless-cheeked|smallspeechless-cheeked|longspeechless-cheeked|shortspeechless-cheeked"
+    r"|squarespeechless-cheeked|roundspeechless-cheeked|pointedspeechless-cheeked|strongspeechless-cheeked"
+    r"|weakspeechless-cheeked|firmspeechless-cheeked|broadspeechless-cheeked|narrowspeechless-cheeked"
+    r"|heavyspeechless-cheeked|lightspeechless-cheeked|thickspeechless-cheeked|thinspeechless-cheeked"
+    r"|widespeechless-cheeked|juttingspeechless-cheeked|recedingspeechless-cheeked|prominentspeechless-cheeked"
+    r"|lanternspeechless-cheeked|ironspeechless-cheeked|steelspeechless-cheeked|slackspeechless-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -8671,7 +8703,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakwordless-cheeked|firmwordless-cheeked|broadwordless-cheeked|narrowwordless-cheeked"
     r"|heavywordless-cheeked|lightwordless-cheeked|thickwordless-cheeked|thinwordless-cheeked"
     r"|widewordless-cheeked|juttingwordless-cheeked|recedingwordless-cheeked|prominentwordless-cheeked"
-    r"|lanternwordless-cheeked|ironwordless-cheeked|steelwordless-cheeked|slackwordless-cheeked)\s+)?"
+    r"|lanternwordless-cheeked|ironwordless-cheeked|steelwordless-cheeked|slackwordless-cheeked"
+    r"|bigtoneless-cheeked|smalltoneless-cheeked|longtoneless-cheeked|shorttoneless-cheeked"
+    r"|squaretoneless-cheeked|roundtoneless-cheeked|pointedtoneless-cheeked|strongtoneless-cheeked"
+    r"|weaktoneless-cheeked|firmtoneless-cheeked|broadtoneless-cheeked|narrowtoneless-cheeked"
+    r"|heavytoneless-cheeked|lighttoneless-cheeked|thicktoneless-cheeked|thintoneless-cheeked"
+    r"|widetoneless-cheeked|juttingtoneless-cheeked|recedingtoneless-cheeked|prominenttoneless-cheeked"
+    r"|lanterntoneless-cheeked|irontoneless-cheeked|steeltoneless-cheeked|slacktoneless-cheeked"
+    r"|bigspeechless-cheeked|smallspeechless-cheeked|longspeechless-cheeked|shortspeechless-cheeked"
+    r"|squarespeechless-cheeked|roundspeechless-cheeked|pointedspeechless-cheeked|strongspeechless-cheeked"
+    r"|weakspeechless-cheeked|firmspeechless-cheeked|broadspeechless-cheeked|narrowspeechless-cheeked"
+    r"|heavyspeechless-cheeked|lightspeechless-cheeked|thickspeechless-cheeked|thinspeechless-cheeked"
+    r"|widespeechless-cheeked|juttingspeechless-cheeked|recedingspeechless-cheeked|prominentspeechless-cheeked"
+    r"|lanternspeechless-cheeked|ironspeechless-cheeked|steelspeechless-cheeked|slackspeechless-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
