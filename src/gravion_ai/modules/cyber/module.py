@@ -2621,6 +2621,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigcalm-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigcalm-cheeked
 # score with no scale named still records none.
+# The placid-cheeked and untroubled-cheeked qualifier forms
+# (bigplacid-cheeked through slackuntroubled-cheeked, same 24
+# prefixes as the calm/tranquil forms above) state the same band too
+# ("cvss bigplacid-cheeked score 7.5", "cvss slackuntroubled-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigplacid-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigplacid-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -4583,7 +4591,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktranquil-cheeked|firmtranquil-cheeked|broadtranquil-cheeked|narrowtranquil-cheeked"
     r"|heavytranquil-cheeked|lighttranquil-cheeked|thicktranquil-cheeked|thintranquil-cheeked"
     r"|widetranquil-cheeked|juttingtranquil-cheeked|recedingtranquil-cheeked|prominenttranquil-cheeked"
-    r"|lanterntranquil-cheeked|irontranquil-cheeked|steeltranquil-cheeked|slacktranquil-cheeked)\s+)?"
+    r"|lanterntranquil-cheeked|irontranquil-cheeked|steeltranquil-cheeked|slacktranquil-cheeked"
+    r"|bigplacid-cheeked|smallplacid-cheeked|longplacid-cheeked|shortplacid-cheeked"
+    r"|squareplacid-cheeked|roundplacid-cheeked|pointedplacid-cheeked|strongplacid-cheeked"
+    r"|weakplacid-cheeked|firmplacid-cheeked|broadplacid-cheeked|narrowplacid-cheeked"
+    r"|heavyplacid-cheeked|lightplacid-cheeked|thickplacid-cheeked|thinplacid-cheeked"
+    r"|wideplacid-cheeked|juttingplacid-cheeked|recedingplacid-cheeked|prominentplacid-cheeked"
+    r"|lanternplacid-cheeked|ironplacid-cheeked|steelplacid-cheeked|slackplacid-cheeked"
+    r"|biguntroubled-cheeked|smalluntroubled-cheeked|longuntroubled-cheeked|shortuntroubled-cheeked"
+    r"|squareuntroubled-cheeked|rounduntroubled-cheeked|pointeduntroubled-cheeked|stronguntroubled-cheeked"
+    r"|weakuntroubled-cheeked|firmuntroubled-cheeked|broaduntroubled-cheeked|narrowuntroubled-cheeked"
+    r"|heavyuntroubled-cheeked|lightuntroubled-cheeked|thickuntroubled-cheeked|thinuntroubled-cheeked"
+    r"|wideuntroubled-cheeked|juttinguntroubled-cheeked|recedinguntroubled-cheeked|prominentuntroubled-cheeked"
+    r"|lanternuntroubled-cheeked|ironuntroubled-cheeked|steeluntroubled-cheeked|slackuntroubled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -6472,7 +6492,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktranquil-cheeked|firmtranquil-cheeked|broadtranquil-cheeked|narrowtranquil-cheeked"
     r"|heavytranquil-cheeked|lighttranquil-cheeked|thicktranquil-cheeked|thintranquil-cheeked"
     r"|widetranquil-cheeked|juttingtranquil-cheeked|recedingtranquil-cheeked|prominenttranquil-cheeked"
-    r"|lanterntranquil-cheeked|irontranquil-cheeked|steeltranquil-cheeked|slacktranquil-cheeked)\s+)?"
+    r"|lanterntranquil-cheeked|irontranquil-cheeked|steeltranquil-cheeked|slacktranquil-cheeked"
+    r"|bigplacid-cheeked|smallplacid-cheeked|longplacid-cheeked|shortplacid-cheeked"
+    r"|squareplacid-cheeked|roundplacid-cheeked|pointedplacid-cheeked|strongplacid-cheeked"
+    r"|weakplacid-cheeked|firmplacid-cheeked|broadplacid-cheeked|narrowplacid-cheeked"
+    r"|heavyplacid-cheeked|lightplacid-cheeked|thickplacid-cheeked|thinplacid-cheeked"
+    r"|wideplacid-cheeked|juttingplacid-cheeked|recedingplacid-cheeked|prominentplacid-cheeked"
+    r"|lanternplacid-cheeked|ironplacid-cheeked|steelplacid-cheeked|slackplacid-cheeked"
+    r"|biguntroubled-cheeked|smalluntroubled-cheeked|longuntroubled-cheeked|shortuntroubled-cheeked"
+    r"|squareuntroubled-cheeked|rounduntroubled-cheeked|pointeduntroubled-cheeked|stronguntroubled-cheeked"
+    r"|weakuntroubled-cheeked|firmuntroubled-cheeked|broaduntroubled-cheeked|narrowuntroubled-cheeked"
+    r"|heavyuntroubled-cheeked|lightuntroubled-cheeked|thickuntroubled-cheeked|thinuntroubled-cheeked"
+    r"|wideuntroubled-cheeked|juttinguntroubled-cheeked|recedinguntroubled-cheeked|prominentuntroubled-cheeked"
+    r"|lanternuntroubled-cheeked|ironuntroubled-cheeked|steeluntroubled-cheeked|slackuntroubled-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -8363,7 +8395,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weaktranquil-cheeked|firmtranquil-cheeked|broadtranquil-cheeked|narrowtranquil-cheeked"
     r"|heavytranquil-cheeked|lighttranquil-cheeked|thicktranquil-cheeked|thintranquil-cheeked"
     r"|widetranquil-cheeked|juttingtranquil-cheeked|recedingtranquil-cheeked|prominenttranquil-cheeked"
-    r"|lanterntranquil-cheeked|irontranquil-cheeked|steeltranquil-cheeked|slacktranquil-cheeked)\s+)?"
+    r"|lanterntranquil-cheeked|irontranquil-cheeked|steeltranquil-cheeked|slacktranquil-cheeked"
+    r"|bigplacid-cheeked|smallplacid-cheeked|longplacid-cheeked|shortplacid-cheeked"
+    r"|squareplacid-cheeked|roundplacid-cheeked|pointedplacid-cheeked|strongplacid-cheeked"
+    r"|weakplacid-cheeked|firmplacid-cheeked|broadplacid-cheeked|narrowplacid-cheeked"
+    r"|heavyplacid-cheeked|lightplacid-cheeked|thickplacid-cheeked|thinplacid-cheeked"
+    r"|wideplacid-cheeked|juttingplacid-cheeked|recedingplacid-cheeked|prominentplacid-cheeked"
+    r"|lanternplacid-cheeked|ironplacid-cheeked|steelplacid-cheeked|slackplacid-cheeked"
+    r"|biguntroubled-cheeked|smalluntroubled-cheeked|longuntroubled-cheeked|shortuntroubled-cheeked"
+    r"|squareuntroubled-cheeked|rounduntroubled-cheeked|pointeduntroubled-cheeked|stronguntroubled-cheeked"
+    r"|weakuntroubled-cheeked|firmuntroubled-cheeked|broaduntroubled-cheeked|narrowuntroubled-cheeked"
+    r"|heavyuntroubled-cheeked|lightuntroubled-cheeked|thickuntroubled-cheeked|thinuntroubled-cheeked"
+    r"|wideuntroubled-cheeked|juttinguntroubled-cheeked|recedinguntroubled-cheeked|prominentuntroubled-cheeked"
+    r"|lanternuntroubled-cheeked|ironuntroubled-cheeked|steeluntroubled-cheeked|slackuntroubled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
