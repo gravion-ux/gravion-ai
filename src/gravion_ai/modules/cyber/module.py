@@ -2573,6 +2573,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigsoothed-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigsoothed-cheeked
 # score with no scale named still records none.
+# The calmed-cheeked and eased-cheeked qualifier forms
+# (bigcalmed-cheeked through slackeased-cheeked, same 24
+# prefixes as the soothed/comforted forms above) state the same band too
+# ("cvss bigcalmed-cheeked score 7.5", "cvss slackeased-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigcalmed-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigcalmed-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -4463,7 +4471,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakcomforted-cheeked|firmcomforted-cheeked|broadcomforted-cheeked|narrowcomforted-cheeked"
     r"|heavycomforted-cheeked|lightcomforted-cheeked|thickcomforted-cheeked|thincomforted-cheeked"
     r"|widecomforted-cheeked|juttingcomforted-cheeked|recedingcomforted-cheeked|prominentcomforted-cheeked"
-    r"|lanterncomforted-cheeked|ironcomforted-cheeked|steelcomforted-cheeked|slackcomforted-cheeked)\s+)?"
+    r"|lanterncomforted-cheeked|ironcomforted-cheeked|steelcomforted-cheeked|slackcomforted-cheeked"
+    r"|bigcalmed-cheeked|smallcalmed-cheeked|longcalmed-cheeked|shortcalmed-cheeked"
+    r"|squarecalmed-cheeked|roundcalmed-cheeked|pointedcalmed-cheeked|strongcalmed-cheeked"
+    r"|weakcalmed-cheeked|firmcalmed-cheeked|broadcalmed-cheeked|narrowcalmed-cheeked"
+    r"|heavycalmed-cheeked|lightcalmed-cheeked|thickcalmed-cheeked|thincalmed-cheeked"
+    r"|widecalmed-cheeked|juttingcalmed-cheeked|recedingcalmed-cheeked|prominentcalmed-cheeked"
+    r"|lanterncalmed-cheeked|ironcalmed-cheeked|steelcalmed-cheeked|slackcalmed-cheeked"
+    r"|bigeased-cheeked|smalleased-cheeked|longeased-cheeked|shorteased-cheeked"
+    r"|squareeased-cheeked|roundeased-cheeked|pointedeased-cheeked|strongeased-cheeked"
+    r"|weakeased-cheeked|firmeased-cheeked|broadeased-cheeked|narroweased-cheeked"
+    r"|heavyeased-cheeked|lighteased-cheeked|thickeased-cheeked|thineased-cheeked"
+    r"|wideeased-cheeked|juttingeased-cheeked|recedingeased-cheeked|prominenteased-cheeked"
+    r"|lanterneased-cheeked|ironeased-cheeked|steeleased-cheeked|slackeased-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -6280,7 +6300,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakcomforted-cheeked|firmcomforted-cheeked|broadcomforted-cheeked|narrowcomforted-cheeked"
     r"|heavycomforted-cheeked|lightcomforted-cheeked|thickcomforted-cheeked|thincomforted-cheeked"
     r"|widecomforted-cheeked|juttingcomforted-cheeked|recedingcomforted-cheeked|prominentcomforted-cheeked"
-    r"|lanterncomforted-cheeked|ironcomforted-cheeked|steelcomforted-cheeked|slackcomforted-cheeked)\s+)?"
+    r"|lanterncomforted-cheeked|ironcomforted-cheeked|steelcomforted-cheeked|slackcomforted-cheeked"
+    r"|bigcalmed-cheeked|smallcalmed-cheeked|longcalmed-cheeked|shortcalmed-cheeked"
+    r"|squarecalmed-cheeked|roundcalmed-cheeked|pointedcalmed-cheeked|strongcalmed-cheeked"
+    r"|weakcalmed-cheeked|firmcalmed-cheeked|broadcalmed-cheeked|narrowcalmed-cheeked"
+    r"|heavycalmed-cheeked|lightcalmed-cheeked|thickcalmed-cheeked|thincalmed-cheeked"
+    r"|widecalmed-cheeked|juttingcalmed-cheeked|recedingcalmed-cheeked|prominentcalmed-cheeked"
+    r"|lanterncalmed-cheeked|ironcalmed-cheeked|steelcalmed-cheeked|slackcalmed-cheeked"
+    r"|bigeased-cheeked|smalleased-cheeked|longeased-cheeked|shorteased-cheeked"
+    r"|squareeased-cheeked|roundeased-cheeked|pointedeased-cheeked|strongeased-cheeked"
+    r"|weakeased-cheeked|firmeased-cheeked|broadeased-cheeked|narroweased-cheeked"
+    r"|heavyeased-cheeked|lighteased-cheeked|thickeased-cheeked|thineased-cheeked"
+    r"|wideeased-cheeked|juttingeased-cheeked|recedingeased-cheeked|prominenteased-cheeked"
+    r"|lanterneased-cheeked|ironeased-cheeked|steeleased-cheeked|slackeased-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -8099,7 +8131,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakcomforted-cheeked|firmcomforted-cheeked|broadcomforted-cheeked|narrowcomforted-cheeked"
     r"|heavycomforted-cheeked|lightcomforted-cheeked|thickcomforted-cheeked|thincomforted-cheeked"
     r"|widecomforted-cheeked|juttingcomforted-cheeked|recedingcomforted-cheeked|prominentcomforted-cheeked"
-    r"|lanterncomforted-cheeked|ironcomforted-cheeked|steelcomforted-cheeked|slackcomforted-cheeked)\s+)?"
+    r"|lanterncomforted-cheeked|ironcomforted-cheeked|steelcomforted-cheeked|slackcomforted-cheeked"
+    r"|bigcalmed-cheeked|smallcalmed-cheeked|longcalmed-cheeked|shortcalmed-cheeked"
+    r"|squarecalmed-cheeked|roundcalmed-cheeked|pointedcalmed-cheeked|strongcalmed-cheeked"
+    r"|weakcalmed-cheeked|firmcalmed-cheeked|broadcalmed-cheeked|narrowcalmed-cheeked"
+    r"|heavycalmed-cheeked|lightcalmed-cheeked|thickcalmed-cheeked|thincalmed-cheeked"
+    r"|widecalmed-cheeked|juttingcalmed-cheeked|recedingcalmed-cheeked|prominentcalmed-cheeked"
+    r"|lanterncalmed-cheeked|ironcalmed-cheeked|steelcalmed-cheeked|slackcalmed-cheeked"
+    r"|bigeased-cheeked|smalleased-cheeked|longeased-cheeked|shorteased-cheeked"
+    r"|squareeased-cheeked|roundeased-cheeked|pointedeased-cheeked|strongeased-cheeked"
+    r"|weakeased-cheeked|firmeased-cheeked|broadeased-cheeked|narroweased-cheeked"
+    r"|heavyeased-cheeked|lighteased-cheeked|thickeased-cheeked|thineased-cheeked"
+    r"|wideeased-cheeked|juttingeased-cheeked|recedingeased-cheeked|prominenteased-cheeked"
+    r"|lanterneased-cheeked|ironeased-cheeked|steeleased-cheeked|slackeased-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
