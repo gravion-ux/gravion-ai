@@ -11,8 +11,8 @@ import html
 import ipaddress
 import os
 import re
-import socket
 import shutil
+import socket
 import subprocess
 import urllib.request
 from pathlib import Path
@@ -51,7 +51,13 @@ class Tools:
         return p.read_text(encoding="utf-8")[:8000]
 
     def file_list(self) -> str:
-        names = sorted(str(p.relative_to(self.sandbox)) for p in self.sandbox.rglob("*") if p.is_file())
+        # Names are reported with forward slashes on every platform, so a
+        # listing means the same thing on Windows as it does elsewhere.
+        names = sorted(
+            p.relative_to(self.sandbox).as_posix()
+            for p in self.sandbox.rglob("*")
+            if p.is_file()
+        )
         return "\n".join(names) if names else "(sandbox khaali hai)"
 
     def list_files(self) -> list[dict]:
@@ -59,7 +65,7 @@ class Tools:
         out = []
         for p in sorted(self.sandbox.rglob("*")):
             if p.is_file():
-                out.append({"name": str(p.relative_to(self.sandbox)),
+                out.append({"name": p.relative_to(self.sandbox).as_posix(),
                             "size": p.stat().st_size})
         return out
 
@@ -81,7 +87,23 @@ class Tools:
         if not parts or parts[0] not in SHELL_ALLOWLIST:
             raise ToolError(f"blocked: '{parts[0] if parts else ''}' allowlist me nahi hai "
                             f"(allowed: {', '.join(sorted(SHELL_ALLOWLIST))})")
-        out = subprocess.run(parts, capture_output=True, text=True, timeout=15, cwd=self.sandbox)
+        # echo and date are answered here instead of through a subprocess:
+        # they are shell builtins or Unix-only programs, so on some machines
+        # there is no executable to run. The answers are the same everywhere.
+        if parts[0] == "echo":
+            return " ".join(parts[1:])[:4000]
+        if parts[0] == "date":
+            from datetime import datetime
+
+            if len(parts) > 1 and parts[1].startswith("+"):
+                return datetime.now().strftime(parts[1][1:])[:4000]
+            return datetime.now().strftime("%a %b %d %H:%M:%S %Y")[:4000]
+        try:
+            out = subprocess.run(parts, check=False, capture_output=True, text=True, timeout=15, cwd=self.sandbox)
+        except FileNotFoundError:
+            raise ToolError(f"command is not installed on this machine: {parts[0]}") from None
+        except subprocess.TimeoutExpired:
+            raise ToolError(f"command timed out after 15 seconds: {parts[0]}") from None
         return (out.stdout or out.stderr).strip()[:4000]
 
     # ---- web fetch (public pages) ----
@@ -105,14 +127,13 @@ class Tools:
         binary = self._find_chromium()
         if not binary:
             raise ToolError("browser binary nahi mila is machine par")
-        import os
         cmd = [binary, "--headless", "--disable-gpu", "--no-sandbox",
                "--virtual-time-budget=8000"]
         proxy = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY")
         if proxy:  # some networks need a proxy for the browser to reach out
             cmd.append(f"--proxy-server={proxy}")
         cmd += ["--dump-dom", url]
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=40)
+        out = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=40)
         text = re.sub(r"(?is)<(script|style).*?</\1>", " ", out.stdout)
         text = re.sub(r"(?s)<[^>]+>", " ", text)
         return html.unescape(re.sub(r"\s+", " ", text)).strip()[:4000]

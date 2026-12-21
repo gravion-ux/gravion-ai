@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Fixed: the agent tools now behave the same on every platform. File
+  listings report forward-slash names everywhere instead of the local
+  path separator, `echo` and `date` are answered by the tool itself
+  instead of through a subprocess (they are shell builtins or Unix-only
+  programs, so some machines have no executable to run), and a missing
+  command or an expired timeout is reported as a clear tool error
+  instead of a raw `FileNotFoundError`.
 - Periodic table of models (`gravion models periodic`): the catalog
   arranged element-style — symbol, atomic number (catalog order),
   atomic mass (counted parameters), group by capability family,
