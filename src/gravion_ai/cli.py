@@ -5,6 +5,9 @@
     gravion doctor                   production-readiness checks
     gravion modules list             the module catalogue
     gravion models list              the Gravion model registry
+    gravion store list|verify|capacity|register|ask
+                                     the local model store, outside this
+                                     repository
     gravion chat "hello"             run the chat module
     gravion support "where is..."    run the support module
     gravion coder "review: ..."      run the coder module
@@ -334,6 +337,79 @@ def cmd_models_periodic(args) -> int:
         print(json.dumps(table.to_dict(), indent=2, sort_keys=True))
         return 0
     print(table.render_text(), end="")
+
+
+def cmd_store(args) -> int:
+    """The local model store: list, verify, capacity, register and ask."""
+    from .local_models import ask_slot, register_slot_in_store, slot_status
+
+    action = args.store_command
+    if action == "register":
+        payload = register_slot_in_store(
+            args.weights_dir,
+            slot=args.slot,
+            store=args.model_store,
+            parameter_count=args.parameter_count,
+            quantization=args.quantization,
+            context_length=args.context_length,
+            display_name=args.display_name,
+            server=tuple(args.server or ()),
+            attribution=args.attribution,
+            model_format=args.format,
+            copy=args.copy,
+        )
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0
+
+    if action == "ask":
+        if not args.slot:
+            raise GravionError("--slot is required when asking a local model")
+        answer = ask_slot(
+            " ".join(args.prompt),
+            slot=args.slot,
+            store=args.model_store,
+            timeout=args.timeout,
+        )
+        print(answer["content"])
+        print(
+            f"[slot={answer['slot']} latency={answer['latency_seconds']}s "
+            f"tokens={answer['tokens']}]",
+            file=sys.stderr,
+        )
+        return 0
+
+    status = slot_status(store=args.model_store, slot=args.slot)
+    if action == "verify":
+        payload = {
+            "action": "verify",
+            "slots": [entry["verification_detail"] for entry in status["slots"]],
+        }
+    elif action == "capacity":
+        payload = {
+            "action": "capacity",
+            "host": status["host"],
+            "slots": [entry["capacity_detail"] for entry in status["slots"]],
+        }
+    else:
+        payload = {
+            "action": "list",
+            "count": status["count"],
+            "slots": [
+                {
+                    "slot": entry["slot"],
+                    "display_name": entry["display_name"],
+                    "format": entry["format"],
+                    "parameter_count": entry["parameter_count"],
+                    "quantization": entry["quantization"],
+                    "context_length": entry["context_length"],
+                    "directory": entry["directory"],
+                    "verification": entry["verification"],
+                    "capacity_verdict": entry["capacity_verdict"],
+                }
+                for entry in status["slots"]
+            ],
+        }
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -748,6 +824,45 @@ def build_parser() -> argparse.ArgumentParser:
         "--json", action="store_true", help="print the table as JSON"
     )
     p_periodic.set_defaults(func=cmd_models_periodic)
+
+    p = sub.add_parser(
+        "store",
+        help="the local model store: installed models outside this repository",
+    )
+    store_sub = p.add_subparsers(dest="store_command", required=True)
+    for action in ("list", "verify", "capacity"):
+        store_cmd = store_sub.add_parser(action)
+        store_cmd.add_argument(
+            "--store",
+            dest="model_store",
+            help="model store directory (default: $GRAVION_MODEL_STORE)",
+        )
+        store_cmd.add_argument("--slot", help="only this slot")
+        store_cmd.set_defaults(func=cmd_store)
+    store_cmd = store_sub.add_parser("register", help="write a manifest for a directory of weights")
+    store_cmd.add_argument("--store", dest="model_store")
+    store_cmd.add_argument("--slot", required=True)
+    store_cmd.add_argument("--weights-dir", required=True)
+    store_cmd.add_argument("--parameter-count", type=int, default=0)
+    store_cmd.add_argument("--quantization", default="")
+    store_cmd.add_argument("--context-length", type=int, default=0)
+    store_cmd.add_argument("--display-name", default="")
+    store_cmd.add_argument("--format", choices=("gguf", "safetensors"), default="gguf")
+    store_cmd.add_argument(
+        "--server",
+        action="append",
+        default=[],
+        help="one part of the server command (repeatable; {model}, {weights_dir}, {host}, {port} are filled in)",
+    )
+    store_cmd.add_argument("--attribution", default="", help="path of the NOTICE file that credits the weights")
+    store_cmd.add_argument("--copy", action="store_true", help="copy the weights into the store")
+    store_cmd.set_defaults(func=cmd_store)
+    store_cmd = store_sub.add_parser("ask", help="ask a locally served model")
+    store_cmd.add_argument("prompt", nargs="+")
+    store_cmd.add_argument("--store", dest="model_store")
+    store_cmd.add_argument("--slot", required=True)
+    store_cmd.add_argument("--timeout", type=float, default=120.0)
+    store_cmd.set_defaults(func=cmd_store)
 
     p = sub.add_parser("chat", help="run the chat module")
     p.add_argument("prompt", nargs="+")
