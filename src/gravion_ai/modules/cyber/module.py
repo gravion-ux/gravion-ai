@@ -2453,6 +2453,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigregenerated-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigregenerated-cheeked
 # score with no scale named still records none.
+# The restored-cheeked and revitalized-cheeked qualifier forms
+# (bigrestored-cheeked through slackrevitalized-cheeked, same 24
+# prefixes as the regenerated/renewed forms above) state the same band too
+# ("cvss bigrestored-cheeked score 7.5", "cvss slackrevitalized-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigrestored-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigrestored-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -4163,7 +4171,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakrenewed-cheeked|firmrenewed-cheeked|broadrenewed-cheeked|narrowrenewed-cheeked"
     r"|heavyrenewed-cheeked|lightrenewed-cheeked|thickrenewed-cheeked|thinrenewed-cheeked"
     r"|widerenewed-cheeked|juttingrenewed-cheeked|recedingrenewed-cheeked|prominentrenewed-cheeked"
-    r"|lanternrenewed-cheeked|ironrenewed-cheeked|steelrenewed-cheeked|slackrenewed-cheeked)\s+)?"
+    r"|lanternrenewed-cheeked|ironrenewed-cheeked|steelrenewed-cheeked|slackrenewed-cheeked"
+    r"|bigrestored-cheeked|smallrestored-cheeked|longrestored-cheeked|shortrestored-cheeked"
+    r"|squarerestored-cheeked|roundrestored-cheeked|pointedrestored-cheeked|strongrestored-cheeked"
+    r"|weakrestored-cheeked|firmrestored-cheeked|broadrestored-cheeked|narrowrestored-cheeked"
+    r"|heavyrestored-cheeked|lightrestored-cheeked|thickrestored-cheeked|thinrestored-cheeked"
+    r"|widerestored-cheeked|juttingrestored-cheeked|recedingrestored-cheeked|prominentrestored-cheeked"
+    r"|lanternrestored-cheeked|ironrestored-cheeked|steelrestored-cheeked|slackrestored-cheeked"
+    r"|bigrevitalized-cheeked|smallrevitalized-cheeked|longrevitalized-cheeked|shortrevitalized-cheeked"
+    r"|squarerevitalized-cheeked|roundrevitalized-cheeked|pointedrevitalized-cheeked|strongrevitalized-cheeked"
+    r"|weakrevitalized-cheeked|firmrevitalized-cheeked|broadrevitalized-cheeked|narrowrevitalized-cheeked"
+    r"|heavyrevitalized-cheeked|lightrevitalized-cheeked|thickrevitalized-cheeked|thinrevitalized-cheeked"
+    r"|widerevitalized-cheeked|juttingrevitalized-cheeked|recedingrevitalized-cheeked|prominentrevitalized-cheeked"
+    r"|lanternrevitalized-cheeked|ironrevitalized-cheeked|steelrevitalized-cheeked|slackrevitalized-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -5800,7 +5820,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakrenewed-cheeked|firmrenewed-cheeked|broadrenewed-cheeked|narrowrenewed-cheeked"
     r"|heavyrenewed-cheeked|lightrenewed-cheeked|thickrenewed-cheeked|thinrenewed-cheeked"
     r"|widerenewed-cheeked|juttingrenewed-cheeked|recedingrenewed-cheeked|prominentrenewed-cheeked"
-    r"|lanternrenewed-cheeked|ironrenewed-cheeked|steelrenewed-cheeked|slackrenewed-cheeked)\s+)?"
+    r"|lanternrenewed-cheeked|ironrenewed-cheeked|steelrenewed-cheeked|slackrenewed-cheeked"
+    r"|bigrestored-cheeked|smallrestored-cheeked|longrestored-cheeked|shortrestored-cheeked"
+    r"|squarerestored-cheeked|roundrestored-cheeked|pointedrestored-cheeked|strongrestored-cheeked"
+    r"|weakrestored-cheeked|firmrestored-cheeked|broadrestored-cheeked|narrowrestored-cheeked"
+    r"|heavyrestored-cheeked|lightrestored-cheeked|thickrestored-cheeked|thinrestored-cheeked"
+    r"|widerestored-cheeked|juttingrestored-cheeked|recedingrestored-cheeked|prominentrestored-cheeked"
+    r"|lanternrestored-cheeked|ironrestored-cheeked|steelrestored-cheeked|slackrestored-cheeked"
+    r"|bigrevitalized-cheeked|smallrevitalized-cheeked|longrevitalized-cheeked|shortrevitalized-cheeked"
+    r"|squarerevitalized-cheeked|roundrevitalized-cheeked|pointedrevitalized-cheeked|strongrevitalized-cheeked"
+    r"|weakrevitalized-cheeked|firmrevitalized-cheeked|broadrevitalized-cheeked|narrowrevitalized-cheeked"
+    r"|heavyrevitalized-cheeked|lightrevitalized-cheeked|thickrevitalized-cheeked|thinrevitalized-cheeked"
+    r"|widerevitalized-cheeked|juttingrevitalized-cheeked|recedingrevitalized-cheeked|prominentrevitalized-cheeked"
+    r"|lanternrevitalized-cheeked|ironrevitalized-cheeked|steelrevitalized-cheeked|slackrevitalized-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -7439,7 +7471,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakrenewed-cheeked|firmrenewed-cheeked|broadrenewed-cheeked|narrowrenewed-cheeked"
     r"|heavyrenewed-cheeked|lightrenewed-cheeked|thickrenewed-cheeked|thinrenewed-cheeked"
     r"|widerenewed-cheeked|juttingrenewed-cheeked|recedingrenewed-cheeked|prominentrenewed-cheeked"
-    r"|lanternrenewed-cheeked|ironrenewed-cheeked|steelrenewed-cheeked|slackrenewed-cheeked)\s+)?"
+    r"|lanternrenewed-cheeked|ironrenewed-cheeked|steelrenewed-cheeked|slackrenewed-cheeked"
+    r"|bigrestored-cheeked|smallrestored-cheeked|longrestored-cheeked|shortrestored-cheeked"
+    r"|squarerestored-cheeked|roundrestored-cheeked|pointedrestored-cheeked|strongrestored-cheeked"
+    r"|weakrestored-cheeked|firmrestored-cheeked|broadrestored-cheeked|narrowrestored-cheeked"
+    r"|heavyrestored-cheeked|lightrestored-cheeked|thickrestored-cheeked|thinrestored-cheeked"
+    r"|widerestored-cheeked|juttingrestored-cheeked|recedingrestored-cheeked|prominentrestored-cheeked"
+    r"|lanternrestored-cheeked|ironrestored-cheeked|steelrestored-cheeked|slackrestored-cheeked"
+    r"|bigrevitalized-cheeked|smallrevitalized-cheeked|longrevitalized-cheeked|shortrevitalized-cheeked"
+    r"|squarerevitalized-cheeked|roundrevitalized-cheeked|pointedrevitalized-cheeked|strongrevitalized-cheeked"
+    r"|weakrevitalized-cheeked|firmrevitalized-cheeked|broadrevitalized-cheeked|narrowrevitalized-cheeked"
+    r"|heavyrevitalized-cheeked|lightrevitalized-cheeked|thickrevitalized-cheeked|thinrevitalized-cheeked"
+    r"|widerevitalized-cheeked|juttingrevitalized-cheeked|recedingrevitalized-cheeked|prominentrevitalized-cheeked"
+    r"|lanternrevitalized-cheeked|ironrevitalized-cheeked|steelrevitalized-cheeked|slackrevitalized-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
