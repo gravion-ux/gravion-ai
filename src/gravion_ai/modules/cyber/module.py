@@ -2501,6 +2501,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigrecharged-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigrecharged-cheeked
 # score with no scale named still records none.
+# The replenished-cheeked and refueled-cheeked qualifier forms
+# (bigreplenished-cheeked through slackrefueled-cheeked, same 24
+# prefixes as the recharged/reinspired forms above) state the same band too
+# ("cvss bigreplenished-cheeked score 7.5", "cvss slackrefueled-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigreplenished-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigreplenished-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -4283,7 +4291,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakreinspired-cheeked|firmreinspired-cheeked|broadreinspired-cheeked|narrowreinspired-cheeked"
     r"|heavyreinspired-cheeked|lightreinspired-cheeked|thickreinspired-cheeked|thinreinspired-cheeked"
     r"|widereinspired-cheeked|juttingreinspired-cheeked|recedingreinspired-cheeked|prominentreinspired-cheeked"
-    r"|lanternreinspired-cheeked|ironreinspired-cheeked|steelreinspired-cheeked|slackreinspired-cheeked)\s+)?"
+    r"|lanternreinspired-cheeked|ironreinspired-cheeked|steelreinspired-cheeked|slackreinspired-cheeked"
+    r"|bigreplenished-cheeked|smallreplenished-cheeked|longreplenished-cheeked|shortreplenished-cheeked"
+    r"|squarereplenished-cheeked|roundreplenished-cheeked|pointedreplenished-cheeked|strongreplenished-cheeked"
+    r"|weakreplenished-cheeked|firmreplenished-cheeked|broadreplenished-cheeked|narrowreplenished-cheeked"
+    r"|heavyreplenished-cheeked|lightreplenished-cheeked|thickreplenished-cheeked|thinreplenished-cheeked"
+    r"|widereplenished-cheeked|juttingreplenished-cheeked|recedingreplenished-cheeked|prominentreplenished-cheeked"
+    r"|lanternreplenished-cheeked|ironreplenished-cheeked|steelreplenished-cheeked|slackreplenished-cheeked"
+    r"|bigrefueled-cheeked|smallrefueled-cheeked|longrefueled-cheeked|shortrefueled-cheeked"
+    r"|squarerefueled-cheeked|roundrefueled-cheeked|pointedrefueled-cheeked|strongrefueled-cheeked"
+    r"|weakrefueled-cheeked|firmrefueled-cheeked|broadrefueled-cheeked|narrowrefueled-cheeked"
+    r"|heavyrefueled-cheeked|lightrefueled-cheeked|thickrefueled-cheeked|thinrefueled-cheeked"
+    r"|widerefueled-cheeked|juttingrefueled-cheeked|recedingrefueled-cheeked|prominentrefueled-cheeked"
+    r"|lanternrefueled-cheeked|ironrefueled-cheeked|steelrefueled-cheeked|slackrefueled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -5992,7 +6012,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakreinspired-cheeked|firmreinspired-cheeked|broadreinspired-cheeked|narrowreinspired-cheeked"
     r"|heavyreinspired-cheeked|lightreinspired-cheeked|thickreinspired-cheeked|thinreinspired-cheeked"
     r"|widereinspired-cheeked|juttingreinspired-cheeked|recedingreinspired-cheeked|prominentreinspired-cheeked"
-    r"|lanternreinspired-cheeked|ironreinspired-cheeked|steelreinspired-cheeked|slackreinspired-cheeked)\s+)?"
+    r"|lanternreinspired-cheeked|ironreinspired-cheeked|steelreinspired-cheeked|slackreinspired-cheeked"
+    r"|bigreplenished-cheeked|smallreplenished-cheeked|longreplenished-cheeked|shortreplenished-cheeked"
+    r"|squarereplenished-cheeked|roundreplenished-cheeked|pointedreplenished-cheeked|strongreplenished-cheeked"
+    r"|weakreplenished-cheeked|firmreplenished-cheeked|broadreplenished-cheeked|narrowreplenished-cheeked"
+    r"|heavyreplenished-cheeked|lightreplenished-cheeked|thickreplenished-cheeked|thinreplenished-cheeked"
+    r"|widereplenished-cheeked|juttingreplenished-cheeked|recedingreplenished-cheeked|prominentreplenished-cheeked"
+    r"|lanternreplenished-cheeked|ironreplenished-cheeked|steelreplenished-cheeked|slackreplenished-cheeked"
+    r"|bigrefueled-cheeked|smallrefueled-cheeked|longrefueled-cheeked|shortrefueled-cheeked"
+    r"|squarerefueled-cheeked|roundrefueled-cheeked|pointedrefueled-cheeked|strongrefueled-cheeked"
+    r"|weakrefueled-cheeked|firmrefueled-cheeked|broadrefueled-cheeked|narrowrefueled-cheeked"
+    r"|heavyrefueled-cheeked|lightrefueled-cheeked|thickrefueled-cheeked|thinrefueled-cheeked"
+    r"|widerefueled-cheeked|juttingrefueled-cheeked|recedingrefueled-cheeked|prominentrefueled-cheeked"
+    r"|lanternrefueled-cheeked|ironrefueled-cheeked|steelrefueled-cheeked|slackrefueled-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -7703,7 +7735,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakreinspired-cheeked|firmreinspired-cheeked|broadreinspired-cheeked|narrowreinspired-cheeked"
     r"|heavyreinspired-cheeked|lightreinspired-cheeked|thickreinspired-cheeked|thinreinspired-cheeked"
     r"|widereinspired-cheeked|juttingreinspired-cheeked|recedingreinspired-cheeked|prominentreinspired-cheeked"
-    r"|lanternreinspired-cheeked|ironreinspired-cheeked|steelreinspired-cheeked|slackreinspired-cheeked)\s+)?"
+    r"|lanternreinspired-cheeked|ironreinspired-cheeked|steelreinspired-cheeked|slackreinspired-cheeked"
+    r"|bigreplenished-cheeked|smallreplenished-cheeked|longreplenished-cheeked|shortreplenished-cheeked"
+    r"|squarereplenished-cheeked|roundreplenished-cheeked|pointedreplenished-cheeked|strongreplenished-cheeked"
+    r"|weakreplenished-cheeked|firmreplenished-cheeked|broadreplenished-cheeked|narrowreplenished-cheeked"
+    r"|heavyreplenished-cheeked|lightreplenished-cheeked|thickreplenished-cheeked|thinreplenished-cheeked"
+    r"|widereplenished-cheeked|juttingreplenished-cheeked|recedingreplenished-cheeked|prominentreplenished-cheeked"
+    r"|lanternreplenished-cheeked|ironreplenished-cheeked|steelreplenished-cheeked|slackreplenished-cheeked"
+    r"|bigrefueled-cheeked|smallrefueled-cheeked|longrefueled-cheeked|shortrefueled-cheeked"
+    r"|squarerefueled-cheeked|roundrefueled-cheeked|pointedrefueled-cheeked|strongrefueled-cheeked"
+    r"|weakrefueled-cheeked|firmrefueled-cheeked|broadrefueled-cheeked|narrowrefueled-cheeked"
+    r"|heavyrefueled-cheeked|lightrefueled-cheeked|thickrefueled-cheeked|thinrefueled-cheeked"
+    r"|widerefueled-cheeked|juttingrefueled-cheeked|recedingrefueled-cheeked|prominentrefueled-cheeked"
+    r"|lanternrefueled-cheeked|ironrefueled-cheeked|steelrefueled-cheeked|slackrefueled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
