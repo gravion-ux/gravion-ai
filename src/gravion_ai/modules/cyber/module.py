@@ -2549,6 +2549,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigmended-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigmended-cheeked
 # score with no scale named still records none.
+# The healed-cheeked and cured-cheeked qualifier forms
+# (bighealed-cheeked through slackcured-cheeked, same 24
+# prefixes as the mended/patched forms above) state the same band too
+# ("cvss bighealed-cheeked score 7.5", "cvss slackcured-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bighealed-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bighealed-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -4403,7 +4411,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakpatched-cheeked|firmpatched-cheeked|broadpatched-cheeked|narrowpatched-cheeked"
     r"|heavypatched-cheeked|lightpatched-cheeked|thickpatched-cheeked|thinpatched-cheeked"
     r"|widepatched-cheeked|juttingpatched-cheeked|recedingpatched-cheeked|prominentpatched-cheeked"
-    r"|lanternpatched-cheeked|ironpatched-cheeked|steelpatched-cheeked|slackpatched-cheeked)\s+)?"
+    r"|lanternpatched-cheeked|ironpatched-cheeked|steelpatched-cheeked|slackpatched-cheeked"
+    r"|bighealed-cheeked|smallhealed-cheeked|longhealed-cheeked|shorthealed-cheeked"
+    r"|squarehealed-cheeked|roundhealed-cheeked|pointedhealed-cheeked|stronghealed-cheeked"
+    r"|weakhealed-cheeked|firmhealed-cheeked|broadhealed-cheeked|narrowhealed-cheeked"
+    r"|heavyhealed-cheeked|lighthealed-cheeked|thickhealed-cheeked|thinhealed-cheeked"
+    r"|widehealed-cheeked|juttinghealed-cheeked|recedinghealed-cheeked|prominenthealed-cheeked"
+    r"|lanternhealed-cheeked|ironhealed-cheeked|steelhealed-cheeked|slackhealed-cheeked"
+    r"|bigcured-cheeked|smallcured-cheeked|longcured-cheeked|shortcured-cheeked"
+    r"|squarecured-cheeked|roundcured-cheeked|pointedcured-cheeked|strongcured-cheeked"
+    r"|weakcured-cheeked|firmcured-cheeked|broadcured-cheeked|narrowcured-cheeked"
+    r"|heavycured-cheeked|lightcured-cheeked|thickcured-cheeked|thincured-cheeked"
+    r"|widecured-cheeked|juttingcured-cheeked|recedingcured-cheeked|prominentcured-cheeked"
+    r"|lanterncured-cheeked|ironcured-cheeked|steelcured-cheeked|slackcured-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -6184,7 +6204,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakpatched-cheeked|firmpatched-cheeked|broadpatched-cheeked|narrowpatched-cheeked"
     r"|heavypatched-cheeked|lightpatched-cheeked|thickpatched-cheeked|thinpatched-cheeked"
     r"|widepatched-cheeked|juttingpatched-cheeked|recedingpatched-cheeked|prominentpatched-cheeked"
-    r"|lanternpatched-cheeked|ironpatched-cheeked|steelpatched-cheeked|slackpatched-cheeked)\s+)?"
+    r"|lanternpatched-cheeked|ironpatched-cheeked|steelpatched-cheeked|slackpatched-cheeked"
+    r"|bighealed-cheeked|smallhealed-cheeked|longhealed-cheeked|shorthealed-cheeked"
+    r"|squarehealed-cheeked|roundhealed-cheeked|pointedhealed-cheeked|stronghealed-cheeked"
+    r"|weakhealed-cheeked|firmhealed-cheeked|broadhealed-cheeked|narrowhealed-cheeked"
+    r"|heavyhealed-cheeked|lighthealed-cheeked|thickhealed-cheeked|thinhealed-cheeked"
+    r"|widehealed-cheeked|juttinghealed-cheeked|recedinghealed-cheeked|prominenthealed-cheeked"
+    r"|lanternhealed-cheeked|ironhealed-cheeked|steelhealed-cheeked|slackhealed-cheeked"
+    r"|bigcured-cheeked|smallcured-cheeked|longcured-cheeked|shortcured-cheeked"
+    r"|squarecured-cheeked|roundcured-cheeked|pointedcured-cheeked|strongcured-cheeked"
+    r"|weakcured-cheeked|firmcured-cheeked|broadcured-cheeked|narrowcured-cheeked"
+    r"|heavycured-cheeked|lightcured-cheeked|thickcured-cheeked|thincured-cheeked"
+    r"|widecured-cheeked|juttingcured-cheeked|recedingcured-cheeked|prominentcured-cheeked"
+    r"|lanterncured-cheeked|ironcured-cheeked|steelcured-cheeked|slackcured-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -7967,7 +7999,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakpatched-cheeked|firmpatched-cheeked|broadpatched-cheeked|narrowpatched-cheeked"
     r"|heavypatched-cheeked|lightpatched-cheeked|thickpatched-cheeked|thinpatched-cheeked"
     r"|widepatched-cheeked|juttingpatched-cheeked|recedingpatched-cheeked|prominentpatched-cheeked"
-    r"|lanternpatched-cheeked|ironpatched-cheeked|steelpatched-cheeked|slackpatched-cheeked)\s+)?"
+    r"|lanternpatched-cheeked|ironpatched-cheeked|steelpatched-cheeked|slackpatched-cheeked"
+    r"|bighealed-cheeked|smallhealed-cheeked|longhealed-cheeked|shorthealed-cheeked"
+    r"|squarehealed-cheeked|roundhealed-cheeked|pointedhealed-cheeked|stronghealed-cheeked"
+    r"|weakhealed-cheeked|firmhealed-cheeked|broadhealed-cheeked|narrowhealed-cheeked"
+    r"|heavyhealed-cheeked|lighthealed-cheeked|thickhealed-cheeked|thinhealed-cheeked"
+    r"|widehealed-cheeked|juttinghealed-cheeked|recedinghealed-cheeked|prominenthealed-cheeked"
+    r"|lanternhealed-cheeked|ironhealed-cheeked|steelhealed-cheeked|slackhealed-cheeked"
+    r"|bigcured-cheeked|smallcured-cheeked|longcured-cheeked|shortcured-cheeked"
+    r"|squarecured-cheeked|roundcured-cheeked|pointedcured-cheeked|strongcured-cheeked"
+    r"|weakcured-cheeked|firmcured-cheeked|broadcured-cheeked|narrowcured-cheeked"
+    r"|heavycured-cheeked|lightcured-cheeked|thickcured-cheeked|thincured-cheeked"
+    r"|widecured-cheeked|juttingcured-cheeked|recedingcured-cheeked|prominentcured-cheeked"
+    r"|lanterncured-cheeked|ironcured-cheeked|steelcured-cheeked|slackcured-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
