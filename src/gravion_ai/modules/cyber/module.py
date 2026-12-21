@@ -2421,6 +2421,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigreawakening-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigreawakening-cheeked
 # score with no scale named still records none.
+# The resurrecting-cheeked and reborn-cheeked qualifier forms
+# (bigresurrecting-cheeked through slackreborn-cheeked, same 24
+# prefixes as the reawakening/resuscitating forms above) state the same band too
+# ("cvss bigresurrecting-cheeked score 7.5", "cvss slackreborn-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigresurrecting-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigresurrecting-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -4083,7 +4091,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakresuscitating-cheeked|firmresuscitating-cheeked|broadresuscitating-cheeked|narrowresuscitating-cheeked"
     r"|heavyresuscitating-cheeked|lightresuscitating-cheeked|thickresuscitating-cheeked|thinresuscitating-cheeked"
     r"|wideresuscitating-cheeked|juttingresuscitating-cheeked|recedingresuscitating-cheeked|prominentresuscitating-cheeked"
-    r"|lanternresuscitating-cheeked|ironresuscitating-cheeked|steelresuscitating-cheeked|slackresuscitating-cheeked)\s+)?"
+    r"|lanternresuscitating-cheeked|ironresuscitating-cheeked|steelresuscitating-cheeked|slackresuscitating-cheeked"
+    r"|bigresurrecting-cheeked|smallresurrecting-cheeked|longresurrecting-cheeked|shortresurrecting-cheeked"
+    r"|squareresurrecting-cheeked|roundresurrecting-cheeked|pointedresurrecting-cheeked|strongresurrecting-cheeked"
+    r"|weakresurrecting-cheeked|firmresurrecting-cheeked|broadresurrecting-cheeked|narrowresurrecting-cheeked"
+    r"|heavyresurrecting-cheeked|lightresurrecting-cheeked|thickresurrecting-cheeked|thinresurrecting-cheeked"
+    r"|wideresurrecting-cheeked|juttingresurrecting-cheeked|recedingresurrecting-cheeked|prominentresurrecting-cheeked"
+    r"|lanternresurrecting-cheeked|ironresurrecting-cheeked|steelresurrecting-cheeked|slackresurrecting-cheeked"
+    r"|bigreborn-cheeked|smallreborn-cheeked|longreborn-cheeked|shortreborn-cheeked"
+    r"|squarereborn-cheeked|roundreborn-cheeked|pointedreborn-cheeked|strongreborn-cheeked"
+    r"|weakreborn-cheeked|firmreborn-cheeked|broadreborn-cheeked|narrowreborn-cheeked"
+    r"|heavyreborn-cheeked|lightreborn-cheeked|thickreborn-cheeked|thinreborn-cheeked"
+    r"|widereborn-cheeked|juttingreborn-cheeked|recedingreborn-cheeked|prominentreborn-cheeked"
+    r"|lanternreborn-cheeked|ironreborn-cheeked|steelreborn-cheeked|slackreborn-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -5672,7 +5692,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakresuscitating-cheeked|firmresuscitating-cheeked|broadresuscitating-cheeked|narrowresuscitating-cheeked"
     r"|heavyresuscitating-cheeked|lightresuscitating-cheeked|thickresuscitating-cheeked|thinresuscitating-cheeked"
     r"|wideresuscitating-cheeked|juttingresuscitating-cheeked|recedingresuscitating-cheeked|prominentresuscitating-cheeked"
-    r"|lanternresuscitating-cheeked|ironresuscitating-cheeked|steelresuscitating-cheeked|slackresuscitating-cheeked)\s+)?"
+    r"|lanternresuscitating-cheeked|ironresuscitating-cheeked|steelresuscitating-cheeked|slackresuscitating-cheeked"
+    r"|bigresurrecting-cheeked|smallresurrecting-cheeked|longresurrecting-cheeked|shortresurrecting-cheeked"
+    r"|squareresurrecting-cheeked|roundresurrecting-cheeked|pointedresurrecting-cheeked|strongresurrecting-cheeked"
+    r"|weakresurrecting-cheeked|firmresurrecting-cheeked|broadresurrecting-cheeked|narrowresurrecting-cheeked"
+    r"|heavyresurrecting-cheeked|lightresurrecting-cheeked|thickresurrecting-cheeked|thinresurrecting-cheeked"
+    r"|wideresurrecting-cheeked|juttingresurrecting-cheeked|recedingresurrecting-cheeked|prominentresurrecting-cheeked"
+    r"|lanternresurrecting-cheeked|ironresurrecting-cheeked|steelresurrecting-cheeked|slackresurrecting-cheeked"
+    r"|bigreborn-cheeked|smallreborn-cheeked|longreborn-cheeked|shortreborn-cheeked"
+    r"|squarereborn-cheeked|roundreborn-cheeked|pointedreborn-cheeked|strongreborn-cheeked"
+    r"|weakreborn-cheeked|firmreborn-cheeked|broadreborn-cheeked|narrowreborn-cheeked"
+    r"|heavyreborn-cheeked|lightreborn-cheeked|thickreborn-cheeked|thinreborn-cheeked"
+    r"|widereborn-cheeked|juttingreborn-cheeked|recedingreborn-cheeked|prominentreborn-cheeked"
+    r"|lanternreborn-cheeked|ironreborn-cheeked|steelreborn-cheeked|slackreborn-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -7263,7 +7295,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakresuscitating-cheeked|firmresuscitating-cheeked|broadresuscitating-cheeked|narrowresuscitating-cheeked"
     r"|heavyresuscitating-cheeked|lightresuscitating-cheeked|thickresuscitating-cheeked|thinresuscitating-cheeked"
     r"|wideresuscitating-cheeked|juttingresuscitating-cheeked|recedingresuscitating-cheeked|prominentresuscitating-cheeked"
-    r"|lanternresuscitating-cheeked|ironresuscitating-cheeked|steelresuscitating-cheeked|slackresuscitating-cheeked)\s+)?"
+    r"|lanternresuscitating-cheeked|ironresuscitating-cheeked|steelresuscitating-cheeked|slackresuscitating-cheeked"
+    r"|bigresurrecting-cheeked|smallresurrecting-cheeked|longresurrecting-cheeked|shortresurrecting-cheeked"
+    r"|squareresurrecting-cheeked|roundresurrecting-cheeked|pointedresurrecting-cheeked|strongresurrecting-cheeked"
+    r"|weakresurrecting-cheeked|firmresurrecting-cheeked|broadresurrecting-cheeked|narrowresurrecting-cheeked"
+    r"|heavyresurrecting-cheeked|lightresurrecting-cheeked|thickresurrecting-cheeked|thinresurrecting-cheeked"
+    r"|wideresurrecting-cheeked|juttingresurrecting-cheeked|recedingresurrecting-cheeked|prominentresurrecting-cheeked"
+    r"|lanternresurrecting-cheeked|ironresurrecting-cheeked|steelresurrecting-cheeked|slackresurrecting-cheeked"
+    r"|bigreborn-cheeked|smallreborn-cheeked|longreborn-cheeked|shortreborn-cheeked"
+    r"|squarereborn-cheeked|roundreborn-cheeked|pointedreborn-cheeked|strongreborn-cheeked"
+    r"|weakreborn-cheeked|firmreborn-cheeked|broadreborn-cheeked|narrowreborn-cheeked"
+    r"|heavyreborn-cheeked|lightreborn-cheeked|thickreborn-cheeked|thinreborn-cheeked"
+    r"|widereborn-cheeked|juttingreborn-cheeked|recedingreborn-cheeked|prominentreborn-cheeked"
+    r"|lanternreborn-cheeked|ironreborn-cheeked|steelreborn-cheeked|slackreborn-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
