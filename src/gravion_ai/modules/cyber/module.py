@@ -2645,6 +2645,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigquiet-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigquiet-cheeked
 # score with no scale named still records none.
+# The hushed-cheeked and silent-cheeked qualifier forms
+# (bighushed-cheeked through slacksilent-cheeked, same 24
+# prefixes as the hushed/silent forms above) state the same band too
+# ("cvss bighushed-cheeked score 7.5", "cvss slacksilent-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bighushed-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bighushed-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -4643,7 +4651,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstill-cheeked|firmstill-cheeked|broadstill-cheeked|narrowstill-cheeked"
     r"|heavystill-cheeked|lightstill-cheeked|thickstill-cheeked|thinstill-cheeked"
     r"|widestill-cheeked|juttingstill-cheeked|recedingstill-cheeked|prominentstill-cheeked"
-    r"|lanternstill-cheeked|ironstill-cheeked|steelstill-cheeked|slackstill-cheeked)\s+)?"
+    r"|lanternstill-cheeked|ironstill-cheeked|steelstill-cheeked|slackstill-cheeked"
+    r"|bighushed-cheeked|smallhushed-cheeked|longhushed-cheeked|shorthushed-cheeked"
+    r"|squarehushed-cheeked|roundhushed-cheeked|pointedhushed-cheeked|stronghushed-cheeked"
+    r"|weakhushed-cheeked|firmhushed-cheeked|broadhushed-cheeked|narrowhushed-cheeked"
+    r"|heavyhushed-cheeked|lighthushed-cheeked|thickhushed-cheeked|thinhushed-cheeked"
+    r"|widehushed-cheeked|juttinghushed-cheeked|recedinghushed-cheeked|prominenthushed-cheeked"
+    r"|lanternhushed-cheeked|ironhushed-cheeked|steelhushed-cheeked|slackhushed-cheeked"
+    r"|bigsilent-cheeked|smallsilent-cheeked|longsilent-cheeked|shortsilent-cheeked"
+    r"|squaresilent-cheeked|roundsilent-cheeked|pointedsilent-cheeked|strongsilent-cheeked"
+    r"|weaksilent-cheeked|firmsilent-cheeked|broadsilent-cheeked|narrowsilent-cheeked"
+    r"|heavysilent-cheeked|lightsilent-cheeked|thicksilent-cheeked|thinsilent-cheeked"
+    r"|widesilent-cheeked|juttingsilent-cheeked|recedingsilent-cheeked|prominentsilent-cheeked"
+    r"|lanternsilent-cheeked|ironsilent-cheeked|steelsilent-cheeked|slacksilent-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -6568,7 +6588,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstill-cheeked|firmstill-cheeked|broadstill-cheeked|narrowstill-cheeked"
     r"|heavystill-cheeked|lightstill-cheeked|thickstill-cheeked|thinstill-cheeked"
     r"|widestill-cheeked|juttingstill-cheeked|recedingstill-cheeked|prominentstill-cheeked"
-    r"|lanternstill-cheeked|ironstill-cheeked|steelstill-cheeked|slackstill-cheeked)\s+)?"
+    r"|lanternstill-cheeked|ironstill-cheeked|steelstill-cheeked|slackstill-cheeked"
+    r"|bighushed-cheeked|smallhushed-cheeked|longhushed-cheeked|shorthushed-cheeked"
+    r"|squarehushed-cheeked|roundhushed-cheeked|pointedhushed-cheeked|stronghushed-cheeked"
+    r"|weakhushed-cheeked|firmhushed-cheeked|broadhushed-cheeked|narrowhushed-cheeked"
+    r"|heavyhushed-cheeked|lighthushed-cheeked|thickhushed-cheeked|thinhushed-cheeked"
+    r"|widehushed-cheeked|juttinghushed-cheeked|recedinghushed-cheeked|prominenthushed-cheeked"
+    r"|lanternhushed-cheeked|ironhushed-cheeked|steelhushed-cheeked|slackhushed-cheeked"
+    r"|bigsilent-cheeked|smallsilent-cheeked|longsilent-cheeked|shortsilent-cheeked"
+    r"|squaresilent-cheeked|roundsilent-cheeked|pointedsilent-cheeked|strongsilent-cheeked"
+    r"|weaksilent-cheeked|firmsilent-cheeked|broadsilent-cheeked|narrowsilent-cheeked"
+    r"|heavysilent-cheeked|lightsilent-cheeked|thicksilent-cheeked|thinsilent-cheeked"
+    r"|widesilent-cheeked|juttingsilent-cheeked|recedingsilent-cheeked|prominentsilent-cheeked"
+    r"|lanternsilent-cheeked|ironsilent-cheeked|steelsilent-cheeked|slacksilent-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -8495,7 +8527,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakstill-cheeked|firmstill-cheeked|broadstill-cheeked|narrowstill-cheeked"
     r"|heavystill-cheeked|lightstill-cheeked|thickstill-cheeked|thinstill-cheeked"
     r"|widestill-cheeked|juttingstill-cheeked|recedingstill-cheeked|prominentstill-cheeked"
-    r"|lanternstill-cheeked|ironstill-cheeked|steelstill-cheeked|slackstill-cheeked)\s+)?"
+    r"|lanternstill-cheeked|ironstill-cheeked|steelstill-cheeked|slackstill-cheeked"
+    r"|bighushed-cheeked|smallhushed-cheeked|longhushed-cheeked|shorthushed-cheeked"
+    r"|squarehushed-cheeked|roundhushed-cheeked|pointedhushed-cheeked|stronghushed-cheeked"
+    r"|weakhushed-cheeked|firmhushed-cheeked|broadhushed-cheeked|narrowhushed-cheeked"
+    r"|heavyhushed-cheeked|lighthushed-cheeked|thickhushed-cheeked|thinhushed-cheeked"
+    r"|widehushed-cheeked|juttinghushed-cheeked|recedinghushed-cheeked|prominenthushed-cheeked"
+    r"|lanternhushed-cheeked|ironhushed-cheeked|steelhushed-cheeked|slackhushed-cheeked"
+    r"|bigsilent-cheeked|smallsilent-cheeked|longsilent-cheeked|shortsilent-cheeked"
+    r"|squaresilent-cheeked|roundsilent-cheeked|pointedsilent-cheeked|strongsilent-cheeked"
+    r"|weaksilent-cheeked|firmsilent-cheeked|broadsilent-cheeked|narrowsilent-cheeked"
+    r"|heavysilent-cheeked|lightsilent-cheeked|thicksilent-cheeked|thinsilent-cheeked"
+    r"|widesilent-cheeked|juttingsilent-cheeked|recedingsilent-cheeked|prominentsilent-cheeked"
+    r"|lanternsilent-cheeked|ironsilent-cheeked|steelsilent-cheeked|slacksilent-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
