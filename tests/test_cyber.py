@@ -23802,3 +23802,66 @@ def test_cvss_grousing_muttering_cheeked_score_forms_state_severity():
     assert parse_severity("biggrousing-cheeked score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_complaining_lamenting_cheeked_score_forms_state_severity():
+    assert parse_severity("cvss bigcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squarecomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavycomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thincomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widecomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanterncomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss biglamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smalllamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squarelamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss stronglamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weaklamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavylamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thicklamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widelamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttinglamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedinglamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steellamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slacklamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 bigcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 smallcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 longcomplaining-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 biglamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 smalllamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 longlamenting-cheeked score 7.5") == "high"
+    assert parse_severity("cvss bigcomplaining-cheeked score of 11") is None
+    assert parse_severity("the cvss bigcomplaining-cheeked score is documented") is None
+    assert parse_severity("cvss biglamenting-cheeked score of 11") is None
+    assert parse_severity("bigcomplaining-cheeked score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
