@@ -2775,6 +2775,13 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # score: 9.1"): those recorded none, and with a version stated first
 # ("cvss 3.1 biggroaning-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare biggroaning-cheeked
+# The sobbing-cheeked and weeping-cheeked qualifier forms
+# (bigsobbing-cheeked through slackweeping-cheeked, same 24
+# prefixes as the groaning/moaning forms above) state the same band too
+# ("cvss bigsobbing-cheeked score 7.5", "cvss slackweeping-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigsobbing-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigsobbing-cheeked
 # score with no scale named still records none.
 # score with no scale named still records none.
 # score with no scale named still records none.
@@ -4982,7 +4989,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmoaning-cheeked|firmmoaning-cheeked|broadmoaning-cheeked|narrowmoaning-cheeked"
     r"|heavymoaning-cheeked|lightmoaning-cheeked|thickmoaning-cheeked|thinmoaning-cheeked"
     r"|widemoaning-cheeked|juttingmoaning-cheeked|recedingmoaning-cheeked|prominentmoaning-cheeked"
-    r"|lanternmoaning-cheeked|ironmoaning-cheeked|steelmoaning-cheeked|slackmoaning-cheeked)\s+)?"
+    r"|lanternmoaning-cheeked|ironmoaning-cheeked|steelmoaning-cheeked|slackmoaning-cheeked"
+    r"|bigsobbing-cheeked|smallsobbing-cheeked|longsobbing-cheeked|shortsobbing-cheeked"
+    r"|squaresobbing-cheeked|roundsobbing-cheeked|pointedsobbing-cheeked|strongsobbing-cheeked"
+    r"|weaksobbing-cheeked|firmsobbing-cheeked|broadsobbing-cheeked|narrowsobbing-cheeked"
+    r"|heavysobbing-cheeked|lightsobbing-cheeked|thicksobbing-cheeked|thinsobbing-cheeked"
+    r"|widesobbing-cheeked|juttingsobbing-cheeked|recedingsobbing-cheeked|prominentsobbing-cheeked"
+    r"|lanternsobbing-cheeked|ironsobbing-cheeked|steelsobbing-cheeked|slacksobbing-cheeked"
+    r"|bigweeping-cheeked|smallweeping-cheeked|longweeping-cheeked|shortweeping-cheeked"
+    r"|squareweeping-cheeked|roundweeping-cheeked|pointedweeping-cheeked|strongweeping-cheeked"
+    r"|weakweeping-cheeked|firmweeping-cheeked|broadweeping-cheeked|narrowweeping-cheeked"
+    r"|heavyweeping-cheeked|lightweeping-cheeked|thickweeping-cheeked|thinweeping-cheeked"
+    r"|wideweeping-cheeked|juttingweeping-cheeked|recedingweeping-cheeked|prominentweeping-cheeked"
+    r"|lanternweeping-cheeked|ironweeping-cheeked|steelweeping-cheeked|slackweeping-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -7111,7 +7130,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmoaning-cheeked|firmmoaning-cheeked|broadmoaning-cheeked|narrowmoaning-cheeked"
     r"|heavymoaning-cheeked|lightmoaning-cheeked|thickmoaning-cheeked|thinmoaning-cheeked"
     r"|widemoaning-cheeked|juttingmoaning-cheeked|recedingmoaning-cheeked|prominentmoaning-cheeked"
-    r"|lanternmoaning-cheeked|ironmoaning-cheeked|steelmoaning-cheeked|slackmoaning-cheeked)\s+)?"
+    r"|lanternmoaning-cheeked|ironmoaning-cheeked|steelmoaning-cheeked|slackmoaning-cheeked"
+    r"|bigsobbing-cheeked|smallsobbing-cheeked|longsobbing-cheeked|shortsobbing-cheeked"
+    r"|squaresobbing-cheeked|roundsobbing-cheeked|pointedsobbing-cheeked|strongsobbing-cheeked"
+    r"|weaksobbing-cheeked|firmsobbing-cheeked|broadsobbing-cheeked|narrowsobbing-cheeked"
+    r"|heavysobbing-cheeked|lightsobbing-cheeked|thicksobbing-cheeked|thinsobbing-cheeked"
+    r"|widesobbing-cheeked|juttingsobbing-cheeked|recedingsobbing-cheeked|prominentsobbing-cheeked"
+    r"|lanternsobbing-cheeked|ironsobbing-cheeked|steelsobbing-cheeked|slacksobbing-cheeked"
+    r"|bigweeping-cheeked|smallweeping-cheeked|longweeping-cheeked|shortweeping-cheeked"
+    r"|squareweeping-cheeked|roundweeping-cheeked|pointedweeping-cheeked|strongweeping-cheeked"
+    r"|weakweeping-cheeked|firmweeping-cheeked|broadweeping-cheeked|narrowweeping-cheeked"
+    r"|heavyweeping-cheeked|lightweeping-cheeked|thickweeping-cheeked|thinweeping-cheeked"
+    r"|wideweeping-cheeked|juttingweeping-cheeked|recedingweeping-cheeked|prominentweeping-cheeked"
+    r"|lanternweeping-cheeked|ironweeping-cheeked|steelweeping-cheeked|slackweeping-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -9242,7 +9273,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmoaning-cheeked|firmmoaning-cheeked|broadmoaning-cheeked|narrowmoaning-cheeked"
     r"|heavymoaning-cheeked|lightmoaning-cheeked|thickmoaning-cheeked|thinmoaning-cheeked"
     r"|widemoaning-cheeked|juttingmoaning-cheeked|recedingmoaning-cheeked|prominentmoaning-cheeked"
-    r"|lanternmoaning-cheeked|ironmoaning-cheeked|steelmoaning-cheeked|slackmoaning-cheeked)\s+)?"
+    r"|lanternmoaning-cheeked|ironmoaning-cheeked|steelmoaning-cheeked|slackmoaning-cheeked"
+    r"|bigsobbing-cheeked|smallsobbing-cheeked|longsobbing-cheeked|shortsobbing-cheeked"
+    r"|squaresobbing-cheeked|roundsobbing-cheeked|pointedsobbing-cheeked|strongsobbing-cheeked"
+    r"|weaksobbing-cheeked|firmsobbing-cheeked|broadsobbing-cheeked|narrowsobbing-cheeked"
+    r"|heavysobbing-cheeked|lightsobbing-cheeked|thicksobbing-cheeked|thinsobbing-cheeked"
+    r"|widesobbing-cheeked|juttingsobbing-cheeked|recedingsobbing-cheeked|prominentsobbing-cheeked"
+    r"|lanternsobbing-cheeked|ironsobbing-cheeked|steelsobbing-cheeked|slacksobbing-cheeked"
+    r"|bigweeping-cheeked|smallweeping-cheeked|longweeping-cheeked|shortweeping-cheeked"
+    r"|squareweeping-cheeked|roundweeping-cheeked|pointedweeping-cheeked|strongweeping-cheeked"
+    r"|weakweeping-cheeked|firmweeping-cheeked|broadweeping-cheeked|narrowweeping-cheeked"
+    r"|heavyweeping-cheeked|lightweeping-cheeked|thickweeping-cheeked|thinweeping-cheeked"
+    r"|wideweeping-cheeked|juttingweeping-cheeked|recedingweeping-cheeked|prominentweeping-cheeked"
+    r"|lanternweeping-cheeked|ironweeping-cheeked|steelweeping-cheeked|slackweeping-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
