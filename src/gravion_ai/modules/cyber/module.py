@@ -737,6 +737,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bigwhining-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bigwhining-cheeked
 # score with no scale named still records none.
+# The puling-cheeked and fretting-cheeked qualifier forms
+# (bigpuling-cheeked through slackfretting-cheeked, same 24
+# prefixes as the whining/mewling forms above) state the same band too
+# ("cvss bigpuling-cheeked score 7.5", "cvss slackfretting-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigpuling-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigpuling-cheeked
+# score with no scale named still records none.
 # The normalized, weighted, aggregate and equivalent
 # qualifiers state the same band too ("cvss normalized
 # score 7.5", "cvss weighted score: 9.1"), as do the
@@ -5080,7 +5088,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmewling-cheeked|firmmewling-cheeked|broadmewling-cheeked|narrowmewling-cheeked"
     r"|heavymewling-cheeked|lightmewling-cheeked|thickmewling-cheeked|thinmewling-cheeked"
     r"|widemewling-cheeked|juttingmewling-cheeked|recedingmewling-cheeked|prominentmewling-cheeked"
-    r"|lanternmewling-cheeked|ironmewling-cheeked|steelmewling-cheeked|slackmewling-cheeked)\s+)?"
+    r"|lanternmewling-cheeked|ironmewling-cheeked|steelmewling-cheeked|slackmewling-cheeked"
+    r"|bigpuling-cheeked|smallpuling-cheeked|longpuling-cheeked|shortpuling-cheeked"
+    r"|squarepuling-cheeked|roundpuling-cheeked|pointedpuling-cheeked|strongpuling-cheeked"
+    r"|weakpuling-cheeked|firmpuling-cheeked|broadpuling-cheeked|narrowpuling-cheeked"
+    r"|heavypuling-cheeked|lightpuling-cheeked|thickpuling-cheeked|thinpuling-cheeked"
+    r"|widepuling-cheeked|juttingpuling-cheeked|recedingpuling-cheeked|prominentpuling-cheeked"
+    r"|lanternpuling-cheeked|ironpuling-cheeked|steelpuling-cheeked|slackpuling-cheeked"
+    r"|bigfretting-cheeked|smallfretting-cheeked|longfretting-cheeked|shortfretting-cheeked"
+    r"|squarefretting-cheeked|roundfretting-cheeked|pointedfretting-cheeked|strongfretting-cheeked"
+    r"|weakfretting-cheeked|firmfretting-cheeked|broadfretting-cheeked|narrowfretting-cheeked"
+    r"|heavyfretting-cheeked|lightfretting-cheeked|thickfretting-cheeked|thinfretting-cheeked"
+    r"|widefretting-cheeked|juttingfretting-cheeked|recedingfretting-cheeked|prominentfretting-cheeked"
+    r"|lanternfretting-cheeked|ironfretting-cheeked|steelfretting-cheeked|slackfretting-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -7269,7 +7289,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmewling-cheeked|firmmewling-cheeked|broadmewling-cheeked|narrowmewling-cheeked"
     r"|heavymewling-cheeked|lightmewling-cheeked|thickmewling-cheeked|thinmewling-cheeked"
     r"|widemewling-cheeked|juttingmewling-cheeked|recedingmewling-cheeked|prominentmewling-cheeked"
-    r"|lanternmewling-cheeked|ironmewling-cheeked|steelmewling-cheeked|slackmewling-cheeked)\s+)?"
+    r"|lanternmewling-cheeked|ironmewling-cheeked|steelmewling-cheeked|slackmewling-cheeked"
+    r"|bigpuling-cheeked|smallpuling-cheeked|longpuling-cheeked|shortpuling-cheeked"
+    r"|squarepuling-cheeked|roundpuling-cheeked|pointedpuling-cheeked|strongpuling-cheeked"
+    r"|weakpuling-cheeked|firmpuling-cheeked|broadpuling-cheeked|narrowpuling-cheeked"
+    r"|heavypuling-cheeked|lightpuling-cheeked|thickpuling-cheeked|thinpuling-cheeked"
+    r"|widepuling-cheeked|juttingpuling-cheeked|recedingpuling-cheeked|prominentpuling-cheeked"
+    r"|lanternpuling-cheeked|ironpuling-cheeked|steelpuling-cheeked|slackpuling-cheeked"
+    r"|bigfretting-cheeked|smallfretting-cheeked|longfretting-cheeked|shortfretting-cheeked"
+    r"|squarefretting-cheeked|roundfretting-cheeked|pointedfretting-cheeked|strongfretting-cheeked"
+    r"|weakfretting-cheeked|firmfretting-cheeked|broadfretting-cheeked|narrowfretting-cheeked"
+    r"|heavyfretting-cheeked|lightfretting-cheeked|thickfretting-cheeked|thinfretting-cheeked"
+    r"|widefretting-cheeked|juttingfretting-cheeked|recedingfretting-cheeked|prominentfretting-cheeked"
+    r"|lanternfretting-cheeked|ironfretting-cheeked|steelfretting-cheeked|slackfretting-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -9460,7 +9492,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakmewling-cheeked|firmmewling-cheeked|broadmewling-cheeked|narrowmewling-cheeked"
     r"|heavymewling-cheeked|lightmewling-cheeked|thickmewling-cheeked|thinmewling-cheeked"
     r"|widemewling-cheeked|juttingmewling-cheeked|recedingmewling-cheeked|prominentmewling-cheeked"
-    r"|lanternmewling-cheeked|ironmewling-cheeked|steelmewling-cheeked|slackmewling-cheeked)\s+)?"
+    r"|lanternmewling-cheeked|ironmewling-cheeked|steelmewling-cheeked|slackmewling-cheeked"
+    r"|bigpuling-cheeked|smallpuling-cheeked|longpuling-cheeked|shortpuling-cheeked"
+    r"|squarepuling-cheeked|roundpuling-cheeked|pointedpuling-cheeked|strongpuling-cheeked"
+    r"|weakpuling-cheeked|firmpuling-cheeked|broadpuling-cheeked|narrowpuling-cheeked"
+    r"|heavypuling-cheeked|lightpuling-cheeked|thickpuling-cheeked|thinpuling-cheeked"
+    r"|widepuling-cheeked|juttingpuling-cheeked|recedingpuling-cheeked|prominentpuling-cheeked"
+    r"|lanternpuling-cheeked|ironpuling-cheeked|steelpuling-cheeked|slackpuling-cheeked"
+    r"|bigfretting-cheeked|smallfretting-cheeked|longfretting-cheeked|shortfretting-cheeked"
+    r"|squarefretting-cheeked|roundfretting-cheeked|pointedfretting-cheeked|strongfretting-cheeked"
+    r"|weakfretting-cheeked|firmfretting-cheeked|broadfretting-cheeked|narrowfretting-cheeked"
+    r"|heavyfretting-cheeked|lightfretting-cheeked|thickfretting-cheeked|thinfretting-cheeked"
+    r"|widefretting-cheeked|juttingfretting-cheeked|recedingfretting-cheeked|prominentfretting-cheeked"
+    r"|lanternfretting-cheeked|ironfretting-cheeked|steelfretting-cheeked|slackfretting-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
