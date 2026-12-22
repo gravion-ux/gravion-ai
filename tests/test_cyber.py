@@ -23676,3 +23676,66 @@ def test_cvss_puling_fretting_cheeked_score_forms_state_severity():
     assert parse_severity("bigpuling-cheeked score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_griping_grumbling_cheeked_score_forms_state_severity():
+    assert parse_severity("cvss biggriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squaregriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss stronggriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavygriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thingriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widegriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttinggriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedinggriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanterngriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss irongriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss biggrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squaregrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss stronggrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavygrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thingrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widegrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttinggrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedinggrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanterngrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss irongrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 biggriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 smallgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 longgriping-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 biggrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 smallgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 longgrumbling-cheeked score 7.5") == "high"
+    assert parse_severity("cvss biggriping-cheeked score of 11") is None
+    assert parse_severity("the cvss biggriping-cheeked score is documented") is None
+    assert parse_severity("cvss biggrumbling-cheeked score of 11") is None
+    assert parse_severity("biggriping-cheeked score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
