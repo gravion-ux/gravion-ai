@@ -23865,3 +23865,66 @@ def test_cvss_complaining_lamenting_cheeked_score_forms_state_severity():
     assert parse_severity("bigcomplaining-cheeked score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_bemoaning_bewailing_cheeked_score_forms_state_severity():
+    assert parse_severity("cvss bigbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squarebemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavybemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widebemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss bigbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squarebewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavybewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widebewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 bigbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 smallbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 longbemoaning-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 bigbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 smallbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 longbewailing-cheeked score 7.5") == "high"
+    assert parse_severity("cvss bigbemoaning-cheeked score of 11") is None
+    assert parse_severity("the cvss bigbemoaning-cheeked score is documented") is None
+    assert parse_severity("cvss bigbewailing-cheeked score of 11") is None
+    assert parse_severity("bigbemoaning-cheeked score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
