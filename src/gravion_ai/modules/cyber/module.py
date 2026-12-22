@@ -2709,6 +2709,14 @@ def extract_indicators(prompt: str) -> dict[str, list[str]]:
 # ("cvss 3.1 bignoisy-cheeked score 7.5") the version number's
 # band instead of the stated score's. A bare bignoisy-cheeked
 # score with no scale named still records none.
+# The resonant-cheeked and muffled-cheeked qualifier forms
+# (bigresonant-cheeked through slackmuffled-cheeked, same 24
+# prefixes as the noisy/deafening forms above) state the same band too
+# ("cvss bigresonant-cheeked score 7.5", "cvss slackmuffled-cheeked
+# score: 9.1"): those recorded none, and with a version stated first
+# ("cvss 3.1 bigresonant-cheeked score 7.5") the version number's
+# band instead of the stated score's. A bare bigresonant-cheeked
+# score with no scale named still records none.
 _CVSS_SCORE_RE = re.compile(
     r"(?<![-\d.])(\d{1,2}(?:\.\d)?)\s*/\s*10\s+in\s+(?:the\s+)?cvss\b"
     r"|(?<![-\d.])(?<!/)(?<!of )(\d{1,2}(?:\.\d)?)\s+(?:in|within|under|by|per|via)\s+"
@@ -4803,7 +4811,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakdeafening-cheeked|firmdeafening-cheeked|broaddeafening-cheeked|narrowdeafening-cheeked"
     r"|heavydeafening-cheeked|lightdeafening-cheeked|thickdeafening-cheeked|thindeafening-cheeked"
     r"|widedeafening-cheeked|juttingdeafening-cheeked|recedingdeafening-cheeked|prominentdeafening-cheeked"
-    r"|lanterndeafening-cheeked|irondeafening-cheeked|steeldeafening-cheeked|slackdeafening-cheeked)\s+)?"
+    r"|lanterndeafening-cheeked|irondeafening-cheeked|steeldeafening-cheeked|slackdeafening-cheeked"
+    r"|bigresonant-cheeked|smallresonant-cheeked|longresonant-cheeked|shortresonant-cheeked"
+    r"|squareresonant-cheeked|roundresonant-cheeked|pointedresonant-cheeked|strongresonant-cheeked"
+    r"|weakresonant-cheeked|firmresonant-cheeked|broadresonant-cheeked|narrowresonant-cheeked"
+    r"|heavyresonant-cheeked|lightresonant-cheeked|thickresonant-cheeked|thinresonant-cheeked"
+    r"|wideresonant-cheeked|juttingresonant-cheeked|recedingresonant-cheeked|prominentresonant-cheeked"
+    r"|lanternresonant-cheeked|ironresonant-cheeked|steelresonant-cheeked|slackresonant-cheeked"
+    r"|bigmuffled-cheeked|smallmuffled-cheeked|longmuffled-cheeked|shortmuffled-cheeked"
+    r"|squaremuffled-cheeked|roundmuffled-cheeked|pointedmuffled-cheeked|strongmuffled-cheeked"
+    r"|weakmuffled-cheeked|firmmuffled-cheeked|broadmuffled-cheeked|narrowmuffled-cheeked"
+    r"|heavymuffled-cheeked|lightmuffled-cheeked|thickmuffled-cheeked|thinmuffled-cheeked"
+    r"|widemuffled-cheeked|juttingmuffled-cheeked|recedingmuffled-cheeked|prominentmuffled-cheeked"
+    r"|lanternmuffled-cheeked|ironmuffled-cheeked|steelmuffled-cheeked|slackmuffled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)"
     r"\s*(?:of|is)?\s*(?:[:=]|-(?=\s*\d))?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\b(?:(?:base|temporal|environmental|vector|modified|overall|final"
@@ -6824,7 +6844,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakdeafening-cheeked|firmdeafening-cheeked|broaddeafening-cheeked|narrowdeafening-cheeked"
     r"|heavydeafening-cheeked|lightdeafening-cheeked|thickdeafening-cheeked|thindeafening-cheeked"
     r"|widedeafening-cheeked|juttingdeafening-cheeked|recedingdeafening-cheeked|prominentdeafening-cheeked"
-    r"|lanterndeafening-cheeked|irondeafening-cheeked|steeldeafening-cheeked|slackdeafening-cheeked)\s+)?"
+    r"|lanterndeafening-cheeked|irondeafening-cheeked|steeldeafening-cheeked|slackdeafening-cheeked"
+    r"|bigresonant-cheeked|smallresonant-cheeked|longresonant-cheeked|shortresonant-cheeked"
+    r"|squareresonant-cheeked|roundresonant-cheeked|pointedresonant-cheeked|strongresonant-cheeked"
+    r"|weakresonant-cheeked|firmresonant-cheeked|broadresonant-cheeked|narrowresonant-cheeked"
+    r"|heavyresonant-cheeked|lightresonant-cheeked|thickresonant-cheeked|thinresonant-cheeked"
+    r"|wideresonant-cheeked|juttingresonant-cheeked|recedingresonant-cheeked|prominentresonant-cheeked"
+    r"|lanternresonant-cheeked|ironresonant-cheeked|steelresonant-cheeked|slackresonant-cheeked"
+    r"|bigmuffled-cheeked|smallmuffled-cheeked|longmuffled-cheeked|shortmuffled-cheeked"
+    r"|squaremuffled-cheeked|roundmuffled-cheeked|pointedmuffled-cheeked|strongmuffled-cheeked"
+    r"|weakmuffled-cheeked|firmmuffled-cheeked|broadmuffled-cheeked|narrowmuffled-cheeked"
+    r"|heavymuffled-cheeked|lightmuffled-cheeked|thickmuffled-cheeked|thinmuffled-cheeked"
+    r"|widemuffled-cheeked|juttingmuffled-cheeked|recedingmuffled-cheeked|prominentmuffled-cheeked"
+    r"|lanternmuffled-cheeked|ironmuffled-cheeked|steelmuffled-cheeked|slackmuffled-cheeked)\s+)?"
     r"(?:score|rating)(?:\s+-\s+|\s+|\s*[:=]\s*)(?:(?:of|is)\s*)?[:=]?\s*[\(\[]?\s*"
     r"(\d{1,2}(?:\.\d)?)[\)\]]?\s+(?:on\s+(?:the\s+)?)?cvss\b"
     r"|(?<!-)(?<!/)(?<!of )[\(\[]?\b(\d{1,2}(?:\.\d)?)[\)\]]?(?:-points?|\s+points?)?\s+cvss"
@@ -8847,7 +8879,19 @@ _CVSS_SCORE_RE = re.compile(
     r"|weakdeafening-cheeked|firmdeafening-cheeked|broaddeafening-cheeked|narrowdeafening-cheeked"
     r"|heavydeafening-cheeked|lightdeafening-cheeked|thickdeafening-cheeked|thindeafening-cheeked"
     r"|widedeafening-cheeked|juttingdeafening-cheeked|recedingdeafening-cheeked|prominentdeafening-cheeked"
-    r"|lanterndeafening-cheeked|irondeafening-cheeked|steeldeafening-cheeked|slackdeafening-cheeked)\s+)?"
+    r"|lanterndeafening-cheeked|irondeafening-cheeked|steeldeafening-cheeked|slackdeafening-cheeked"
+    r"|bigresonant-cheeked|smallresonant-cheeked|longresonant-cheeked|shortresonant-cheeked"
+    r"|squareresonant-cheeked|roundresonant-cheeked|pointedresonant-cheeked|strongresonant-cheeked"
+    r"|weakresonant-cheeked|firmresonant-cheeked|broadresonant-cheeked|narrowresonant-cheeked"
+    r"|heavyresonant-cheeked|lightresonant-cheeked|thickresonant-cheeked|thinresonant-cheeked"
+    r"|wideresonant-cheeked|juttingresonant-cheeked|recedingresonant-cheeked|prominentresonant-cheeked"
+    r"|lanternresonant-cheeked|ironresonant-cheeked|steelresonant-cheeked|slackresonant-cheeked"
+    r"|bigmuffled-cheeked|smallmuffled-cheeked|longmuffled-cheeked|shortmuffled-cheeked"
+    r"|squaremuffled-cheeked|roundmuffled-cheeked|pointedmuffled-cheeked|strongmuffled-cheeked"
+    r"|weakmuffled-cheeked|firmmuffled-cheeked|broadmuffled-cheeked|narrowmuffled-cheeked"
+    r"|heavymuffled-cheeked|lightmuffled-cheeked|thickmuffled-cheeked|thinmuffled-cheeked"
+    r"|widemuffled-cheeked|juttingmuffled-cheeked|recedingmuffled-cheeked|prominentmuffled-cheeked"
+    r"|lanternmuffled-cheeked|ironmuffled-cheeked|steelmuffled-cheeked|slackmuffled-cheeked)\s+)?"
     r"(?:(?:severity\s+)?(?:score|rating)|severity)\b"
     r"|\bcvss\s*[:=]?\s*[\(\[]?\s*(\d{1,2}(?:\.\d)?)\b"
     r"|\bseverity\s+(?:score|rating)\s+(?:of|is)\s*"
