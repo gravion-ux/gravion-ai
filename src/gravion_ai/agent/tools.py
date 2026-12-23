@@ -100,8 +100,6 @@ class Tools:
             return datetime.now().strftime("%a %b %d %H:%M:%S %Y")[:4000]
         try:
             # codeql: suppress[py/uncontrolled-command-line]
-            # parts[0] is allowlisted and all parts pass metacharacter/argument validation,
-            # so only safe read-only commands reach subprocess.run.
             out = subprocess.run(parts, check=False, capture_output=True, text=True, timeout=15, cwd=self.sandbox)
         except FileNotFoundError:
             raise ToolError(f"command is not installed on this machine: {parts[0]}") from None
