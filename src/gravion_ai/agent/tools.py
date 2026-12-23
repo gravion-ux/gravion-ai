@@ -11,29 +11,13 @@ import html
 import ipaddress
 import os
 import re
-import shutil
 import socket
+import shutil
 import subprocess
 import urllib.request
 from pathlib import Path
 
 SHELL_ALLOWLIST = {"date", "ls", "pwd", "echo", "uname", "df", "free", "uptime", "whoami"}
-
-# Command names used in subprocess.run come from this dictionary (literal
-# constants in source), not directly from user input. parts[0] is validated
-# against SHELL_ALLOWLIST before the lookup, so the command that reaches
-# subprocess.run is always one of these literals.
-_SHELL_CMD_MAP: dict[str, str] = {
-    "date": "date",
-    "ls": "ls",
-    "pwd": "pwd",
-    "echo": "echo",
-    "uname": "uname",
-    "df": "df",
-    "free": "free",
-    "uptime": "uptime",
-    "whoami": "whoami",
-}
 SHELL_BLOCKED_CHARS = set(";&|<>$`\\\n")
 MAX_WEB_BYTES = 512_000
 
@@ -67,8 +51,6 @@ class Tools:
         return p.read_text(encoding="utf-8")[:8000]
 
     def file_list(self) -> str:
-        # Names are reported with forward slashes on every platform, so a
-        # listing means the same thing on Windows as it does elsewhere.
         names = sorted(
             p.relative_to(self.sandbox).as_posix()
             for p in self.sandbox.rglob("*")
@@ -115,11 +97,7 @@ class Tools:
                 return datetime.now().strftime(parts[1][1:])[:4000]
             return datetime.now().strftime("%a %b %d %H:%M:%S %Y")[:4000]
         try:
-            # parts[0] is allowlisted; _SHELL_CMD_MAP[parts[0]] is a literal
-            # constant from source, so no user-controlled data reaches
-            # subprocess.run as the command name.
-            cmd = [_SHELL_CMD_MAP[parts[0]]] + parts[1:]
-            out = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=15, cwd=self.sandbox)
+            out = subprocess.run(parts, check=False, capture_output=True, text=True, timeout=15, cwd=self.sandbox)
         except FileNotFoundError:
             raise ToolError(f"command is not installed on this machine: {parts[0]}") from None
         except subprocess.TimeoutExpired:

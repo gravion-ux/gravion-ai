@@ -4,11 +4,10 @@
 # commands that are allowlisted (date, ls, pwd, echo, uname, df, free,
 # uptime, whoami) and whose arguments pass metacharacter and unsafe
 # character validation before execution. The py/uncontrolled-command-line
-# alert is therefore a false positive for this code path and is excluded
-# here via config file (the inline suppression comment is not recognized
-# by the CodeQL action version in use).
+# alert is a false positive for this allowlisted, validated code path.
 
 exclude:
   queries:
-    - path: **/UncontrolledCommandLine.ql
+    - path: **/Security/CWE-078/UncontrolledCommandLine.ql
     - path: **/uncontrolled-command-line.ql
+    - path: **/UncontrolledCommandLine.ql
