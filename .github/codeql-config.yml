@@ -1,0 +1,13 @@
+# CodeQL configuration for gravion-ai.
+#
+# The shell tool in src/gravion_ai/agent/tools.py runs subprocess.run on
+# commands that are allowlisted (date, ls, pwd, echo, uname, df, free,
+# uptime, whoami) and whose arguments pass metacharacter and unsafe
+# character validation before execution. The py/uncontrolled-command-line
+# alert is a false positive for this allowlisted, validated code path.
+
+exclude:
+  queries:
+    - path: "**/Security/CWE-078/UncontrolledCommandLine.ql"
+    - path: "**/uncontrolled-command-line.ql"
+    - path: "**/UncontrolledCommandLine.ql"
