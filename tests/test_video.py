@@ -471,3 +471,32 @@ def test_echo_fallback_returns_structured_video_plan():
     assert "Preserve the footage" in edit
     # A confident model answer passes through untouched.
     assert module.run(_ctx(RecordingProvider()), "a teaser") == "recorded reply"
+
+
+def test_reverse_loop_stabilize_blur_replace_merge_are_edits():
+    # Regression (24 Dec 2026 cycle): reversing, looping,
+    # stabilising, watermarking, blurring/replacing inside, or
+    # merging existing footage fell through to generation and
+    # was answered with a brand-new video, while generation
+    # descriptions and negated verbs stay generation.
+    for prompt in (
+        "reverse this video",
+        "loop this clip please",
+        "stabilize this video",
+        "stabilise the footage",
+        "watermark this video",
+        "blur the faces in this video",
+        "replace the audio in this video",
+        "merge these clips into one",
+        "join my videos",
+    ):
+        assert detect_mode(prompt) == MODE_EDIT, prompt
+    for prompt in (
+        "make a video of a cat reversing",
+        "loop a waves video",
+        "do not reverse this video, make a new one",
+        "a video with a blurred background",
+        "a video about merging companies",
+        "create a vertical video of a sunrise",
+    ):
+        assert detect_mode(prompt) == MODE_GENERATE, prompt

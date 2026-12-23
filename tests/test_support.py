@@ -592,3 +592,19 @@ def test_adhikari_operator_and_phone_lagao_requests_escalate():
     assert not needs_human("operator manual kahan hai")
     assert not needs_human("adhikari se baat nahi karni")
     assert not needs_human("operator se baat nahi karni")
+
+
+def test_helpline_requests_escalate():
+    # Regression (24 Dec 2026 cycle): the helpline named as the
+    # human team ("helpline par baat karao", "talk to the
+    # helpline") never escalated, while topic and declined
+    # forms stay with the bot.
+    assert needs_human("helpline par baat karao")
+    assert needs_human("helpline se baat karni hai")
+    assert needs_human("helpline se connect karo")
+    assert needs_human("talk to the helpline")
+    assert needs_human("connect me to the helpline")
+    assert not needs_human("helpline number kya hai")
+    assert not needs_human("what are the helpline hours")
+    assert not needs_human("helpline par baat nahi karni")
+    assert not needs_human("helpline se connect nahi karna")

@@ -127,6 +127,43 @@ _EDIT_RES = (
         r"\bremove\b[^.?!]*\bfrom\s+(?:this|the|my|that)\s+"
         r"(?:\w+\s+)?" + _VIDEO_OBJECT + r"\b"
     ),
+    # Reversing, looping, stabilising or watermarking footage
+    # also works on the existing video ("reverse this video",
+    # "loop this clip", "stabilize this footage",
+    # "watermark this demo"): with only the verbs above listed,
+    # those requests fell through to generation and were
+    # answered with a brand-new video. The determiner rule
+    # still applies, so describing new content ("make a video
+    # of a cat reversing", "loop a waves video") stays
+    # generation, and a negated verb ("do not reverse this
+    # video") is cancelled by the guard below.
+    re.compile(
+        r"\b(?:reverse|loop|stabilize|stabilise|watermark|denoise"
+        r"|upscale)\b[^.?!]*"
+        r"\b(?:this|the|my|that)\s+(?:\w+\s+)?" + _VIDEO_OBJECT + r"\b"
+    ),
+    # Blurring or replacing something inside the footage
+    # edits it the same way ("blur the faces in this video",
+    # "replace the audio in this clip"): the "in <video>"
+    # frame names the existing footage, so a generation
+    # request that merely mentions blur ("a video with a
+    # blurred background") states no such frame and stays
+    # generation.
+    re.compile(
+        r"\b(?:blur|replace|swap)\b[^.?!]*\bin\s+"
+        r"(?:this|the|my|that)\s+(?:\w+\s+)?" + _VIDEO_OBJECT + r"\b"
+    ),
+    # Joining existing clips is an edit of that footage
+    # ("merge these clips into one", "join my videos"): the
+    # plural object with a possessive/demonstrative determiner
+    # names footage that already exists, while "merge" as a
+    # topic ("a video about merging companies") governs no
+    # clip noun and stays generation.
+    re.compile(
+        r"\b(?:merge|join|combine|stitch)\b[^.?!]*"
+        r"\b(?:these|those|the|my)\s+(?:\w+\s+)?"
+        r"(?:videos|clips|reels|footage)\b"
+    ),
 )
 
 # A negated edit verb asks for a new video ("do not edit this

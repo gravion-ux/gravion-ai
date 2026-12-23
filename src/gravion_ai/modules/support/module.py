@@ -501,6 +501,19 @@ _TEAM_REQUEST_RE = re.compile(
     # work?" stays with the bot.
     r"|\b(?:connect|start|open|begin|switch|transfer)\b[^.?!]*\blive chat\b"
     r"|\blive chat please\b"
+    # The helpline is the same human team by its phone name
+    # ("talk to the helpline", "helpline par baat karao",
+    # "helpline se connect karo"): with only the service and
+    # role names above listed, those customers were answered
+    # by the bot instead of handed over. The request verb is
+    # required, so naming it as a topic ("helpline number
+    # kya hai", "what are the helpline hours") states no
+    # request and stays with the bot, and a following "nahi"
+    # cancels the Roman Hindi forms above.
+    r"|\b(?:talk|speak|connect|transfer|chat)\b"
+    r"[^.?!]*\bhelpline\b"
+    r"|\bhelpline (?:par|se) baat\b"
+    r"|\bhelpline se connect (?:karo|karao|kar do|karwao)\b"
 )
 
 
