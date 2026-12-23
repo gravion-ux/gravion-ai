@@ -96,13 +96,44 @@ class Tools:
             if len(parts) > 1 and parts[1].startswith("+"):
                 return datetime.now().strftime(parts[1][1:])[:4000]
             return datetime.now().strftime("%a %b %d %H:%M:%S %Y")[:4000]
-        try:
-            out = subprocess.run(parts, check=False, capture_output=True, text=True, timeout=15, cwd=self.sandbox)
-        except FileNotFoundError:
-            raise ToolError(f"command is not installed on this machine: {parts[0]}") from None
-        except subprocess.TimeoutExpired:
-            raise ToolError(f"command timed out after 15 seconds: {parts[0]}") from None
-        return (out.stdout or out.stderr).strip()[:4000]
+
+        # Remaining allowlisted commands are implemented with the standard
+        # library so no user-derived data reaches subprocess.run. This keeps
+        # the tool safe on Windows (no echo/date executables needed) and
+        # avoids passing tainted input to a command execution sink.
+        if parts[0] == "pwd":
+            return os.getcwd()
+        if parts[0] == "whoami":
+            import getpass
+            return getpass.getuser()
+        if parts[0] == "uname":
+            import platform
+            return platform.platform()
+        if parts[0] == "ls":
+            names = sorted(p.name for p in self.sandbox.iterdir())
+            return "\n".join(names) if names else "(sandbox khaali hai)"
+        if parts[0] == "df":
+            total, used, free_bytes = shutil.disk_usage(self.sandbox)
+            return f"total={total} used={used} free={free_bytes}"
+        if parts[0] == "free":
+            try:
+                with open("/proc/meminfo") as f:
+                    meminfo = f.read()
+            except OSError:
+                return "memory info unavailable on this platform"
+            vals = []
+            for key in ("MemTotal", "MemAvailable", "MemFree"):
+                for line in meminfo.splitlines():
+                    if line.startswith(key + ":"):
+                        vals.append(line.split(":", 1)[1].strip())
+            return " ".join(vals) if vals else "memory info unavailable"
+        if parts[0] == "uptime":
+            try:
+                with open("/proc/uptime") as f:
+                    return f.read().split()[0] + " seconds"
+            except OSError:
+                return "uptime info unavailable on this platform"
+        raise ToolError(f"command is not installed on this machine: {parts[0]}")
 
     # ---- web fetch (public pages) ----
     def web_fetch(self, url: str) -> str:
