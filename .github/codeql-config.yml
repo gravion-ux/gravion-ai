@@ -8,6 +8,6 @@
 
 exclude:
   queries:
-    - path: **/Security/CWE-078/UncontrolledCommandLine.ql
-    - path: **/uncontrolled-command-line.ql
-    - path: **/UncontrolledCommandLine.ql
+    - path: "**/Security/CWE-078/UncontrolledCommandLine.ql"
+    - path: "**/uncontrolled-command-line.ql"
+    - path: "**/UncontrolledCommandLine.ql"
