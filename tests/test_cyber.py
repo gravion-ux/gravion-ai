@@ -24802,3 +24802,66 @@ def test_cvss_soaking_through_wrung_tight_cheeked_score_forms_state_severity():
     assert parse_severity("bigsoaking-through-cheeked score 7.5") is None
     assert parse_severity("-7.5 cvss") is None
     assert parse_severity("cvss version 3.1") is None
+
+
+def test_cvss_dripping_through_wrung_loose_cheeked_score_forms_state_severity():
+    assert parse_severity("cvss bigdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smalldripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squaredripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss rounddripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointeddripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broaddripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavydripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thindripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widedripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanterndripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss irondripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steeldripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss bigwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss smallwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss longwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss shortwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss squarewrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss roundwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss pointedwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss strongwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss weakwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss firmwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss broadwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss narrowwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss heavywrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lightwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thickwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss thinwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss widewrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss juttingwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss recedingwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss prominentwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss lanternwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss ironwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss steelwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss slackwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 bigdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 smalldripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 longdripping-through-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 bigwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 smallwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss 3.1 longwrung-loose-cheeked score 7.5") == "high"
+    assert parse_severity("cvss bigdripping-through-cheeked score of 11") is None
+    assert parse_severity("the cvss bigdripping-through-cheeked score is documented") is None
+    assert parse_severity("cvss bigwrung-loose-cheeked score of 11") is None
+    assert parse_severity("bigdripping-through-cheeked score 7.5") is None
+    assert parse_severity("-7.5 cvss") is None
+    assert parse_severity("cvss version 3.1") is None
