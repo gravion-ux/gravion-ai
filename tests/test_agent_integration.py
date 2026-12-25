@@ -1,5 +1,4 @@
 """Gravion Agent integration tests: tools, safety gates, API."""
-import sys
 import tempfile
 import unittest
 from pathlib import Path
