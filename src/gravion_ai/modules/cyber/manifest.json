@@ -6,7 +6,7 @@
     "entrypoint": "gravion_ai.modules.cyber.module:CyberModule",
     "files": {
       "__init__.py": "7988735541ab3f125145df776514198d8330e06ad6e956e72c36323af303cf2c",
-      "module.py": "9f32b348a8c3f17a249b183581a6d0bf476946889d3cd65aa56f8071ff451462"
+      "module.py": "e43e13f54d83bbefc02b8fbb1ed30e7c97d96bb30ed1610a515fa8c4175a4605"
     }
   },
   "signature": "",
