@@ -15459,3 +15459,27 @@ def test_music_hundred_ninety_eighthly_ki_dance_forms_route_to_music():
     assert infer_route("never write a servikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikkikikikkikikikikikikikkkikikikikiiiiiikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikikkikikikikikikkikikikikikikikikikikikkikikkikikikikikikikikkikikikikikikikikkikikikikikikikikikkikikikikkikikikikkikikikikikkikikikikikikikikikkkikikikikikikikikikikikikikikikikikikikkikkkikikikikikikikikkkkikikikikikikikkikkkikikikkikikikikikkikkkikikikikikikkikikikikikikkkikikikikikkkikikkikkikikikikikiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiia") == "chat"
     assert infer_route("compose a estrada") == "chat"
     assert infer_route("write a poem") == "chat"
+
+
+def test_summarize_common_containers_route_to_summarization():
+    assert infer_route("summarise the meeting notes in bullet points") == "summarization"
+    assert infer_route("summarize this email") == "summarization"
+    assert infer_route("summarize this report") == "summarization"
+    assert infer_route("summarize this document") == "summarization"
+    # Guards: lone verb / phrasal sum-up stay chat.
+    assert infer_route("summarize it please") == "chat"
+    assert infer_route("sum up the meeting notes") == "chat"
+
+
+def test_chart_and_graph_requests_route_to_data_analysis():
+    assert infer_route("make a bar chart of monthly sales") == "data-analysis"
+    assert infer_route("create a pie chart of expenses") == "data-analysis"
+    assert infer_route("draw a graph of temperature") == "data-analysis"
+    assert infer_route("plot a chart of weekly revenue") == "data-analysis"
+    # Guards: named media objects keep their modules, a lone
+    # chart question stays chat.
+    assert infer_route("make a logo for the bakery") == "image"
+    assert infer_route("draw a portrait of a cat") == "image"
+    assert infer_route("make a song about rain") == "music"
+    assert infer_route("make a video clip of the sea") == "video"
+    assert infer_route("what is a chart") == "chat"

@@ -10340,7 +10340,25 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # "summarize this text" each scored one point);
         # a second signal is still required, so a lone
         # "text" cannot hijack another module's request.
-        frozenset({"summary", "article", "paragraph", "passage", "text"}),
+        # Meeting notes, a report, a document and an email
+        # are the same summary objects in their common
+        # containers ("summarise the meeting notes in
+        # bullet points", "summarize this email" each
+        # scored the verb alone and fell through to chat);
+        # a lone noun still cannot route on its own.
+        frozenset(
+            {
+                "summary",
+                "article",
+                "paragraph",
+                "passage",
+                "text",
+                "note",
+                "report",
+                "document",
+                "email",
+            }
+        ),
     ),
     "retrieval": (
         frozenset({"search", "rank", "retrieve", "find"}),
@@ -10363,7 +10381,26 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         frozenset({"passage", "query", "document", "file"}),
     ),
     "data-analysis": (
-        frozenset({"analyze", "analyse", "compute", "calculate"}),
+        # Making, creating, drawing, plotting or charting
+        # a chart/graph is data work in its visual form
+        # ("make a bar chart of monthly sales", "draw a
+        # graph of temperature" scored no data point and
+        # fell through to chat); the shared make/create/
+        # draw verbs still lose to a named image, music
+        # or video object, which scores its noun too.
+        frozenset(
+            {
+                "analyze",
+                "analyse",
+                "compute",
+                "calculate",
+                "make",
+                "create",
+                "draw",
+                "plot",
+                "chart",
+            }
+        ),
         frozenset(
             {
                 "mean",
@@ -10384,6 +10421,11 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # common container ("analyse this sales
                 # csv" scored the verb alone).
                 "csv",
+                # The chart/graph/plot itself is the
+                # visual dataset (see the verbs above).
+                "chart",
+                "graph",
+                "plot",
             }
         ),
     ),
