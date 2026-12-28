@@ -15513,3 +15513,27 @@ def test_find_predict_forecast_route_to_data_analysis():
     assert infer_route("what is the latest fashion trend") == "chat"
     assert infer_route("find passages about climate in these files") == "retrieval"
     assert infer_route("write code to find the average") == "coder"
+
+
+def test_protect_from_hackers_routes_to_cyber():
+    assert infer_route("protect my website from hackers") == "cyber"
+    assert infer_route("protect my shop from hackers") == "cyber"
+    # Guards: lone hacker/hackers and creative writing stay
+    # chat, named build/code/media objects keep their modules.
+    assert infer_route("who is a hacker") == "chat"
+    assert infer_route("write a story about a hacker") == "chat"
+    assert infer_route("build a website for my bakery") == "website-builder"
+    assert infer_route("write code to stop hackers") == "coder"
+    assert infer_route("make a video about hackers") == "video"
+
+
+def test_refund_money_routes_to_support():
+    assert infer_route("refund my money please") == "support"
+    assert infer_route("refund the money to my account") == "support"
+    # Guards: lone money/refund stay chat, named media/code
+    # objects keep their modules.
+    assert infer_route("how much money do i have") == "chat"
+    assert infer_route("make money online") == "chat"
+    assert infer_route("i want a refund") == "chat"
+    assert infer_route("make a song about money") == "music"
+    assert infer_route("write code to track money") == "coder"

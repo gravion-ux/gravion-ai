@@ -10092,6 +10092,18 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "credential",
                 "stuffing",
                 "honeypot",
+                # Hackers are the attackers a defensive
+                # request names ("protect my website
+                # from hackers" scored the protect verb
+                # alone against the website noun and
+                # fell through to chat); the singular
+                # already stems to the hack noun above,
+                # so only the plural form is listed. A
+                # lone hackers still scores one point,
+                # so a general question naming them
+                # stays chat, and a named build or
+                # code object still outscores it.
+                "hackers",
             }
         ),
     ),
@@ -10206,7 +10218,17 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # and fell through to chat). A lone
         # cracked still scores one point, so a
         # general question naming one stays chat.
-        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "declined", "coupon", "deducted", "delivered", "renewed", "broken", "arrived", "crash", "twice", "stuck", "transit", "cancelled", "canceled", "laptop", "printer", "screen", "flickering", "printing", "washing", "leaking", "internet", "slow", "jamming", "app", "cracked"}),
+        # The money is what a refund returns
+        # ("refund my money please" scored the
+        # refund word alone, since it is listed
+        # as both verb and noun and a lone
+        # overlap word scores one point, and
+        # fell through to chat). A lone money
+        # still scores one point, so a general
+        # money question stays chat, and a named
+        # media or code object still outscores
+        # the shared signal.
+        frozenset({"refund", "invoice", "billing", "subscription", "ticket", "warranty", "order", "status", "password", "reset", "login", "email", "charge", "charged", "payment", "delivery", "shipment", "address", "package", "parcel", "item", "late", "damage", "missing", "wrong", "failed", "declined", "coupon", "deducted", "delivered", "renewed", "broken", "arrived", "crash", "twice", "stuck", "transit", "cancelled", "canceled", "laptop", "printer", "screen", "flickering", "printing", "washing", "leaking", "internet", "slow", "jamming", "app", "cracked", "money"}),
     ),
     "agentic": (
         # Creating, scheduling or setting up the agent or
