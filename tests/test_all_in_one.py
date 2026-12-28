@@ -15483,3 +15483,33 @@ def test_chart_and_graph_requests_route_to_data_analysis():
     assert infer_route("make a song about rain") == "music"
     assert infer_route("make a video clip of the sea") == "video"
     assert infer_route("what is a chart") == "chat"
+
+
+def test_document_question_forms_route_to_document_qa():
+    assert infer_route("what does the pdf say about refunds") == "document-qa"
+    assert infer_route("according to the document when is payment due") == "document-qa"
+    assert infer_route("what does the document say about leave policy") == "document-qa"
+    assert infer_route("what does the manual say about warranty") == "document-qa"
+    assert infer_route("according to the pdf what is the deadline") == "document-qa"
+    assert infer_route("summarize this pdf") == "summarization"
+    # Guards: lone say/according/pdf stay chat, named
+    # retrieval and translation work keeps its module.
+    assert infer_route("what does the weather say today") == "chat"
+    assert infer_route("according to the news it will rain") == "chat"
+    assert infer_route("open the pdf please") == "chat"
+    assert infer_route("search the documents for refund policy") == "retrieval"
+    assert infer_route("translate this pdf to hindi") == "translation"
+
+
+def test_find_predict_forecast_route_to_data_analysis():
+    assert infer_route("find the average of these scores") == "data-analysis"
+    assert infer_route("predict next month sales from this data") == "data-analysis"
+    assert infer_route("forecast revenue from this dataset") == "data-analysis"
+    assert infer_route("what is the trend in this data") == "data-analysis"
+    # Guards: lone predict/find/trend stay chat, retrieval
+    # and coder leads keep their modules.
+    assert infer_route("predict the weather tomorrow") == "chat"
+    assert infer_route("find my keys please") == "chat"
+    assert infer_route("what is the latest fashion trend") == "chat"
+    assert infer_route("find passages about climate in these files") == "retrieval"
+    assert infer_route("write code to find the average") == "coder"

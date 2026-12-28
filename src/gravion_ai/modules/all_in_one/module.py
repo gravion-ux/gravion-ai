@@ -10345,7 +10345,10 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
         # containers ("summarise the meeting notes in
         # bullet points", "summarize this email" each
         # scored the verb alone and fell through to chat);
-        # a lone noun still cannot route on its own.
+        # a lone noun still cannot route on its own. A pdf
+        # or a manual is the same summary object in its
+        # container ("summarize this pdf" scored the verb
+        # alone), beside the document-qa reading below.
         frozenset(
             {
                 "summary",
@@ -10357,6 +10360,8 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "report",
                 "document",
                 "email",
+                "pdf",
+                "manual",
             }
         ),
     ),
@@ -10394,6 +10399,19 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "analyse",
                 "compute",
                 "calculate",
+                # Finding a statistic and predicting or
+                # forecasting from supplied data are the
+                # same data work ("find the average of
+                # these scores", "predict next month
+                # sales from this data" and "forecast
+                # revenue from this dataset" each scored
+                # the noun alone and fell through to
+                # chat); the shared find verb still loses
+                # to retrieval's passage/document nouns,
+                # and a lone predict/forecast stays chat.
+                "find",
+                "predict",
+                "forecast",
                 "make",
                 "create",
                 "draw",
@@ -10426,12 +10444,34 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "chart",
                 "graph",
                 "plot",
+                # The trend is the pattern a dataset is
+                # asked about ("what is the trend in
+                # this data" scored the data noun
+                # alone); a lone trend still scores one
+                # point, so a fashion question stays chat.
+                "trend",
             }
         ),
     ),
     "document-qa": (
-        frozenset({"answer"}),
-        frozenset({"document", "question"}),
+        # Asking what a document says, or what holds
+        # according to it, is the same document
+        # question as answering from it ("what does
+        # the document say about leave policy" and
+        # "according to the document when is payment
+        # due" each scored the noun alone and fell
+        # through to chat); a lone say/according
+        # still scores one point, so everyday speech
+        # and news questions stay chat.
+        frozenset({"answer", "say", "according"}),
+        # A pdf or a manual is the document in its
+        # common container ("what does the pdf say
+        # about refunds", "what does the manual say
+        # about warranty" named their document
+        # nowhere); a lone pdf/manual still scores
+        # one point, and a named summary or
+        # translation verb still outranks it.
+        frozenset({"document", "question", "pdf", "manual"}),
     ),
 }
 
