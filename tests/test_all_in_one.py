@@ -15874,3 +15874,39 @@ def test_appointment_train_status_and_nearby_place_route_to_agentic():
     assert infer_route("my dentist appointment is tomorrow") == "chat"
     assert infer_route("the train is late today") == "chat"
     assert infer_route("write code to check train status") == "coder"
+
+
+def test_fake_impersonation_scams_route_to_cyber():
+    assert infer_route("i got a call from fake customer care asking for my otp") == "cyber"
+    assert infer_route("i sent money to a crypto giveaway scam") == "cyber"
+    assert infer_route("someone made a fake profile using my photos") == "cyber"
+    assert infer_route("i received a fake job offer asking for a registration fee") == "cyber"
+    assert infer_route("someone is selling fake concert tickets online") == "cyber"
+    assert infer_route("a fake delivery message asked me to pay a customs fee") == "cyber"
+    # Guards: a story, a definition ask, a negated command
+    # and a plain profile statement stay chat, genuine
+    # customer care stays support, and code stays coder.
+    assert infer_route("write a story about a fake profile") == "chat"
+    assert infer_route("what does fake profile mean") == "chat"
+    assert infer_route("do not make a fake profile for me") == "chat"
+    assert infer_route("my profile photo looks fake") == "chat"
+    assert infer_route("customer care helped me reset my password") == "support"
+    assert infer_route("write python code to detect fake profiles") == "coder"
+
+
+def test_price_comparison_routes_to_agentic():
+    assert infer_route("compare prices of these two phones") == "agentic"
+    assert infer_route("compare the prices of these two laptops") == "agentic"
+    assert infer_route("find the cheapest price for this phone") == "agentic"
+    assert infer_route("which of these two phones is cheaper") == "agentic"
+    assert infer_route("compare flight prices to mumbai") == "agentic"
+    assert infer_route("show me the best price for wireless headphones") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain price statement stay
+    # chat; price-comparison code stays coder.
+    assert infer_route("write a story about comparing prices") == "chat"
+    assert infer_route("what does price comparison mean") == "chat"
+    assert infer_route("how do i compare prices online") == "chat"
+    assert infer_route("do not compare prices for me") == "chat"
+    assert infer_route("the price of this phone is high") == "chat"
+    assert infer_route("write python code to compare prices") == "coder"
