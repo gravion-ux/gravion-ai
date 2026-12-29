@@ -12412,6 +12412,148 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"
+    # A compromised account or money moved by
+    # fraud is the cyber module's incident work
+    # ("my email account was compromised", "there
+    # is an unauthorized transaction on my card",
+    # "someone used my credit card without
+    # permission", "a fake website is asking for
+    # my bank details" scored no cyber pair and
+    # fell through to chat): the compromised,
+    # unauthorized-charge, stolen-identity,
+    # fake-site-asking and without-permission
+    # pairs name the incident itself, while a
+    # story, a film and a definition ask stay
+    # chat, and a clear coder lead above wins
+    # first.
+    if (
+        (
+            (
+                "compromised" in tokens
+                and tokens
+                & {
+                    "account",
+                    "password",
+                    "email",
+                    "identity",
+                    "card",
+                    "bank",
+                    "device",
+                    "phone",
+                    "computer",
+                }
+            )
+            or (
+                tokens & {"unauthorized", "unauthorised"}
+                and tokens
+                & {
+                    "transaction",
+                    "transactions",
+                    "charge",
+                    "charges",
+                    "payment",
+                    "payments",
+                    "transfer",
+                    "access",
+                    "login",
+                    "withdrawal",
+                }
+            )
+            or {"identity", "stolen"} <= tokens
+            or (
+                "fake" in tokens
+                and tokens & {"website", "site", "banking", "bank", "app", "page"}
+                and tokens & {"otp", "password", "details", "card", "pin"}
+            )
+            or (
+                {"without", "permission"} <= tokens
+                and tokens & {"card", "account", "bank"}
+                and tokens
+                & {
+                    "used",
+                    "using",
+                    "payment",
+                    "transaction",
+                    "charged",
+                    "withdrawn",
+                    "taken",
+                    "money",
+                }
+            )
+            or (
+                "drained" in tokens
+                and tokens & {"bank", "account"}
+            )
+        )
+        and not tokens
+        & {"story", "essay", "novel", "movie", "film", "mean", "general"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # Controlling a household device handed to
+    # the agent is the agentic module's work
+    # ("turn on the living room lights", "lock
+    # the front door", "switch on the air
+    # conditioner", "dim the bedroom lights"
+    # scored no agentic pair and fell through to
+    # chat): the turn/switch-plus-device,
+    # lock/unlock-plus-door, dim-plus-light and
+    # start-plus-appliance pairs name the
+    # delegated task itself, while the how/what
+    # question forms, a negated command, a story,
+    # a game and switching the wifi stay chat,
+    # and a clear coder lead above wins first.
+    if (
+        (
+            (
+                tokens & {"turn", "switch"}
+                and tokens & {"on", "off"}
+                and tokens
+                & {
+                    "light",
+                    "lights",
+                    "fan",
+                    "television",
+                    "tv",
+                    "heater",
+                    "geyser",
+                    "conditioner",
+                    "alarm",
+                    "oven",
+                    "microwave",
+                    "curtains",
+                }
+            )
+            or (
+                tokens & {"lock", "unlock"}
+                and tokens & {"door", "garage"}
+            )
+            or (
+                tokens & {"dim", "brighten"}
+                and tokens & {"light", "lights"}
+            )
+            or (
+                tokens & {"open", "close"}
+                and tokens & {"garage", "curtains"}
+            )
+            or (
+                tokens & {"start", "stop"}
+                and (
+                    "dishwasher" in tokens
+                    or {"washing", "machine"} <= tokens
+                )
+            )
+        )
+        and not tokens
+        & {"wifi", "internet", "router", "modem", "how", "what", "why",
+           "story", "essay", "novel", "game"}
+        and not tokens
+        & {"turn", "switch", "lock", "unlock", "dim", "open", "close",
+           "start", "stop"}
+        & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
     # Sorting a named code object is the coder
     # module's own work ("how do i sort a list in
     # python" scored the language alone and fell

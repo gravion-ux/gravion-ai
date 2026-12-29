@@ -15681,3 +15681,35 @@ def test_timer_and_bill_payment_route_to_agentic():
     assert infer_route("write a story about paying bills") == "chat"
     assert infer_route("the bill is due tomorrow") == "chat"
     assert infer_route("set a timer in python code") == "coder"
+
+
+def test_compromised_account_and_fraud_route_to_cyber():
+    assert infer_route("my email account was compromised") == "cyber"
+    assert infer_route("there is an unauthorized transaction on my card") == "cyber"
+    assert infer_route("someone used my credit card without permission") == "cyber"
+    assert infer_route("a fake website is asking for my bank details") == "cyber"
+    assert infer_route("my identity was stolen last week") == "cyber"
+    assert infer_route("my bank account was drained overnight") == "cyber"
+    # Guards: a story and a definition ask stay chat;
+    # detection code stays coder.
+    assert infer_route("write a story about a compromised account") == "chat"
+    assert infer_route("what does compromised mean") == "chat"
+    assert infer_route("write code to detect unauthorized transactions") == "coder"
+
+
+def test_household_device_control_routes_to_agentic():
+    assert infer_route("turn on the living room lights") == "agentic"
+    assert infer_route("turn off the bedroom fan") == "agentic"
+    assert infer_route("lock the front door") == "agentic"
+    assert infer_route("switch on the air conditioner") == "agentic"
+    assert infer_route("dim the bedroom lights") == "agentic"
+    assert infer_route("start the washing machine") == "agentic"
+    # Guards: question forms, a negated command, a story,
+    # a game and switching the wifi stay chat; code stays coder.
+    assert infer_route("how do i turn on the lights") == "chat"
+    assert infer_route("do not turn on the lights") == "chat"
+    assert infer_route("write a story about turning on the lights") == "chat"
+    assert infer_route("lock the door in the game") == "chat"
+    assert infer_route("turn off the wifi") == "chat"
+    assert infer_route("the lights are already on") == "chat"
+    assert infer_route("write python code to turn on the lights") == "coder"
