@@ -15580,3 +15580,38 @@ def test_intrusion_and_unauthorised_access_route_to_cyber():
     assert infer_route("someone broke into my house") == "chat"
     assert infer_route("write a story about a hacker breaking into a bank") == "chat"
     assert infer_route("how do i access my account") == "chat"
+
+
+def test_everyday_tasks_route_to_agentic():
+    assert infer_route("send an email to the team about the delay") == "agentic"
+    assert infer_route("send a message to Rahul about tomorrow") == "agentic"
+    assert infer_route("add milk to my shopping list") == "agentic"
+    assert infer_route("put rice on my shopping list") == "agentic"
+    assert infer_route("wake me up at 6 in the morning") == "agentic"
+    assert infer_route("set an alarm for 6 am") == "agentic"
+    assert infer_route("track my expenses this month") == "agentic"
+    assert infer_route("keep track of my expenses") == "agentic"
+    # Guards: question forms and a negated send stay
+    # chat; support/coder leads keep their modules.
+    assert infer_route("how do i send an email") == "chat"
+    assert infer_route("what time should i wake up") == "chat"
+    assert infer_route("do not send an email to the team") == "chat"
+    assert infer_route("track my order please") == "support"
+    assert infer_route("write code to send an email") == "coder"
+
+
+def test_device_virus_and_stolen_credential_route_to_cyber():
+    assert infer_route("my computer has a virus") == "cyber"
+    assert infer_route("there is a virus on my phone") == "cyber"
+    assert infer_route("my pc got infected yesterday") == "cyber"
+    assert infer_route("someone stole my password") == "cyber"
+    assert infer_route("my password was stolen") == "cyber"
+    assert infer_route("someone stole my login details") == "cyber"
+    # Guards: a lone virus, a human illness, a stolen
+    # bicycle and a story stay chat; password reset
+    # stays support.
+    assert infer_route("what is a virus") == "chat"
+    assert infer_route("my throat hurts from a virus") == "chat"
+    assert infer_route("someone stole my bicycle") == "chat"
+    assert infer_route("write a story about a stolen password") == "chat"
+    assert infer_route("reset my password please") == "support"

@@ -12190,6 +12190,74 @@ def infer_route(prompt: str) -> str:
         and not scores.get("coder")
     ):
         return "agentic"
+    # An everyday task handed to the agent --
+    # sending a message, keeping a shopping list,
+    # a wake-up or alarm, tracking expenses --
+    # is the agentic module's work ("send an
+    # email to the team about the delay", "add
+    # milk to my shopping list", "wake me up at
+    # 6 in the morning", "track my expenses this
+    # month" scored no agentic pair and fell
+    # through to chat): each verb-plus-object
+    # pair names the task itself, while the
+    # how/what/why question forms stay chat
+    # ("how do i send an email", "what time
+    # should i wake up"), a negated send stays
+    # chat, and support/coder leads above (an
+    # invoice to send, an order to track, code
+    # that sends mail) still win first.
+    if (
+        (
+            (
+                "send" in tokens
+                and tokens & {"email", "message"}
+                and "send" not in negated
+            )
+            or (
+                tokens & {"add", "put"}
+                and "list" in tokens
+                and tokens & {"shopping", "grocery"}
+            )
+            or {"wake", "me", "up"} <= tokens
+            or {"set", "alarm"} <= tokens
+            or (
+                "track" in tokens
+                and tokens & {"expenses", "expense", "spending"}
+            )
+        )
+        and not tokens & {"how", "what", "why"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # A device named with the infection on it,
+    # or a credential named as stolen, is the
+    # cyber module's recovery work ("my computer
+    # has a virus", "there is a virus on my
+    # phone", "someone stole my password" scored
+    # no cyber pair and fell through to chat):
+    # the device-plus-virus and stolen-plus-
+    # credential pairs name the compromise
+    # itself, while a lone virus ask, a human
+    # illness, a stolen bicycle and a story
+    # about a stolen password stay chat, and a
+    # clear coder lead above wins first.
+    if (
+        (
+            (
+                tokens & {"virus", "malware", "infected"}
+                and tokens
+                & {"computer", "laptop", "pc", "phone", "server"}
+            )
+            or (
+                tokens & {"stole", "stolen"}
+                and tokens
+                & {"password", "passwords", "login", "credentials"}
+            )
+        )
+        and not tokens & {"story", "essay", "novel"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # Sorting a named code object is the coder
     # module's own work ("how do i sort a list in
     # python" scored the language alone and fell
