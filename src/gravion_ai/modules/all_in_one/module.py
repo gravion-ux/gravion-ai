@@ -12067,6 +12067,29 @@ def infer_route(prompt: str) -> str:
     ):
         return "cyber"
     # A brute force attack is the cyber module's
+    # An intrusion named outright is the defensive
+    # work ("someone broke into my account",
+    # "unauthorised access to my server" scored no
+    # cyber pair and fell through to chat): the
+    # break/broke/broken plus into pair needs a
+    # digital target, so a house or a story bank
+    # stays chat, and unauthorised/unauthorized
+    # needs the access it qualifies, so a lone
+    # access ask ("how do i access my account")
+    # stays chat. A clear coder lead wins first.
+    if (
+        (
+            tokens & {"unauthorised", "unauthorized"}
+            and "access" in tokens
+        )
+        or (
+            tokens & {"break", "broke", "broken", "breaking"}
+            and "into" in tokens
+            and tokens
+            & {"account", "accounts", "server", "website", "email", "system", "network"}
+        )
+    ) and not (scores.get("coder", 0) >= 2):
+        return "cyber"
     # defensive work ("what is a brute force
     # attack" scored no cyber pair and fell
     # through to chat): the brute and force pair
@@ -12089,8 +12112,16 @@ def infer_route(prompt: str) -> str:
     if (
         tokens & {"schedule", "book"}
         and "meeting" in tokens
-        and tokens
-        & {
+        and (
+            # A compact clock time ("5pm", "10am", the
+            # "30pm" half of "5:30pm") names the stated
+            # time just as the spaced "5 pm" does; the
+            # tokeniser keeps the digits glued to the
+            # am/pm suffix, so the bare suffix set below
+            # never matched it.
+            any(re.fullmatch(r"\d+(am|pm)", t) for t in tokens)
+            or tokens
+            & {
             "tomorrow",
             "today",
             "tonight",
@@ -12105,8 +12136,9 @@ def infer_route(prompt: str) -> str:
             "thursday",
             "friday",
             "saturday",
-            "sunday",
-        }
+                "sunday",
+            }
+        )
         and not scores.get("coder")
     ):
         return "agentic"

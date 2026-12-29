@@ -15559,3 +15559,24 @@ def test_encrypt_files_for_safety_routes_to_cyber():
     assert infer_route("what does encrypt mean") == "chat"
     assert infer_route("safety first always") == "chat"
     assert infer_route("write code to encrypt files") == "coder"
+
+
+def test_schedule_meeting_compact_time_routes_to_agentic():
+    assert infer_route("schedule a meeting with the team at 5pm") == "agentic"
+    assert infer_route("schedule a meeting at 10am") == "agentic"
+    assert infer_route("schedule a meeting at 5:30pm") == "agentic"
+    # Guards: no stated time, or a lone meeting, stays chat.
+    assert infer_route("schedule a meeting with the team") == "chat"
+    assert infer_route("meeting at 5pm") == "chat"
+
+
+def test_intrusion_and_unauthorised_access_route_to_cyber():
+    assert infer_route("someone is trying to break into my account") == "cyber"
+    assert infer_route("someone broke into my account") == "cyber"
+    assert infer_route("unauthorised access to my server") == "cyber"
+    assert infer_route("unauthorized access detected on the network") == "cyber"
+    # Guards: physical/story break-ins and a lone access
+    # ask stay chat.
+    assert infer_route("someone broke into my house") == "chat"
+    assert infer_route("write a story about a hacker breaking into a bank") == "chat"
+    assert infer_route("how do i access my account") == "chat"
