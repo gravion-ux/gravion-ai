@@ -12554,6 +12554,153 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"
+    # Being spied on or secretly watched is the
+    # cyber module's incident work ("someone is
+    # spying on my phone", "my webcam turned on
+    # by itself", "someone is watching me
+    # through my camera", "there is a hidden
+    # camera in my hotel room" scored no cyber
+    # pair and fell through to chat): the
+    # spying-by-someone, watching/monitoring/
+    # tracking-by-someone, hidden-camera,
+    # device-turning-on-by-itself and
+    # being-tracked pairs name the incident
+    # itself, while a story, a film and a
+    # definition ask stay chat, and a clear
+    # coder lead above wins first.
+    if (
+        (
+            (
+                tokens & {"spying", "spy"}
+                and tokens & {"someone", "somebody", "ex"}
+            )
+            or (
+                tokens
+                & {"watching", "monitoring", "tracking", "recording"}
+                and tokens
+                & {"someone", "somebody", "secretly", "hidden", "without", "ex"}
+                and tokens
+                & {
+                    "me",
+                    "phone",
+                    "camera",
+                    "webcam",
+                    "microphone",
+                    "messages",
+                    "message",
+                    "location",
+                    "calls",
+                    "laptop",
+                    "computer",
+                }
+            )
+            or {"hidden", "camera"} <= tokens
+            or (
+                tokens & {"webcam", "camera", "microphone"}
+                and (
+                    {"by", "itself"} <= tokens
+                    or {"without", "permission"} <= tokens
+                    or {"without", "consent"} <= tokens
+                    or (
+                        "light" in tokens
+                        and "on" in tokens
+                        and tokens & {"not", "never"}
+                        and tokens & {"using", "used", "use"}
+                    )
+                )
+            )
+            or (
+                tokens & {"tracked", "tracking"}
+                and tokens & {"phone", "location", "device"}
+                and tokens & {"being", "without", "secretly", "someone", "ex"}
+            )
+        )
+        and not tokens
+        & {"story", "essay", "novel", "movie", "film", "mean", "game", "general"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # Getting directions or being taken to a
+    # place is the agentic module's delegated
+    # task ("give me directions to the
+    # airport", "navigate to the nearest
+    # hospital", "take me to the nearest
+    # pharmacy", "find the fastest route to my
+    # office" scored no agentic pair and fell
+    # through to chat): the directions-to,
+    # navigate-to, route-to, take/drive/get-me-
+    # to and how-do-i-get-to-a-place pairs name
+    # the delegated task itself, while assembly
+    # and recipe directions, app-screen
+    # navigation, a story and a definition ask
+    # stay chat, and a clear coder lead above
+    # wins first.
+    if (
+        (
+            (tokens & {"directions", "direction"} and "to" in tokens)
+            or ({"navigate", "to"} <= tokens)
+            or (
+                "route" in tokens
+                and "to" in tokens
+                and tokens & {"fastest", "shortest", "show", "find", "give", "nearest"}
+            )
+            or (
+                tokens & {"take", "drive", "get"}
+                and {"me", "to"} <= tokens
+            )
+            or (
+                {"how", "get", "to"} <= tokens
+                and tokens
+                & {
+                    "airport",
+                    "station",
+                    "hospital",
+                    "office",
+                    "home",
+                    "mall",
+                    "pharmacy",
+                    "hotel",
+                    "school",
+                    "college",
+                    "market",
+                    "bank",
+                    "beach",
+                    "temple",
+                    "clinic",
+                    "library",
+                    "museum",
+                    "stadium",
+                }
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "recipe",
+            "furniture",
+            "assembling",
+            "assemble",
+            "assembly",
+            "baking",
+            "settings",
+            "website",
+            "site",
+            "page",
+            "menu",
+            "screen",
+            "tab",
+            "app",
+        }
+        and not tokens & {"navigate", "take", "drive"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
     # Sorting a named code object is the coder
     # module's own work ("how do i sort a list in
     # python" scored the language alone and fell

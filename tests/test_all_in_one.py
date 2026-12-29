@@ -15713,3 +15713,47 @@ def test_household_device_control_routes_to_agentic():
     assert infer_route("turn off the wifi") == "chat"
     assert infer_route("the lights are already on") == "chat"
     assert infer_route("write python code to turn on the lights") == "coder"
+
+
+def test_being_spied_on_routes_to_cyber():
+    assert infer_route("someone is spying on my phone") == "cyber"
+    assert infer_route("my webcam turned on by itself") == "cyber"
+    assert infer_route("someone is watching me through my camera") == "cyber"
+    assert infer_route("my microphone keeps turning on without my permission") == "cyber"
+    assert infer_route("i think my phone is being tracked") == "cyber"
+    assert infer_route("my ex is tracking my location without consent") == "cyber"
+    assert infer_route("there is a hidden camera in my hotel room") == "cyber"
+    assert infer_route("my laptop camera light is on but i am not using it") == "cyber"
+    assert infer_route("someone is monitoring my messages secretly") == "cyber"
+    # Guards: a story, a film and a definition ask stay chat;
+    # a broken microphone stays support; detection code stays coder.
+    assert infer_route("write a story about a spy watching a phone") == "chat"
+    assert infer_route("the spy in the movie watched the camera") == "chat"
+    assert infer_route("what does spying mean") == "chat"
+    assert infer_route("do not spy on my phone") == "chat"
+    assert infer_route("my phone microphone is not working") == "support"
+    assert infer_route("write code to detect spyware on a phone") == "coder"
+
+
+def test_directions_and_navigation_route_to_agentic():
+    assert infer_route("give me directions to the airport") == "agentic"
+    assert infer_route("navigate to the nearest hospital") == "agentic"
+    assert infer_route("directions to the railway station") == "agentic"
+    assert infer_route("how do i get to the airport") == "agentic"
+    assert infer_route("take me to the nearest pharmacy") == "agentic"
+    assert infer_route("show me the route to delhi") == "agentic"
+    assert infer_route("find the fastest route to my office") == "agentic"
+    assert infer_route("drive me to the mall") == "agentic"
+    assert infer_route("get me to the station by 6") == "agentic"
+    # Guards: assembly and recipe directions, app-screen
+    # navigation, a story and a definition ask stay chat;
+    # navigation code stays coder.
+    assert infer_route("directions for assembling this furniture") == "chat"
+    assert infer_route("recipe directions for baking bread") == "chat"
+    assert infer_route("how do i navigate to the settings page") == "chat"
+    assert infer_route("write a story about navigating to an island") == "chat"
+    assert infer_route("what does navigation mean") == "chat"
+    assert infer_route("the directions were confusing") == "chat"
+    assert infer_route("do not navigate to that website") == "chat"
+    assert infer_route("how do i get to sleep early") == "chat"
+    assert infer_route("navigate to the next page in python code") == "coder"
