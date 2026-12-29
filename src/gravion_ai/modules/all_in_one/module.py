@@ -10752,6 +10752,73 @@ def infer_route(prompt: str) -> str:
             score += len(tokens & verbs & nouns)
         if score:
             scores[name] = score
+    # Online bullying, threatening contact and a
+    # scam call or message fishing for secrets
+    # are the cyber module's incident work ("my
+    # child is being bullied online", "someone
+    # is harassing me online", "i am receiving
+    # threatening messages from a stranger", "i
+    # got a scam call asking for my otp" scored
+    # no cyber pair and fell through to chat,
+    # agentic or support): the bullied-online,
+    # harassing, threatening-contact and
+    # scam/fraud-contact-asking-for-secrets
+    # pairs name the incident itself, while a
+    # story, an essay, a definition ask and a
+    # negated send stay chat, and a clear coder
+    # lead above wins first.
+    if (
+        (
+            tokens & {"cyberbullied", "cyberbullying", "cyberbully"}
+            or (
+                tokens & {"bullied", "bullying", "harassing", "harassment"}
+                and tokens
+                & {
+                    "online",
+                    "social",
+                    "internet",
+                    "stranger",
+                    "message",
+                    "messages",
+                    "child",
+                    "daughter",
+                    "son",
+                    "me",
+                }
+            )
+            or (
+                tokens & {"threatening", "abusive"}
+                and tokens & {"message", "messages", "email", "call", "calls"}
+                and tokens
+                & {"stranger", "someone", "receiving", "received", "sending", "me"}
+            )
+            or (
+                tokens & {"scam", "fraud"}
+                and tokens & {"call", "called", "message", "messages", "email"}
+                and tokens
+                & {
+                    "otp",
+                    "password",
+                    "bank",
+                    "money",
+                    "share",
+                    "asking",
+                    "asked",
+                    "details",
+                }
+            )
+            or (
+                "pretending" in tokens
+                and "bank" in tokens
+                and tokens & {"otp", "password", "details", "pin"}
+            )
+        )
+        and not tokens
+        & {"story", "essay", "novel", "movie", "film", "mean", "game", "poem", "song"}
+        and not ({"send", "sending"} & negated)
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -12698,6 +12765,62 @@ def infer_route(prompt: str) -> str:
             "app",
         }
         and not tokens & {"navigate", "take", "drive"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Booking a ride, hiring a local tradesperson
+    # and buying or carting goods are the agentic
+    # module's delegated tasks ("book a taxi to
+    # the airport", "find a plumber near me",
+    # "buy groceries for the week", "add
+    # headphones to my cart" scored no agentic
+    # pair and fell through to chat): the
+    # book-plus-taxi/ride, find/hire-plus-
+    # tradesperson, buy/purchase and add-to-cart
+    # pairs name the delegated task itself,
+    # while a story, a definition ask, a negated
+    # command and code objects stay chat or
+    # coder, and order tracking stays support.
+    if (
+        (
+            (
+                tokens & {"book", "get", "hire", "order"}
+                and tokens & {"taxi", "ride"}
+            )
+            or (
+                tokens & {"find", "hire", "get", "book", "call"}
+                and tokens
+                & {
+                    "plumber",
+                    "electrician",
+                    "carpenter",
+                    "painter",
+                    "cleaner",
+                    "mechanic",
+                    "handyman",
+                }
+            )
+            or tokens & {"buy", "purchase"}
+            or (tokens & {"add", "put"} and "cart" in tokens)
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+        }
+        and not tokens
+        & {"book", "hire", "buy", "purchase", "add", "find"} & negated
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"

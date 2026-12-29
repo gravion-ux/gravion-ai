@@ -15757,3 +15757,47 @@ def test_directions_and_navigation_route_to_agentic():
     assert infer_route("do not navigate to that website") == "chat"
     assert infer_route("how do i get to sleep early") == "chat"
     assert infer_route("navigate to the next page in python code") == "coder"
+
+
+def test_online_bullying_and_scam_contact_route_to_cyber():
+    assert infer_route("my child is being bullied online") == "cyber"
+    assert infer_route("my daughter is being bullied on social media") == "cyber"
+    assert infer_route("someone is harassing me online") == "cyber"
+    assert infer_route("my son is being cyberbullied at school") == "cyber"
+    assert infer_route("i am receiving threatening messages from a stranger") == "cyber"
+    assert infer_route("a stranger keeps sending me abusive messages") == "cyber"
+    assert infer_route("i received a threatening email demanding money") == "cyber"
+    assert infer_route("i got a scam call asking for my otp") == "cyber"
+    assert infer_route("i received a fraud call asking me to share my password") == "cyber"
+    assert infer_route("someone called me pretending to be from the bank and asked for my otp") == "cyber"
+    # Guards: a story, an essay, a definition ask and a
+    # negated send stay chat; detection code stays coder.
+    assert infer_route("write a story about online bullying") == "chat"
+    assert infer_route("explain cyberbullying for my essay") == "chat"
+    assert infer_route("what does bullying mean") == "chat"
+    assert infer_route("do not send threatening messages") == "chat"
+    assert infer_route("write a poem about a stranger") == "chat"
+    assert infer_route("write code to detect scam calls") == "coder"
+
+
+def test_ride_tradesperson_and_shopping_route_to_agentic():
+    assert infer_route("book a taxi to the airport") == "agentic"
+    assert infer_route("book a taxi for tomorrow morning") == "agentic"
+    assert infer_route("book a ride to the airport") == "agentic"
+    assert infer_route("find a plumber near me") == "agentic"
+    assert infer_route("hire a plumber to fix my sink") == "agentic"
+    assert infer_route("find an electrician near me") == "agentic"
+    assert infer_route("buy groceries for the week") == "agentic"
+    assert infer_route("buy a birthday gift for my sister") == "agentic"
+    assert infer_route("purchase tickets for the concert") == "agentic"
+    assert infer_route("add headphones to my cart") == "agentic"
+    assert infer_route("add this book to my cart") == "agentic"
+    # Guards: a story, a definition ask and a negated
+    # command stay chat; order tracking stays support;
+    # cart code stays coder.
+    assert infer_route("write a story about a taxi driver") == "chat"
+    assert infer_route("what is a plumber") == "chat"
+    assert infer_route("do not book a taxi") == "chat"
+    assert infer_route("track my order please") == "support"
+    assert infer_route("write code to add items to a cart") == "coder"
+    assert infer_route("how do i book a taxi in python code") == "coder"
