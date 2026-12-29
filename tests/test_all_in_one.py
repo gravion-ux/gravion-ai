@@ -15652,3 +15652,32 @@ def test_failing_connection_or_device_routes_to_support():
     assert infer_route("what is wifi") == "chat"
     assert infer_route("turn off the wifi") == "chat"
     assert infer_route("my wifi password was stolen") == "cyber"
+
+
+def test_online_extortion_and_impersonation_route_to_cyber():
+    assert infer_route("someone is blackmailing me online") == "cyber"
+    assert infer_route("a stranger is threatening to leak my photos") == "cyber"
+    assert infer_route("someone is impersonating me on social media") == "cyber"
+    assert infer_route("my photos were leaked without permission") == "cyber"
+    assert infer_route("a caller is demanding money to unblock my account") == "cyber"
+    # Guards: a story, a film and a definition ask stay chat.
+    assert infer_route("write a story about blackmail") == "chat"
+    assert infer_route("the movie is about a scam artist") == "chat"
+    assert infer_route("what does blackmail mean") == "chat"
+    assert infer_route("write code to detect impersonation") == "coder"
+
+
+def test_timer_and_bill_payment_route_to_agentic():
+    assert infer_route("set a timer for 10 minutes") == "agentic"
+    assert infer_route("start a timer for the pasta") == "agentic"
+    assert infer_route("set a countdown for 5 minutes") == "agentic"
+    assert infer_route("pay my electricity bill") == "agentic"
+    assert infer_route("pay the water bill today") == "agentic"
+    # Guards: question forms, a negated payment, a story and a
+    # bill merely named as due stay chat; code stays coder.
+    assert infer_route("how do i pay my electricity bill") == "chat"
+    assert infer_route("what is a timer") == "chat"
+    assert infer_route("do not pay that bill yet") == "chat"
+    assert infer_route("write a story about paying bills") == "chat"
+    assert infer_route("the bill is due tomorrow") == "chat"
+    assert infer_route("set a timer in python code") == "coder"

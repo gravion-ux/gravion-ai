@@ -12325,6 +12325,93 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "support"
+    # Online extortion or impersonation aimed at
+    # the user is the cyber module's incident work
+    # ("someone is blackmailing me online", "a
+    # stranger is threatening to leak my photos",
+    # "someone is impersonating me on social
+    # media", "my photos were leaked without
+    # permission" scored no cyber pair and fell
+    # through to chat): the extortion, threat-to-
+    # leak, impersonation and leaked-media pairs
+    # name the incident itself, while a story, a
+    # film, a definition ask and a general
+    # question stay chat, and a clear coder lead
+    # above wins first.
+    if (
+        (
+            tokens
+            & {
+                "blackmail",
+                "blackmailing",
+                "extortion",
+                "impersonating",
+                "impersonation",
+            }
+            or (
+                tokens & {"threatening", "threaten", "threatens"}
+                and tokens
+                & {
+                    "leak",
+                    "photo",
+                    "photos",
+                    "picture",
+                    "pictures",
+                    "video",
+                    "videos",
+                }
+            )
+            or (
+                "leaked" in tokens
+                and tokens
+                & {
+                    "photo",
+                    "photos",
+                    "picture",
+                    "pictures",
+                    "video",
+                    "videos",
+                    "data",
+                }
+            )
+            or (
+                {"demanding", "money"} <= tokens
+                and tokens & {"unblock", "account", "caller", "otp"}
+            )
+        )
+        and not tokens
+        & {"story", "essay", "novel", "movie", "film", "mean", "general"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # A timer or a household bill handed to the
+    # agent is the agentic module's work ("set a
+    # timer for 10 minutes", "start a timer for
+    # the pasta", "pay my electricity bill" scored
+    # no agentic pair and fell through to chat):
+    # the set/start-plus-timer and pay-plus-bill
+    # pairs name the delegated task itself, while
+    # the how/what question forms, a negated
+    # payment, a story and a bill merely named as
+    # due stay chat, and a clear coder lead above
+    # wins first.
+    if (
+        (
+            (
+                tokens & {"set", "start"}
+                and tokens & {"timer", "countdown"}
+                and not tokens & {"set", "start"} & negated
+            )
+            or (
+                "pay" in tokens
+                and tokens & {"bill", "bills"}
+                and "pay" not in negated
+            )
+        )
+        and not tokens & {"how", "what", "why", "story", "essay", "novel"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
     # Sorting a named code object is the coder
     # module's own work ("how do i sort a list in
     # python" scored the language alone and fell
