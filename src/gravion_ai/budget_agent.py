@@ -35,8 +35,6 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable, Optional
 
-TIER_ORDER = ("max", "pro", "lite")
-
 # Cost in credits of one task step per tier. Owners may override.
 DEFAULT_TIER_COSTS = {"max": 10.0, "pro": 4.0, "lite": 1.0}
 

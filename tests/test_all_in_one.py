@@ -15537,3 +15537,25 @@ def test_refund_money_routes_to_support():
     assert infer_route("i want a refund") == "chat"
     assert infer_route("make a song about money") == "music"
     assert infer_route("write code to track money") == "coder"
+
+
+def test_trailer_movie_vlog_footage_route_to_video():
+    assert infer_route("make a trailer for my movie") == "video"
+    assert infer_route("edit my vlog footage") == "video"
+    assert infer_route("trim the footage from my vlog") == "video"
+    # Guards: lone trailer/movie/vlog/footage stay chat,
+    # named code/music objects keep their modules.
+    assert infer_route("what movie should i watch tonight") == "chat"
+    assert infer_route("when does the trailer release") == "chat"
+    assert infer_route("write code to edit footage") == "coder"
+    assert infer_route("compose a song for my movie") == "music"
+
+
+def test_encrypt_files_for_safety_routes_to_cyber():
+    assert infer_route("encrypt my files for safety") == "cyber"
+    assert infer_route("encrypt this backup for safety") == "cyber"
+    # Guards: lone encrypt/safety stay chat, a named code
+    # object keeps the coder module.
+    assert infer_route("what does encrypt mean") == "chat"
+    assert infer_route("safety first always") == "chat"
+    assert infer_route("write code to encrypt files") == "coder"

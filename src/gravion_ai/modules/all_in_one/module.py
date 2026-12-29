@@ -9866,7 +9866,16 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "dub",
             }
         ),
-        frozenset({"video", "clip", "animation", "film", "reel", "gif"}),
+        # A trailer is the short video cut for a film
+        # ("make a trailer for my movie" scored the make
+        # verb alone), a vlog is the video diary itself
+        # and footage is the raw video an edit works on
+        # ("edit my vlog footage" scored the edit verb
+        # alone). A lone trailer, movie, vlog or footage
+        # still scores one point, so a general question
+        # naming one stays chat, and a named code or
+        # music object still outscores the shared verb.
+        frozenset({"video", "clip", "animation", "film", "reel", "gif", "trailer", "movie", "vlog", "footage"}),
     ),
     "website-builder": (
         # Generating, developing or setting up the site
@@ -9947,6 +9956,15 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 "report",
                 "remove",
                 "enable",
+                # Encrypting the named files is the same
+                # protective work ("encrypt my files for
+                # safety" scored no cyber point at all:
+                # neither the verb nor the safety noun
+                # was listed). A lone encrypt still
+                # scores one point, so a general question
+                # naming it stays chat, and a code object
+                # still outscores the shared signal.
+                "encrypt",
                 # Auditing the guard is the same
                 # defensive work ("audit this server
                 # config" scored the noun alone). A
@@ -10104,6 +10122,12 @@ _INTENT_SIGNALS: dict[str, tuple[frozenset[str], frozenset[str]]] = {
                 # stays chat, and a named build or
                 # code object still outscores it.
                 "hackers",
+                # Safety is the state the protective work
+                # keeps ("encrypt my files for safety"
+                # scored no cyber point at all). A lone
+                # safety still scores one point, so a
+                # general safety question stays chat.
+                "safety",
             }
         ),
     ),
