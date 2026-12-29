@@ -15834,3 +15834,43 @@ def test_lodging_weather_and_calendar_route_to_agentic():
     assert infer_route("do not book a hotel") == "chat"
     assert infer_route("the weather is nice today") == "chat"
     assert infer_route("write code to check the weather") == "coder"
+
+
+def test_identity_theft_sim_swap_and_wallet_drain_route_to_cyber():
+    assert infer_route("someone opened a bank account in my name") == "cyber"
+    assert infer_route("someone opened a credit card in my name") == "cyber"
+    assert infer_route("a loan was taken in my name without my permission") == "cyber"
+    assert infer_route("someone used my identity to open a bank account") == "cyber"
+    assert infer_route("someone swapped my sim card and is receiving my otp codes") == "cyber"
+    assert infer_route("my sim was swapped and otp codes are going to a stranger") == "cyber"
+    assert infer_route("my crypto wallet was drained overnight without my permission") == "cyber"
+    assert infer_route("my wallet was emptied by a hacker overnight") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask,
+    # opening your own account and a negated command
+    # stay chat; wallet code stays coder.
+    assert infer_route("write a story about a sim swap") == "chat"
+    assert infer_route("what does sim swap mean") == "chat"
+    assert infer_route("how do i open a bank account") == "chat"
+    assert infer_route("i want to open a bank account in my name") == "chat"
+    assert infer_route("do not open a bank account in my name") == "chat"
+    assert infer_route("write python code to check my crypto wallet balance") == "coder"
+
+
+def test_appointment_train_status_and_nearby_place_route_to_agentic():
+    assert infer_route("book a doctor appointment for tomorrow morning") == "agentic"
+    assert infer_route("book an appointment with a dentist tomorrow") == "agentic"
+    assert infer_route("schedule an appointment with my doctor next week") == "agentic"
+    assert infer_route("check the live status of my train") == "agentic"
+    assert infer_route("what is the status of train 12951 today") == "agentic"
+    assert infer_route("find a dentist near me who is open now") == "agentic"
+    assert infer_route("find a pharmacy near me open now") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and plain appointment/train
+    # statements stay chat; train-status code stays coder.
+    assert infer_route("write a story about a dentist appointment") == "chat"
+    assert infer_route("what does appointment mean") == "chat"
+    assert infer_route("how do i book a doctor appointment") == "chat"
+    assert infer_route("do not book an appointment for me") == "chat"
+    assert infer_route("my dentist appointment is tomorrow") == "chat"
+    assert infer_route("the train is late today") == "chat"
+    assert infer_route("write code to check train status") == "coder"

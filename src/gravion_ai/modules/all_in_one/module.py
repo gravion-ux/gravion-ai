@@ -10880,6 +10880,69 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # Financial identity theft, a SIM swap and a
+    # drained wallet are the cyber module's
+    # incident work ("someone opened a bank
+    # account in my name", "someone swapped my
+    # sim card and is receiving my otp codes",
+    # "my crypto wallet was drained overnight"
+    # scored no cyber pair and fell through to
+    # chat): the account/loan-in-my-name,
+    # sim-swap-plus-otp and wallet-drained pairs
+    # name the incident itself, while opening
+    # your own account, a story, a definition
+    # ask and wallet code stay chat or coder,
+    # and a clear coder lead above wins first
+    # (no bare "code" guard here: "otp codes"
+    # stems to "code" and would block the SIM
+    # pair; coder score plus python/script
+    # guards keep wallet code with the coder).
+    if (
+        (
+            (
+                tokens & {"opened", "open", "taken", "took", "used"}
+                and tokens & {"account", "loan", "credit", "card"}
+                and (
+                    (
+                        "name" in tokens
+                        and tokens
+                        & {"someone", "without", "stranger", "permission", "knowledge"}
+                    )
+                    or "identity" in tokens
+                )
+            )
+            or (
+                "sim" in tokens
+                and tokens & {"swapped", "swap", "swapping"}
+                and tokens & {"otp", "code", "codes", "stranger", "someone", "receiving"}
+            )
+            or (
+                "wallet" in tokens
+                and tokens & {"drained", "drain", "emptied", "stolen"}
+                and tokens
+                & {"crypto", "hacker", "someone", "without", "permission", "overnight"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "python",
+            "function",
+            "script",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"open", "opened", "take", "took"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -12935,6 +12998,58 @@ def infer_route(prompt: str) -> str:
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
         and not tokens
         & {"find", "book", "check", "show", "reserve"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Booking an appointment, checking a train
+    # status and finding a nearby clinic or
+    # pharmacy are the agentic module's
+    # delegated tasks ("book a doctor
+    # appointment for tomorrow morning", "check
+    # the live status of my train", "find a
+    # dentist near me who is open now" scored no
+    # agentic pair and fell through to chat):
+    # the book-plus-appointment, status-plus-
+    # train and find-plus-nearby-place pairs name
+    # the delegated task itself, while a story,
+    # a definition ask, a how-to ask, a negated
+    # command and a plain appointment or train
+    # statement stay chat, and code stays coder.
+    if (
+        (
+            (
+                tokens & {"book", "schedule", "make", "reserve"}
+                and "appointment" in tokens
+            )
+            or (
+                "train" in tokens
+                and "status" in tokens
+                and tokens & {"check", "what", "show", "track", "live", "today"}
+            )
+            or (
+                tokens & {"find", "search", "locate"}
+                and tokens & {"dentist", "pharmacy", "clinic", "doctor", "hospital"}
+                and tokens & {"near", "nearby", "now", "open"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"book", "schedule", "find", "check", "reserve"} & negated
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"
