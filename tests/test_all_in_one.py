@@ -15946,3 +15946,36 @@ def test_flight_status_checks_route_to_agentic():
     assert infer_route("do not check my flight status") == "chat"
     assert infer_route("my flight was delayed yesterday") == "chat"
     assert infer_route("write python code to check flight status") == "coder"
+
+
+def test_extortion_incidents_route_to_cyber():
+    assert infer_route("someone is extorting money from me online") == "cyber"
+    assert infer_route("i am being extorted by a stranger on telegram") == "cyber"
+    assert infer_route("he is demanding money or he will leak my chats") == "cyber"
+    assert infer_route("pay me or i will post your private photos") == "cyber"
+    assert infer_route("my bank account was emptied by a fraudster") == "cyber"
+    assert infer_route("a fraudster emptied my savings account") == "cyber"
+    # Guards: a story, a definition ask and a negated
+    # command stay chat; extortion code stays coder.
+    assert infer_route("write a story about extortion in a small town") == "chat"
+    assert infer_route("what does extortion mean") == "chat"
+    assert infer_route("do not extort money from anyone") == "chat"
+    assert infer_route("write python code to detect extortion messages") == "coder"
+
+
+def test_currency_conversion_checks_route_to_agentic():
+    assert infer_route("what is the dollar to rupee exchange rate today") == "agentic"
+    assert infer_route("convert 100 dollars to rupees") == "agentic"
+    assert infer_route("how much is 500 euros in rupees") == "agentic"
+    assert infer_route("check the current exchange rate for pounds") == "agentic"
+    assert infer_route("what is 1000 rupees in dollars") == "agentic"
+    assert infer_route("convert my salary from dollars to rupees") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain currency-movement
+    # statement stay chat; conversion code stays coder.
+    assert infer_route("write a story about a currency exchange in delhi") == "chat"
+    assert infer_route("what does exchange rate mean") == "chat"
+    assert infer_route("how do i convert dollars to rupees at the airport") == "chat"
+    assert infer_route("do not convert my dollars to rupees") == "chat"
+    assert infer_route("the rupee fell against the dollar yesterday") == "chat"
+    assert infer_route("write python code to convert dollars to rupees") == "coder"
