@@ -12258,6 +12258,73 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A booking, food order or phone call handed
+    # to the agent is the agentic module's work
+    # ("reserve a table for two tonight", "order
+    # a pizza for dinner", "call mom and tell her
+    # i am late" scored no agentic pair and fell
+    # through to chat): the verb stands directly
+    # before its object, so a noun order ("track
+    # my pizza order", support), a reserved table
+    # already held, "call me by my name", the
+    # how/what question forms, a negated order and
+    # a story stay out, and a coder lead naming an
+    # api or function call wins first.
+    _booking = any(
+        ordered[index] in {"reserve", "book"}
+        and ordered[index + 1] in {"a", "an", "the", "table", "seat", "room"}
+        for index in range(len(ordered) - 1)
+    ) and bool(tokens & {"table", "seat", "room"})
+    _ordering = any(
+        ordered[index] == "order"
+        and ordered[index + 1]
+        in {"a", "an", "the", "some", "food", "groceries", "pizza", "taxi"}
+        for index in range(len(ordered) - 1)
+    )
+    _calling = any(
+        ordered[index] in {"call", "phone"}
+        and ordered[index + 1]
+        not in {
+            "me", "us", "it", "this", "that", "for", "back",
+            "will", "would", "is", "was", "has", "keeps",
+        }
+        for index in range(len(ordered) - 1)
+    )
+    if (
+        (_booking or _ordering or _calling)
+        and not tokens & {"how", "what", "why", "story", "essay", "novel"}
+        and not tokens & {"api", "function", "method", "endpoint"}
+        and not (tokens & {"order", "reserve", "book", "call"} & negated)
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # A connection or device named as failing is
+    # the support module's work ("my wifi is not
+    # working", "the internet is down at home",
+    # "my phone will not charge" scored no support
+    # pair and fell through to chat): the failing
+    # state beside the connection or device names
+    # the fault itself, while a definition ask
+    # ("what is wifi"), switching wifi off and a
+    # stolen wifi password (cyber) stay out.
+    if (
+        (
+            (
+                tokens & {"wifi", "internet", "bluetooth"}
+                and tokens & {"not", "down", "disconnecting", "disconnected"}
+            )
+            or {"no", "internet"} <= tokens
+            or ({"not", "charge"} <= tokens)
+            or (
+                {"not", "turn"} <= tokens
+                and tokens & {"laptop", "phone", "computer", "pc"}
+            )
+            or {"screen", "black"} <= tokens
+        )
+        and not tokens & {"story", "essay", "novel", "password", "stolen", "stole"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
     # Sorting a named code object is the coder
     # module's own work ("how do i sort a list in
     # python" scored the language alone and fell

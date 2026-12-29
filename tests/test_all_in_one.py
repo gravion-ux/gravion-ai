@@ -15615,3 +15615,40 @@ def test_device_virus_and_stolen_credential_route_to_cyber():
     assert infer_route("someone stole my bicycle") == "chat"
     assert infer_route("write a story about a stolen password") == "chat"
     assert infer_route("reset my password please") == "support"
+
+
+def test_booking_ordering_and_calling_route_to_agentic():
+    assert infer_route("reserve a table for two tonight") == "agentic"
+    assert infer_route("book a table at the italian place") == "agentic"
+    assert infer_route("reserve a seat on the train") == "agentic"
+    assert infer_route("order a pizza for dinner") == "agentic"
+    assert infer_route("order food for the family") == "agentic"
+    assert infer_route("order groceries for the week") == "agentic"
+    assert infer_route("order a taxi to the airport") == "agentic"
+    assert infer_route("call mom and tell her i am late") == "agentic"
+    assert infer_route("call the dentist to confirm") == "agentic"
+    assert infer_route("phone rahul about the meeting") == "agentic"
+    # Guards: question forms, a negated order, a story,
+    # a noun order to track and "call me" stay out.
+    assert infer_route("how do i reserve a table") == "chat"
+    assert infer_route("do not order a pizza") == "chat"
+    assert infer_route("write a story about ordering a pizza") == "chat"
+    assert infer_route("track my pizza order") == "support"
+    assert infer_route("what should i order for dinner") == "chat"
+    assert infer_route("call me by my name") == "chat"
+    assert infer_route("the table is reserved already") == "chat"
+
+
+def test_failing_connection_or_device_routes_to_support():
+    assert infer_route("my wifi is not working") == "support"
+    assert infer_route("the internet is down at home") == "support"
+    assert infer_route("i have no internet connection") == "support"
+    assert infer_route("my phone will not charge") == "support"
+    assert infer_route("my laptop will not turn on") == "support"
+    assert infer_route("bluetooth is not connecting") == "support"
+    assert infer_route("the screen went black suddenly") == "support"
+    # Guards: a definition ask and switching wifi off
+    # stay chat; a stolen wifi password stays cyber.
+    assert infer_route("what is wifi") == "chat"
+    assert infer_route("turn off the wifi") == "chat"
+    assert infer_route("my wifi password was stolen") == "cyber"
