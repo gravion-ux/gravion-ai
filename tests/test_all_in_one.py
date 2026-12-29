@@ -15910,3 +15910,39 @@ def test_price_comparison_routes_to_agentic():
     assert infer_route("do not compare prices for me") == "chat"
     assert infer_route("the price of this phone is high") == "chat"
     assert infer_route("write python code to compare prices") == "coder"
+
+
+def test_deepfake_and_voice_clone_incidents_route_to_cyber():
+    assert infer_route("a deepfake video of me is circulating online") == "cyber"
+    assert infer_route("someone made a deepfake of my face and is sharing it") == "cyber"
+    assert infer_route("someone cloned my voice and called my mother asking for money") == "cyber"
+    assert infer_route("my voice was cloned to scam my family") == "cyber"
+    assert infer_route("someone is using my photos to create a deepfake video") == "cyber"
+    assert infer_route("a deepfake of me is being shared on social media") == "cyber"
+    # Guards: a story, a definition ask, a negated command
+    # and a plain deepfake statement stay chat, a how-to
+    # make ask stays video, and code stays coder.
+    assert infer_route("write a story about a deepfake of me") == "chat"
+    assert infer_route("what does deepfake mean") == "chat"
+    assert infer_route("how do i make a deepfake video of me") == "video"
+    assert infer_route("do not create a deepfake of me") == "chat"
+    assert infer_route("deepfake technology is improving fast") == "chat"
+    assert infer_route("write python code to detect a deepfake video") == "coder"
+
+
+def test_flight_status_checks_route_to_agentic():
+    assert infer_route("check if my flight is delayed") == "agentic"
+    assert infer_route("what is the status of my flight") == "agentic"
+    assert infer_route("is my flight on time today") == "agentic"
+    assert infer_route("check my flight status") == "agentic"
+    assert infer_route("when will my flight land") == "agentic"
+    assert infer_route("has my flight departed yet") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain delayed-flight statement
+    # stay chat; flight-status code stays coder.
+    assert infer_route("write a story about a delayed flight") == "chat"
+    assert infer_route("what does flight status mean") == "chat"
+    assert infer_route("how do i check flight status") == "chat"
+    assert infer_route("do not check my flight status") == "chat"
+    assert infer_route("my flight was delayed yesterday") == "chat"
+    assert infer_route("write python code to check flight status") == "coder"
