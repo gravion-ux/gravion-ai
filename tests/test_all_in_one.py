@@ -15801,3 +15801,36 @@ def test_ride_tradesperson_and_shopping_route_to_agentic():
     assert infer_route("track my order please") == "support"
     assert infer_route("write code to add items to a cart") == "coder"
     assert infer_route("how do i book a taxi in python code") == "coder"
+
+
+def test_doxxing_and_ransomware_extortion_route_to_cyber():
+    assert infer_route("someone posted my home address online without my permission") == "cyber"
+    assert infer_route("someone posted my phone number online without my permission") == "cyber"
+    assert infer_route("my home address was leaked online by a stranger") == "cyber"
+    assert infer_route("someone doxxed me on a forum") == "cyber"
+    assert infer_route("my files are encrypted and they demand ransom to unlock them") == "cyber"
+    assert infer_route("a hacker demands bitcoin to decrypt my files") == "cyber"
+    # Guards: a story, a definition ask and a negated
+    # post stay chat; encryption code stays coder.
+    assert infer_route("write a story about a hacker demanding ransom") == "chat"
+    assert infer_route("what does doxxing mean") == "chat"
+    assert infer_route("do not post my address online") == "chat"
+    assert infer_route("write python code to encrypt files") == "coder"
+
+
+def test_lodging_weather_and_calendar_route_to_agentic():
+    assert infer_route("find a hotel near the airport for two nights") == "agentic"
+    assert infer_route("find a hostel near the station") == "agentic"
+    assert infer_route("check the weather for tomorrow") == "agentic"
+    assert infer_route("what is the weather like today") == "agentic"
+    assert infer_route("what is on my calendar today") == "agentic"
+    assert infer_route("show my schedule for tomorrow") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a weather statement stay chat;
+    # weather code stays coder.
+    assert infer_route("write a story about a hotel") == "chat"
+    assert infer_route("what does hotel mean") == "chat"
+    assert infer_route("how do i check the weather") == "chat"
+    assert infer_route("do not book a hotel") == "chat"
+    assert infer_route("the weather is nice today") == "chat"
+    assert infer_route("write code to check the weather") == "coder"
