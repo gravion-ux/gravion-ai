@@ -11210,6 +11210,62 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # Sharing or being asked for a one-time code
+    # by a caller is the cyber module's OTP-fraud
+    # incident work ("i shared my otp with a
+    # caller and now money is gone from my
+    # account", "someone called me asking for my
+    # otp to verify my bank account", "a stranger
+    # is asking for the otp sent to my phone",
+    # "someone tricked me into sharing my otp"
+    # and "he asked for my otp and emptied my
+    # account" fell through to chat): the otp
+    # token with a sharing or asking verb and a
+    # caller, stranger or account-loss token
+    # names the incident itself, while a story,
+    # a definition ask, a how-to ask, a negated
+    # command and an otp that simply does not
+    # arrive stay out of cyber, and code stays
+    # coder.
+    if (
+        "otp" in tokens
+        and tokens
+        & {"shared", "sharing", "share", "asking", "asked", "ask", "gave", "tricked"}
+        and tokens
+        & {
+            "caller",
+            "called",
+            "stranger",
+            "someone",
+            "tricked",
+            "gone",
+            "emptied",
+            "verify",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "arriving",
+            "receiving",
+            "expired",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"share", "sharing", "ask", "asking"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -13539,6 +13595,59 @@ def infer_route(prompt: str) -> str:
             "python",
             "function",
             "script",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"check", "show", "tell"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Checking a live commodity or share price
+    # is the agentic module's delegated lookup
+    # work ("what is the gold price today",
+    # "what is the share price of reliance right
+    # now", "what is todays silver rate", "what
+    # is the current stock price of tcs" and
+    # "tell me the gold rate per gram today"
+    # scored no agentic pair and fell through to
+    # chat): a gold, silver, share or stock
+    # token with a price or rate token and a
+    # lookup token names the delegated task
+    # itself, while a story, a definition ask,
+    # a how-to ask, a negated command and a
+    # plain price-movement statement stay chat,
+    # and code stays coder.
+    if (
+        tokens & {"gold", "silver", "share", "stock"}
+        and tokens & {"price", "rate"}
+        and tokens
+        & {
+            "today",
+            "todays",
+            "current",
+            "now",
+            "check",
+            "show",
+            "tell",
+            "what",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "rose",
+            "fell",
+            "yesterday",
         }
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
         and not tokens & {"check", "show", "tell"} & negated

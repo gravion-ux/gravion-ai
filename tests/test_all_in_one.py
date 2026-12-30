@@ -16017,3 +16017,39 @@ def test_live_sports_score_checks_route_to_agentic():
     assert infer_route("india won the cricket match by five wickets") == "chat"
     assert infer_route("my exam score was ninety percent") == "chat"
     assert infer_route("write python code to track a cricket score") == "coder"
+
+
+def test_otp_fraud_incidents_route_to_cyber():
+    assert infer_route("i shared my otp with a caller and now money is gone from my account") == "cyber"
+    assert infer_route("someone called me asking for my otp to verify my bank account") == "cyber"
+    assert infer_route("a stranger is asking for the otp sent to my phone") == "cyber"
+    assert infer_route("someone tricked me into sharing my otp") == "cyber"
+    assert infer_route("he asked for my otp and emptied my account") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and an otp that does not arrive stay
+    # chat; otp code stays coder, a restarting router stays
+    # support.
+    assert infer_route("write a story about a man who shared his otp") == "chat"
+    assert infer_route("what does otp mean") == "chat"
+    assert infer_route("how do i get an otp for login") == "chat"
+    assert infer_route("do not share your otp with anyone") == "chat"
+    assert infer_route("my otp is not arriving on my phone") == "chat"
+    assert infer_route("write python code to generate an otp") == "coder"
+    assert infer_route("my wifi router keeps restarting") == "support"
+
+
+def test_live_commodity_share_price_checks_route_to_agentic():
+    assert infer_route("what is the gold price today") == "agentic"
+    assert infer_route("what is the share price of reliance right now") == "agentic"
+    assert infer_route("what is todays silver rate") == "agentic"
+    assert infer_route("what is the current stock price of tcs") == "agentic"
+    assert infer_route("tell me the gold rate per gram today") == "agentic"
+    # Guards: a story, a definition ask, a negated command
+    # and a plain price-movement statement stay chat;
+    # price-tracking code stays coder.
+    assert infer_route("write a story about the gold price") == "chat"
+    assert infer_route("what does share price mean") == "chat"
+    assert infer_route("do not check the gold price for me") == "chat"
+    assert infer_route("the gold price rose sharply yesterday") == "chat"
+    assert infer_route("gold is a precious metal") == "chat"
+    assert infer_route("write python code to track the stock price") == "coder"
