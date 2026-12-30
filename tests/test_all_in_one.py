@@ -15979,3 +15979,41 @@ def test_currency_conversion_checks_route_to_agentic():
     assert infer_route("do not convert my dollars to rupees") == "chat"
     assert infer_route("the rupee fell against the dollar yesterday") == "chat"
     assert infer_route("write python code to convert dollars to rupees") == "coder"
+
+
+def test_cryptojacking_incidents_route_to_cyber():
+    assert infer_route("someone is mining crypto on my laptop without my permission") == "cyber"
+    assert infer_route("a cryptojacker is using my computer to mine coins") == "cyber"
+    assert infer_route("my browser keeps mining cryptocurrency in the background") == "cyber"
+    assert infer_route("my laptop is mining bitcoin for someone else") == "cyber"
+    assert infer_route("unknown software is mining crypto on my pc") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and the user's own mining stay
+    # chat; mining code stays coder, a loud fan stays
+    # support.
+    assert infer_route("write a story about a cryptojacker mining coins") == "chat"
+    assert infer_route("what does cryptojacking mean") == "chat"
+    assert infer_route("how do i mine crypto on my laptop") == "chat"
+    assert infer_route("do not mine crypto on my laptop") == "chat"
+    assert infer_route("i mine crypto on my laptop every weekend") == "chat"
+    assert infer_route("write python code to mine crypto coins") == "coder"
+    assert infer_route("my laptop fan is loud and needs cleaning") == "support"
+
+
+def test_live_sports_score_checks_route_to_agentic():
+    assert infer_route("what is the live cricket score right now") == "agentic"
+    assert infer_route("check the india match score for me") == "agentic"
+    assert infer_route("show me the live football score") == "agentic"
+    assert infer_route("what is todays ipl match score") == "agentic"
+    assert infer_route("tell me the current score of the india australia match") == "agentic"
+    assert infer_route("who won the cricket match yesterday") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain result statement stay
+    # chat; score-tracking code stays coder.
+    assert infer_route("write a story about a cricket match score") == "chat"
+    assert infer_route("what does a cricket score mean") == "chat"
+    assert infer_route("how do i keep score in a cricket match") == "chat"
+    assert infer_route("do not check the cricket score for me") == "chat"
+    assert infer_route("india won the cricket match by five wickets") == "chat"
+    assert infer_route("my exam score was ninety percent") == "chat"
+    assert infer_route("write python code to track a cricket score") == "coder"
