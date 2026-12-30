@@ -16086,3 +16086,39 @@ def test_live_traffic_travel_time_checks_route_to_agentic():
     assert infer_route("do not check the traffic for me") == "chat"
     assert infer_route("traffic was terrible yesterday") == "chat"
     assert infer_route("write python code to count website traffic") == "coder"
+
+
+def test_remote_access_screen_sharing_scam_incidents_route_to_cyber():
+    assert infer_route("they made me install a screen sharing app and money was taken from my bank account") == "cyber"
+    assert infer_route("a caller made me share my screen and then my account was emptied") == "cyber"
+    assert infer_route("a man posing as bank support asked me to share my screen and stole money") == "cyber"
+    assert infer_route("someone took remote access of my phone and transferred money from my account") == "cyber"
+    assert infer_route("a caller took remote control of my phone and emptied my bank account") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain meeting statement stay
+    # chat; a cracked screen stays support; screen-sharing
+    # code stays coder.
+    assert infer_route("write a story about a screen sharing scam") == "chat"
+    assert infer_route("what does screen sharing mean") == "chat"
+    assert infer_route("how do i share my screen in a meeting") == "chat"
+    assert infer_route("do not share your screen with strangers") == "chat"
+    assert infer_route("i shared my screen in the meeting yesterday") == "chat"
+    assert infer_route("my screen is cracked and needs repair") == "support"
+    assert infer_route("write python code for screen sharing") == "coder"
+
+
+def test_live_air_quality_checks_route_to_agentic():
+    assert infer_route("what is the air quality index in delhi right now") == "agentic"
+    assert infer_route("check the aqi in my city today") == "agentic"
+    assert infer_route("what is the aqi level near me now") == "agentic"
+    assert infer_route("check air quality in mumbai today") == "agentic"
+    assert infer_route("is the air quality bad in delhi today") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain past statement stay chat;
+    # air-quality code stays coder.
+    assert infer_route("write a story about air quality") == "chat"
+    assert infer_route("what does aqi mean") == "chat"
+    assert infer_route("how do i improve air quality at home") == "chat"
+    assert infer_route("do not check the aqi for me") == "chat"
+    assert infer_route("the air quality was bad yesterday") == "chat"
+    assert infer_route("write python code to measure air quality") == "coder"

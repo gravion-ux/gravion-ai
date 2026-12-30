@@ -11326,6 +11326,75 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A caller who gets someone to share their
+    # screen or hand over remote access and then
+    # takes money is the cyber module's
+    # remote-access scam incident work ("they made
+    # me install a screen sharing app and money
+    # was taken from my bank account" and "a man
+    # posing as bank support asked me to share my
+    # screen and stole money" scored support on
+    # the screen and app nouns, while "a caller
+    # made me share my screen and then my account
+    # was emptied", "someone took remote access of
+    # my phone and transferred money from my
+    # account" and "a caller took remote control
+    # of my phone and emptied my bank account"
+    # scored agentic): a screen-sharing or
+    # remote-access/control pair with a money,
+    # theft or impersonation token names the
+    # incident itself, while a story, a definition
+    # ask, a how-to ask, a negated command and a
+    # plain meeting statement stay chat, a cracked
+    # screen stays support, and code stays coder.
+    if (
+        (
+            (
+                "screen" in tokens
+                and tokens & {"share", "sharing", "shared"}
+            )
+            or (
+                "remote" in tokens
+                and tokens & {"access", "control"}
+            )
+        )
+        and tokens
+        & {
+            "money",
+            "stole",
+            "stolen",
+            "steal",
+            "emptied",
+            "drained",
+            "transferred",
+            "taken",
+            "fraud",
+            "scam",
+            "posing",
+            "caller",
+            "fake",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"share", "tell", "explain"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -13759,6 +13828,48 @@ def infer_route(prompt: str) -> str:
             "function",
             "script",
             "website",
+            "yesterday",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"check", "tell", "show"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Checking the live air quality is the
+    # agentic module's delegated lookup work
+    # ("what is the air quality index in delhi
+    # right now", "check the aqi in my city
+    # today", "what is the aqi level near me now",
+    # "check air quality in mumbai today" and "is
+    # the air quality bad in delhi today" scored
+    # no agentic pair and fell through to chat):
+    # an aqi token, or the air-plus-quality pair,
+    # with a check, now, today, right or current
+    # token names the delegated task itself, while
+    # a story, a definition ask, a how-to ask, a
+    # negated command and a plain past statement
+    # stay chat, and code stays coder.
+    if (
+        (
+            "aqi" in tokens
+            or {"air", "quality"} <= tokens
+        )
+        and tokens & {"check", "now", "today", "right", "current"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
             "yesterday",
         }
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
