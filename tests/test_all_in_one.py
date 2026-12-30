@@ -16053,3 +16053,36 @@ def test_live_commodity_share_price_checks_route_to_agentic():
     assert infer_route("the gold price rose sharply yesterday") == "chat"
     assert infer_route("gold is a precious metal") == "chat"
     assert infer_route("write python code to track the stock price") == "coder"
+
+
+def test_digital_arrest_scam_incidents_route_to_cyber():
+    assert infer_route("a caller claiming to be police says i am under digital arrest") == "cyber"
+    assert infer_route("someone claiming to be from the police put me under digital arrest") == "cyber"
+    assert infer_route("they kept me on a video call for hours saying i was under digital arrest") == "cyber"
+    assert infer_route("a fake officer told me to transfer money to clear my name in a digital arrest case") == "cyber"
+    assert infer_route("a man on a video call says i am under digital arrest for a parcel in my name") == "cyber"
+    # Guards: a story, a definition ask, a negated command
+    # and a plain arrest statement stay chat; arrest-record
+    # code stays coder.
+    assert infer_route("write a story about a digital arrest scam") == "chat"
+    assert infer_route("what does digital arrest mean") == "chat"
+    assert infer_route("do not tell me about digital arrest scams") == "chat"
+    assert infer_route("the police arrested the thief yesterday") == "chat"
+    assert infer_route("write python code to track arrest records") == "coder"
+
+
+def test_live_traffic_travel_time_checks_route_to_agentic():
+    assert infer_route("check the traffic on the route to the airport") == "agentic"
+    assert infer_route("how is the traffic right now on the highway") == "agentic"
+    assert infer_route("is there traffic on the way to the station right now") == "agentic"
+    assert infer_route("check traffic conditions before i leave for the airport") == "agentic"
+    assert infer_route("how long will it take to drive to office today") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain past statement stay chat;
+    # traffic-counting code stays coder.
+    assert infer_route("write a story about being stuck in traffic") == "chat"
+    assert infer_route("what does traffic mean in networking") == "chat"
+    assert infer_route("how do i reduce traffic on my website") == "chat"
+    assert infer_route("do not check the traffic for me") == "chat"
+    assert infer_route("traffic was terrible yesterday") == "chat"
+    assert infer_route("write python code to count website traffic") == "coder"

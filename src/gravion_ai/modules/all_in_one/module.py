@@ -11266,6 +11266,66 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A caller holding someone under a claimed
+    # digital arrest is the cyber module's
+    # impersonation-extortion incident work ("a
+    # caller claiming to be police says i am
+    # under digital arrest", "someone claiming
+    # to be from the police put me under digital
+    # arrest", "they kept me on a video call for
+    # hours saying i was under digital arrest"
+    # and "a fake officer told me to transfer
+    # money to clear my name in a digital arrest
+    # case" fell through to chat, and two more
+    # scored agentic on the video call): the
+    # digital-plus-arrest pair with a caller,
+    # police, video-call or money-transfer token
+    # names the incident itself, while a story,
+    # a definition ask, a how-to ask and a
+    # negated command stay out of cyber, and
+    # code stays coder.
+    if (
+        "digital" in tokens
+        and tokens & {"arrest", "arrests", "arrested"}
+        and tokens
+        & {
+            "caller",
+            "call",
+            "police",
+            "officer",
+            "claiming",
+            "fake",
+            "video",
+            "parcel",
+            "aadhaar",
+            "crime",
+            "transfer",
+            "money",
+            "kept",
+            "hours",
+            "someone",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"tell", "explain", "describe"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -13651,6 +13711,58 @@ def infer_route(prompt: str) -> str:
         }
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
         and not tokens & {"check", "show", "tell"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Checking live traffic or travel time is
+    # the agentic module's delegated lookup work
+    # ("check the traffic on the route to the
+    # airport", "how is the traffic right now on
+    # the highway", "is there traffic on the way
+    # to the station right now", "check traffic
+    # conditions before i leave for the airport"
+    # and "how long will it take to drive to
+    # office today" scored no agentic pair and
+    # fell through to chat): a traffic token
+    # with a check, now, today or conditions
+    # token, or a how-long-plus-take travel-time
+    # ask, names the delegated task itself,
+    # while a story, a definition ask, a how-to
+    # ask, a negated command, website traffic
+    # and a plain past statement stay chat, and
+    # code stays coder.
+    if (
+        (
+            (
+                "traffic" in tokens
+                and tokens & {"check", "now", "today", "conditions"}
+            )
+            or (
+                {"long", "take"} <= tokens
+                and tokens & {"drive", "reach", "travel", "get"}
+                and tokens & {"today", "now", "right"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "website",
+            "yesterday",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"check", "tell", "show"} & negated
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"
