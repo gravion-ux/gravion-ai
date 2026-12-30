@@ -16122,3 +16122,38 @@ def test_live_air_quality_checks_route_to_agentic():
     assert infer_route("do not check the aqi for me") == "chat"
     assert infer_route("the air quality was bad yesterday") == "chat"
     assert infer_route("write python code to measure air quality") == "coder"
+
+
+def test_kyc_update_scam_incidents_route_to_cyber():
+    assert infer_route("i got a message saying my bank account will be blocked unless i update my kyc") == "cyber"
+    assert infer_route("someone called saying my kyc has expired and asked for my otp to update it") == "cyber"
+    assert infer_route("i received an sms to update my kyc by clicking a link or my account will be frozen") == "cyber"
+    assert infer_route("a caller asked me to share my aadhaar and pan to complete kyc verification") == "cyber"
+    assert infer_route("they said my wallet kyc is pending and asked me to install an app to verify") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask,
+    # negated commands and a plain past statement stay
+    # chat; kyc code stays coder.
+    assert infer_route("write a story about a man updating his kyc at the bank") == "chat"
+    assert infer_route("what does kyc mean in banking") == "chat"
+    assert infer_route("how do i update my kyc at my bank branch") == "chat"
+    assert infer_route("do not update my kyc for me") == "chat"
+    assert infer_route("do not share your aadhaar for kyc with strangers") == "chat"
+    assert infer_route("i updated my kyc at the bank yesterday") == "chat"
+    assert infer_route("write python code to validate a kyc form") == "coder"
+
+
+def test_live_fuel_price_checks_route_to_agentic():
+    assert infer_route("what is the petrol price in delhi today") == "agentic"
+    assert infer_route("check the diesel price near me right now") == "agentic"
+    assert infer_route("what are today's fuel prices in mumbai") == "agentic"
+    assert infer_route("check the current petrol rate in my city") == "agentic"
+    assert infer_route("is petrol price higher today than yesterday") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain past statement stay chat;
+    # fuel-price code stays coder.
+    assert infer_route("write a story about petrol prices rising in a small town") == "chat"
+    assert infer_route("what does fuel price mean") == "chat"
+    assert infer_route("how do i check petrol price at a fuel station") == "chat"
+    assert infer_route("do not check the petrol price for me") == "chat"
+    assert infer_route("petrol was cheaper last year") == "chat"
+    assert infer_route("write python code to fetch petrol prices from an api") == "coder"

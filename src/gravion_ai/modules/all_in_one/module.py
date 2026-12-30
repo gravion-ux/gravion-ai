@@ -11395,6 +11395,66 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A KYC-update threat or a caller fishing
+    # for identity documents is the cyber
+    # module's impersonation-scam incident work
+    # ("someone called saying my kyc has expired
+    # and asked for my otp to update it", "a
+    # caller asked me to share my aadhaar and
+    # pan to complete kyc verification" and
+    # "they said my wallet kyc is pending and
+    # asked me to install an app to verify"
+    # scored no cyber pair and fell through to
+    # chat, while the blocked-account and
+    # frozen-account variants already routed to
+    # cyber): a kyc token with a threat, expiry,
+    # otp, identity-document, caller, sms, link,
+    # install or pending token names the scam
+    # itself, while a story, a definition ask, a
+    # how-to ask, a negated command and a plain
+    # past statement stay chat, and code stays
+    # coder.
+    if (
+        "kyc" in tokens
+        and tokens
+        & {
+            "blocked",
+            "frozen",
+            "freeze",
+            "expired",
+            "expire",
+            "otp",
+            "aadhaar",
+            "pan",
+            "caller",
+            "sms",
+            "link",
+            "install",
+            "pending",
+            "suspended",
+            "deactivated",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"update", "share", "tell", "explain"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -13871,6 +13931,49 @@ def infer_route(prompt: str) -> str:
             "function",
             "script",
             "yesterday",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"check", "tell", "show"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Checking the live fuel price is the
+    # agentic module's delegated lookup work
+    # ("what is the petrol price in delhi
+    # today", "what are today's fuel prices in
+    # mumbai", "check the current petrol rate
+    # in my city" and "is petrol price higher
+    # today than yesterday" scored no agentic
+    # pair and fell through to chat, while the
+    # diesel-price-near-me variant already
+    # routed to agentic): a petrol, diesel or
+    # fuel token with a price or rate token and
+    # a check, now, today, right, current or
+    # latest token names the delegated task
+    # itself, while a story, a definition ask,
+    # a how-to ask, a negated command and a
+    # plain past statement stay chat, and code
+    # stays coder.
+    if (
+        tokens & {"petrol", "diesel", "fuel"}
+        and tokens & {"price", "rate"}
+        and tokens
+        & {"check", "now", "today", "right", "current", "latest"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
         }
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
         and not tokens & {"check", "tell", "show"} & negated
