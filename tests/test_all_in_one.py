@@ -16228,3 +16228,39 @@ def test_live_sensex_nifty_checks_route_to_agentic():
     assert infer_route("sensex") == "chat"
     assert infer_route("the sensex fell sharply last year") == "chat"
     assert infer_route("write python code to fetch sensex data") == "coder"
+
+
+def test_job_task_scam_incidents_route_to_cyber():
+    assert infer_route("i got a whatsapp message offering a part time job liking videos and they ask a deposit to start") == "cyber"
+    assert infer_route("someone offered me a work from home job and asked me to pay a registration fee first") == "cyber"
+    assert infer_route("a recruiter on telegram gave me tasks and now asks money to withdraw my earnings") == "cyber"
+    assert infer_route("i received a job offer letter asking to pay for training before joining") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated imperative and a plain past statement stay
+    # chat; job code stays coder.
+    assert infer_route("write a story about a man who got a fake job offer") == "chat"
+    assert infer_route("what is a part time job") == "chat"
+    assert infer_route("how do i apply for a work from home job") == "chat"
+    assert infer_route("do not pay that job registration fee") == "chat"
+    assert infer_route("i started my new job yesterday") == "chat"
+    assert infer_route("write python code for a job scheduler") == "coder"
+
+
+def test_live_world_clock_checks_route_to_agentic():
+    assert infer_route("check the current time in london") == "agentic"
+    assert infer_route("what time is it in new york right now") == "agentic"
+    assert infer_route("check todays date in tokyo") == "agentic"
+    assert infer_route("what is the time in dubai") == "agentic"
+    assert infer_route("tell me the current date") == "agentic"
+    assert infer_route("what is todays date") == "agentic"
+    # Guards: a definition ask, a story, a how-to ask, a
+    # negated command, wake-up advice, a date-of-birth ask
+    # and a time table stay chat; time code stays coder.
+    assert infer_route("what does time zone mean") == "chat"
+    assert infer_route("write a story about time travel in london") == "chat"
+    assert infer_route("how do i convert time zones") == "chat"
+    assert infer_route("do not check the time in london") == "chat"
+    assert infer_route("what time should i wake up in the morning") == "chat"
+    assert infer_route("what is my date of birth") == "chat"
+    assert infer_route("check the time table for school") == "chat"
+    assert infer_route("write python code to get the current time") == "coder"
