@@ -16264,3 +16264,38 @@ def test_live_world_clock_checks_route_to_agentic():
     assert infer_route("what is my date of birth") == "chat"
     assert infer_route("check the time table for school") == "chat"
     assert infer_route("write python code to get the current time") == "coder"
+
+
+def test_lottery_prize_scam_incidents_route_to_cyber():
+    assert infer_route("i got a message that i won a lottery prize and they ask a processing fee to release it") == "cyber"
+    assert infer_route("someone called saying i won a lucky draw and must pay tax to claim the prize money") == "cyber"
+    assert infer_route("a whatsapp message says i won a cash prize in a contest and asks my bank details") == "cyber"
+    assert infer_route("i received an email that i won a jackpot and need to pay a claim fee") == "cyber"
+    assert infer_route("they say i won a gift card in a lucky draw and ask me to click a link") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated imperative and a plain past statement stay
+    # chat; lottery code stays coder.
+    assert infer_route("write a story about a man who won the lottery") == "chat"
+    assert infer_route("what is a lottery") == "chat"
+    assert infer_route("how do i claim a lottery prize i won") == "chat"
+    assert infer_route("do not pay that lottery processing fee") == "chat"
+    assert infer_route("i won a small prize yesterday") == "chat"
+    assert infer_route("write python code to simulate a lottery draw") == "coder"
+
+
+def test_live_holiday_checks_route_to_agentic():
+    assert infer_route("is tomorrow a bank holiday") == "agentic"
+    assert infer_route("check if today is a public holiday in india") == "agentic"
+    assert infer_route("check the holiday list for this year") == "agentic"
+    assert infer_route("is monday a holiday in delhi") == "agentic"
+    assert infer_route("tell me the next public holiday") == "agentic"
+    assert infer_route("check if banks are closed tomorrow for a holiday") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain past statement stay
+    # chat; holiday code stays coder.
+    assert infer_route("write a story about a holiday in goa") == "chat"
+    assert infer_route("what does public holiday mean") == "chat"
+    assert infer_route("how do i check the holiday list") == "chat"
+    assert infer_route("do not check the holiday list") == "chat"
+    assert infer_route("i went on a holiday last year") == "chat"
+    assert infer_route("write python code to list public holidays") == "coder"
