@@ -16335,3 +16335,40 @@ def test_live_result_checks_route_to_agentic():
     assert infer_route("do not check my result today") == "chat"
     assert infer_route("my result was good last year") == "chat"
     assert infer_route("write python code to parse result data") == "coder"
+
+
+def test_reward_points_scam_incidents_route_to_cyber():
+    assert infer_route("i got a message to redeem my credit card reward points through a link") == "cyber"
+    assert infer_route("someone called saying my reward points will expire and asked for my card details") == "cyber"
+    assert infer_route("an sms says redeem your reward points today by clicking this link") == "cyber"
+    assert infer_route("i received an email that my credit card points are expiring and i must verify my card") == "cyber"
+    assert infer_route("they sent a link to convert my reward points into cash and ask my otp") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated imperative and a plain past statement stay
+    # chat; a plain money refund stays support; points
+    # code stays coder.
+    assert infer_route("write a story about reward points scam") == "chat"
+    assert infer_route("what does reward points mean") == "chat"
+    assert infer_route("how do i redeem my credit card reward points") == "chat"
+    assert infer_route("do not click links to redeem reward points") == "chat"
+    assert infer_route("my reward points expired yesterday") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to calculate reward points") == "coder"
+
+
+def test_live_train_status_checks_route_to_agentic():
+    assert infer_route("check if train 12951 is running late") == "agentic"
+    assert infer_route("is the rajdhani express late today") == "agentic"
+    assert infer_route("check my pnr status") == "agentic"
+    assert infer_route("tell me if the shatabdi express is on time today") == "agentic"
+    assert infer_route("has train 12951 reached mumbai yet") == "agentic"
+    assert infer_route("when will my train reach delhi today") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain past statement stay
+    # chat; train code stays coder.
+    assert infer_route("write a story about a late train") == "chat"
+    assert infer_route("what does pnr mean") == "chat"
+    assert infer_route("how do i book a train ticket") == "chat"
+    assert infer_route("do not check my pnr status") == "chat"
+    assert infer_route("my train was late yesterday") == "chat"
+    assert infer_route("write python code to parse train timings") == "coder"
