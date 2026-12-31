@@ -11680,6 +11680,70 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A tax-refund message that pushes a link,
+    # a claim or bank/card verification is the
+    # cyber module's refund-scam incident work
+    # ("i got a message about income tax refund
+    # and asking my bank details", "someone
+    # called about my tax refund and sent a
+    # link to claim it", "a message says claim
+    # your income tax refund by entering card
+    # details", "i received an sms that my
+    # refund is pending and i must verify my
+    # account" and "they say my tax refund will
+    # expire and ask me to click a link" all
+    # fell through to chat): a refund token
+    # with a tax, pending or link token and a
+    # message, sms, email, call, link, click,
+    # claim, verify, expire, bank, card or
+    # details token names the scam itself,
+    # while a story, a definition ask, a
+    # how-to ask, a negated imperative and a
+    # plain past statement stay out of cyber,
+    # a plain money refund stays support, and
+    # code stays coder.
+    if (
+        tokens & {"refund", "refunds"}
+        and tokens & {"tax", "pending", "link"}
+        and tokens
+        & {
+            "message",
+            "sms",
+            "email",
+            "call",
+            "called",
+            "link",
+            "click",
+            "claim",
+            "verify",
+            "expire",
+            "bank",
+            "card",
+            "details",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] not in (["do", "not"], ["never", "click"])
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -14424,6 +14488,65 @@ def infer_route(prompt: str) -> str:
         }
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
         and not tokens & {"check", "tell", "show"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Checking whether an exam or board result
+    # is declared is the agentic module's
+    # delegated lookup work ("check my exam
+    # result today", "when will board results
+    # be declared", "tell me if the results are
+    # out today", "check if board results are
+    # announced" and "has the result been
+    # declared yet" scored no agentic pair and
+    # fell through to chat, while live time,
+    # weather and holiday checks already routed
+    # to agentic): a result token with a check,
+    # today, declared, announced, out, yet,
+    # when, board or exam token names the
+    # delegated task itself, while a story, a
+    # definition ask, a how-to ask, a negated
+    # command and a plain past statement stay
+    # chat, and code stays coder.
+    if (
+        tokens & {"result", "results"}
+        and tokens
+        & {
+            "check",
+            "today",
+            "declared",
+            "announced",
+            "out",
+            "yet",
+            "when",
+            "board",
+            "exam",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "last",
+            "improve",
+            "happy",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"check", "tell", "show"} & negated
+        and ordered[:2] != ["do", "not"]
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"

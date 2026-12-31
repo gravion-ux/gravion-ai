@@ -16299,3 +16299,39 @@ def test_live_holiday_checks_route_to_agentic():
     assert infer_route("do not check the holiday list") == "chat"
     assert infer_route("i went on a holiday last year") == "chat"
     assert infer_route("write python code to list public holidays") == "coder"
+
+
+def test_tax_refund_scam_incidents_route_to_cyber():
+    assert infer_route("i got a message about income tax refund and asking my bank details") == "cyber"
+    assert infer_route("someone called about my tax refund and sent a link to claim it") == "cyber"
+    assert infer_route("a message says claim your income tax refund by entering card details") == "cyber"
+    assert infer_route("i received an sms that my refund is pending and i must verify my account") == "cyber"
+    assert infer_route("they say my tax refund will expire and ask me to click a link") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated imperative and a plain past statement stay
+    # chat; a plain money refund stays support; refund
+    # code stays coder.
+    assert infer_route("write a story about a tax refund scam") == "chat"
+    assert infer_route("what does tax refund mean") == "chat"
+    assert infer_route("how do i file for a tax refund") == "chat"
+    assert infer_route("do not click links in tax refund messages") == "chat"
+    assert infer_route("my tax refund came yesterday") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to calculate tax refund") == "coder"
+
+
+def test_live_result_checks_route_to_agentic():
+    assert infer_route("check my exam result today") == "agentic"
+    assert infer_route("when will board results be declared") == "agentic"
+    assert infer_route("tell me if the results are out today") == "agentic"
+    assert infer_route("check if board results are announced") == "agentic"
+    assert infer_route("has the result been declared yet") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain past statement stay
+    # chat; result code stays coder.
+    assert infer_route("write a story about exam results day") == "chat"
+    assert infer_route("what does result mean") == "chat"
+    assert infer_route("how do i improve my exam result") == "chat"
+    assert infer_route("do not check my result today") == "chat"
+    assert infer_route("my result was good last year") == "chat"
+    assert infer_route("write python code to parse result data") == "coder"
