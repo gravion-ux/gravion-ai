@@ -16191,3 +16191,40 @@ def test_live_temperature_humidity_rain_checks_route_to_agentic():
     assert infer_route("do not check the temperature for me") == "chat"
     assert infer_route("it was very hot yesterday") == "chat"
     assert infer_route("write python code to read a temperature sensor") == "coder"
+
+
+def test_electricity_disconnection_scam_incidents_route_to_cyber():
+    assert infer_route("someone called saying my electricity connection will be disconnected tonight unless i pay the pending bill through a link") == "cyber"
+    assert infer_route("i got a message that my power supply will be cut today and asked to call a number to pay") == "cyber"
+    assert infer_route("a man called saying he is from the electricity department and my meter reading is wrong so pay a fine now") == "cyber"
+    assert infer_route("an sms says my electricity bill is overdue and connection will be cut unless i update through the link") == "cyber"
+    assert infer_route("a caller threatened to disconnect my power connection if i do not pay immediately") == "cyber"
+    # Guards: a how-to ask, a past statement, a story, a
+    # definition ask and a negated command stay chat;
+    # electricity code stays coder.
+    assert infer_route("how do i pay my electricity bill online") == "chat"
+    assert infer_route("my electricity connection was disconnected yesterday because i forgot to pay") == "chat"
+    assert infer_route("write a story about an electricity department officer") == "chat"
+    assert infer_route("what does disconnected mean in electricity") == "chat"
+    assert infer_route("do not pay through that electricity link") == "chat"
+    assert infer_route("write python code to calculate my electricity bill") == "coder"
+
+
+def test_live_sensex_nifty_checks_route_to_agentic():
+    assert infer_route("what is the sensex level right now") == "agentic"
+    assert infer_route("check the nifty index today") == "agentic"
+    assert infer_route("what is sensex today") == "agentic"
+    assert infer_route("is nifty up or down today") == "agentic"
+    assert infer_route("check current sensex points") == "agentic"
+    assert infer_route("how is the stock market doing today") == "agentic"
+    # Guards: a definition ask, a story, a how-to ask, a
+    # negated command, a bare topic and a plain past
+    # statement stay chat; index code stays coder.
+    assert infer_route("what is sensex") == "chat"
+    assert infer_route("explain what nifty means") == "chat"
+    assert infer_route("write a story about a sensex trader") == "chat"
+    assert infer_route("how do i invest in nifty index funds") == "chat"
+    assert infer_route("do not check the nifty today") == "chat"
+    assert infer_route("sensex") == "chat"
+    assert infer_route("the sensex fell sharply last year") == "chat"
+    assert infer_route("write python code to fetch sensex data") == "coder"
