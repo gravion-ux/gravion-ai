@@ -16157,3 +16157,37 @@ def test_live_fuel_price_checks_route_to_agentic():
     assert infer_route("do not check the petrol price for me") == "chat"
     assert infer_route("petrol was cheaper last year") == "chat"
     assert infer_route("write python code to fetch petrol prices from an api") == "coder"
+
+
+def test_courier_customs_parcel_scam_incidents_route_to_cyber():
+    assert infer_route("a courier company called saying my parcel is held at customs and asked me to pay a fee by link") == "cyber"
+    assert infer_route("i got a call that my parcel contains illegal items and customs wants money to release it") == "cyber"
+    assert infer_route("someone claiming to be from customs said my package is seized and asked for payment") == "cyber"
+    assert infer_route("a delivery agent sent a link to pay a small fee to release my parcel") == "cyber"
+    assert infer_route("a courier called saying a parcel in my name has drugs and police will arrest me unless i pay") == "cyber"
+    assert infer_route("they said my package is held and asked me to transfer money to clear customs charges") == "cyber"
+    # Guards: a definition ask and a negated command stay
+    # chat; a tracking ask stays support; parcel code
+    # stays coder.
+    assert infer_route("what does customs duty mean") == "chat"
+    assert infer_route("do not pay the customs fee for my parcel") == "chat"
+    assert infer_route("how do i track my parcel delivery") == "support"
+    assert infer_route("write python code to track parcel shipments") == "coder"
+
+
+def test_live_temperature_humidity_rain_checks_route_to_agentic():
+    assert infer_route("what is the temperature in delhi right now") == "agentic"
+    assert infer_route("check the temperature outside today") == "agentic"
+    assert infer_route("will it rain in delhi today") == "agentic"
+    assert infer_route("what is the humidity level in my city right now") == "agentic"
+    assert infer_route("check the humidity outside right now") == "agentic"
+    assert infer_route("what is the weather in delhi today") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command and a plain past statement stay chat;
+    # temperature code stays coder.
+    assert infer_route("write a story about hot weather in a desert town") == "chat"
+    assert infer_route("what does temperature mean in physics") == "chat"
+    assert infer_route("how do i measure temperature at home") == "chat"
+    assert infer_route("do not check the temperature for me") == "chat"
+    assert infer_route("it was very hot yesterday") == "chat"
+    assert infer_route("write python code to read a temperature sensor") == "coder"

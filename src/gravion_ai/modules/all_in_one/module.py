@@ -11455,6 +11455,67 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A courier or customs caller demanding
+    # money to release a held parcel is the
+    # cyber module's impersonation-scam
+    # incident work ("a courier company called
+    # saying my parcel is held at customs and
+    # asked me to pay a fee by link" and "a
+    # courier called saying a parcel in my name
+    # has drugs and police will arrest me
+    # unless i pay" fell through to chat, while
+    # the seized-package and delivery-link
+    # variants scored support): a parcel,
+    # package, courier or customs token with a
+    # held, seized, illegal-goods, arrest,
+    # police, fee, payment, link or release
+    # token names the scam itself, while a
+    # story, a definition ask, a how-to ask, a
+    # tracking ask, a negated command and a
+    # plain past statement stay out of cyber,
+    # and code stays coder.
+    if (
+        tokens & {"parcel", "package", "courier", "customs"}
+        and tokens
+        & {
+            "customs",
+            "seized",
+            "held",
+            "illegal",
+            "drugs",
+            "arrest",
+            "police",
+            "fee",
+            "payment",
+            "pay",
+            "transfer",
+            "link",
+            "release",
+            "charges",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "track",
+            "tracking",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"pay", "transfer", "release"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -13959,6 +14020,48 @@ def infer_route(prompt: str) -> str:
         and tokens & {"price", "rate"}
         and tokens
         & {"check", "now", "today", "right", "current", "latest"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"check", "tell", "show"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Checking the live temperature, humidity
+    # or rain is the agentic module's delegated
+    # lookup work ("what is the temperature in
+    # delhi right now", "check the temperature
+    # outside today", "will it rain in delhi
+    # today", "what is the humidity level in my
+    # city right now" scored no
+    # agentic pair and fell through to chat,
+    # while the weather-today and forecast
+    # variants already routed to agentic): a
+    # temperature, humidity or rain token with
+    # a check, now, today, right,
+    # current, outside or forecast token names
+    # the delegated task itself, while a story,
+    # a definition ask, a how-to ask, a negated
+    # command and a plain past statement stay
+    # chat, and code stays coder.
+    if (
+        tokens & {"temperature", "humidity", "rain"}
+        and tokens
+        & {"check", "now", "today", "right", "current", "outside", "forecast"}
         and not tokens
         & {
             "story",
