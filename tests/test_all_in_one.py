@@ -16719,3 +16719,71 @@ def test_fake_customer_care_helpline_incidents_route_to_cyber():
     assert infer_route("i need to talk to customer support about my broken order") == "support"
     assert infer_route("refund the money to my account") == "support"
     assert infer_route("write python code for a customer care chatbot") == "coder"
+
+
+def test_live_weather_traffic_checks_route_to_agentic():
+    assert infer_route("check the weather in delhi today") == "agentic"
+    assert infer_route("what is the weather like in mumbai right now") == "agentic"
+    assert infer_route("will it rain in jaipur tomorrow") == "agentic"
+    assert infer_route("is it raining in bangalore now") == "agentic"
+    assert infer_route("check if it will rain this evening in pune") == "agentic"
+    assert infer_route("what is the temperature in delhi right now") == "agentic"
+    assert infer_route("how hot is it in chennai today") == "agentic"
+    assert infer_route("check the forecast for goa this weekend") == "agentic"
+    assert infer_route("weather update for lucknow please") == "agentic"
+    assert infer_route("tell me todays weather in indore") == "agentic"
+    assert infer_route("check the traffic on the route to the airport") == "agentic"
+    assert infer_route("how is the traffic right now on the highway") == "agentic"
+    assert infer_route("is the road to noida jammed right now") == "agentic"
+    assert infer_route("check road conditions on the expressway today") == "agentic"
+    # Guards: a story, definition asks (including the
+    # weather-forecasting explanation), how-to asks,
+    # negated commands and plain past statements stay
+    # chat; a plain refund stays support; weather code
+    # stays coder and a statistic ask stays data-analysis.
+    assert infer_route("write a story about rainy weather in a village") == "chat"
+    assert infer_route("what does weather forecasting mean") == "chat"
+    assert infer_route("explain what weather forecasting means") == "chat"
+    assert infer_route("how do weather forecasts work") == "chat"
+    assert infer_route("how is rain formed") == "chat"
+    assert infer_route("do not check the weather") == "chat"
+    assert infer_route("never tell me the traffic") == "chat"
+    assert infer_route("the weather was pleasant yesterday") == "chat"
+    assert infer_route("it rained heavily last year") == "chat"
+    assert infer_route("explain how traffic signals work") == "chat"
+    assert infer_route("what does traffic jam mean") == "chat"
+    assert infer_route("how to avoid traffic jams in delhi") == "chat"
+    assert infer_route("the traffic was heavy yesterday morning") == "chat"
+    assert infer_route("according to the news it will rain") == "chat"
+    assert infer_route("what does the weather say today") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to fetch weather data") == "coder"
+    assert infer_route("what is the mean of 2 and 4") == "data-analysis"
+
+
+def test_romance_matrimonial_scam_incidents_route_to_cyber():
+    assert infer_route("someone on a matrimonial site asked me for money for a gift parcel") == "cyber"
+    assert infer_route("a person i met on a dating app asked me to invest in crypto with them") == "cyber"
+    assert infer_route("my online girlfriend asked me to send money for her mothers treatment") == "cyber"
+    assert infer_route("a man i met online says he sent me a gift and i must pay customs duty") == "cyber"
+    assert infer_route("someone i met on social media promised marriage and keeps asking for money") == "cyber"
+    assert infer_route("my fiance abroad asked me to pay for his visa and flight tickets") == "cyber"
+    assert infer_route("a woman on a dating app asked me to buy gift cards for her") == "cyber"
+    assert infer_route("someone claiming to be a foreign soldier asked me for money to come home") == "cyber"
+    assert infer_route("my online partner asked me to transfer money to unlock his bank account") == "cyber"
+    assert infer_route("a person on a matrimonial app asked for money to book a hall for our wedding") == "cyber"
+    # Guards: a story, a definition ask, how-to asks,
+    # negated commands and a plain past statement stay
+    # chat; a plain refund stays support; dating code
+    # stays coder and a plain wedding booking stays
+    # agentic.
+    assert infer_route("write a story about a matrimonial site") == "chat"
+    assert infer_route("what does romance scam mean") == "chat"
+    assert infer_route("how do dating apps work") == "chat"
+    assert infer_route("how to stay safe on matrimonial sites") == "chat"
+    assert infer_route("do not send money to people you meet online") == "chat"
+    assert infer_route("never buy gift cards for strangers") == "chat"
+    assert infer_route("i met my wife on a matrimonial site last year") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code for a dating app") == "coder"
+    assert infer_route("book a hall for our wedding") == "agentic"

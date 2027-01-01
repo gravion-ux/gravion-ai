@@ -11894,6 +11894,125 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A matrimonial, dating or online-partner
+    # contact who asks for money, a gift parcel
+    # customs payment, gift cards or a crypto
+    # investment is the cyber module's romance
+    # scam incident work ("someone on a
+    # matrimonial site asked me for money for a
+    # gift parcel" and "a person i met on a
+    # dating app asked me to invest in crypto
+    # with them" scored support, "my online
+    # girlfriend asked me to send money for her
+    # mothers treatment", "someone i met on
+    # social media promised marriage and keeps
+    # asking for money", "my fiance abroad asked
+    # me to pay for his visa and flight tickets",
+    # "someone claiming to be a foreign soldier
+    # asked me for money to come home" and "my
+    # online partner asked me to transfer money
+    # to unlock his bank account" fell through
+    # to chat, and "a woman on a dating app
+    # asked me to buy gift cards for her" and
+    # "a person on a matrimonial app asked for
+    # money to book a hall for our wedding"
+    # scored agentic, while the gift-customs
+    # variant already routed to cyber): a
+    # matrimonial or dating token, an online,
+    # abroad, foreign, met or social token
+    # beside a partner, girlfriend, boyfriend,
+    # fiance, marriage or soldier token, with a
+    # money, pay, send, transfer, invest,
+    # crypto, gift, customs, visa or unlock
+    # demand in an asked or keeps-asking shape
+    # names the incident itself, while a story,
+    # a definition ask, a how-to ask, a negated
+    # command and a plain past statement stay
+    # chat, a plain refund stays support, and
+    # dating code stays coder.
+    if (
+        (
+            tokens & {"matrimonial", "dating"}
+            or (
+                tokens & {"online", "abroad", "foreign", "met", "social"}
+                and tokens
+                & {
+                    "partner",
+                    "girlfriend",
+                    "boyfriend",
+                    "fiance",
+                    "fiancee",
+                    "marriage",
+                    "married",
+                    "soldier",
+                }
+            )
+            or ({"foreign", "soldier"} <= tokens)
+        )
+        and tokens
+        & {
+            "money",
+            "pay",
+            "paid",
+            "send",
+            "transfer",
+            "deposit",
+            "invest",
+            "crypto",
+            "gift",
+            "customs",
+            "duty",
+            "visa",
+            "fee",
+            "unlock",
+            "cards",
+            "tickets",
+            "treatment",
+        }
+        and tokens
+        & {
+            "asked",
+            "asking",
+            "ask",
+            "wants",
+            "want",
+            "demanding",
+            "demands",
+            "keeps",
+            "must",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"send", "pay", "transfer", "buy"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A caller who gets someone to share their
     # screen or hand over remote access and then
     # takes money is the cyber module's
@@ -13082,6 +13201,23 @@ def infer_route(prompt: str) -> str:
         if tokens & {"image", "picture", "photo", "logo", "poster"}:
             return "image"
         return "music"
+    # The forecasting definition ask itself
+    # ("what does weather forecasting mean")
+    # scored the statistic noun and routed to
+    # data-analysis on the clear lead below, so
+    # a weather, forecast or traffic token
+    # beside a mean or means token in a what or
+    # explain shape stays chat, while code
+    # stays coder.
+    if (
+        tokens & {"weather", "forecast", "forecasting", "traffic"}
+        and tokens & {"mean", "means"}
+        and ordered[:1]
+        and ordered[0] in {"what", "explain"}
+        and not tokens & {"code", "python", "function", "script"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "chat"
     if scores:
         best = max(scores.values())
         leaders = [name for name, score in scores.items() if score == best]
@@ -15346,6 +15482,99 @@ def infer_route(prompt: str) -> str:
             "yesterday",
         }
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"check", "tell", "show"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # A weather, forecast, rain, heat or road
+    # check stated as a live question is the
+    # agentic module's delegated lookup work
+    # ("what is the weather like in mumbai
+    # right now", "will it rain in jaipur
+    # tomorrow", "how hot is it in chennai
+    # today", "check the forecast for goa this
+    # weekend", "weather update for lucknow
+    # please", "is the road to noida jammed
+    # right now" and "check road conditions on
+    # the expressway today" fell through to
+    # chat, while the weather-today, raining-now
+    # and traffic-check variants already routed
+    # to agentic): a weather token with a like,
+    # update, now, right or current token, a
+    # forecast token with a check, show, tell
+    # or what token, a rain token with a will,
+    # tomorrow, tonight, evening or weekend
+    # token, a how-hot or how-cold question
+    # with a today or now token, or a road
+    # token with a jammed, blocked or
+    # conditions token in a check or now shape
+    # names the delegated task itself, while a
+    # story, a definition ask, a how-to ask, a
+    # negated command, website traffic and a
+    # plain past statement stay chat, a plain
+    # refund stays support, and code stays
+    # coder.
+    if (
+        (
+            (
+                "weather" in tokens
+                and tokens & {"like", "update", "now", "right", "current"}
+            )
+            or (
+                tokens & {"forecast", "forecasts"}
+                and tokens & {"check", "show", "tell", "what", "update"}
+            )
+            or (
+                tokens & {"rain", "raining", "snow", "snowing"}
+                and tokens
+                & {"will", "tomorrow", "tonight", "evening", "weekend"}
+                and (
+                    ordered[:1]
+                    and ordered[0] in {"will", "check", "is", "what", "tell"}
+                    or tokens & {"check", "tell"}
+                )
+            )
+            or (
+                ordered[:1] == ["how"]
+                and tokens & {"hot", "cold"}
+                and tokens & {"today", "now", "right", "outside"}
+            )
+            or (
+                "road" in tokens
+                and tokens & {"jammed", "blocked", "conditions", "jam"}
+                and tokens & {"check", "now", "right", "today", "is"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "website",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
         and not tokens & {"check", "tell", "show"} & negated
         and not (scores.get("coder", 0) >= 2)
     ):

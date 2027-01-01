@@ -6,7 +6,7 @@
     "entrypoint": "gravion_ai.modules.all_in_one.module:AllInOneModule",
     "files": {
       "__init__.py": "82a38b0f2c18f1064114edc7a0827697656a6c248876e647fffde73f5639df0c",
-      "module.py": "c72282507f315fd6f40af9510f2443abe08e41877cccf3bf87d7295394903020"
+      "module.py": "75e5e38938eec86224b4f40254801b580814f99100990c1f23b21cb3adb3a35d"
     }
   },
   "signature": "",
