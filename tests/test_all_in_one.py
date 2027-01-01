@@ -16534,3 +16534,47 @@ def test_live_cab_checks_route_to_agentic():
     assert infer_route("my cab was late yesterday") == "chat"
     assert infer_route("refund the money to my account") == "support"
     assert infer_route("write python code to track a cab") == "coder"
+
+
+def test_marketplace_qr_advance_scam_incidents_route_to_cyber():
+    assert infer_route("a buyer sent me a qr code to receive payment for my old phone") == "cyber"
+    assert infer_route("someone asked me to scan a qr code to receive money for the item i am selling") == "cyber"
+    assert infer_route("a buyer says i need to enter my upi pin to receive the payment") == "cyber"
+    assert infer_route("a buyer on the marketplace sent a qr and asked me to enter pin to get money") == "cyber"
+    assert infer_route("they asked me to pay an advance through a link to buy a second hand bike") == "cyber"
+    assert infer_route("a seller asked me to pay advance money through upi before delivery") == "cyber"
+    assert infer_route("an army officer wants to buy my furniture and sent a payment link") == "cyber"
+    assert infer_route("someone posing as an army officer asked me to pay a token advance for a car") == "cyber"
+    # Guards: a story, a definition ask and how-to asks stay
+    # chat; a plain refund stays support; qr code stays coder.
+    assert infer_route("write a story about a marketplace scam") == "chat"
+    assert infer_route("what does qr code mean") == "chat"
+    assert infer_route("how do i pay with a qr code") == "chat"
+    assert infer_route("how do i sell my old phone online") == "chat"
+    assert infer_route("how do i receive payment through upi") == "chat"
+    assert infer_route("what is an army officer") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to generate a qr code") == "coder"
+
+
+def test_live_flight_checks_route_to_agentic():
+    assert infer_route("where is my flight right now") == "agentic"
+    assert infer_route("track my flight live") == "agentic"
+    assert infer_route("how far is my flight") == "agentic"
+    assert infer_route("when does my flight depart") == "agentic"
+    assert infer_route("is my flight running late today") == "agentic"
+    assert infer_route("check if my flight is delayed") == "agentic"
+    assert infer_route("what is the status of my flight") == "agentic"
+    assert infer_route("tell me when my flight will arrive") == "agentic"
+    # Guards: a poem, a definition ask, a how-to ask, a
+    # negated command, a plain statement and a plain past
+    # statement stay chat; a plain refund stays support;
+    # flight code stays coder.
+    assert infer_route("write a poem about a flight") == "chat"
+    assert infer_route("what does flight mean") == "chat"
+    assert infer_route("how do i check my flight status") == "chat"
+    assert infer_route("do not check if my flight is delayed") == "chat"
+    assert infer_route("my flight is late today") == "chat"
+    assert infer_route("my flight was late yesterday") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to track a flight") == "coder"

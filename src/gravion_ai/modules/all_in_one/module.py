@@ -12220,6 +12220,105 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A marketplace buyer or seller asking the
+    # user to scan a QR code or enter a UPI PIN
+    # in order to receive money, to pay an
+    # advance before delivery, or posing as an
+    # army officer with a payment link is the
+    # cyber module's marketplace scam incident
+    # work ("a buyer sent me a qr code to
+    # receive payment for my old phone" fell
+    # through to chat, "someone asked me to
+    # scan a qr code to receive money for the
+    # item i am selling" routed to support,
+    # "a buyer says i need to enter my upi pin
+    # to receive the payment", "they asked me
+    # to pay an advance through a link to buy
+    # a second hand bike" and "an army officer
+    # wants to buy my furniture and sent a
+    # payment link" routed to agentic, and "a
+    # seller asked me to pay advance money
+    # through upi before delivery" routed to
+    # support): a qr token with a receive or
+    # get token, a pin token with a receive or
+    # get token, an advance token with a pay,
+    # payment, upi, link or money token, or an
+    # army-plus-officer pair with a pay,
+    # payment, link, qr, upi or advance token,
+    # each in a buyer, seller or sale context,
+    # names the incident itself, while a story,
+    # a definition ask, a how-to ask, a negated
+    # command and a plain past statement stay
+    # chat, a plain refund stays support, and
+    # code stays coder. The qr-code noun keeps
+    # the bare code token out of the guards.
+    if (
+        (
+            (
+                "qr" in tokens
+                and tokens & {"receive", "receiving", "get", "getting"}
+                and tokens
+                & {"buyer", "seller", "scan", "payment", "money", "selling", "sell"}
+            )
+            or (
+                "pin" in tokens
+                and tokens & {"receive", "receiving", "get", "getting"}
+                and tokens & {"upi", "buyer", "seller", "payment", "money"}
+            )
+            or (
+                "advance" in tokens
+                and tokens & {"pay", "paid", "payment", "upi", "link", "money"}
+                and tokens
+                & {
+                    "buyer",
+                    "seller",
+                    "army",
+                    "officer",
+                    "buy",
+                    "buying",
+                    "delivery",
+                    "marketplace",
+                    "token",
+                    "before",
+                }
+            )
+            or (
+                {"army", "officer"} <= tokens
+                and tokens & {"pay", "payment", "link", "qr", "upi", "advance"}
+                and tokens
+                & {"buy", "buying", "buyer", "sell", "selling", "sent", "send"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -14388,6 +14487,15 @@ def infer_route(prompt: str) -> str:
     # story, a definition ask, a how-to ask, a
     # negated command and a plain delayed-flight
     # statement stay chat, and code stays coder.
+    # The where-is-it-now, how-far, when-does-it-
+    # depart and is-it-running-late shapes are
+    # the same delegated lookup ("where is my
+    # flight right now", "how far is my
+    # flight", "when does my flight depart"
+    # and "is my flight running late today"
+    # fell through to chat, while tracking it
+    # live and the delayed/status checks
+    # already routed to agentic).
     if (
         "flight" in tokens
         and (
@@ -14398,17 +14506,27 @@ def infer_route(prompt: str) -> str:
                 "delay",
                 "departed",
                 "departure",
+                "depart",
+                "departs",
+                "departing",
+                "leave",
+                "leaves",
                 "land",
                 "landing",
                 "arrive",
                 "arriving",
                 "track",
                 "tracking",
+                "late",
+                "far",
+                "now",
+                "currently",
+                "live",
             }
             or ("on" in tokens and "time" in tokens)
         )
         and (
-            (ordered and ordered[0] in {"check", "what", "is", "has", "when", "track", "show", "tell", "please"})
+            (ordered and ordered[0] in {"check", "what", "is", "has", "when", "where", "how", "track", "show", "tell", "please"})
             or tokens & {"check", "track"}
         )
         and not tokens
@@ -14419,6 +14537,8 @@ def infer_route(prompt: str) -> str:
             "movie",
             "film",
             "mean",
+            "means",
+            "explain",
             "game",
             "poem",
             "song",
@@ -14426,6 +14546,8 @@ def infer_route(prompt: str) -> str:
             "python",
             "function",
             "script",
+            "yesterday",
+            "refund",
         }
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
         and not tokens & {"check", "track", "show", "tell"} & negated
