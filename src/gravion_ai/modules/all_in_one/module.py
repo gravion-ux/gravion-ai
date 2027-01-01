@@ -12252,6 +12252,169 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A stranger, buyer or caller who sends a
+    # collect or payment request and says
+    # approving it or entering a pin will
+    # receive money, a refund, cashback or a
+    # prize is the cyber module's collect-
+    # request scam incident work ("someone
+    # sent me a upi collect request and said
+    # approve it to receive money", "i
+    # approved a upi collect request and money
+    # was debited from my account" and "a man
+    # asked me to accept the upi collect
+    # request to receive my prize money" fell
+    # through to chat, "a stranger sent a
+    # collect request on my upi app asking me
+    # to enter pin to get refund" and "they
+    # sent a payment request on upi and told
+    # me entering pin will credit money"
+    # scored support, and "a buyer sent me a
+    # collect request instead of paying for
+    # the item" scored agentic, while the
+    # cashback variant already routed to
+    # cyber): a collect-plus-request pair, or
+    # a payment-plus-request pair beside a upi
+    # token, in a sent, approve, accept,
+    # enter-pin, receive, debited or lost
+    # shape names the incident itself, while a
+    # story, a definition ask, a how-to ask, a
+    # negated command and a plain past
+    # statement stay chat, a plain refund
+    # stays support, and collect-request code
+    # stays coder.
+    if (
+        (
+            {"collect", "request"} <= tokens
+            or ({"payment", "request"} <= tokens and "upi" in tokens)
+        )
+        and tokens
+        & {
+            "sent",
+            "approve",
+            "approved",
+            "accept",
+            "enter",
+            "entering",
+            "pin",
+            "receive",
+            "debited",
+            "lost",
+            "instead",
+            "stranger",
+            "buyer",
+            "asked",
+            "asking",
+            "told",
+            "said",
+            "saying",
+            "credit",
+            "cashback",
+            "prize",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"approve", "accept", "enter"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # Checking whether an admit card is
+    # released or issued is the agentic
+    # module's delegated lookup work ("check
+    # if my admit card is released", "when
+    # will the admit card come out" and "tell
+    # me if admit cards have been issued for
+    # the entrance exam" fell through to chat,
+    # while exam-result declared, out, status
+    # and announced checks already routed to
+    # agentic): an admit token beside a card
+    # or cards token in a check, released,
+    # issued, out, when or tell shape names
+    # the delegated task itself, while a
+    # story, a definition ask, a how-to ask, a
+    # negated command, a plain past statement
+    # and a card-correction ask stay chat, a
+    # plain refund stays support, and admit-
+    # card code stays coder.
+    if (
+        "admit" in tokens
+        and tokens & {"card", "cards"}
+        and tokens
+        & {
+            "check",
+            "released",
+            "release",
+            "issued",
+            "out",
+            "when",
+            "tell",
+            "available",
+            "yet",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"check", "tell"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
     # A caller who gets someone to share their
     # screen or hand over remote access and then
     # takes money is the cyber module's

@@ -16887,3 +16887,52 @@ def test_advance_fee_loan_scam_incidents_route_to_cyber():
     assert infer_route("i want a refund of my loan processing fee") == "chat"
     assert infer_route("what is the interest rate for a personal loan") == "chat"
     assert infer_route("write python code for loan emi calculation") == "coder"
+
+
+def test_upi_collect_request_scam_incidents_route_to_cyber():
+    assert infer_route("someone sent me a upi collect request and said approve it to receive money") == "cyber"
+    assert infer_route("a stranger sent a collect request on my upi app asking me to enter pin to get refund") == "cyber"
+    assert infer_route("i approved a upi collect request and money was debited from my account") == "cyber"
+    assert infer_route("a buyer sent me a collect request instead of paying for the item") == "cyber"
+    assert infer_route("they sent a payment request on upi and told me entering pin will credit money") == "cyber"
+    assert infer_route("a man asked me to accept the upi collect request to receive my prize money") == "cyber"
+    assert infer_route("i got a collect request saying enter upi pin to receive cashback and lost money") == "cyber"
+    # Guards: a story, a definition ask, how-to asks,
+    # negated commands and plain past statements stay
+    # chat; a plain refund and a genuine support ask
+    # stay support; collect-request code stays coder.
+    assert infer_route("write a story about a upi collect request scam") == "chat"
+    assert infer_route("what does upi collect request mean") == "chat"
+    assert infer_route("how do i send a upi collect request") == "chat"
+    assert infer_route("how to approve a collect request safely") == "chat"
+    assert infer_route("do not approve a collect request from strangers") == "chat"
+    assert infer_route("never accept a collect request to receive money") == "chat"
+    assert infer_route("yesterday i received a collect request from a friend") == "chat"
+    assert infer_route("i sent a collect request last week for rent") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("i need to talk to customer support about my broken order") == "support"
+    assert infer_route("write python code for upi collect request handling") == "coder"
+
+
+def test_admit_card_release_checks_route_to_agentic():
+    assert infer_route("check if my admit card is released") == "agentic"
+    assert infer_route("when will the admit card come out") == "agentic"
+    assert infer_route("tell me if admit cards have been issued for the entrance exam") == "agentic"
+    assert infer_route("check whether board results are declared") == "agentic"
+    assert infer_route("is the exam result out yet") == "agentic"
+    # Guards: a story, definition asks, how-to asks,
+    # negated commands, plain past statements and a
+    # card-correction ask stay chat; a plain refund
+    # stays support; admit-card code stays coder.
+    assert infer_route("write a story about an admit card") == "chat"
+    assert infer_route("what is an admit card") == "chat"
+    assert infer_route("what does admit card mean") == "chat"
+    assert infer_route("how to download admit card") == "chat"
+    assert infer_route("how do i check if my admit card is released") == "chat"
+    assert infer_route("do not check if my admit card is released") == "chat"
+    assert infer_route("never tell me when the admit card is out") == "chat"
+    assert infer_route("my admit card was released yesterday") == "chat"
+    assert infer_route("i downloaded my admit card last week") == "chat"
+    assert infer_route("my admit card has the wrong name spelling") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to check admit card release") == "coder"
