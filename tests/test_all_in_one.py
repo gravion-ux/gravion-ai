@@ -16578,3 +16578,49 @@ def test_live_flight_checks_route_to_agentic():
     assert infer_route("my flight was late yesterday") == "chat"
     assert infer_route("refund the money to my account") == "support"
     assert infer_route("write python code to track a flight") == "coder"
+
+
+def test_police_impersonation_video_call_extortion_routes_to_cyber():
+    assert infer_route("a man on a video call says he is from the police and my account is used for money laundering") == "cyber"
+    assert infer_route("i received a call that my aadhaar is linked to illegal activities and i must stay on video call") == "cyber"
+    assert infer_route("a police officer on video call told me not to disconnect and transfer money for verification") == "cyber"
+    assert infer_route("they say a warrant is issued in my name and i will be arrested if i cut the call") == "cyber"
+    assert infer_route("someone posing as a police inspector asked me to stay on the video call for interrogation") == "cyber"
+    assert infer_route("they threatened to arrest me unless i transfer money to a government account") == "cyber"
+    assert infer_route("someone claiming to be cbi officer says i am under digital arrest") == "cyber"
+    # Guards: a story, a definition ask, how-to asks, a
+    # negated command and a plain past statement stay chat;
+    # a plain refund stays support; scam code stays coder.
+    assert infer_route("write a story about a police officer on a video call") == "chat"
+    assert infer_route("what does digital arrest mean") == "chat"
+    assert infer_route("how do i stay safe on a video call with the police") == "chat"
+    assert infer_route("how to identify a fake warrant call") == "chat"
+    assert infer_route("do not transfer money to a police officer on a video call") == "chat"
+    assert infer_route("my brother was arrested last year after a police call") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to detect a police video call scam") == "coder"
+
+
+def test_live_train_metro_checks_route_to_agentic():
+    assert infer_route("where is my train right now") == "agentic"
+    assert infer_route("how far is my train") == "agentic"
+    assert infer_route("when does my train depart") == "agentic"
+    assert infer_route("is my train running late today") == "agentic"
+    assert infer_route("what is the live status of my train") == "agentic"
+    assert infer_route("when will my metro arrive") == "agentic"
+    assert infer_route("how far is the next metro") == "agentic"
+    assert infer_route("where is my metro right now") == "agentic"
+    assert infer_route("check if my metro is delayed") == "agentic"
+    # Guards: a story, a definition ask, how-to asks, a
+    # negated command, a plain statement and a plain past
+    # statement stay chat; a plain refund stays support;
+    # train code stays coder.
+    assert infer_route("write a story about a train arriving late") == "chat"
+    assert infer_route("what does metro mean") == "chat"
+    assert infer_route("how do i book a train ticket") == "chat"
+    assert infer_route("how do i check my train status") == "chat"
+    assert infer_route("do not check my train status") == "chat"
+    assert infer_route("the train is late today") == "chat"
+    assert infer_route("my train was late yesterday") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to track a train") == "coder"

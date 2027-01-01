@@ -11326,6 +11326,113 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A caller posing as police who holds
+    # someone on a video call over a claimed
+    # money-laundering, illegal-activity or
+    # warrant case and demands a transfer is
+    # the cyber module's impersonation-
+    # extortion incident work, the same shape
+    # as the digital-arrest check above
+    # without the words digital arrest ("a man
+    # on a video call says he is from the
+    # police and my account is used for money
+    # laundering" and "a police officer on
+    # video call told me not to disconnect and
+    # transfer money for verification" routed
+    # to agentic, and "i received a call that
+    # my aadhaar is linked to illegal
+    # activities and i must stay on video
+    # call", "they say a warrant is issued in
+    # my name and i will be arrested if i cut
+    # the call", "someone posing as a police
+    # inspector asked me to stay on the video
+    # call for interrogation" and "they
+    # threatened to arrest me unless i
+    # transfer money to a government account"
+    # fell through to chat, while the digital-
+    # arrest and illegal-transaction variants
+    # already routed to cyber): a police,
+    # inspector or cbi token with a video
+    # token and a call, laundering, illegal,
+    # interrogation, transfer, disconnect,
+    # stay, arrest, warrant or money token,
+    # an aadhaar-plus-illegal pair with a
+    # call or video token, a warrant token
+    # with an arrest, call, cut or disconnect
+    # token, or an arrest-threat token with a
+    # transfer token and a money, government
+    # or account token names the incident
+    # itself, while a story, a definition
+    # ask, a how-to ask, a negated command
+    # and a plain past statement stay chat, a
+    # plain refund stays support, and code
+    # stays coder.
+    if (
+        (
+            (
+                tokens & {"police", "inspector", "cbi"}
+                and "video" in tokens
+                and tokens
+                & {
+                    "call",
+                    "laundering",
+                    "illegal",
+                    "interrogation",
+                    "transfer",
+                    "disconnect",
+                    "stay",
+                    "arrest",
+                    "arrested",
+                    "warrant",
+                    "money",
+                }
+            )
+            or (
+                "aadhaar" in tokens
+                and "illegal" in tokens
+                and tokens & {"call", "video", "activities", "linked"}
+            )
+            or (
+                "warrant" in tokens
+                and tokens
+                & {"arrest", "arrested", "call", "cut", "disconnect"}
+            )
+            or (
+                tokens & {"arrest", "arrested", "threatened", "threaten"}
+                and "transfer" in tokens
+                and tokens & {"money", "government", "account", "unless"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A caller who gets someone to share their
     # screen or hand over remote access and then
     # takes money is the cyber module's
@@ -15171,7 +15278,12 @@ def infer_route(prompt: str) -> str:
     # plain statement ("the train is late
     # today") and a plain past statement
     # stay chat,
-    # and code stays coder.
+    # and code stays coder. The where-is-it-
+    # now, how-far and when-does-it-depart
+    # shapes are the same delegated lookup
+    # ("where is my train right now", "how
+    # far is my train" and "when does my
+    # train depart" fell through to chat).
     if (
         (
             (tokens & {"pnr"} and tokens & {"status", "check", "tell", "show"})
@@ -15186,6 +15298,29 @@ def infer_route(prompt: str) -> str:
                 tokens & {"train", "express"}
                 and tokens & {"time"}
                 and tokens & {"today", "now"}
+            )
+            or (
+                tokens & {"train", "express"}
+                and ordered[:1] == ["where"]
+                and tokens & {"now", "live", "currently"}
+            )
+            or (
+                tokens & {"train", "express"}
+                and ordered[:1] == ["how"]
+                and "far" in tokens
+            )
+            or (
+                tokens & {"train", "express"}
+                and tokens & {"when", "tell", "check"}
+                and tokens
+                & {
+                    "depart",
+                    "departs",
+                    "arrive",
+                    "arrives",
+                    "leave",
+                    "leaves",
+                }
             )
         )
         and not tokens
@@ -15237,7 +15372,13 @@ def infer_route(prompt: str) -> str:
     # while a story, a definition ask, a
     # how-to ask, a negated command, a plain
     # statement and a plain past statement
-    # stay chat, and code stays coder.
+    # stay chat, a refund stays support, and
+    # code stays coder. The when-will-it-
+    # arrive and how-far shapes without a
+    # next token are the same delegated
+    # lookup ("when will my metro arrive"
+    # and "how far is the next metro" fell
+    # through to chat).
     if (
         tokens & {"metro"}
         and (
@@ -15264,6 +15405,15 @@ def infer_route(prompt: str) -> str:
                 and ordered[0] in {"check", "is", "tell", "when", "show"}
             )
             or tokens & {"timing", "timings", "status"}
+            or (
+                tokens & {"when", "tell", "check"}
+                and tokens & {"arrive", "arrives", "come", "comes"}
+            )
+            or (ordered[:1] == ["how"] and "far" in tokens)
+            or (
+                ordered[:1] == ["where"]
+                and tokens & {"now", "live", "currently"}
+            )
         )
         and not tokens
         & {
@@ -15283,6 +15433,7 @@ def infer_route(prompt: str) -> str:
             "function",
             "script",
             "yesterday",
+            "refund",
         }
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
         and not tokens & {"check", "tell", "show"} & negated
