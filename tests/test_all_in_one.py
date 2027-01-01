@@ -16372,3 +16372,41 @@ def test_live_train_status_checks_route_to_agentic():
     assert infer_route("do not check my pnr status") == "chat"
     assert infer_route("my train was late yesterday") == "chat"
     assert infer_route("write python code to parse train timings") == "coder"
+
+
+def test_pan_update_scam_incidents_route_to_cyber():
+    assert infer_route("a message says update your pan card through this link or it will be deactivated") == "cyber"
+    assert infer_route("i got an sms to link my pan with aadhaar through a link asking for my otp") == "cyber"
+    assert infer_route("someone sent a link saying my pan card is blocked and i must verify it") == "cyber"
+    assert infer_route("an email says my pan will be inoperative unless i update it on this website and pay a fee") == "cyber"
+    assert infer_route("they sent a whatsapp link to download my e-pan and asked for my card details") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated imperative, a deadline question and a plain
+    # past statement stay chat; pan code stays coder.
+    assert infer_route("write a story about a man who lost his pan card") == "chat"
+    assert infer_route("what does pan mean") == "chat"
+    assert infer_route("how do i update my pan card address officially") == "chat"
+    assert infer_route("how do i link my pan with aadhaar") == "chat"
+    assert infer_route("what is the last date to link pan with aadhaar") == "chat"
+    assert infer_route("do not click pan update links from sms") == "chat"
+    assert infer_route("my pan card arrived yesterday") == "chat"
+    assert infer_route("write python code to validate pan card format") == "coder"
+
+
+def test_live_metro_checks_route_to_agentic():
+    assert infer_route("when is the next metro from rajiv chowk") == "agentic"
+    assert infer_route("check the next metro timing from karol bagh") == "agentic"
+    assert infer_route("tell me when the next metro train will arrive at huda city centre") == "agentic"
+    assert infer_route("is the metro running late today") == "agentic"
+    assert infer_route("check if the yellow line metro is delayed") == "agentic"
+    assert infer_route("when will the last metro leave from dwarka tonight") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command, a plain statement and a plain past
+    # statement stay chat; metro code stays coder.
+    assert infer_route("write a story about a late metro ride") == "chat"
+    assert infer_route("what does metro mean") == "chat"
+    assert infer_route("how do i book a metro card") == "chat"
+    assert infer_route("do not check the metro timing") == "chat"
+    assert infer_route("i took the metro to office today") == "chat"
+    assert infer_route("the metro was late yesterday") == "chat"
+    assert infer_route("write python code to parse metro timings") == "coder"

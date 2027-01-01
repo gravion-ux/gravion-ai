@@ -11793,6 +11793,97 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A pan-card message that pushes an update
+    # through a link, an otp or a fee is the
+    # cyber module's pan update scam incident
+    # work ("a message says update your pan
+    # card through this link or it will be
+    # deactivated", "i got an sms to link my
+    # pan with aadhaar through a link asking
+    # for my otp", "an email says my pan will
+    # be inoperative unless i update it on
+    # this website and pay a fee" and "they
+    # sent a whatsapp link to download my
+    # e-pan and asked for my card details"
+    # all fell through to chat, while a blocked
+    # pan verify link already routed to
+    # cyber): a pan token with an update,
+    # deactivated, inoperative, blocked,
+    # download or verify token and a link,
+    # sms, message, email, whatsapp, otp, fee,
+    # details, website or click token names
+    # the scam itself, while a story, a
+    # definition ask, a how-to ask, a negated
+    # imperative and a plain past statement
+    # stay out of cyber, and code stays coder.
+    if (
+        tokens & {"pan"}
+        and (
+            (
+                tokens
+                & {
+                    "update",
+                    "deactivated",
+                    "inoperative",
+                    "blocked",
+                    "download",
+                    "verify",
+                }
+                and tokens
+                & {
+                    "link",
+                    "sms",
+                    "message",
+                    "email",
+                    "whatsapp",
+                    "otp",
+                    "fee",
+                    "details",
+                    "website",
+                    "click",
+                    "clicking",
+                }
+            )
+            or (
+                tokens & {"aadhaar"}
+                and tokens & {"link", "linking"}
+                and tokens
+                & {
+                    "sms",
+                    "message",
+                    "email",
+                    "whatsapp",
+                    "otp",
+                    "fee",
+                    "details",
+                    "click",
+                    "clicking",
+                }
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] not in (["do", "not"], ["never", "click"])
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -14658,6 +14749,82 @@ def infer_route(prompt: str) -> str:
             "script",
             "yesterday",
             "last",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"check", "tell", "show"} & negated
+        and ordered[:2] != ["do", "not"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Checking the next or last metro, or
+    # whether the metro is running late, is
+    # the agentic module's delegated lookup
+    # work ("when is the next metro from
+    # rajiv chowk", "tell me when the next
+    # metro train will arrive at huda city
+    # centre", "is the metro running late
+    # today", "check if the yellow line metro
+    # is delayed" and "when will the last
+    # metro leave from dwarka tonight" scored
+    # no agentic pair and fell through to
+    # chat, while a next-metro timing check
+    # already routed to agentic): a metro
+    # token with a next or last token and a
+    # when, check, tell, timing, arrive, leave
+    # or depart token, a metro token with a
+    # late, delayed or running token in a
+    # check, is, tell or when question, or a
+    # metro token with a timing or status
+    # token names the delegated task itself,
+    # while a story, a definition ask, a
+    # how-to ask, a negated command, a plain
+    # statement and a plain past statement
+    # stay chat, and code stays coder.
+    if (
+        tokens & {"metro"}
+        and (
+            (
+                tokens & {"next", "last"}
+                and tokens
+                & {
+                    "when",
+                    "check",
+                    "tell",
+                    "timing",
+                    "timings",
+                    "arrive",
+                    "arrives",
+                    "leave",
+                    "leaves",
+                    "depart",
+                    "departs",
+                }
+            )
+            or (
+                tokens & {"late", "delayed", "delay", "running"}
+                and ordered[:1]
+                and ordered[0] in {"check", "is", "tell", "when", "show"}
+            )
+            or tokens & {"timing", "timings", "status"}
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
         }
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
         and not tokens & {"check", "tell", "show"} & negated
