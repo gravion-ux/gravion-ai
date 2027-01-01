@@ -12127,6 +12127,99 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A FASTag or LPG/gas-subsidy KYC threat
+    # arriving by sms, whatsapp, caller or link
+    # is the cyber module's utility-KYC scam
+    # incident work ("they sent a whatsapp link
+    # to update my fastag details or it will be
+    # deactivated", "a caller said my fastag
+    # balance is negative and asked me to pay
+    # through a link", "an sms says your fastag
+    # is suspended click here to reactivate it",
+    # "a caller said my lpg connection will be
+    # disconnected unless i update details on a
+    # website", "an sms says your cooking gas
+    # subsidy is on hold click to verify your
+    # account" and "a message claims my lpg
+    # subsidy was credited and asks me to enter
+    # bank details on a link" fell through to
+    # chat, while the plain kyc-pending variants
+    # already routed to cyber): a fastag or lpg
+    # token, or a gas token with a subsidy or
+    # connection token, with a kyc, blocked,
+    # suspended, deactivated, reactivate,
+    # revalidation, negative, disconnected,
+    # hold, credited, verify, update, details
+    # or fee token and a link, website,
+    # whatsapp, sms, message, caller, click,
+    # pay or bank token names the incident
+    # itself, while a story, a definition ask,
+    # a how-to ask, a negated imperative and a
+    # plain past statement stay chat, and code
+    # stays coder.
+    if (
+        (
+            tokens & {"fastag", "lpg"}
+            or ("gas" in tokens and tokens & {"subsidy", "connection"})
+        )
+        and tokens
+        & {
+            "kyc",
+            "blocked",
+            "suspended",
+            "deactivated",
+            "reactivate",
+            "revalidation",
+            "negative",
+            "disconnected",
+            "hold",
+            "credited",
+            "verify",
+            "update",
+            "details",
+            "fee",
+        }
+        and tokens
+        & {
+            "link",
+            "website",
+            "whatsapp",
+            "sms",
+            "message",
+            "caller",
+            "click",
+            "pay",
+            "bank",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -15152,6 +15245,85 @@ def infer_route(prompt: str) -> str:
             "function",
             "script",
             "yesterday",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"check", "tell", "show", "track"} & negated
+        and ordered[:2] != ["do", "not"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Checking where a booked cab or taxi is,
+    # how far away it is, when it will arrive
+    # or whether the ride is delayed is the
+    # agentic module's delegated lookup work,
+    # the same shape as the bus check above
+    # ("where is my cab right now", "how far
+    # is my taxi", "when will my cab arrive",
+    # "check if my ride is delayed" and "tell
+    # me when my cab will reach" fell through
+    # to chat, while tracking the cab live
+    # already routed to agentic): a cab, taxi
+    # or ride token with a where question and
+    # a now, live or currently token, a how
+    # question with a far token, a when, tell
+    # or check token with an arrive, reach,
+    # delayed, late or eta token, a track
+    # token with a live or now token, or an
+    # eta, status or timing token names the
+    # delegated task itself, while a story, a
+    # definition ask, a how-to ask, a negated
+    # command, a plain statement and a plain
+    # past statement stay chat, a refund stays
+    # support, and code stays coder.
+    if (
+        tokens & {"cab", "taxi", "ride"}
+        and (
+            (
+                ordered[:1] == ["where"]
+                and tokens & {"now", "live", "currently"}
+            )
+            or (ordered[:1] == ["how"] and "far" in tokens)
+            or (
+                tokens & {"when", "tell", "check"}
+                and tokens
+                & {
+                    "arrive",
+                    "arrives",
+                    "reach",
+                    "reaches",
+                    "delayed",
+                    "delay",
+                    "late",
+                    "eta",
+                }
+            )
+            or (
+                tokens & {"late", "delayed", "delay"}
+                and ordered[:1]
+                and ordered[0] in {"check", "is", "tell", "when", "show"}
+            )
+            or tokens & {"eta", "status", "timing", "timings"}
+            or (tokens & {"track", "tracking"} and tokens & {"live", "now"})
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "refund",
         }
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
         and not tokens & {"check", "tell", "show", "track"} & negated

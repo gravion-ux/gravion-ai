@@ -16492,3 +16492,45 @@ def test_loan_app_threat_incidents_route_to_cyber():
     assert infer_route("a loan app threatened me last year") == "chat"
     assert infer_route("refund the money to my account") == "support"
     assert infer_route("write python code to calculate loan interest") == "coder"
+
+
+def test_fastag_lpg_kyc_scam_incidents_route_to_cyber():
+    assert infer_route("i got an sms that my fastag kyc is pending and to update it through a link") == "cyber"
+    assert infer_route("they sent a whatsapp link to update my fastag details or it will be deactivated") == "cyber"
+    assert infer_route("a caller said my fastag balance is negative and asked me to pay through a link") == "cyber"
+    assert infer_route("an sms says your fastag is suspended click here to reactivate it") == "cyber"
+    assert infer_route("someone sent me a link claiming my fastag needs revalidation today") == "cyber"
+    assert infer_route("a caller said my lpg connection will be disconnected unless i update details on a website") == "cyber"
+    assert infer_route("an sms says your cooking gas subsidy is on hold click to verify your account") == "cyber"
+    assert infer_route("someone asked me to pay a small fee through a link to keep my gas subsidy") == "cyber"
+    assert infer_route("a message claims my lpg subsidy was credited and asks me to enter bank details on a link") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask and a
+    # plain past statement stay chat; fastag code stays coder.
+    assert infer_route("write a story about a fastag scam") == "chat"
+    assert infer_route("what does fastag mean") == "chat"
+    assert infer_route("how do i update my fastag kyc on the official website") == "chat"
+    assert infer_route("my fastag was blocked last year") == "chat"
+    assert infer_route("write a story about a gas subsidy scam") == "chat"
+    assert infer_route("how do i book a gas cylinder refill") == "chat"
+    assert infer_route("what does lpg mean") == "chat"
+    assert infer_route("write python code to parse fastag transactions") == "coder"
+
+
+def test_live_cab_checks_route_to_agentic():
+    assert infer_route("where is my cab right now") == "agentic"
+    assert infer_route("track my cab live") == "agentic"
+    assert infer_route("how far is my taxi") == "agentic"
+    assert infer_route("when will my cab arrive") == "agentic"
+    assert infer_route("check if my ride is delayed") == "agentic"
+    assert infer_route("tell me when my cab will reach") == "agentic"
+    # Guards: a story/poem, a definition ask, a negated
+    # command, a plain statement and a plain past statement
+    # stay chat; a plain refund stays support; cab code
+    # stays coder.
+    assert infer_route("write a poem about a cab ride") == "chat"
+    assert infer_route("what does cab mean") == "chat"
+    assert infer_route("do not check if my ride is delayed") == "chat"
+    assert infer_route("my cab is late today") == "chat"
+    assert infer_route("my cab was late yesterday") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to track a cab") == "coder"
