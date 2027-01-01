@@ -164,6 +164,20 @@ _EDIT_RES = (
         r"\b(?:these|those|the|my)\s+(?:\w+\s+)?"
         r"(?:videos|clips|reels|footage)\b"
     ),
+    # Post-production verbs work on existing footage the
+    # same way ("color grade this video", "convert this
+    # video to mp4", "compress this clip", "extract audio
+    # from this video", "split this video into parts"):
+    # with only the verbs above listed, they fell through
+    # to generation. The determiner rule still applies, so
+    # describing new content ("a video about converting
+    # files") stays generation, and a negated verb is
+    # cancelled by the guard below.
+    re.compile(
+        r"\b(?:color grade|colour grade|convert|compress|resize"
+        r"|transcribe|split|fade|zoom|extract)\b[^.?!]*"
+        r"\b(?:this|the|my|that)\s+(?:\w+\s+)?" + _VIDEO_OBJECT + r"\b"
+    ),
 )
 
 # A negated edit verb asks for a new video ("do not edit this
@@ -225,11 +239,51 @@ _RATIO_RE = re.compile(
 )
 
 
+# The same ratio written with an "x" ("9x16", "4x5") states the
+# aspect just as plainly; the pixel-size scan needs 3+ digit
+# parts, so small x-ratios fell through to a named shape or the
+# model default. Same caps as the colon form keep it a ratio.
+_X_RATIO_RE = re.compile(
+    r"(?<![0-9x])(\d{1,2})\s*[x\u00d7]\s*(\d{1,2})(?![0-9x])",
+    re.IGNORECASE,
+)
+
+
+# Resolution shorthand states a pixel size just as plainly
+# as "1920x1080" ("make a 1080p video", "a 4K teaser"):
+# with only explicit sizes/ratios/shapes parsed, those
+# requests recorded the model default. A negated shorthand
+# ("not 1080p, 720p please") is ruled out the same way a
+# negated shape is.
+_RESOLUTION_SIZES = {
+    "360p": "640x360",
+    "480p": "854x480",
+    "720p": "1280x720",
+    "1080p": "1920x1080",
+    "1440p": "2560x1440",
+    "2160p": "3840x2160",
+    "4k": "3840x2160",
+    "8k": "7680x4320",
+}
+_RESOLUTION_RE = re.compile(
+    r"\b(360p|480p|720p|1080p|1440p|2160p|4k|8k)\b", re.IGNORECASE
+)
+
+
+def _explicit_resolution(prompt: str) -> str | None:
+    text = prompt.lower()
+    for match in _RESOLUTION_RE.finditer(text):
+        if not _is_negated(text, match.start()):
+            return _RESOLUTION_SIZES[match.group(1)]
+    return None
+
+
 def _explicit_ratio(prompt: str) -> str | None:
-    for match in _RATIO_RE.finditer(prompt):
-        width, height = int(match.group(1)), int(match.group(2))
-        if 1 <= width <= 21 and 1 <= height <= 21 and 1 / 3 <= width / height <= 3:
-            return f"{width}:{height}"
+    for pattern in (_RATIO_RE, _X_RATIO_RE):
+        for match in pattern.finditer(prompt):
+            width, height = int(match.group(1)), int(match.group(2))
+            if 1 <= width <= 21 and 1 <= height <= 21 and 1 / 3 <= width / height <= 3:
+                return f"{width}:{height}"
     return None
 
 _FRAME_RE = re.compile(r"[\w./-]*[\w]\.(?:png|jpe?g|webp)\b", re.IGNORECASE)
@@ -258,6 +312,9 @@ def parse_aspect(prompt: str) -> str | None:
     match = _SIZE_RE.search(prompt)
     if match:
         return f"{match.group(1)}x{match.group(2)}"
+    resolution = _explicit_resolution(prompt)
+    if resolution:
+        return resolution
     ratio = _explicit_ratio(prompt)
     if ratio:
         return ratio

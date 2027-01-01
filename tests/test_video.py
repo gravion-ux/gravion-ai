@@ -172,6 +172,9 @@ def test_parse_duration(prompt, expected):
         # Explicit ratios are the canonical aspect form; they
         # beat named shapes but not explicit pixel sizes.
         ("a 9:16 video for the launch", "9:16"),
+        # Regression: the x-written ratio fell through to the
+        # named shape / model default, as in the image module.
+        ("a landscape 9x16 video", "9:16"),
         ("a 16:9 video for the site", "16:9"),
         ("a 4:5 clip for the feed", "4:5"),
         ("a vertical video at 16:9", "16:9"),
@@ -500,3 +503,34 @@ def test_reverse_loop_stabilize_blur_replace_merge_are_edits():
         "create a vertical video of a sunrise",
     ):
         assert detect_mode(prompt) == MODE_GENERATE, prompt
+
+
+def test_post_production_verbs_are_edits_and_resolution_shorthand_parses():
+    # Regression (1 Jan 2027 cycle): post-production verbs on
+    # existing footage ("color grade this video", "convert
+    # this video to mp4") fell through to generation, and
+    # resolution shorthand ("1080p", "4K") recorded the model
+    # default instead of its pixel size.
+    for prompt in (
+        "color grade this video",
+        "convert this video to mp4",
+        "compress this clip",
+        "resize this video",
+        "transcribe this video",
+        "split this video into parts",
+        "fade out this clip",
+        "zoom into this video",
+        "extract audio from this video",
+    ):
+        assert detect_mode(prompt) == MODE_EDIT, prompt
+    for prompt in (
+        "do not compress this clip, make a new one",
+        "a video about converting files",
+        "make a video of a sunrise",
+    ):
+        assert detect_mode(prompt) == MODE_GENERATE, prompt
+    assert parse_aspect("make a 1080p video") == "1920x1080"
+    assert parse_aspect("make a 4K video") == "3840x2160"
+    assert parse_aspect("720p teaser") == "1280x720"
+    assert parse_aspect("not 1080p, 720p please") == "1280x720"
+    assert parse_aspect("1920x1080 video") == "1920x1080"

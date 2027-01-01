@@ -214,7 +214,15 @@ _TOPIC_PHRASES_RE = re.compile(
     # before matching, while asking to talk to a
     # manager still escalates on its own phrase.
     r"(?:draft|write|compose|send) (?:an? )?(?:email|mail|message) to (?:my |the )?manager|"
-    r"email (?:my |the )?manager)\b"
+    r"email (?:my |the )?manager|"
+    # Asking for a manager's/supervisor's name or contact
+    # detail names a topic the grounding material may hold
+    # ("what is the manager's name", "manager ka number
+    # kya hai" escalated on the bare role word), while
+    # asking to talk to that person still escalates.
+    r"(?:manager|supervisor|representative)(?:'s)? "
+    r"(?:name|number|email|extension)|"
+    r"(?:manager|supervisor) ka (?:naam|number|email))\b"
 )
 
 # "Call me <Name>" introduces the customer; it is not a request for
@@ -299,6 +307,15 @@ _POSTPOSED_NEGATION_RE = re.compile(
     # call back), so the "karna" form still cancels, while
     # "call back karna hai" states the request and escalates.
     r"|\s+(?:karna\s+)?(?:nahi|nhi|nahin|mat)\b"
+    # The bare role word can carry the declined talk/call
+    # frame after it ("manager se baat nahi karni",
+    # "human se baat nahi karni", "manager ko mat bulao"):
+    # the negator sits past "se baat"/"ko", so the forms
+    # above never cancelled it and the customer was handed
+    # over after declining. The affirmative frames state
+    # no negator and still escalate.
+    r"|\s+(?:se|par) baat (?:nahi|nhi|nahin|mat)\b"
+    r"|\s+ko (?:mat|nahi|nhi|nahin)\b"
 )
 
 

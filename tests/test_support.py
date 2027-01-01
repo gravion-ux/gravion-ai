@@ -608,3 +608,20 @@ def test_helpline_requests_escalate():
     assert not needs_human("what are the helpline hours")
     assert not needs_human("helpline par baat nahi karni")
     assert not needs_human("helpline se connect nahi karna")
+
+
+def test_manager_topic_and_declined_talk_stay_with_bot():
+    # Regression (1 Jan 2027 cycle): asking for a manager's
+    # name/number, and declining to talk to a manager/human
+    # in Roman Hindi, escalated on the bare role word even
+    # though no handoff was requested.
+    assert not needs_human("what is the manager's name")
+    assert not needs_human("manager ka naam kya hai")
+    assert not needs_human("supervisor ka number kya hai")
+    assert not needs_human("manager se baat nahi karni")
+    assert not needs_human("human se baat nahi karni")
+    assert not needs_human("manager ko mat bulao")
+    assert needs_human("talk to a manager please")
+    assert needs_human("manager se baat karao")
+    assert needs_human("manager ko bulao")
+    assert needs_human("escalate this to your manager")
