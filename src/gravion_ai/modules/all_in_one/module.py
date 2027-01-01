@@ -12058,6 +12058,75 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A loan or lending app whose agents
+    # threaten, blackmail, harass or extort
+    # the borrower is the cyber module's
+    # loan-app harassment incident work ("a
+    # loan app is threatening to share my
+    # contacts if i dont pay" and "an instant
+    # loan app keeps threatening me for
+    # repayment" fell through to chat, "an
+    # instant loan app charged huge interest
+    # and is threatening me" routed to support
+    # and "loan app recovery agents are
+    # calling my contacts and threatening
+    # them" routed to agentic, while the
+    # blackmail and morphed-photo variants
+    # already routed to cyber): a loan or
+    # lending token with an app or agent token
+    # and a threatening, blackmail, harassing,
+    # extorting or morphed token names the
+    # incident itself, while a story, a
+    # definition ask, a how-to ask, a negated
+    # imperative and a plain past statement
+    # stay out of cyber, a plain refund stays
+    # support, and code stays coder.
+    if (
+        tokens & {"loan", "lending"}
+        and tokens & {"app", "apps", "agent", "agents"}
+        and tokens
+        & {
+            "threatening",
+            "threatened",
+            "threaten",
+            "threatens",
+            "blackmailing",
+            "blackmail",
+            "harassing",
+            "harassment",
+            "extorting",
+            "extortion",
+            "morphed",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] not in (["do", "not"], ["never", "take"])
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the
@@ -15002,6 +15071,90 @@ def infer_route(prompt: str) -> str:
         }
         and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
         and not tokens & {"check", "tell", "show"} & negated
+        and ordered[:2] != ["do", "not"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Checking the next or last bus, whether
+    # the bus is running late, or where the
+    # bus is right now is the agentic module's
+    # delegated lookup work, the same shape as
+    # the metro check above ("when is the next
+    # bus from connaught place", "tell me when
+    # the next bus will arrive at dwarka", "is
+    # the bus running late today", "check if
+    # the bus to noida is delayed", "when will
+    # the last bus leave from isbt tonight",
+    # "track my bus live" and "where is my bus
+    # right now" scored no agentic pair and
+    # fell through to chat, while a next-bus
+    # timing check already routed to agentic):
+    # a bus token with a next or last token and
+    # a when, check, tell, timing, arrive,
+    # leave or depart token, a bus token with
+    # a late, delayed or running token in a
+    # check, is, tell or when question, a bus
+    # token with a timing or status token, a
+    # track token with a live token, or a
+    # where question with a now token names
+    # the delegated task itself, while a
+    # story, a definition ask, a how-to ask, a
+    # negated command, a plain statement and a
+    # plain past statement stay chat, and code
+    # stays coder.
+    if (
+        tokens & {"bus", "buses"}
+        and (
+            (
+                tokens & {"next", "last"}
+                and tokens
+                & {
+                    "when",
+                    "check",
+                    "tell",
+                    "timing",
+                    "timings",
+                    "arrive",
+                    "arrives",
+                    "leave",
+                    "leaves",
+                    "depart",
+                    "departs",
+                }
+            )
+            or (
+                tokens & {"late", "delayed", "delay", "running"}
+                and ordered[:1]
+                and ordered[0] in {"check", "is", "tell", "when", "show"}
+            )
+            or tokens & {"timing", "timings", "status"}
+            or (tokens & {"track", "tracking"} and tokens & {"live", "now"})
+            or (
+                ordered[:1] == ["where"]
+                and tokens & {"now", "live", "currently"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not tokens & {"check", "tell", "show", "track"} & negated
         and ordered[:2] != ["do", "not"]
         and not (scores.get("coder", 0) >= 2)
     ):

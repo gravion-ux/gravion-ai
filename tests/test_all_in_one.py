@@ -16450,3 +16450,45 @@ def test_electricity_bill_payment_scam_incidents_route_to_cyber():
     assert infer_route("check my electricity bill amount for this month") == "chat"
     assert infer_route("pay my electricity bill") == "agentic"
     assert infer_route("write python code to calculate electricity bill") == "coder"
+
+
+def test_live_bus_checks_route_to_agentic():
+    assert infer_route("when is the next bus from connaught place") == "agentic"
+    assert infer_route("check the next bus timing from karol bagh") == "agentic"
+    assert infer_route("tell me when the next bus will arrive at dwarka") == "agentic"
+    assert infer_route("is the bus running late today") == "agentic"
+    assert infer_route("check if the bus to noida is delayed") == "agentic"
+    assert infer_route("when will the last bus leave from isbt tonight") == "agentic"
+    assert infer_route("track my bus live") == "agentic"
+    assert infer_route("where is my bus right now") == "agentic"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated command, a plain statement and a plain past
+    # statement stay chat; bus code stays coder.
+    assert infer_route("write a story about a late bus ride") == "chat"
+    assert infer_route("what does bus mean") == "chat"
+    assert infer_route("how do i book a bus ticket") == "chat"
+    assert infer_route("do not check the bus timing") == "chat"
+    assert infer_route("i took the bus to office today") == "chat"
+    assert infer_route("the bus was late yesterday") == "chat"
+    assert infer_route("the bus is late today") == "chat"
+    assert infer_route("write python code to parse bus timings") == "coder"
+
+
+def test_loan_app_threat_incidents_route_to_cyber():
+    assert infer_route("a loan app is threatening to share my contacts if i dont pay") == "cyber"
+    assert infer_route("an instant loan app charged huge interest and is threatening me") == "cyber"
+    assert infer_route("loan app recovery agents are calling my contacts and threatening them") == "cyber"
+    assert infer_route("a lending app is threatening to send my morphed photos to everyone") == "cyber"
+    assert infer_route("an instant loan app keeps threatening me for repayment") == "cyber"
+    assert infer_route("i took a loan from an app and they are blackmailing me with my photos") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated imperative and a plain past statement stay
+    # chat; a plain refund stays support; loan code stays
+    # coder.
+    assert infer_route("write a story about a loan app that threatened a man") == "chat"
+    assert infer_route("what does loan app mean") == "chat"
+    assert infer_route("how do i apply for a loan on an app") == "chat"
+    assert infer_route("do not take a loan from apps that threaten people") == "chat"
+    assert infer_route("a loan app threatened me last year") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to calculate loan interest") == "coder"
