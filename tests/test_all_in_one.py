@@ -16624,3 +16624,51 @@ def test_live_train_metro_checks_route_to_agentic():
     assert infer_route("my train was late yesterday") == "chat"
     assert infer_route("refund the money to my account") == "support"
     assert infer_route("write python code to track a train") == "coder"
+
+
+def test_investment_withdrawal_scam_incidents_route_to_cyber():
+    assert infer_route("i invested in a trading app and now they ask for more money to withdraw my profit") == "cyber"
+    assert infer_route("a trading platform says pay a withdrawal fee to release my earnings") == "cyber"
+    assert infer_route("someone on telegram gave me trading tips and my money is stuck in the app") == "cyber"
+    assert infer_route("they showed huge profit but ask for tax payment before withdrawal") == "cyber"
+    assert infer_route("an investment group asked me to deposit more to unlock my returns") == "cyber"
+    assert infer_route("the app shows my balance but withdrawal is blocked until i pay a commission") == "cyber"
+    assert infer_route("my mentor says deposit again to recover my trading losses") == "cyber"
+    assert infer_route("they promised double returns and now my invested money is not coming back") == "cyber"
+    # Guards: a story, a definition ask, how-to asks,
+    # negated commands, a plain statement and a plain
+    # past statement stay chat; a plain refund stays
+    # support; trading code stays coder.
+    assert infer_route("write a story about an investment mentor") == "chat"
+    assert infer_route("what does withdrawal fee mean") == "chat"
+    assert infer_route("how do i withdraw money from my trading account") == "chat"
+    assert infer_route("how to invest in stocks safely") == "chat"
+    assert infer_route("do not pay a withdrawal fee to a trading platform") == "chat"
+    assert infer_route("never deposit money to withdraw profit") == "chat"
+    assert infer_route("the trading app shows my profit today") == "chat"
+    assert infer_route("i invested in stocks last year and made a profit") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to track my trading portfolio") == "coder"
+
+
+def test_sim_swap_otp_threat_incidents_route_to_cyber():
+    assert infer_route("someone called asking for the otp to upgrade my sim to 5g") == "cyber"
+    assert infer_route("i got a message that my sim will be blocked unless i share the otp") == "cyber"
+    assert infer_route("a person claiming to be from my telecom operator asked for sim verification otp") == "cyber"
+    assert infer_route("my sim stopped working and money was withdrawn from my account") == "cyber"
+    assert infer_route("someone asked me to dial a code to keep my sim active") == "cyber"
+    assert infer_route("they sent a link to update my sim kyc or my number will be disconnected") == "cyber"
+    assert infer_route("a caller says my sim will be deactivated today unless i verify with otp") == "cyber"
+    assert infer_route("someone posing as telecom staff asked me to forward a code to activate my new sim") == "cyber"
+    # Guards: a story, a definition ask, how-to asks, a
+    # negated command and a plain past statement stay
+    # chat; a plain refund stays support; sim code
+    # stays coder.
+    assert infer_route("write a story about a sim card that stopped working") == "chat"
+    assert infer_route("what does sim swap mean") == "chat"
+    assert infer_route("how do i upgrade my sim to 5g") == "chat"
+    assert infer_route("how to block my lost sim") == "chat"
+    assert infer_route("do not share your otp with anyone") == "chat"
+    assert infer_route("my sim was blocked last year") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to verify a sim otp") == "coder"

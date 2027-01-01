@@ -11433,6 +11433,212 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # An investment or trading app that shows
+    # a profit but blocks the withdrawal until
+    # more money is deposited is the cyber
+    # module's investment-scam incident work
+    # ("i invested in a trading app and now
+    # they ask for more money to withdraw my
+    # profit", "someone on telegram gave me
+    # trading tips and my money is stuck in
+    # the app" and "they promised double
+    # returns and now my invested money is not
+    # coming back" scored support, and "a
+    # trading platform says pay a withdrawal
+    # fee to release my earnings", "they
+    # showed huge profit but ask for tax
+    # payment before withdrawal", "an
+    # investment group asked me to deposit
+    # more to unlock my returns", "the app
+    # shows my balance but withdrawal is
+    # blocked until i pay a commission" and
+    # "my mentor says deposit again to recover
+    # my trading losses" fell through to chat,
+    # 0/8 cyber): a trading, investment or
+    # invested token with a withdrawal,
+    # stuck, blocked, unlock, recover, losses
+    # or promised-returns shape, or a profit,
+    # earnings or balance token with a
+    # withdrawal token and a fee, tax,
+    # commission, pay or deposit demand names
+    # the incident itself, while a story, a
+    # definition ask, a how-to ask, a negated
+    # command, a plain statement and a plain
+    # past statement stay chat, a plain refund
+    # stays support, and code stays coder.
+    if (
+        (
+            (
+                tokens & {"trading", "investment", "invested", "invest"}
+                and tokens
+                & {
+                    "withdraw",
+                    "withdrawal",
+                    "stuck",
+                    "blocked",
+                    "unlock",
+                    "recover",
+                    "losses",
+                }
+                and tokens
+                & {
+                    "ask",
+                    "asked",
+                    "says",
+                    "said",
+                    "pay",
+                    "deposit",
+                    "more",
+                    "again",
+                    "fee",
+                    "tax",
+                    "commission",
+                    "app",
+                    "platform",
+                    "group",
+                    "mentor",
+                    "tips",
+                    "until",
+                    "before",
+                }
+            )
+            or (
+                tokens & {"profit", "earnings", "balance", "returns"}
+                and tokens & {"withdraw", "withdrawal"}
+                and tokens
+                & {"fee", "tax", "commission", "pay", "deposit", "blocked", "more"}
+            )
+            or (
+                "promised" in tokens
+                and tokens & {"returns", "profit", "double"}
+                and tokens & {"invested", "investment", "money"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # A caller or message that threatens to
+    # block or deactivate a sim unless an otp
+    # or code is shared, dialled or forwarded
+    # is the cyber module's sim-swap incident
+    # work ("i got a message that my sim will
+    # be blocked unless i share the otp",
+    # "someone asked me to dial a code to keep
+    # my sim active", "a caller says my sim
+    # will be deactivated today unless i
+    # verify with otp" and "someone posing as
+    # telecom staff asked me to forward a code
+    # to activate my new sim" fell through to
+    # chat and "a person claiming to be from
+    # my telecom operator asked for sim
+    # verification otp" scored support, 3/8
+    # cyber; the otp-upgrade, stopped-working
+    # and kyc-link variants already routed to
+    # cyber): a sim token with an otp, code,
+    # blocked, deactivated, dial, forward,
+    # verification or activate token and a
+    # caller, message, telecom, unless, asked
+    # or posing shape names the incident
+    # itself, while a story, a definition
+    # ask, a how-to ask, a negated command
+    # and a plain past statement stay chat, a
+    # plain refund stays support, and code
+    # stays coder.
+    if (
+        "sim" in tokens
+        and tokens
+        & {
+            "otp",
+            "code",
+            "blocked",
+            "deactivated",
+            "disconnected",
+            "dial",
+            "forward",
+            "verification",
+            "activate",
+            "upgrade",
+            "kyc",
+        }
+        and tokens
+        & {
+            "someone",
+            "caller",
+            "call",
+            "called",
+            "message",
+            "claiming",
+            "posing",
+            "telecom",
+            "operator",
+            "staff",
+            "unless",
+            "asked",
+            "asking",
+            "sent",
+            "link",
+            "share",
+            "forward",
+            "dial",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A caller who gets someone to share their
     # screen or hand over remote access and then
     # takes money is the cyber module's
