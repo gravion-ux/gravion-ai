@@ -12013,6 +12013,88 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A landlord, broker or listing contact who
+    # demands token money, advance rent or a
+    # security deposit before a visit, or who
+    # vanishes after taking an advance, is the
+    # cyber module's rental advance scam
+    # incident work ("a landlord asked me to pay
+    # token money before showing the flat",
+    # "someone asked for advance rent for a flat
+    # i saw online and then blocked me", "i paid
+    # advance for a rental room and the owner
+    # disappeared", "a broker asked me to
+    # transfer token amount to book the flat
+    # urgently" and "the flat owner on a listing
+    # site asked for security deposit before
+    # visit" all fell through to chat): a
+    # landlord, broker, flat, rental, tenant or
+    # rent token with a token, advance or
+    # deposit token in an asked, demanding,
+    # before-visit, urgent-transfer or vanished
+    # shape names the incident itself, while a
+    # story, a definition ask, a how-to ask, a
+    # negated command and a plain past statement
+    # stay chat, a plain refund stays support,
+    # and rental code stays coder.
+    if (
+        tokens & {"landlord", "broker", "flat", "rental", "tenant", "rent"}
+        and tokens & {"token", "advance", "deposit"}
+        and tokens
+        & {
+            "asked",
+            "asking",
+            "demanding",
+            "demands",
+            "wants",
+            "disappeared",
+            "blocked",
+            "vanished",
+            "before",
+            "urgently",
+            "urgent",
+            "transfer",
+            "pay",
+            "paid",
+            "visit",
+            "showing",
+            "listing",
+            "online",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not (ordered[:1] == ["how"] and "much" in tokens)
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"pay", "transfer"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A caller who gets someone to share their
     # screen or hand over remote access and then
     # takes money is the cyber module's
@@ -15563,6 +15645,74 @@ def infer_route(prompt: str) -> str:
             "function",
             "script",
             "website",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"check", "tell", "show"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # A live news or headlines check is the
+    # agentic module's delegated lookup work
+    # ("what is the latest news today", "check
+    # the latest news about delhi", "what are
+    # todays headlines", "tell me the breaking
+    # news right now", "any news updates about
+    # the election today", "what happened in the
+    # news today", "latest cricket news please"
+    # and "check todays newspaper headlines" all
+    # fell through to chat): a news, headlines
+    # or newspaper token with a latest, today,
+    # breaking, updates or now token in a what,
+    # check, tell, any, please, show or give
+    # shape names the delegated task itself,
+    # while a story, a definition ask, a how-to
+    # ask, a negated command and a plain past
+    # statement stay chat, a plain refund stays
+    # support, and news code stays coder.
+    if (
+        tokens & {"news", "headline", "headlines", "newspaper"}
+        and tokens
+        & {
+            "latest",
+            "today",
+            "todays",
+            "breaking",
+            "headline",
+            "headlines",
+            "update",
+            "updates",
+            "now",
+            "right",
+        }
+        and tokens
+        & {"what", "check", "tell", "any", "please", "show", "give", "happened"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
             "yesterday",
             "ago",
             "refund",

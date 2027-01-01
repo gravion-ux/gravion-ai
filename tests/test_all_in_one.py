@@ -16787,3 +16787,56 @@ def test_romance_matrimonial_scam_incidents_route_to_cyber():
     assert infer_route("refund the money to my account") == "support"
     assert infer_route("write python code for a dating app") == "coder"
     assert infer_route("book a hall for our wedding") == "agentic"
+
+
+def test_live_news_checks_route_to_agentic():
+    assert infer_route("what is the latest news today") == "agentic"
+    assert infer_route("check the latest news about delhi") == "agentic"
+    assert infer_route("what are todays headlines") == "agentic"
+    assert infer_route("tell me the breaking news right now") == "agentic"
+    assert infer_route("any news updates about the election today") == "agentic"
+    assert infer_route("what happened in the news today") == "agentic"
+    assert infer_route("latest cricket news please") == "agentic"
+    assert infer_route("check todays newspaper headlines") == "agentic"
+    # Guards: a story, definition asks, how-to asks,
+    # negated commands, a plain past statement and a
+    # plain good-news statement stay chat; a plain
+    # refund stays support; news code stays coder.
+    assert infer_route("write a story about a news reporter in delhi") == "chat"
+    assert infer_route("what does breaking news mean") == "chat"
+    assert infer_route("explain what news headlines mean") == "chat"
+    assert infer_route("how do news channels collect news") == "chat"
+    assert infer_route("how to write a news article") == "chat"
+    assert infer_route("do not check the news") == "chat"
+    assert infer_route("never tell me the headlines") == "chat"
+    assert infer_route("the news was sad yesterday") == "chat"
+    assert infer_route("i read the news last year about the flood") == "chat"
+    assert infer_route("write a poem about the morning newspaper") == "chat"
+    assert infer_route("i have good news today") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to fetch news headlines") == "coder"
+
+
+def test_rental_advance_scam_incidents_route_to_cyber():
+    assert infer_route("a landlord asked me to pay token money before showing the flat") == "cyber"
+    assert infer_route("someone asked for advance rent for a flat i saw online and then blocked me") == "cyber"
+    assert infer_route("i paid advance for a rental room and the owner disappeared") == "cyber"
+    assert infer_route("a broker asked me to transfer token amount to book the flat urgently") == "cyber"
+    assert infer_route("the flat owner on a listing site asked for security deposit before visit") == "cyber"
+    # Guards: a story, a definition ask, how-to and
+    # how-much asks, negated commands and plain past
+    # statements stay chat; a plain refund and a
+    # genuine support ask stay support; rental code
+    # stays coder.
+    assert infer_route("write a story about a landlord and tenant") == "chat"
+    assert infer_route("what does token money mean") == "chat"
+    assert infer_route("how do rental agreements work") == "chat"
+    assert infer_route("how to find a flat for rent in delhi") == "chat"
+    assert infer_route("how much advance rent should i pay for a flat") == "chat"
+    assert infer_route("do not pay advance rent to strangers") == "chat"
+    assert infer_route("never transfer token money without visiting the flat") == "chat"
+    assert infer_route("i paid advance rent for my flat last year") == "chat"
+    assert infer_route("my landlord returned the security deposit yesterday") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("i need to talk to customer support about my broken order") == "support"
+    assert infer_route("write python code for a rental listing app") == "coder"
