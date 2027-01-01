@@ -11884,6 +11884,180 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A promise to double crypto sent to a
+    # stranger's wallet is the cyber module's
+    # crypto-doubling scam incident work
+    # ("someone on telegram promised to double
+    # my bitcoin if i send it to their wallet",
+    # "a website says send 0.1 btc and get 0.2
+    # btc back instantly", "a stranger asked me
+    # to send crypto to verify my wallet and
+    # promised double returns", "they said
+    # invest in this crypto scheme and your
+    # money will double in a week" and "send
+    # usdt to this address and we will send
+    # back twice the amount" fell through to
+    # chat, agentic or support): a crypto asset
+    # token with a double, doubling or twice
+    # token and a send, transfer, invest,
+    # wallet, address, promised, guaranteed,
+    # returns, scheme or giveaway token names
+    # the scam itself, while a story, a
+    # definition ask, a how-to ask, a negated
+    # imperative and a plain past statement
+    # stay out of cyber, and code stays coder.
+    if (
+        tokens
+        & {
+            "crypto",
+            "cryptocurrency",
+            "bitcoin",
+            "btc",
+            "eth",
+            "ethereum",
+            "usdt",
+            "coin",
+            "coins",
+        }
+        and (
+            (
+                tokens & {"double", "doubled", "doubling", "twice"}
+                and tokens
+                & {
+                    "send",
+                    "sent",
+                    "transfer",
+                    "invest",
+                    "deposit",
+                    "wallet",
+                    "address",
+                    "promised",
+                    "promise",
+                    "promising",
+                    "guaranteed",
+                    "returns",
+                    "return",
+                    "scheme",
+                    "giveaway",
+                    "unlock",
+                    "receive",
+                    "back",
+                    "instantly",
+                }
+            )
+            or (
+                tokens & {"send", "transfer"}
+                and "back" in tokens
+                and tokens & {"instantly", "immediately"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] not in (["do", "not"], ["never", "send"], ["never", "click"])
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # A message pushing payment of a pending
+    # electricity bill through a link, or a
+    # caller threatening meter removal unless
+    # a charge is paid on a website, is the
+    # cyber module's electricity bill scam
+    # incident work ("they sent a whatsapp
+    # message to pay my pending electricity
+    # bill immediately through a link" and "a
+    # caller said my meter will be removed
+    # unless i pay the bill on this website"
+    # routed to agentic, and "an sms says your
+    # electricity meter will be replaced unless
+    # you pay a charge through this link" fell
+    # through to chat, while the disconnect
+    # threat variants already routed to cyber):
+    # an electricity or power token with a
+    # pending bill and a whatsapp, sms, message
+    # or email payment push, or a meter token
+    # with a removed or replaced threat and a
+    # pay token through a link, website or
+    # caller, names the scam itself, while a
+    # story, a definition ask, a how-to ask, a
+    # negated imperative and a plain past
+    # statement stay out of cyber, a plain bill
+    # payment stays agentic, and code stays
+    # coder.
+    if (
+        (
+            (
+                tokens & {"electricity", "power"}
+                and tokens & {"pending", "overdue"}
+                and "bill" in tokens
+                and tokens & {"pay", "payment"}
+                and tokens
+                & {"whatsapp", "sms", "message", "email", "link", "website"}
+            )
+            or (
+                "meter" in tokens
+                and tokens
+                & {"removed", "removal", "replaced", "replacement", "remove"}
+                and tokens & {"pay", "payment", "charge"}
+                and tokens
+                & {
+                    "link",
+                    "website",
+                    "sms",
+                    "message",
+                    "whatsapp",
+                    "caller",
+                    "called",
+                    "email",
+                }
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "forgot",
+        }
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] not in (["do", "not"], ["never", "pay"])
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A router that keeps restarting is the
     # support module's connectivity work ("my
     # wifi router keeps restarting" scored the

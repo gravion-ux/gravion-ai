@@ -16410,3 +16410,43 @@ def test_live_metro_checks_route_to_agentic():
     assert infer_route("i took the metro to office today") == "chat"
     assert infer_route("the metro was late yesterday") == "chat"
     assert infer_route("write python code to parse metro timings") == "coder"
+
+
+def test_crypto_doubling_scam_incidents_route_to_cyber():
+    assert infer_route("someone on telegram promised to double my bitcoin if i send it to their wallet") == "cyber"
+    assert infer_route("a website says send 0.1 btc and get 0.2 btc back instantly") == "cyber"
+    assert infer_route("i got a message that elon musk is giving away crypto and i must send eth first to receive double") == "cyber"
+    assert infer_route("a stranger asked me to send crypto to verify my wallet and promised double returns") == "cyber"
+    assert infer_route("they said invest in this crypto scheme and your money will double in a week") == "cyber"
+    assert infer_route("send usdt to this address and we will send back twice the amount") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated imperative and plain past statements stay
+    # chat; a plain money refund stays support; crypto
+    # code stays coder.
+    assert infer_route("write a story about a man who doubled his bitcoin") == "chat"
+    assert infer_route("what does crypto doubling mean") == "chat"
+    assert infer_route("how do i double my crypto investment safely") == "chat"
+    assert infer_route("do not send crypto to doubling schemes") == "chat"
+    assert infer_route("never send bitcoin to strangers promising double returns") == "chat"
+    assert infer_route("my bitcoin doubled in value yesterday") == "chat"
+    assert infer_route("i sent crypto to a doubling scheme last year and lost money") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to track crypto prices") == "coder"
+
+
+def test_electricity_bill_payment_scam_incidents_route_to_cyber():
+    assert infer_route("they sent a whatsapp message to pay my pending electricity bill immediately through a link") == "cyber"
+    assert infer_route("a caller said my meter will be removed unless i pay the bill on this website") == "cyber"
+    assert infer_route("an sms says your electricity meter will be replaced unless you pay a charge through this link") == "cyber"
+    # Guards: a story, a definition ask, a how-to ask, a
+    # negated imperative, a plain past statement and a
+    # bill amount check stay chat; a plain bill payment
+    # stays agentic; electricity code stays coder.
+    assert infer_route("write a story about a man whose electricity was disconnected") == "chat"
+    assert infer_route("what does electricity bill mean") == "chat"
+    assert infer_route("how do i pay my electricity bill online") == "chat"
+    assert infer_route("do not pay electricity bill through whatsapp links") == "chat"
+    assert infer_route("my electricity bill was high yesterday") == "chat"
+    assert infer_route("check my electricity bill amount for this month") == "chat"
+    assert infer_route("pay my electricity bill") == "agentic"
+    assert infer_route("write python code to calculate electricity bill") == "coder"
