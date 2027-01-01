@@ -12095,6 +12095,163 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # Checking transport timings or a ticket PNR
+    # status is the agentic module's delegated
+    # lookup work ("check train timings from
+    # delhi to jaipur", "check flight timings
+    # from delhi to goa", "what are the train
+    # timings to lucknow" and "show train
+    # timetable from chennai to bangalore" fell
+    # through to chat, and "what is the pnr
+    # status of my ticket" scored support on
+    # the ticket noun, while the metro-timings,
+    # bus-schedule and check-pnr variants
+    # already routed to agentic): a train,
+    # flight, bus or metro token with a
+    # timings, schedule or timetable token, or
+    # the pnr-plus-status pair, in a check,
+    # show, tell, what or please shape names
+    # the delegated task itself, while a story,
+    # a definition ask, a how-to ask, a negated
+    # command and a plain past statement stay
+    # chat, a plain refund stays support, and
+    # schedule code stays coder.
+    if (
+        (
+            (
+                tokens & {"train", "flight", "bus", "metro"}
+                and tokens
+                & {"timing", "timings", "schedule", "timetable"}
+            )
+            or {"pnr", "status"} <= tokens
+        )
+        and tokens & {"check", "show", "tell", "what", "please"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"check", "tell", "show"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # A lender, loan app or agent who demands
+    # an advance, processing, insurance, file
+    # or tax fee before the loan is approved,
+    # sanctioned or released, or who vanishes
+    # after taking such a charge, is the cyber
+    # module's advance-fee loan scam incident
+    # work ("a loan app asked for advance
+    # processing fee before giving loan",
+    # "someone promised instant loan after
+    # paying gst charges", "a lender asked me
+    # to pay insurance fee before disbursing
+    # my loan", "i paid processing charges for
+    # a personal loan and they disappeared",
+    # "a finance company demanded advance fee
+    # to approve my loan urgently" and "they
+    # asked for file charges before releasing
+    # the loan amount" all fell through to
+    # chat, and "a loan agent asked me to
+    # transfer money first to get the loan
+    # sanctioned" scored agentic): a loan token
+    # with a fee or charges token, or with an
+    # asked-plus-transfer-first shape, in an
+    # asked, demanded, promised, before,
+    # advance or vanished shape names the
+    # incident itself, while a story, a
+    # definition ask, a how-to ask, a negated
+    # command and a plain past statement stay
+    # chat, a plain refund stays support, and
+    # loan code stays coder.
+    if (
+        "loan" in tokens
+        and (
+            tokens & {"fee", "fees", "charge", "charges"}
+            or (
+                tokens & {"asked", "asking", "demanded", "demands"}
+                and tokens & {"transfer", "pay", "paid"}
+                and tokens & {"first", "before", "advance"}
+            )
+        )
+        and tokens
+        & {
+            "asked",
+            "asking",
+            "demanded",
+            "demands",
+            "promised",
+            "paying",
+            "pay",
+            "paid",
+            "before",
+            "advance",
+            "urgently",
+            "urgent",
+            "disappeared",
+            "vanished",
+            "blocked",
+            "first",
+            "instant",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not (ordered[:1] == ["how"] and "much" in tokens)
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"pay", "transfer"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A caller who gets someone to share their
     # screen or hand over remote access and then
     # takes money is the cyber module's

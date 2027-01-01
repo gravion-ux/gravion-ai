@@ -16840,3 +16840,50 @@ def test_rental_advance_scam_incidents_route_to_cyber():
     assert infer_route("refund the money to my account") == "support"
     assert infer_route("i need to talk to customer support about my broken order") == "support"
     assert infer_route("write python code for a rental listing app") == "coder"
+
+
+def test_transport_timings_and_pnr_checks_route_to_agentic():
+    assert infer_route("check train timings from delhi to jaipur") == "agentic"
+    assert infer_route("check flight timings from delhi to goa") == "agentic"
+    assert infer_route("show me the metro timings for tomorrow") == "agentic"
+    assert infer_route("what are the train timings to lucknow") == "agentic"
+    assert infer_route("check the bus schedule from pune to mumbai") == "agentic"
+    assert infer_route("tell me the flight schedule for tomorrow morning") == "agentic"
+    assert infer_route("what is the pnr status of my ticket") == "agentic"
+    assert infer_route("check pnr status please") == "agentic"
+    assert infer_route("my pnr status check karo") == "agentic"
+    assert infer_route("show train timetable from chennai to bangalore") == "agentic"
+    # Guards: a story, a definition ask, a how-to
+    # ask, a negated command and plain past
+    # statements stay chat; a plain refund stays
+    # support; schedule code stays coder.
+    assert infer_route("write a story about a train journey") == "chat"
+    assert infer_route("what does pnr mean") == "chat"
+    assert infer_route("how do i check train timings myself") == "chat"
+    assert infer_route("do not check the train timings") == "chat"
+    assert infer_route("i checked the train timings yesterday") == "chat"
+    assert infer_route("the train timings were changed last year") == "chat"
+    assert infer_route("i want a refund for my train ticket") == "support"
+    assert infer_route("write python code to fetch flight schedule") == "coder"
+
+
+def test_advance_fee_loan_scam_incidents_route_to_cyber():
+    assert infer_route("a loan app asked for advance processing fee before giving loan") == "cyber"
+    assert infer_route("someone promised instant loan after paying gst charges") == "cyber"
+    assert infer_route("a lender asked me to pay insurance fee before disbursing my loan") == "cyber"
+    assert infer_route("i paid processing charges for a personal loan and they disappeared") == "cyber"
+    assert infer_route("a finance company demanded advance fee to approve my loan urgently") == "cyber"
+    assert infer_route("they asked for file charges before releasing the loan amount") == "cyber"
+    assert infer_route("a loan agent asked me to transfer money first to get the loan sanctioned") == "cyber"
+    # Guards: a story, a definition ask, a how-to
+    # ask, a negated command, a plain past
+    # statement, a plain refund ask and a rate
+    # question stay chat; loan code stays coder.
+    assert infer_route("write a story about a loan officer") == "chat"
+    assert infer_route("what does processing fee mean") == "chat"
+    assert infer_route("how do i apply for a home loan") == "chat"
+    assert infer_route("do not pay advance fee for any loan") == "chat"
+    assert infer_route("i paid the processing fee for my bank loan yesterday") == "chat"
+    assert infer_route("i want a refund of my loan processing fee") == "chat"
+    assert infer_route("what is the interest rate for a personal loan") == "chat"
+    assert infer_route("write python code for loan emi calculation") == "coder"
