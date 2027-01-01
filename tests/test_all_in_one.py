@@ -16672,3 +16672,50 @@ def test_sim_swap_otp_threat_incidents_route_to_cyber():
     assert infer_route("my sim was blocked last year") == "chat"
     assert infer_route("refund the money to my account") == "support"
     assert infer_route("write python code to verify a sim otp") == "coder"
+
+
+def test_sextortion_morphed_photo_incidents_route_to_cyber():
+    assert infer_route("i am being sextorted, they say they will send my pictures to my family") == "cyber"
+    assert infer_route("someone hacked my webcam and wants bitcoin or they will share the video") == "cyber"
+    assert infer_route("they have my morphed photo and are demanding 50000 rupees") == "cyber"
+    assert infer_route("someone is sextorting me on a chat app") == "cyber"
+    assert infer_route("they morphed my photo and are asking for money to delete it") == "cyber"
+    assert infer_route("a hacker recorded my camera and is demanding crypto") == "cyber"
+    assert infer_route("someone is blackmailing me with my private photos and demanding money") == "cyber"
+    assert infer_route("a stranger recorded my video call and is threatening to leak it unless i pay") == "cyber"
+    # Guards: a story, definition asks, a how-to ask, a
+    # negated command and a plain past statement stay
+    # chat; a plain refund stays support; detection code
+    # stays coder.
+    assert infer_route("write a story about a blackmailer in a small town") == "chat"
+    assert infer_route("what is sextortion") == "chat"
+    assert infer_route("what does sextortion mean") == "chat"
+    assert infer_route("how do i protect myself from sextortion") == "chat"
+    assert infer_route("do not pay the sextortion demand") == "chat"
+    assert infer_route("i was sextorted last year") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code to detect morphed photos") == "coder"
+
+
+def test_fake_customer_care_helpline_incidents_route_to_cyber():
+    assert infer_route("i called the customer care number from a search result and they asked me to install a remote access app") == "cyber"
+    assert infer_route("the helpline number i found online asked me to share my screen") == "cyber"
+    assert infer_route("customer support agent told me to download a remote access app for my bank issue") == "cyber"
+    assert infer_route("someone claiming to be from my bank's customer care asked for my card pin") == "cyber"
+    assert infer_route("i dialed a toll free number from a website and they took money from my account") == "cyber"
+    assert infer_route("the support executive asked me to pay a small verification fee by upi") == "cyber"
+    assert infer_route("fake customer care executive asked for my otp to process the refund") == "cyber"
+    # Guards: a story, a definition ask, how-to asks,
+    # negated commands and a plain past statement stay
+    # chat; genuine customer care and a plain refund
+    # stay support; chatbot code stays coder.
+    assert infer_route("write a story about a helpline operator") == "chat"
+    assert infer_route("what does customer care mean") == "chat"
+    assert infer_route("how do customer care centers work") == "chat"
+    assert infer_route("how do i reach customer care for my order") == "chat"
+    assert infer_route("do not install remote access apps for customer care") == "chat"
+    assert infer_route("never share your otp with customer care") == "chat"
+    assert infer_route("i called customer care yesterday about my otp") == "chat"
+    assert infer_route("i need to talk to customer support about my broken order") == "support"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python code for a customer care chatbot") == "coder"

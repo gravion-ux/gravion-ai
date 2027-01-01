@@ -11639,6 +11639,261 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # Sextortion, a morphed photo held for
+    # money, or a hacked webcam held for
+    # payment is the cyber module's extortion
+    # incident work ("i am being sextorted,
+    # they say they will send my pictures to
+    # my family", "someone hacked my webcam
+    # and wants bitcoin or they will share the
+    # video" and "they have my morphed photo
+    # and are demanding 50000 rupees" fell
+    # through to chat, while the plain
+    # blackmail and threatening-to-leak
+    # variants already routed to cyber): a
+    # sextortion token, a morphed-media token
+    # with a demand or threat token, a hacked
+    # or recorded webcam or camera with a
+    # payment or leak token, or a private or
+    # personal media token with a threat or
+    # demand token names the incident itself,
+    # while a story, a definition ask, a
+    # how-to ask, a negated command and a
+    # plain past statement stay chat, a plain
+    # refund stays support, and code stays
+    # coder.
+    if (
+        (
+            tokens
+            & {"sextortion", "sextorted", "sextorting", "sextort"}
+            or (
+                "morphed" in tokens
+                and tokens
+                & {
+                    "photo",
+                    "photos",
+                    "picture",
+                    "pictures",
+                    "video",
+                    "videos",
+                    "image",
+                    "images",
+                }
+                and tokens
+                & {
+                    "demanding",
+                    "demanded",
+                    "demand",
+                    "asking",
+                    "asked",
+                    "threatening",
+                    "threaten",
+                    "money",
+                    "rupees",
+                    "pay",
+                    "leak",
+                    "share",
+                    "post",
+                    "send",
+                }
+            )
+            or (
+                tokens & {"webcam", "camera"}
+                and tokens & {"hacked", "hack", "recorded", "recording"}
+                and tokens
+                & {
+                    "bitcoin",
+                    "crypto",
+                    "money",
+                    "pay",
+                    "demanding",
+                    "wants",
+                    "want",
+                    "threatening",
+                    "leak",
+                    "share",
+                    "unless",
+                }
+            )
+            or (
+                tokens & {"private", "personal"}
+                and tokens
+                & {
+                    "photo",
+                    "photos",
+                    "picture",
+                    "pictures",
+                    "video",
+                    "videos",
+                }
+                and tokens
+                & {
+                    "threatening",
+                    "threaten",
+                    "leak",
+                    "demanding",
+                    "blackmailing",
+                    "blackmail",
+                }
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and not (ordered[:2] == ["what", "is"] and len(ordered) <= 5)
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens
+        & {"sextortion", "sextorted", "morphed", "threatening", "leak"}
+        & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # A customer-care, helpline or toll-free
+    # contact that asks for a remote-access
+    # install, a screen share, an otp, pin or
+    # password, or a verification fee is the
+    # cyber module's impersonation incident
+    # work ("i called the customer care
+    # number from a search result and they
+    # asked me to install a remote access
+    # app", "the helpline number i found
+    # online asked me to share my screen",
+    # "someone claiming to be from my bank's
+    # customer care asked for my card pin",
+    # "i dialed a toll free number from a
+    # website and they took money from my
+    # account" and "the support executive
+    # asked me to pay a small verification
+    # fee by upi" fell through to chat, and
+    # "customer support agent told me to
+    # download a remote access app for my
+    # bank issue" scored support, while the
+    # explicit fake customer-care variant
+    # already routed to cyber): a care,
+    # helpline, hotline, customer-support,
+    # support-executive or toll-free shape
+    # with an install, download, screen,
+    # remote, otp, pin, password, cvv,
+    # verification-fee or claiming token
+    # names the incident itself, while a
+    # story, a definition ask, a how-to ask,
+    # a negated command and a plain past
+    # statement stay chat, genuine customer
+    # care and a plain refund stay support,
+    # and code stays coder.
+    if (
+        (
+            (
+                (
+                    tokens & {"care", "helpline", "hotline"}
+                or {"customer", "support"} <= tokens
+                or {"support", "executive"} <= tokens
+                or {"customer", "executive"} <= tokens
+                or {"toll", "free"} <= tokens
+            )
+            and tokens
+            & {
+                "install",
+                "download",
+                "screen",
+                "remote",
+                "otp",
+                "pin",
+                "password",
+                "cvv",
+                "verification",
+                "fee",
+                "upi",
+                "claiming",
+                "posing",
+                "pretending",
+            }
+            and tokens
+            & {
+                "asked",
+                "asking",
+                "ask",
+                "told",
+                "tell",
+                "claiming",
+                "posing",
+                "pretending",
+                "called",
+                "dialed",
+                "dialled",
+                "found",
+                "online",
+                "website",
+                "number",
+                "executive",
+                "agent",
+                "someone",
+                "they",
+            }
+        )
+        or (
+            {"toll", "free"} <= tokens
+            and tokens & {"took", "taken", "stole", "money", "account"}
+            and tokens
+            & {"website", "online", "found", "dialed", "dialled", "called"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"install", "download", "share", "otp", "pin"}
+        & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # A caller who gets someone to share their
     # screen or hand over remote access and then
     # takes money is the cyber module's
