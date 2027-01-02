@@ -10805,8 +10805,41 @@ def infer_route(prompt: str) -> str:
     # "details about loan app harassment scams"
     # and "details about phishing scams"), or a
     # details-about opening with an optional
-    # give, share, provide or more lead,
-    # beside a scam or fraud token, a kyc token
+    # give, share, provide or more lead (the
+    # information-about, info-about and
+    # brief-me-about framings of the same
+    # families likewise routed to cyber: "give
+    # me information about kyc freeze call
+    # scams", "give me information about job
+    # offer deposit scams", "give me
+    # information about fake customer care
+    # refund scams", "give me information
+    # about loan app harassment scams", "give
+    # me information about police video call
+    # scams", "give me information about
+    # crypto giveaway scams", "give me
+    # information about phishing scams",
+    # "information about kyc freeze call
+    # scams", "information about loan app
+    # harassment scams", "information about
+    # phishing scams", "share information
+    # about phishing scams", "more information
+    # about kyc freeze call scams", "brief me
+    # about kyc freeze call scams", "brief me
+    # about job offer deposit scams", "brief
+    # me about fake customer care refund
+    # scams", "brief me about loan app
+    # harassment scams", "brief me about
+    # police video call scams", "brief me
+    # about crypto giveaway scams", "brief me
+    # about phishing scams", "info about kyc
+    # freeze call scams", "info about phishing
+    # scams" and "give me info about phishing
+    # scams"), or an information-about or
+    # info-about opening with an optional give,
+    # share, provide, more or some lead, or a
+    # brief-me-about opening, beside a scam or
+    # fraud token, a kyc token
     # with a freeze, blocked or call token, or
     # a collect-plus-request pair names the
     # concept ask itself, while a first-person
@@ -10828,15 +10861,36 @@ def infer_route(prompt: str) -> str:
                 ["what", "happens"],
             )
             or ordered[:3] == ["tell", "me", "about"]
-            or ordered[:2] == ["details", "about"]
+            or ordered[:3] == ["brief", "me", "about"]
+            or ordered[:2]
+            in (
+                ["details", "about"],
+                ["information", "about"],
+                ["info", "about"],
+            )
             or ordered[:3]
             in (
                 ["give", "details", "about"],
                 ["share", "details", "about"],
                 ["provide", "details", "about"],
                 ["more", "details", "about"],
+                ["give", "information", "about"],
+                ["share", "information", "about"],
+                ["provide", "information", "about"],
+                ["more", "information", "about"],
+                ["some", "information", "about"],
+                ["give", "info", "about"],
+                ["share", "info", "about"],
+                ["provide", "info", "about"],
+                ["more", "info", "about"],
+                ["some", "info", "about"],
             )
-            or ordered[:4] == ["give", "me", "details", "about"]
+            or ordered[:4]
+            in (
+                ["give", "me", "details", "about"],
+                ["give", "me", "information", "about"],
+                ["give", "me", "info", "about"],
+            )
         )
         and (
             tokens & {"scam", "fraud"}
@@ -10870,22 +10924,49 @@ def infer_route(prompt: str) -> str:
         }
         and (
             "me" not in tokens
-            or ordered[:3] == ["tell", "me", "about"]
-            or ordered[:4] == ["give", "me", "details", "about"]
+            or ordered[:3]
+            in (["tell", "me", "about"], ["brief", "me", "about"])
+            or ordered[:4]
+            in (
+                ["give", "me", "details", "about"],
+                ["give", "me", "information", "about"],
+                ["give", "me", "info", "about"],
+            )
         )
         and (
             "caller" not in tokens
-            or ordered[:3] == ["tell", "me", "about"]
-            or ordered[:2] == ["what", "happens"]
-            or ordered[:2] == ["details", "about"]
+            or ordered[:3]
+            in (["tell", "me", "about"], ["brief", "me", "about"])
+            or ordered[:2]
+            in (
+                ["what", "happens"],
+                ["details", "about"],
+                ["information", "about"],
+                ["info", "about"],
+            )
             or ordered[:3]
             in (
                 ["give", "details", "about"],
                 ["share", "details", "about"],
                 ["provide", "details", "about"],
                 ["more", "details", "about"],
+                ["give", "information", "about"],
+                ["share", "information", "about"],
+                ["provide", "information", "about"],
+                ["more", "information", "about"],
+                ["some", "information", "about"],
+                ["give", "info", "about"],
+                ["share", "info", "about"],
+                ["provide", "info", "about"],
+                ["more", "info", "about"],
+                ["some", "info", "about"],
             )
-            or ordered[:4] == ["give", "me", "details", "about"]
+            or ordered[:4]
+            in (
+                ["give", "me", "details", "about"],
+                ["give", "me", "information", "about"],
+                ["give", "me", "info", "about"],
+            )
         )
         and ordered[:3] not in (["how", "do", "i"], ["how", "does", "i"])
         and not (scores.get("coder", 0) >= 2)
@@ -13164,6 +13245,108 @@ def infer_route(prompt: str) -> str:
     # fee refund code stays coder.
     if (
         tokens & {"hostel", "course"}
+        and tokens & {"refund", "wapas", "back", "return"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+            "policy",
+            "book",
+            "books",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:1] != ["how"]
+        and ordered[:2] not in (["what", "is"], ["what", "does"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Asking for a tuition, mess, library,
+    # transport or bus fee back is likewise
+    # the support module's refund work
+    # ("refund my tuition fee", "refund my
+    # tuition amount", "please refund my
+    # tuition fees", "tuition fee refund
+    # please", "my tuition fee refund is
+    # pending", "when will i get my tuition
+    # fee refund", "tuition fee wapas karo",
+    # "mera tuition fee refund karo", "i want
+    # my tuition fee back", "return my tuition
+    # fee", "tuition refund not received",
+    # "refund my mess fee", "refund my mess
+    # amount", "please refund my mess fees",
+    # "mess fee refund please", "my mess fee
+    # refund is pending", "when will i get my
+    # mess fee refund", "mess fee wapas karo",
+    # "mera mess fee refund karo", "i want my
+    # mess fee back", "return my mess fee",
+    # "mess refund not received", "refund my
+    # library fee", "refund my library
+    # amount", "please refund my library
+    # fees", "library fee refund please", "my
+    # library fee refund is pending", "when
+    # will i get my library fee refund",
+    # "library fee wapas karo", "mera library
+    # fee refund karo", "i want my library fee
+    # back", "return my library fee", "library
+    # refund not received", "refund my
+    # transport fee", "refund my transport
+    # amount", "please refund my transport
+    # fees", "transport fee refund please",
+    # "my transport fee refund is pending",
+    # "when will i get my transport fee
+    # refund", "transport fee wapas karo",
+    # "mera transport fee refund karo", "i
+    # want my transport fee back", "return my
+    # transport fee", "transport refund not
+    # received", "refund my bus fee", "refund
+    # my bus amount", "please refund my bus
+    # fees", "bus fee refund please", "my bus
+    # fee refund is pending", "when will i get
+    # my bus fee refund", "bus fee wapas
+    # karo", "mera bus fee refund karo", "i
+    # want my bus fee back", "return my bus
+    # fee" and "bus refund not received"
+    # scored the refund word alone and fell
+    # through to chat, while a hostel fee
+    # refund already routed to support above):
+    # a tuition, mess, library, transport or
+    # bus token with a refund, wapas, back or
+    # return token names the refund ask
+    # itself, while a story, a definition ask,
+    # a how-to ask, a negated command, a
+    # correction, a policy ask, a plain past
+    # statement and a library book return stay
+    # chat, and tuition fee refund code stays
+    # coder.
+    if (
+        tokens & {"tuition", "mess", "library", "transport", "bus"}
         and tokens & {"refund", "wapas", "back", "return"}
         and not tokens
         & {
