@@ -12415,6 +12415,142 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"
+    # Asking whether metro trains or buses are
+    # delayed, whether there is any delay, or
+    # whether the metro is on time is the
+    # agentic module's delegated live lookup
+    # work ("are metro trains delayed right
+    # now", "are buses delayed today", "any
+    # delay in metro today" and "is the metro
+    # on time" fell through to chat, and "bus
+    # late status" scored support, while the
+    # is/check/tell delay shapes already routed
+    # to agentic): a metro, bus or buses token
+    # with a delayed, delay or late token in
+    # an are, any, is, check, tell or show
+    # shape, with a status token, or with an
+    # on-plus-time pair in an is, check or
+    # tell shape names the delegated task
+    # itself, while a story, a definition ask,
+    # a how-to ask, a negated command and a
+    # plain past statement stay chat, a plain
+    # refund stays support, and delay code
+    # stays coder.
+    if (
+        tokens & {"metro", "bus", "buses"}
+        and (
+            (
+                tokens & {"delayed", "delay", "delays", "late"}
+                and ordered[:1]
+                and ordered[0] in {"are", "any", "is", "check", "tell", "show"}
+            )
+            or (
+                tokens & {"delayed", "delay", "delays", "late"}
+                and "status" in tokens
+            )
+            or (
+                {"on", "time"} <= tokens
+                and ordered[:1]
+                and ordered[0] in {"is", "are", "check", "tell", "show"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"check", "tell", "show"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Asking for a refund of an exam or
+    # examination fee is the support module's
+    # refund work ("i want a refund of my exam
+    # fee", "refund my exam application fee",
+    # "i need refund for exam fee i paid",
+    # "please refund the examination fee" and
+    # "exam fee refund request" fell through
+    # to chat, while the paid-twice variant
+    # already routed to support): an exam or
+    # examination token with a fee or fees
+    # token and a refund token in a want,
+    # need, please, request, application or
+    # leading-refund shape names the support
+    # task itself, while a story, a definition
+    # ask, a how-to ask, a negated command, a
+    # plain past statement and a scam shape
+    # stay chat or cyber, and refund code
+    # stays coder.
+    if (
+        tokens & {"exam", "examination"}
+        and tokens & {"fee", "fees"}
+        and tokens & {"refund", "refunds", "refunded"}
+        and (
+            tokens
+            & {"want", "need", "please", "request", "application", "paid"}
+            or ordered[:1] == ["refund"]
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "otp",
+            "scam",
+            "fraud",
+            "password",
+            "pin",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:1] != ["how"]
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"refund"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
     # A caller who gets someone to share their
     # screen or hand over remote access and then
     # takes money is the cyber module's
