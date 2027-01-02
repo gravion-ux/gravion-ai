@@ -17381,3 +17381,87 @@ def test_registration_admission_amount_refunds_route_to_support():
     assert infer_route("hr asked me to pay registration fee for offer letter") == "cyber"
     assert infer_route("i received a fake job offer asking for a registration fee") == "cyber"
     assert infer_route("write python function to calculate admission refund") == "coder"
+
+
+def test_details_about_incidents_stay_in_chat():
+    assert infer_route("give me details about kyc freeze call scams") == "chat"
+    assert infer_route("give me details about job offer deposit scams") == "chat"
+    assert infer_route("give me details about fake customer care refund scams") == "chat"
+    assert infer_route("give me details about loan app harassment scams") == "chat"
+    assert infer_route("give me details about police video call scams") == "chat"
+    assert infer_route("give me details about crypto giveaway scams") == "chat"
+    assert infer_route("give me details about phishing scams") == "chat"
+    assert infer_route("details about kyc freeze call scams") == "chat"
+    assert infer_route("details about job offer deposit scams") == "chat"
+    assert infer_route("details about fake customer care refund scams") == "chat"
+    assert infer_route("details about loan app harassment scams") == "chat"
+    assert infer_route("details about police video call scams") == "chat"
+    assert infer_route("details about crypto giveaway scams") == "chat"
+    assert infer_route("details about phishing scams") == "chat"
+    assert infer_route("give details about kyc freeze call scams") == "chat"
+    assert infer_route("share details about phishing scams") == "chat"
+    assert infer_route("provide details about loan app scams") == "chat"
+    assert infer_route("more details about kyc freeze call scams") == "chat"
+    # Guards: a plain incident, a bare concept
+    # name, a prevention or reporting ask and a
+    # first-person narration stay cyber, and
+    # incident code stays coder.
+    assert infer_route("someone called asking for kyc freeze details") == "cyber"
+    assert infer_route("a caller asked me for otp details about my account") == "cyber"
+    assert infer_route("i got a call about kyc freeze and they asked for otp") == "cyber"
+    assert infer_route("give me details about phishing") == "cyber"
+    assert infer_route("details about phishing") == "cyber"
+    assert infer_route("give me details about my kyc freeze call") == "cyber"
+    assert infer_route("give me details about how to prevent kyc freeze scams") == "cyber"
+    assert infer_route("details about reporting a scam") == "cyber"
+    assert infer_route("how do i report a phishing scam") == "cyber"
+    assert infer_route("write python code to detect phishing scams") == "coder"
+
+
+def test_hostel_course_fee_refunds_route_to_support():
+    assert infer_route("refund my hostel amount") == "support"
+    assert infer_route("refund my hostel fee") == "support"
+    assert infer_route("please refund my hostel fees") == "support"
+    assert infer_route("i want refund of my hostel amount") == "support"
+    assert infer_route("hostel fee refund please") == "support"
+    assert infer_route("my hostel fee refund is pending") == "support"
+    assert infer_route("when will i get my hostel fee refund") == "support"
+    assert infer_route("hostel has not refunded my amount") == "support"
+    assert infer_route("hostel amount wapas karo") == "support"
+    assert infer_route("mera hostel fee refund karo") == "support"
+    assert infer_route("i want my hostel amount back") == "support"
+    assert infer_route("return my hostel fee") == "support"
+    assert infer_route("give my hostel amount back") == "support"
+    assert infer_route("hostel refund not received") == "support"
+    assert infer_route("refund my course fee") == "support"
+    assert infer_route("refund my course fees") == "support"
+    assert infer_route("please refund my course fee amount") == "support"
+    assert infer_route("i want refund of my course fee") == "support"
+    assert infer_route("course fee refund please") == "support"
+    assert infer_route("my course fee refund is pending") == "support"
+    assert infer_route("when will i get my course fee refund") == "support"
+    assert infer_route("institute has not refunded my course fee") == "support"
+    assert infer_route("course fee wapas karo") == "support"
+    assert infer_route("mera course fee refund karo") == "support"
+    assert infer_route("i want my course fee back") == "support"
+    assert infer_route("return my course fee") == "support"
+    assert infer_route("give my course fee back") == "support"
+    assert infer_route("course fee refund not received") == "support"
+    # Guards: a story, a definition ask, a
+    # how-to ask, negated commands, a
+    # correction, a policy ask, a plain past
+    # statement and a course book return stay
+    # chat, and course fee refund code stays
+    # coder.
+    assert infer_route("write a story about a hostel fee refund") == "chat"
+    assert infer_route("what is a hostel fee refund policy") == "chat"
+    assert infer_route("hostel fee refund policy") == "chat"
+    assert infer_route("how do i get a course fee refund") == "chat"
+    assert infer_route("do not refund my hostel fee") == "chat"
+    assert infer_route("never refund my course fee") == "chat"
+    assert infer_route("my hostel fee refund came yesterday") == "chat"
+    assert infer_route("the hostel refunded my fee last month") == "chat"
+    assert infer_route("correction refund my course fee spelling") == "chat"
+    assert infer_route("return my course book") == "chat"
+    assert infer_route("find a hostel near the station") == "agentic"
+    assert infer_route("write python code for course fee refund") == "coder"

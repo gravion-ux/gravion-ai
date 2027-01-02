@@ -10789,7 +10789,23 @@ def infer_route(prompt: str) -> str:
     # explain, define or describe opening, a
     # what-is, what-are, what-does, how-does or
     # how-do opening, a tell-me-about opening
-    # or a what-happens opening,
+    # or a what-happens opening (the
+    # give-me-details-about and details-about
+    # framings of the same families likewise
+    # routed to cyber: "give me details about
+    # kyc freeze call scams", "give me details
+    # about job offer deposit scams", "give me
+    # details about fake customer care refund
+    # scams", "give me details about loan app
+    # harassment scams", "give me details about
+    # police video call scams", "give me
+    # details about crypto giveaway scams",
+    # "give me details about phishing scams",
+    # "details about kyc freeze call scams",
+    # "details about loan app harassment scams"
+    # and "details about phishing scams"), or a
+    # details-about opening with an optional
+    # give, share, provide or more lead,
     # beside a scam or fraud token, a kyc token
     # with a freeze, blocked or call token, or
     # a collect-plus-request pair names the
@@ -10812,6 +10828,15 @@ def infer_route(prompt: str) -> str:
                 ["what", "happens"],
             )
             or ordered[:3] == ["tell", "me", "about"]
+            or ordered[:2] == ["details", "about"]
+            or ordered[:3]
+            in (
+                ["give", "details", "about"],
+                ["share", "details", "about"],
+                ["provide", "details", "about"],
+                ["more", "details", "about"],
+            )
+            or ordered[:4] == ["give", "me", "details", "about"]
         )
         and (
             tokens & {"scam", "fraud"}
@@ -10843,11 +10868,24 @@ def infer_route(prompt: str) -> str:
             "got",
             "received",
         }
-        and ("me" not in tokens or ordered[:3] == ["tell", "me", "about"])
+        and (
+            "me" not in tokens
+            or ordered[:3] == ["tell", "me", "about"]
+            or ordered[:4] == ["give", "me", "details", "about"]
+        )
         and (
             "caller" not in tokens
             or ordered[:3] == ["tell", "me", "about"]
             or ordered[:2] == ["what", "happens"]
+            or ordered[:2] == ["details", "about"]
+            or ordered[:3]
+            in (
+                ["give", "details", "about"],
+                ["share", "details", "about"],
+                ["provide", "details", "about"],
+                ["more", "details", "about"],
+            )
+            or ordered[:4] == ["give", "me", "details", "about"]
         )
         and ordered[:3] not in (["how", "do", "i"], ["how", "does", "i"])
         and not (scores.get("coder", 0) >= 2)
@@ -13076,6 +13114,84 @@ def infer_route(prompt: str) -> str:
             "mistake",
             "spelling",
             "policy",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:1] != ["how"]
+        and ordered[:2] not in (["what", "is"], ["what", "does"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Asking for a hostel amount or a course
+    # fee back is likewise the support module's
+    # refund work ("refund my hostel amount",
+    # "refund my hostel fee", "please refund my
+    # hostel fees", "i want refund of my hostel
+    # amount", "hostel fee refund please", "my
+    # hostel fee refund is pending", "when will
+    # i get my hostel fee refund", "hostel has
+    # not refunded my amount", "hostel amount
+    # wapas karo", "mera hostel fee refund
+    # karo", "i want my hostel amount back",
+    # "return my hostel fee", "give my hostel
+    # amount back", "hostel refund not
+    # received", "refund my course fee", "refund
+    # my course fees", "please refund my course
+    # fee amount", "i want refund of my course
+    # fee", "course fee refund please", "my
+    # course fee refund is pending", "when will
+    # i get my course fee refund", "institute
+    # has not refunded my course fee", "course
+    # fee wapas karo", "mera course fee refund
+    # karo", "i want my course fee back",
+    # "return my course fee", "give my course
+    # fee back" and "course fee refund not
+    # received" scored the refund word alone and
+    # fell through to chat, while a registration
+    # amount refund already routed to support
+    # above): a hostel or course token with a
+    # refund, wapas, back or return token names
+    # the refund ask itself, while a story, a
+    # definition ask, a how-to ask, a negated
+    # command, a correction, a policy ask and a
+    # plain past statement stay chat, and course
+    # fee refund code stays coder.
+    if (
+        tokens & {"hostel", "course"}
+        and tokens & {"refund", "wapas", "back", "return"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+            "policy",
+            "book",
+            "books",
         }
         and not any(
             ordered[index] == "last"
