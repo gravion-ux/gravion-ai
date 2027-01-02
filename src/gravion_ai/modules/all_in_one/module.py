@@ -12584,6 +12584,199 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # A caller who asks for card details, a cvv
+    # or a pin to reactivate, unfreeze or
+    # unblock an account, or to finish kyc
+    # before the account is frozen or
+    # deactivated, is the cyber module's
+    # bank-impersonation scam incident work
+    # ("caller said my account will be frozen
+    # share card details to reactivate it",
+    # "someone called saying account frozen
+    # share your card details to unfreeze",
+    # "bank caller asked card details to
+    # reactivate my frozen account", "they
+    # said share card details otherwise
+    # account will be frozen", "bank executive
+    # called and asked cvv to unblock my
+    # account", "caller asked for card number
+    # to unfreeze my account", "they want cvv
+    # to reactivate my account", "share your
+    # card details to unblock account caller
+    # said", "bank officer asked pin to
+    # unfreeze account", "someone wants my
+    # card details saying account will be
+    # deactivated" and "he asked for debit
+    # card pin to reactivate account" fell
+    # through to chat, and "i got a call my
+    # account is frozen they want card number
+    # and cvv to unfreeze it", "person on call
+    # asked for card details to reactivate
+    # account after kyc" and "call from bank
+    # asking card details for account
+    # verification" scored agentic, while the
+    # sms and link kyc shapes already routed
+    # to cyber): a card, cvv or pin token with
+    # a frozen, freeze, unfreeze, unblock,
+    # blocked, reactivate, deactivated, kyc or
+    # verification token in a caller, call,
+    # asked, share, want or enter shape names
+    # the scam itself, while a story, a
+    # definition ask, a how-to ask, a negated
+    # command, a correction and a plain past
+    # statement stay chat, a plain refund
+    # stays support, and card code stays
+    # coder.
+    if (
+        tokens & {"card", "cvv", "pin"}
+        and tokens
+        & {
+            "frozen",
+            "freeze",
+            "freezing",
+            "unfreeze",
+            "unblock",
+            "blocked",
+            "reactivate",
+            "reactivation",
+            "deactivated",
+            "kyc",
+            "verification",
+        }
+        and tokens
+        & {
+            "caller",
+            "called",
+            "call",
+            "asked",
+            "asking",
+            "share",
+            "wants",
+            "want",
+            "enter",
+            "sms",
+            "message",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:1] != ["how"]
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"share", "give", "enter"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # Asking whether trains are delayed or on
+    # time is the agentic module's delegated
+    # live lookup work ("are trains delayed
+    # today", "any train delay right now",
+    # "is the train delayed", "any delay in
+    # trains today", "are trains running late
+    # today", "are trains delayed right now",
+    # "any trains delayed today", "tell me if
+    # trains are delayed", "show train delay",
+    # "are express trains delayed today",
+    # "any delay in train today" and "is my
+    # train on time" fell through to chat,
+    # and "train late status" scored support,
+    # while the check-status and running-late
+    # shapes already routed to agentic): a
+    # train or trains token with a delayed,
+    # delay or late token in an are, any, is,
+    # check, tell or show shape, with a
+    # status token, or with an on-plus-time
+    # pair in the same shape names the
+    # delegated task itself, while a story, a
+    # definition ask, a how-to ask, a negated
+    # command, a correction and a plain past
+    # statement stay chat, a plain refund
+    # stays support, and train code stays
+    # coder.
+    if (
+        tokens & {"train", "trains"}
+        and (
+            (
+                tokens & {"delayed", "delay", "delays", "late"}
+                and ordered[:1]
+                and ordered[0] in {"are", "any", "is", "check", "tell", "show"}
+            )
+            or (
+                tokens & {"delayed", "delay", "delays", "late"}
+                and "status" in tokens
+            )
+            or (
+                {"on", "time"} <= tokens
+                and ordered[:1]
+                and ordered[0] in {"are", "any", "is", "check", "tell", "show"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"check", "tell", "show"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
     # Asking whether metro trains or buses are
     # delayed, whether there is any delay, or
     # whether the metro is on time is the

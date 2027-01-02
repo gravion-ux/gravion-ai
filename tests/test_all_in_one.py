@@ -17036,3 +17036,69 @@ def test_scholarship_fee_scam_incidents_route_to_cyber():
     assert infer_route("i paid fee for scholarship yesterday") == "chat"
     assert infer_route("refund the money to my account") == "support"
     assert infer_route("write python function for scholarship fee calculation") == "coder"
+
+
+def test_bank_kyc_freeze_caller_incidents_route_to_cyber():
+    assert infer_route("caller said my account will be frozen share card details to reactivate it") == "cyber"
+    assert infer_route("someone called saying account frozen share your card details to unfreeze") == "cyber"
+    assert infer_route("bank caller asked card details to reactivate my frozen account") == "cyber"
+    assert infer_route("i got a call my account is frozen they want card number and cvv to unfreeze it") == "cyber"
+    assert infer_route("they said share card details otherwise account will be frozen") == "cyber"
+    assert infer_route("person on call asked for card details to reactivate account after kyc") == "cyber"
+    assert infer_route("bank executive called and asked cvv to unblock my account") == "cyber"
+    assert infer_route("caller asked for card number to unfreeze my account") == "cyber"
+    assert infer_route("they want cvv to reactivate my account") == "cyber"
+    assert infer_route("share your card details to unblock account caller said") == "cyber"
+    assert infer_route("bank officer asked pin to unfreeze account") == "cyber"
+    assert infer_route("someone wants my card details saying account will be deactivated") == "cyber"
+    assert infer_route("call from bank asking card details for account verification") == "cyber"
+    assert infer_route("he asked for debit card pin to reactivate account") == "cyber"
+    # Guards: a story, definition asks, how-to asks,
+    # negated commands, a correction and plain past
+    # statements stay chat; a plain refund stays
+    # support; card code stays coder.
+    assert infer_route("write a story about bank kyc caller") == "chat"
+    assert infer_route("what does kyc mean") == "chat"
+    assert infer_route("what does cvv mean") == "chat"
+    assert infer_route("explain what kyc verification means") == "chat"
+    assert infer_route("how do i complete kyc for my bank account") == "chat"
+    assert infer_route("how to reactivate a frozen bank account") == "chat"
+    assert infer_route("do not share cvv to unfreeze account") == "chat"
+    assert infer_route("never give card details to bank caller") == "chat"
+    assert infer_route("correction card details spelling is wrong") == "chat"
+    assert infer_route("i shared card details yesterday") == "chat"
+    assert infer_route("my card was blocked last month") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python function to check card number") == "coder"
+
+
+def test_train_delay_checks_route_to_agentic():
+    assert infer_route("are trains delayed today") == "agentic"
+    assert infer_route("any train delay right now") == "agentic"
+    assert infer_route("is the train delayed") == "agentic"
+    assert infer_route("any delay in trains today") == "agentic"
+    assert infer_route("are trains running late today") == "agentic"
+    assert infer_route("are trains delayed right now") == "agentic"
+    assert infer_route("any trains delayed today") == "agentic"
+    assert infer_route("tell me if trains are delayed") == "agentic"
+    assert infer_route("show train delay") == "agentic"
+    assert infer_route("are express trains delayed today") == "agentic"
+    assert infer_route("any delay in train today") == "agentic"
+    assert infer_route("train late status") == "agentic"
+    assert infer_route("is my train on time") == "agentic"
+    # Guards: a story, a definition ask, how-to asks,
+    # negated commands, a correction and plain past
+    # statements stay chat; a plain refund stays
+    # support; train code stays coder.
+    assert infer_route("write a story about delayed trains") == "chat"
+    assert infer_route("what does train delay mean") == "chat"
+    assert infer_route("how to check train status online") == "chat"
+    assert infer_route("how can i check if trains are delayed") == "chat"
+    assert infer_route("do not check train delay") == "chat"
+    assert infer_route("never check trains delayed") == "chat"
+    assert infer_route("train delay is wrong spelling correction") == "chat"
+    assert infer_route("my train was delayed yesterday") == "chat"
+    assert infer_route("trains were delayed last week") == "chat"
+    assert infer_route("the train is late today") == "chat"
+    assert infer_route("i want a refund of my train ticket") == "support"
+    assert infer_route("write python code to check train status") == "coder"
