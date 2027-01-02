@@ -10838,7 +10838,27 @@ def infer_route(prompt: str) -> str:
     # scams"), or an information-about or
     # info-about opening with an optional give,
     # share, provide, more or some lead, or a
-    # brief-me-about opening, beside a scam or
+    # brief-me-about opening (the summary,
+    # overview and summarize framings of the
+    # same families likewise routed to cyber:
+    # "give me a summary of kyc freeze call
+    # scams", "summary of job offer deposit
+    # scams", "give me an overview of fake
+    # customer care refund scams", "overview
+    # of loan app harassment scams", "summarize
+    # police video call scams", "summarise
+    # crypto giveaway scams", "summary about
+    # phishing scams", "overview about
+    # phishing scams", "brief summary of
+    # phishing scams" and "short summary of
+    # phishing scams"), or a summary-of,
+    # summary-about, overview-of or
+    # overview-about opening with an optional
+    # give, share, provide, brief or short
+    # lead, a give-me-a-summary or
+    # give-me-an-overview opening, or a
+    # summarize or summarise opening, beside a
+    # scam or
     # fraud token, a kyc token
     # with a freeze, blocked or call token, or
     # a collect-plus-request pair names the
@@ -10850,7 +10870,14 @@ def infer_route(prompt: str) -> str:
     # stays cyber below.
     if (
         (
-            ordered[:1] in (["explain"], ["define"], ["describe"])
+            ordered[:1]
+            in (
+                ["explain"],
+                ["define"],
+                ["describe"],
+                ["summarize"],
+                ["summarise"],
+            )
             or ordered[:2]
             in (
                 ["what", "is"],
@@ -10867,6 +10894,10 @@ def infer_route(prompt: str) -> str:
                 ["details", "about"],
                 ["information", "about"],
                 ["info", "about"],
+                ["summary", "of"],
+                ["summary", "about"],
+                ["overview", "of"],
+                ["overview", "about"],
             )
             or ordered[:3]
             in (
@@ -10884,12 +10915,37 @@ def infer_route(prompt: str) -> str:
                 ["provide", "info", "about"],
                 ["more", "info", "about"],
                 ["some", "info", "about"],
+                ["brief", "summary", "of"],
+                ["brief", "summary", "about"],
+                ["short", "summary", "of"],
+                ["short", "summary", "about"],
+                ["brief", "overview", "of"],
+                ["brief", "overview", "about"],
+                ["short", "overview", "of"],
+                ["short", "overview", "about"],
+                ["give", "summary", "of"],
+                ["share", "summary", "of"],
+                ["provide", "summary", "of"],
+                ["give", "overview", "of"],
+                ["share", "overview", "of"],
+                ["provide", "overview", "of"],
             )
             or ordered[:4]
             in (
                 ["give", "me", "details", "about"],
                 ["give", "me", "information", "about"],
                 ["give", "me", "info", "about"],
+                ["give", "me", "summary", "of"],
+                ["give", "me", "summary", "about"],
+                ["give", "me", "overview", "of"],
+                ["give", "me", "overview", "about"],
+            )
+            or ordered[:5]
+            in (
+                ["give", "me", "a", "summary", "of"],
+                ["give", "me", "a", "summary", "about"],
+                ["give", "me", "an", "overview", "of"],
+                ["give", "me", "an", "overview", "about"],
             )
         )
         and (
@@ -10931,6 +10987,17 @@ def infer_route(prompt: str) -> str:
                 ["give", "me", "details", "about"],
                 ["give", "me", "information", "about"],
                 ["give", "me", "info", "about"],
+                ["give", "me", "summary", "of"],
+                ["give", "me", "summary", "about"],
+                ["give", "me", "overview", "of"],
+                ["give", "me", "overview", "about"],
+            )
+            or ordered[:5]
+            in (
+                ["give", "me", "a", "summary", "of"],
+                ["give", "me", "a", "summary", "about"],
+                ["give", "me", "an", "overview", "of"],
+                ["give", "me", "an", "overview", "about"],
             )
         )
         and (
@@ -10943,7 +11010,12 @@ def infer_route(prompt: str) -> str:
                 ["details", "about"],
                 ["information", "about"],
                 ["info", "about"],
+                ["summary", "of"],
+                ["summary", "about"],
+                ["overview", "of"],
+                ["overview", "about"],
             )
+            or ordered[:1] in (["summarize"], ["summarise"])
             or ordered[:3]
             in (
                 ["give", "details", "about"],
@@ -10960,12 +11032,37 @@ def infer_route(prompt: str) -> str:
                 ["provide", "info", "about"],
                 ["more", "info", "about"],
                 ["some", "info", "about"],
+                ["brief", "summary", "of"],
+                ["brief", "summary", "about"],
+                ["short", "summary", "of"],
+                ["short", "summary", "about"],
+                ["brief", "overview", "of"],
+                ["brief", "overview", "about"],
+                ["short", "overview", "of"],
+                ["short", "overview", "about"],
+                ["give", "summary", "of"],
+                ["share", "summary", "of"],
+                ["provide", "summary", "of"],
+                ["give", "overview", "of"],
+                ["share", "overview", "of"],
+                ["provide", "overview", "of"],
             )
             or ordered[:4]
             in (
                 ["give", "me", "details", "about"],
                 ["give", "me", "information", "about"],
                 ["give", "me", "info", "about"],
+                ["give", "me", "summary", "of"],
+                ["give", "me", "summary", "about"],
+                ["give", "me", "overview", "of"],
+                ["give", "me", "overview", "about"],
+            )
+            or ordered[:5]
+            in (
+                ["give", "me", "a", "summary", "of"],
+                ["give", "me", "a", "summary", "about"],
+                ["give", "me", "an", "overview", "of"],
+                ["give", "me", "an", "overview", "about"],
             )
         )
         and ordered[:3] not in (["how", "do", "i"], ["how", "does", "i"])
@@ -13376,6 +13473,85 @@ def infer_route(prompt: str) -> str:
             "book",
             "books",
         }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:1] != ["how"]
+        and ordered[:2] not in (["what", "is"], ["what", "does"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Asking for a canteen, uniform, sports,
+    # development or lab fee back is likewise
+    # the support module's refund work
+    # ("refund my canteen fee", "refund my
+    # uniform amount", "please refund my
+    # sports fees", "development fee refund
+    # please", "my lab fee refund is pending",
+    # "when will i get my canteen fee refund",
+    # "uniform fee wapas karo", "mera sports
+    # fee refund karo", "i want my development
+    # fee back", "return my lab fee" and
+    # "canteen refund not received" scored the
+    # refund word alone and fell through to
+    # chat, while a tuition fee refund already
+    # routed to support above): a canteen,
+    # uniform, sports, development or lab
+    # token with a refund, wapas, back or
+    # return token names the refund ask
+    # itself, while a story, a definition ask,
+    # a how-to ask, a negated command, a
+    # correction, a policy ask, a plain past
+    # statement and returning a physical item
+    # (a uniform, a lab book, a canteen tray
+    # or a sports kit) stay chat, and canteen
+    # fee refund code stays coder.
+    if (
+        tokens & {"canteen", "uniform", "sports", "development", "lab"}
+        and tokens & {"refund", "wapas", "back", "return"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+            "policy",
+            "book",
+            "books",
+            "tray",
+            "kit",
+            "shoes",
+            "dress",
+            "clothes",
+            "equipment",
+        }
+        and not (
+            "return" in tokens
+            and not tokens & {"refund", "wapas", "back", "fee", "fees", "amount", "money"}
+        )
         and not any(
             ordered[index] == "last"
             and ordered[index + 1] in {"year", "month", "week"}
