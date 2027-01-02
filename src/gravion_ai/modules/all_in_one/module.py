@@ -12770,6 +12770,70 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "support"
+    # Asking for a security deposit back is the
+    # support module's refund work ("refund my
+    # security deposit", "security deposit
+    # refund please", "my security deposit
+    # refund is pending", "landlord has not
+    # refunded my security deposit", "hostel
+    # security deposit refund not received",
+    # "security deposit wapas karo", "i want my
+    # security deposit back" and "return my
+    # security deposit" scored the refund word
+    # alone and fell through to chat, while a
+    # plain money refund already routed to
+    # support): a deposit token with a refund,
+    # wapas, back or return token names the
+    # refund ask itself, while a story, a
+    # definition ask, a how-to ask, a negated
+    # command, a correction and a plain past
+    # statement stay chat, a deposit demanded
+    # for an offer letter stays cyber above,
+    # and deposit code stays coder.
+    if (
+        "deposit" in tokens
+        and tokens & {"refund", "wapas", "back", "return"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+            "offer",
+            "appointment",
+            "joining",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:1] != ["how"]
+        and ordered[:2] not in (["what", "is"], ["what", "does"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
     # A caller who asks for card details, a cvv
     # or a pin to reactivate, unfreeze or
     # unblock an account, or to finish kyc
@@ -14301,6 +14365,72 @@ def infer_route(prompt: str) -> str:
         and ordered[:1]
         and ordered[0] in {"what", "explain"}
         and not tokens & {"code", "python", "function", "script"}
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "chat"
+    # A story-framed request is chat work even
+    # when the incident inside the story scores
+    # for another module ("write a story where
+    # hr asked deposit money for offer letter
+    # release", "a story about someone who
+    # shared otp and parcel was marked
+    # delivered", "story: delivery agent asking
+    # otp but parcel not delivered", "write a
+    # story where my order was not delivered
+    # and refund is pending", "write a story
+    # about a password reset problem", "tell a
+    # story about a login problem and account
+    # locked", "poem about a failed payment
+    # refund" and "write an essay about a
+    # refund not received and order cancelled"
+    # scored a support lead below and routed to
+    # support, while the incident rules above
+    # already guard the story token): a story,
+    # essay, novel or poem token in a write,
+    # tell or narrate shape, opening the
+    # request, or after an article names the
+    # creative framing itself, while a song,
+    # video, image, game or website object, a
+    # translate or summarize ask and code keep
+    # their own modules, and a plain incident
+    # narration without the framing ("my story
+    # is that my account is locked") keeps its
+    # incident route.
+    if (
+        tokens & {"story", "essay", "novel", "poem"}
+        and (
+            tokens & {"write", "tell", "narrate"}
+            or ordered[:1] in (["story"], ["essay"], ["novel"], ["poem"])
+            or any(
+                ordered[index] in {"a", "an"}
+                and ordered[index + 1] in {"story", "essay", "novel", "poem"}
+                for index in range(len(ordered) - 1)
+            )
+        )
+        and not tokens
+        & {
+            "song",
+            "music",
+            "video",
+            "film",
+            "movie",
+            "image",
+            "picture",
+            "photo",
+            "poster",
+            "illustrate",
+            "draw",
+            "game",
+            "website",
+            "logo",
+            "code",
+            "python",
+            "function",
+            "script",
+            "translate",
+            "summarize",
+            "summary",
+        }
         and not (scores.get("coder", 0) >= 2)
     ):
         return "chat"

@@ -17155,3 +17155,59 @@ def test_delivery_otp_incidents_route_to_support():
     assert infer_route("otp spelling correction is wrong") == "chat"
     assert infer_route("delivery completed last week") == "chat"
     assert infer_route("write python code for otp generation") == "coder"
+
+
+def test_story_framed_incidents_stay_chat_at_scoring_level():
+    assert infer_route("write a story where hr asked deposit money for offer letter release") == "chat"
+    assert infer_route("a story about someone who shared otp and parcel was marked delivered") == "chat"
+    assert infer_route("story: delivery agent asking otp but parcel not delivered") == "chat"
+    assert infer_route("write a story where my order was not delivered and refund is pending") == "chat"
+    assert infer_route("story about a failed payment and refund") == "chat"
+    assert infer_route("write a story about a password reset problem") == "chat"
+    assert infer_route("tell a story about a login problem and account locked") == "chat"
+    assert infer_route("poem about a failed payment refund") == "chat"
+    assert infer_route("write an essay about a refund not received and order cancelled") == "chat"
+    assert infer_route("write a short story about a refund pending for a cancelled order") == "chat"
+    # Guards: a song, an illustrated story, a story
+    # video and story code keep their own modules;
+    # a plain incident narration without the
+    # creative framing keeps its incident route.
+    assert infer_route("write a song about love") == "music"
+    assert infer_route("illustrate a story") == "image"
+    assert infer_route("make a video about a story") == "video"
+    assert infer_route("write python code for a story generator") == "coder"
+    assert infer_route("translate this story to hindi") == "translation"
+    assert infer_route("my story is that my account is locked and password reset failed") == "support"
+
+
+def test_security_deposit_refunds_route_to_support():
+    assert infer_route("refund my security deposit") == "support"
+    assert infer_route("please refund my security deposit") == "support"
+    assert infer_route("i want refund of my security deposit") == "support"
+    assert infer_route("security deposit refund please") == "support"
+    assert infer_route("refund security deposit amount") == "support"
+    assert infer_route("my security deposit refund is pending") == "support"
+    assert infer_route("when will i get my security deposit refund") == "support"
+    assert infer_route("landlord has not refunded my security deposit") == "support"
+    assert infer_route("hostel security deposit refund not received") == "support"
+    assert infer_route("refund my rental security deposit") == "support"
+    assert infer_route("security deposit wapas karo") == "support"
+    assert infer_route("mera security deposit refund karo") == "support"
+    assert infer_route("refund my deposit") == "support"
+    assert infer_route("i want my security deposit back") == "support"
+    assert infer_route("return my security deposit") == "support"
+    assert infer_route("give my security deposit back") == "support"
+    # Guards: a story, a definition ask, a how-to
+    # ask, negated commands, a correction and a
+    # plain past statement stay chat; a deposit
+    # demanded for an offer letter stays cyber;
+    # deposit code stays coder.
+    assert infer_route("write a story about refund of security deposit") == "chat"
+    assert infer_route("what does security deposit mean") == "chat"
+    assert infer_route("how do i get my security deposit back") == "chat"
+    assert infer_route("do not refund my security deposit") == "chat"
+    assert infer_route("never refund the deposit") == "chat"
+    assert infer_route("security deposit spelling correction") == "chat"
+    assert infer_route("i got my security deposit back yesterday") == "chat"
+    assert infer_route("hr asked security deposit for offer letter") == "cyber"
+    assert infer_route("write python function to calculate security deposit refund") == "coder"
