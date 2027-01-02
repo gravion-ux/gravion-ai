@@ -10903,8 +10903,36 @@ def infer_route(prompt: str) -> str:
     # beginner-guide-to, a-beginners-guide-to,
     # give-me-an-introduction-to,
     # give-me-a-primer-on or
-    # give-me-a-beginners-guide-to opening,
-    # beside a scam or
+    # give-me-a-beginners-guide-to opening
+    # (the crash-course-on, explainer-on,
+    # lecture-on, tutorial-on, masterclass-on
+    # and handbook-on framings of the same
+    # families likewise routed to cyber:
+    # "crash course on kyc freeze call scams",
+    # "explainer on job offer deposit scams",
+    # "lecture on fake customer care refund
+    # scams", "tutorial on loan app harassment
+    # scams", "masterclass on police video call
+    # scams", "handbook on crypto giveaway
+    # scams", "a crash course on phishing
+    # scams", "an explainer on phishing scams",
+    # "a lecture on phishing scams", "a tutorial
+    # on phishing scams", "a masterclass on
+    # phishing scams", "a handbook on phishing
+    # scams", "give me a crash course on
+    # phishing scams" and "give me a tutorial on
+    # phishing scams"), or a crash-course-on,
+    # explainer-on, lecture-on, tutorial-on,
+    # masterclass-on, handbook-on,
+    # a-crash-course-on, an-explainer-on,
+    # a-lecture-on, a-tutorial-on,
+    # a-masterclass-on, a-handbook-on,
+    # give-me-a-crash-course,
+    # give-me-an-explainer-on,
+    # give-me-a-lecture-on, give-me-a-tutorial-on,
+    # give-me-a-masterclass-on or
+    # give-me-a-handbook-on opening, beside a
+    # scam or
     # fraud token, a kyc token
     # with a freeze, blocked or call token, or
     # a collect-plus-request pair names the
@@ -10954,6 +10982,11 @@ def infer_route(prompt: str) -> str:
                 ["primer", "on"],
                 ["basics", "of"],
                 ["fundamentals", "of"],
+                ["explainer", "on"],
+                ["lecture", "on"],
+                ["tutorial", "on"],
+                ["masterclass", "on"],
+                ["handbook", "on"],
             )
             or ordered[:3]
             in (
@@ -10969,6 +11002,12 @@ def infer_route(prompt: str) -> str:
                 ["the", "fundamentals", "of"],
                 ["beginners", "guide", "to"],
                 ["beginner", "guide", "to"],
+                ["crash", "course", "on"],
+                ["an", "explainer", "on"],
+                ["a", "lecture", "on"],
+                ["a", "tutorial", "on"],
+                ["a", "masterclass", "on"],
+                ["a", "handbook", "on"],
                 ["give", "details", "about"],
                 ["share", "details", "about"],
                 ["provide", "details", "about"],
@@ -11012,6 +11051,7 @@ def infer_route(prompt: str) -> str:
                 ["a", "beginners", "guide", "to"],
                 ["a", "beginner", "guide", "to"],
                 ["beginner", "s", "guide", "to"],
+                ["a", "crash", "course", "on"],
             )
             or ordered[:5]
             in (
@@ -11024,6 +11064,12 @@ def infer_route(prompt: str) -> str:
                 ["give", "me", "an", "introduction", "to"],
                 ["give", "me", "a", "primer", "on"],
                 ["give", "me", "a", "beginners", "guide"],
+                ["give", "me", "a", "crash", "course"],
+                ["give", "me", "an", "explainer", "on"],
+                ["give", "me", "a", "lecture", "on"],
+                ["give", "me", "a", "tutorial", "on"],
+                ["give", "me", "a", "masterclass", "on"],
+                ["give", "me", "a", "handbook", "on"],
             )
         )
         and (
@@ -11086,6 +11132,12 @@ def infer_route(prompt: str) -> str:
                 ["give", "me", "an", "introduction", "to"],
                 ["give", "me", "a", "primer", "on"],
                 ["give", "me", "a", "beginners", "guide"],
+                ["give", "me", "a", "crash", "course"],
+                ["give", "me", "an", "explainer", "on"],
+                ["give", "me", "a", "lecture", "on"],
+                ["give", "me", "a", "tutorial", "on"],
+                ["give", "me", "a", "masterclass", "on"],
+                ["give", "me", "a", "handbook", "on"],
             )
         )
         and (
@@ -11106,6 +11158,12 @@ def infer_route(prompt: str) -> str:
                 ["the", "fundamentals", "of"],
                 ["beginners", "guide", "to"],
                 ["beginner", "guide", "to"],
+                ["crash", "course", "on"],
+                ["an", "explainer", "on"],
+                ["a", "lecture", "on"],
+                ["a", "tutorial", "on"],
+                ["a", "masterclass", "on"],
+                ["a", "handbook", "on"],
             )
             or ordered[:2]
             in (
@@ -11127,6 +11185,11 @@ def infer_route(prompt: str) -> str:
                 ["primer", "on"],
                 ["basics", "of"],
                 ["fundamentals", "of"],
+                ["explainer", "on"],
+                ["lecture", "on"],
+                ["tutorial", "on"],
+                ["masterclass", "on"],
+                ["handbook", "on"],
             )
             or ordered[:1] in (["summarize"], ["summarise"])
             or ordered[:3]
@@ -11174,6 +11237,7 @@ def infer_route(prompt: str) -> str:
                 ["a", "beginners", "guide", "to"],
                 ["a", "beginner", "guide", "to"],
                 ["beginner", "s", "guide", "to"],
+                ["a", "crash", "course", "on"],
             )
             or ordered[:5]
             in (
@@ -11186,6 +11250,12 @@ def infer_route(prompt: str) -> str:
                 ["give", "me", "an", "introduction", "to"],
                 ["give", "me", "a", "primer", "on"],
                 ["give", "me", "a", "beginners", "guide"],
+                ["give", "me", "a", "crash", "course"],
+                ["give", "me", "an", "explainer", "on"],
+                ["give", "me", "a", "lecture", "on"],
+                ["give", "me", "a", "tutorial", "on"],
+                ["give", "me", "a", "masterclass", "on"],
+                ["give", "me", "a", "handbook", "on"],
             )
         )
         and ordered[:3] not in (["how", "do", "i"], ["how", "does", "i"])
@@ -13799,6 +13869,101 @@ def infer_route(prompt: str) -> str:
     # refund code stays coder.
     if (
         tokens & {"alumni", "convocation", "identity", "magazine", "diary"}
+        and tokens & {"refund", "wapas", "back", "return"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+            "policy",
+            "book",
+            "books",
+            "bag",
+            "tray",
+            "kit",
+            "shoes",
+            "dress",
+            "clothes",
+            "equipment",
+            "gown",
+            "scam",
+            "fraud",
+            "theft",
+            "stolen",
+            "steal",
+            "stole",
+        }
+        and not (
+            tokens & {"return", "back", "wapas"}
+            and not tokens & {"refund", "fee", "fees", "amount", "money"}
+        )
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:1] != ["how"]
+        and ordered[:2] not in (["what", "is"], ["what", "does"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Asking for a certificate, transcript,
+    # bonafide, migration, character or
+    # prospectus fee back is likewise the
+    # support module's refund work ("refund my
+    # certificate fee", "refund my transcript
+    # amount", "please refund my bonafide
+    # fees", "migration fee refund please", "my
+    # character fee refund is pending", "when
+    # will i get my prospectus fee refund",
+    # "certificate fee wapas karo", "mera
+    # transcript fee refund karo", "i want my
+    # bonafide fee back", "return my migration
+    # fee" and "character refund not received"
+    # scored the refund word alone and fell
+    # through to chat, while an alumni fee
+    # refund already routed to support above):
+    # a certificate, transcript, bonafide,
+    # migration, character or prospectus token
+    # with a refund, wapas, back or return
+    # token names the refund ask itself, while
+    # a story, a definition ask, a how-to ask,
+    # a negated command, a correction, a
+    # policy ask, a plain past statement, a
+    # scam incident and returning the physical
+    # document itself stay chat or cyber, and
+    # certificate fee refund code stays coder.
+    if (
+        tokens & {
+            "certificate",
+            "transcript",
+            "bonafide",
+            "migration",
+            "character",
+            "prospectus",
+        }
         and tokens & {"refund", "wapas", "back", "return"}
         and not tokens
         & {
