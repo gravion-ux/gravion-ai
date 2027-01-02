@@ -16986,3 +16986,53 @@ def test_exam_fee_refund_requests_route_to_support():
     assert infer_route("my exam fee was refunded last week") == "chat"
     assert infer_route("someone promised exam fee refund and asked for otp") == "cyber"
     assert infer_route("write python code for exam fee refund") == "coder"
+
+
+def test_remaining_flight_delay_checks_route_to_agentic():
+    assert infer_route("are flights departing on time from the airport today") == "agentic"
+    assert infer_route("any flight delay at the airport right now") == "agentic"
+    assert infer_route("are flights delayed at the airport today") == "agentic"
+    assert infer_route("any delay in flights today") == "agentic"
+    assert infer_route("are flights on time today") == "agentic"
+    assert infer_route("any flights delayed right now") == "agentic"
+    assert infer_route("are departures delayed at airport today") == "agentic"
+    # Guards: a story, a definition ask, how-to asks,
+    # negated commands and plain past statements stay
+    # chat; a plain refund stays support; flight code
+    # stays coder.
+    assert infer_route("write a story about delayed flights") == "chat"
+    assert infer_route("what does flight delay mean") == "chat"
+    assert infer_route("how to check flight status online") == "chat"
+    assert infer_route("how can i check if flights are delayed") == "chat"
+    assert infer_route("do not check flight status") == "chat"
+    assert infer_route("never check flights delayed") == "chat"
+    assert infer_route("my flight was delayed yesterday") == "chat"
+    assert infer_route("flights were delayed last week") == "chat"
+    assert infer_route("i want a refund of my flight ticket") == "support"
+    assert infer_route("write python code to check flight status") == "coder"
+
+
+def test_scholarship_fee_scam_incidents_route_to_cyber():
+    assert infer_route("someone asked for a processing fee to release my scholarship money") == "cyber"
+    assert infer_route("i was told to pay a fee first to get scholarship amount in my account") == "cyber"
+    assert infer_route("a person promised scholarship and asked for bank otp to transfer it") == "cyber"
+    assert infer_route("fake scholarship agent took money saying it is needed for approval") == "cyber"
+    assert infer_route("message says scholarship approved pay registration fee to claim it") == "cyber"
+    assert infer_route("they demand money before giving scholarship") == "cyber"
+    assert infer_route("pay first then scholarship will be credited he said") == "cyber"
+    assert infer_route("agent charging fee for scholarship approval is this genuine") == "cyber"
+    assert infer_route("i paid fee for scholarship and now they are not responding") == "cyber"
+    # Guards: a story, a definition ask, how-to asks,
+    # negated commands and plain past statements stay
+    # chat; a plain refund stays support; scholarship
+    # code stays coder.
+    assert infer_route("write a story about a scholarship scam") == "chat"
+    assert infer_route("what does scholarship mean") == "chat"
+    assert infer_route("how do i apply for a scholarship") == "chat"
+    assert infer_route("how can i get a scholarship without paying fee") == "chat"
+    assert infer_route("do not pay fee for scholarship") == "chat"
+    assert infer_route("never share otp for scholarship") == "chat"
+    assert infer_route("i got my scholarship last year") == "chat"
+    assert infer_route("i paid fee for scholarship yesterday") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python function for scholarship fee calculation") == "coder"

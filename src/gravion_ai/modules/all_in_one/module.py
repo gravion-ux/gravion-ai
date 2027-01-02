@@ -12415,6 +12415,175 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "agentic"
+    # Asking whether flights or departures are
+    # delayed or on time is the agentic
+    # module's delegated live lookup work
+    # ("are flights departing on time from the
+    # airport today", "any flight delay at the
+    # airport right now", "are flights delayed
+    # at the airport today", "any delay in
+    # flights today", "are flights on time
+    # today", "any flights delayed right now"
+    # and "are departures delayed at airport
+    # today" fell through to chat, while the
+    # singular is/check/tell flight shapes
+    # already routed to agentic): a flight,
+    # flights, departure, departures or
+    # airport token with a delayed, delay or
+    # late token, or an on-plus-time pair, in
+    # an are, any, is, check, tell or show
+    # shape names the delegated task itself,
+    # while a story, a definition ask, a
+    # how-to ask, a negated command and a
+    # plain past statement stay chat, a plain
+    # refund stays support, and flight code
+    # stays coder.
+    if (
+        tokens & {"flight", "flights", "departure", "departures", "airport"}
+        and (
+            (
+                tokens & {"delayed", "delay", "delays", "late"}
+                and ordered[:1]
+                and ordered[0] in {"are", "any", "is", "check", "tell", "show"}
+            )
+            or (
+                {"on", "time"} <= tokens
+                and ordered[:1]
+                and ordered[0]
+                in {"are", "any", "is", "check", "tell", "show"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"check", "tell", "show"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "agentic"
+    # Being asked to pay a fee or hand over
+    # money, an otp or a pin before a
+    # scholarship is released, approved or
+    # credited is the cyber module's scam
+    # incident work ("someone asked for a
+    # processing fee to release my scholarship
+    # money", "i was told to pay a fee first
+    # to get scholarship amount in my
+    # account", "message says scholarship
+    # approved pay registration fee to claim
+    # it", "they demand money before giving
+    # scholarship", "pay first then
+    # scholarship will be credited he said"
+    # and "i paid fee for scholarship and now
+    # they are not responding" fell through
+    # to chat, and "a person promised
+    # scholarship and asked for bank otp to
+    # transfer it", "fake scholarship agent
+    # took money saying it is needed for
+    # approval" and "agent charging fee for
+    # scholarship approval is this genuine"
+    # scored support): a scholarship token
+    # with a fee-plus-pay, release, claim or
+    # approval shape, a pay-first or
+    # demand-money shape, a took-money shape,
+    # or an asked-or-promised otp or pin
+    # shape names the scam itself, while a
+    # story, a definition ask, a how-to ask,
+    # a negated command and a plain past
+    # statement stay chat, a plain refund
+    # stays support, and scholarship code
+    # stays coder.
+    if (
+        tokens & {"scholarship", "scholarships"}
+        and (
+            (
+                tokens & {"fee", "fees"}
+                and tokens
+                & {
+                    "pay",
+                    "paid",
+                    "payment",
+                    "processing",
+                    "registration",
+                    "release",
+                    "claim",
+                    "approval",
+                    "charging",
+                    "money",
+                    "amount",
+                    "account",
+                    "credited",
+                }
+            )
+            or (
+                tokens & {"pay", "paid", "payment"}
+                and tokens & {"first", "before", "credited", "release"}
+            )
+            or (tokens & {"demand", "demands", "demanded"} and "money" in tokens)
+            or (tokens & {"took", "taken"} and "money" in tokens)
+            or (
+                tokens & {"asked", "asking", "promised", "agent", "helpline"}
+                and tokens & {"otp", "pin", "password"}
+            )
+        )
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:1] != ["how"]
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"pay", "share"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
     # Asking whether metro trains or buses are
     # delayed, whether there is any delay, or
     # whether the metro is on time is the
