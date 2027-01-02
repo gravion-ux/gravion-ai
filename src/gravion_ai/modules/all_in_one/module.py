@@ -10752,6 +10752,83 @@ def infer_route(prompt: str) -> str:
             score += len(tokens & verbs & nouns)
         if score:
             scores[name] = score
+    # A definition or explain framing of a scam
+    # incident family is chat work, not the
+    # incident itself ("explain how kyc freeze
+    # calls work", "what is a kyc freeze call
+    # scam", "explain how upi collect request
+    # scams work", "explain the job offer
+    # deposit scam", "explain how fake customer
+    # care refund scams work", "explain how sim
+    # swap scams work", "what is a fake customer
+    # care scam", "explain how delivery otp
+    # scams work", "what is a loan app
+    # harassment scam", "describe how kyc freeze
+    # call scams work", "what are kyc freeze
+    # calls", "explain how police video call
+    # scams work" and "what is a crypto
+    # giveaway scam" scored a cyber lead or hit
+    # an incident rule below and routed to
+    # cyber, while the story framing already
+    # stayed chat): an explain, define or
+    # describe opening, or a what-is, what-are,
+    # what-does, how-does or how-do opening,
+    # beside a scam or fraud token, a kyc token
+    # with a freeze, blocked or call token, or
+    # a collect-plus-request pair names the
+    # concept ask itself, while a first-person
+    # incident narration, a prevention or
+    # reporting ask and code keep their own
+    # modules, and a bare concept name without
+    # the incident family ("what is phishing")
+    # stays cyber below.
+    if (
+        (
+            ordered[:1] in (["explain"], ["define"], ["describe"])
+            or ordered[:2]
+            in (
+                ["what", "is"],
+                ["what", "are"],
+                ["what", "does"],
+                ["how", "does"],
+                ["how", "do"],
+            )
+        )
+        and (
+            tokens & {"scam", "fraud"}
+            or (
+                "kyc" in tokens
+                and tokens & {"freeze", "frozen", "blocked", "call"}
+            )
+            or {"collect", "request"} <= tokens
+        )
+        and not tokens
+        & {
+            "code",
+            "python",
+            "function",
+            "script",
+            "prevent",
+            "prevention",
+            "protect",
+            "avoid",
+            "report",
+            "detect",
+            "i",
+            "me",
+            "my",
+            "mine",
+            "someone",
+            "caller",
+            "asked",
+            "asking",
+            "got",
+            "received",
+        }
+        and ordered[:3] not in (["how", "do", "i"], ["how", "does", "i"])
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "chat"
     # Online bullying, threatening contact and a
     # scam call or message fishing for secrets
     # are the cyber module's incident work ("my
@@ -12820,6 +12897,87 @@ def infer_route(prompt: str) -> str:
             "offer",
             "appointment",
             "joining",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:1] != ["how"]
+        and ordered[:2] not in (["what", "is"], ["what", "does"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Asking for a booking token amount, a
+    # booking amount or an advance back is the
+    # support module's refund work ("refund my
+    # booking token amount", "please refund my
+    # token amount", "i want refund of my
+    # booking amount", "booking token amount
+    # refund please", "my booking amount refund
+    # is pending", "when will i get my token
+    # amount refund", "refund my advance
+    # booking amount", "token amount wapas
+    # karo", "mera booking token amount refund
+    # karo", "i want my token amount back",
+    # "return my booking token amount", "refund
+    # my booking advance", "car booking token
+    # refund not received", "refund my advance"
+    # and "i want my booking money back" scored
+    # the refund word alone and fell through to
+    # chat, and "builder has not refunded my
+    # booking token amount" scored agentic,
+    # while a security deposit refund already
+    # routed to support above): a token, booking
+    # or advance token in an amount, money or
+    # booking shape with a refund, wapas, back
+    # or return token names the refund ask
+    # itself, while a story, a definition ask, a
+    # how-to ask, a negated command, a
+    # correction, a policy ask and a plain past
+    # statement stay chat, and token code stays
+    # coder.
+    if (
+        (
+            (
+                "token" in tokens
+                and tokens & {"amount", "money", "booking", "advance"}
+            )
+            or (
+                "booking" in tokens
+                and tokens & {"amount", "money", "advance", "token"}
+            )
+            or "advance" in tokens
+        )
+        and tokens & {"refund", "wapas", "back", "return"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+            "policy",
         }
         and not any(
             ordered[index] == "last"
