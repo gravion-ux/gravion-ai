@@ -10879,7 +10879,32 @@ def infer_route(prompt: str) -> str:
     # deep-dive-on, guide-to, a-guide-to,
     # give-me-a-guide-to, a-deep-dive,
     # give-me-a-deep-dive or guide-me-through
-    # opening, beside a scam or
+    # opening (the introduction-to, intro-to,
+    # primer-on, basics-of, fundamentals-of and
+    # beginners-guide-to framings of the same
+    # families likewise routed to cyber:
+    # "introduction to kyc freeze call scams",
+    # "intro to job offer deposit scams",
+    # "primer on fake customer care refund
+    # scams", "basics of loan app harassment
+    # scams", "fundamentals of police video
+    # call scams", "beginners guide to crypto
+    # giveaway scams", "an introduction to
+    # phishing scams", "give me an introduction
+    # to phishing scams", "a primer on phishing
+    # scams", "the basics of phishing scams",
+    # "the fundamentals of phishing scams" and
+    # "a beginners guide to phishing scams"),
+    # or an introduction-to, intro-to,
+    # primer-on, basics-of, fundamentals-of,
+    # an-introduction-to, an-intro-to,
+    # a-primer-on, the-basics-of,
+    # the-fundamentals-of, beginners-guide-to,
+    # beginner-guide-to, a-beginners-guide-to,
+    # give-me-an-introduction-to,
+    # give-me-a-primer-on or
+    # give-me-a-beginners-guide-to opening,
+    # beside a scam or
     # fraud token, a kyc token
     # with a freeze, blocked or call token, or
     # a collect-plus-request pair names the
@@ -10924,6 +10949,11 @@ def infer_route(prompt: str) -> str:
                 ["guide", "to"],
                 ["breakdown", "of"],
                 ["walkthrough", "of"],
+                ["introduction", "to"],
+                ["intro", "to"],
+                ["primer", "on"],
+                ["basics", "of"],
+                ["fundamentals", "of"],
             )
             or ordered[:3]
             in (
@@ -10932,6 +10962,13 @@ def infer_route(prompt: str) -> str:
                 ["deep", "dive", "into"],
                 ["deep", "dive", "on"],
                 ["a", "guide", "to"],
+                ["an", "introduction", "to"],
+                ["an", "intro", "to"],
+                ["a", "primer", "on"],
+                ["the", "basics", "of"],
+                ["the", "fundamentals", "of"],
+                ["beginners", "guide", "to"],
+                ["beginner", "guide", "to"],
                 ["give", "details", "about"],
                 ["share", "details", "about"],
                 ["provide", "details", "about"],
@@ -10972,6 +11009,9 @@ def infer_route(prompt: str) -> str:
                 ["give", "me", "overview", "about"],
                 ["a", "deep", "dive", "into"],
                 ["a", "deep", "dive", "on"],
+                ["a", "beginners", "guide", "to"],
+                ["a", "beginner", "guide", "to"],
+                ["beginner", "s", "guide", "to"],
             )
             or ordered[:5]
             in (
@@ -10981,6 +11021,9 @@ def infer_route(prompt: str) -> str:
                 ["give", "me", "an", "overview", "about"],
                 ["give", "me", "a", "guide", "to"],
                 ["give", "me", "a", "deep", "dive"],
+                ["give", "me", "an", "introduction", "to"],
+                ["give", "me", "a", "primer", "on"],
+                ["give", "me", "a", "beginners", "guide"],
             )
         )
         and (
@@ -11040,6 +11083,9 @@ def infer_route(prompt: str) -> str:
                 ["give", "me", "an", "overview", "about"],
                 ["give", "me", "a", "guide", "to"],
                 ["give", "me", "a", "deep", "dive"],
+                ["give", "me", "an", "introduction", "to"],
+                ["give", "me", "a", "primer", "on"],
+                ["give", "me", "a", "beginners", "guide"],
             )
         )
         and (
@@ -11053,6 +11099,13 @@ def infer_route(prompt: str) -> str:
                 ["deep", "dive", "into"],
                 ["deep", "dive", "on"],
                 ["a", "guide", "to"],
+                ["an", "introduction", "to"],
+                ["an", "intro", "to"],
+                ["a", "primer", "on"],
+                ["the", "basics", "of"],
+                ["the", "fundamentals", "of"],
+                ["beginners", "guide", "to"],
+                ["beginner", "guide", "to"],
             )
             or ordered[:2]
             in (
@@ -11069,6 +11122,11 @@ def infer_route(prompt: str) -> str:
                 ["guide", "to"],
                 ["breakdown", "of"],
                 ["walkthrough", "of"],
+                ["introduction", "to"],
+                ["intro", "to"],
+                ["primer", "on"],
+                ["basics", "of"],
+                ["fundamentals", "of"],
             )
             or ordered[:1] in (["summarize"], ["summarise"])
             or ordered[:3]
@@ -11113,6 +11171,9 @@ def infer_route(prompt: str) -> str:
                 ["give", "me", "overview", "about"],
                 ["a", "deep", "dive", "into"],
                 ["a", "deep", "dive", "on"],
+                ["a", "beginners", "guide", "to"],
+                ["a", "beginner", "guide", "to"],
+                ["beginner", "s", "guide", "to"],
             )
             or ordered[:5]
             in (
@@ -11122,6 +11183,9 @@ def infer_route(prompt: str) -> str:
                 ["give", "me", "an", "overview", "about"],
                 ["give", "me", "a", "guide", "to"],
                 ["give", "me", "a", "deep", "dive"],
+                ["give", "me", "an", "introduction", "to"],
+                ["give", "me", "a", "primer", "on"],
+                ["give", "me", "a", "beginners", "guide"],
             )
         )
         and ordered[:3] not in (["how", "do", "i"], ["how", "does", "i"])
@@ -13692,6 +13756,95 @@ def infer_route(prompt: str) -> str:
         and not (
             "return" in tokens
             and not tokens & {"refund", "wapas", "back", "fee", "fees", "amount", "money"}
+        )
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:1] != ["how"]
+        and ordered[:2] not in (["what", "is"], ["what", "does"])
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
+    # Asking for an alumni, convocation,
+    # identity-card, magazine or diary fee
+    # back is likewise the support module's
+    # refund work ("refund my alumni fee",
+    # "refund my convocation amount", "please
+    # refund my identity card fees", "magazine
+    # fee refund please", "my diary fee refund
+    # is pending", "when will i get my alumni
+    # fee refund", "convocation fee wapas
+    # karo", "mera identity card fee refund
+    # karo", "i want my magazine fee back",
+    # "return my diary fee" and "alumni refund
+    # not received" scored the refund word
+    # alone and fell through to chat, while a
+    # school fee refund already routed to
+    # support above): an alumni, convocation,
+    # identity, magazine or diary token with a
+    # refund, wapas, back or return token
+    # names the refund ask itself, while a
+    # story, a definition ask, a how-to ask, a
+    # negated command, a correction, a policy
+    # ask, a plain past statement, a scam or
+    # identity-theft incident and returning a
+    # physical item (a diary, a magazine, an
+    # identity card or a convocation gown)
+    # stay chat or cyber, and alumni fee
+    # refund code stays coder.
+    if (
+        tokens & {"alumni", "convocation", "identity", "magazine", "diary"}
+        and tokens & {"refund", "wapas", "back", "return"}
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+            "policy",
+            "book",
+            "books",
+            "bag",
+            "tray",
+            "kit",
+            "shoes",
+            "dress",
+            "clothes",
+            "equipment",
+            "gown",
+            "scam",
+            "fraud",
+            "theft",
+            "stolen",
+            "steal",
+            "stole",
+        }
+        and not (
+            tokens & {"return", "back", "wapas"}
+            and not tokens & {"refund", "fee", "fees", "amount", "money"}
         )
         and not any(
             ordered[index] == "last"
