@@ -12584,6 +12584,192 @@ def infer_route(prompt: str) -> str:
         and not (scores.get("coder", 0) >= 2)
     ):
         return "cyber"
+    # Being asked to pay a security deposit, a
+    # processing fee or money before an offer
+    # or appointment letter is released, or
+    # before joining, is the cyber module's
+    # job-offer scam incident work ("pay
+    # security deposit first then offer letter
+    # will come", "hr asked deposit money for
+    # offer letter release", "company wants
+    # refundable deposit before joining", "pay
+    # first then offer letter will be sent he
+    # said", "they asked processing fee to
+    # release my offer letter", "offer letter
+    # ke liye security deposit mang rahe hain",
+    # "offer letter ke liye paise mang rahe
+    # hain", "joining se pehle security deposit
+    # manga hai", "they want deposit money
+    # before sending offer letter", "pay deposit
+    # to get your appointment letter",
+    # "appointment letter ke liye deposit manga",
+    # "hr is asking money for offer letter",
+    # "company asking fee before joining letter"
+    # and "deposit bharo phir joining hogi bola
+    # hai" fell through to chat, while the
+    # asked-security-deposit-for-job shapes
+    # already routed to cyber): an offer or
+    # appointment letter, or a joining token,
+    # with a deposit, fee, money, pay, asked,
+    # wants or mang demand token names the scam
+    # itself, while a story, a definition ask, a
+    # how-to ask, a negated command, a
+    # correction and a plain past statement stay
+    # chat, a plain refund stays support, and
+    # offer-letter code stays coder.
+    if (
+        (
+            (tokens & {"offer", "appointment"} and "letter" in tokens)
+            or "joining" in tokens
+        )
+        and tokens
+        & {
+            "deposit",
+            "fee",
+            "money",
+            "paise",
+            "paisa",
+            "pay",
+            "paid",
+            "payment",
+            "asked",
+            "asking",
+            "wants",
+            "want",
+            "demand",
+            "demands",
+            "mang",
+            "manga",
+            "mangi",
+            "bharo",
+            "transfer",
+            "refundable",
+            "security",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "refund",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:1] != ["how"]
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"pay", "deposit"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "cyber"
+    # A delivery executive asking for the otp
+    # at the doorstep, or an order marked
+    # delivered after the otp was taken while
+    # nothing was received, is the support
+    # module's delivery help work ("delivery
+    # executive asking for otp at doorstep",
+    # "they marked delivered after taking otp
+    # but i got nothing", "marked delivered otp
+    # used but nothing received" and "courier
+    # executive wants otp before handing
+    # package" fell through to chat, while the
+    # agent-took-otp and parcel-not-received
+    # shapes already routed to support): an otp
+    # token with a delivery, courier, parcel,
+    # package or delivered token and an
+    # executive, agent, marked, asking, wants,
+    # took, used or nothing incident token names
+    # the delivery problem itself, while a
+    # story, a definition ask, a how-to ask, a
+    # negated command, a correction and a plain
+    # past statement stay chat, and otp code
+    # stays coder.
+    if (
+        "otp" in tokens
+        and tokens & {"delivery", "courier", "parcel", "package", "delivered", "doorstep"}
+        and tokens
+        & {
+            "executive",
+            "agent",
+            "boy",
+            "person",
+            "marked",
+            "asking",
+            "asked",
+            "wants",
+            "want",
+            "took",
+            "taking",
+            "used",
+            "shared",
+            "gave",
+            "nothing",
+            "missing",
+            "problem",
+            "handing",
+            "doorstep",
+        }
+        and not tokens
+        & {
+            "story",
+            "essay",
+            "novel",
+            "movie",
+            "film",
+            "mean",
+            "means",
+            "explain",
+            "game",
+            "poem",
+            "song",
+            "code",
+            "python",
+            "function",
+            "script",
+            "yesterday",
+            "ago",
+            "wrong",
+            "correction",
+            "correct",
+            "mistake",
+            "spelling",
+        }
+        and not any(
+            ordered[index] == "last"
+            and ordered[index + 1] in {"year", "month", "week"}
+            for index in range(len(ordered) - 1)
+        )
+        and ordered[:2] not in (["how", "do"], ["how", "can"], ["how", "to"])
+        and ordered[:1] != ["how"]
+        and ordered[:2] != ["do", "not"]
+        and ordered[:1] != ["never"]
+        and not tokens & {"share", "give"} & negated
+        and not (scores.get("coder", 0) >= 2)
+    ):
+        return "support"
     # A caller who asks for card details, a cvv
     # or a pin to reactivate, unfreeze or
     # unblock an account, or to finish kyc

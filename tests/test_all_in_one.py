@@ -17102,3 +17102,56 @@ def test_train_delay_checks_route_to_agentic():
     assert infer_route("the train is late today") == "chat"
     assert infer_route("i want a refund of my train ticket") == "support"
     assert infer_route("write python code to check train status") == "coder"
+
+
+def test_job_offer_deposit_incidents_route_to_cyber():
+    assert infer_route("pay security deposit first then offer letter will come") == "cyber"
+    assert infer_route("hr asked deposit money for offer letter release") == "cyber"
+    assert infer_route("company wants refundable deposit before joining") == "cyber"
+    assert infer_route("pay first then offer letter will be sent he said") == "cyber"
+    assert infer_route("they asked processing fee to release my offer letter") == "cyber"
+    assert infer_route("offer letter ke liye security deposit mang rahe hain") == "cyber"
+    assert infer_route("offer letter ke liye paise mang rahe hain") == "cyber"
+    assert infer_route("joining se pehle security deposit manga hai") == "cyber"
+    assert infer_route("they want deposit money before sending offer letter") == "cyber"
+    assert infer_route("pay deposit to get your appointment letter") == "cyber"
+    assert infer_route("appointment letter ke liye deposit manga") == "cyber"
+    assert infer_route("hr is asking money for offer letter") == "cyber"
+    assert infer_route("company asking fee before joining letter") == "cyber"
+    assert infer_route("deposit bharo phir joining hogi bola hai") == "cyber"
+    # Guards: a story, definition asks, how-to asks,
+    # negated commands, a correction and plain past
+    # statements stay chat; a plain refund stays
+    # support; offer-letter code stays coder.
+    assert infer_route("write a story about an offer letter") == "chat"
+    assert infer_route("what does offer letter mean") == "chat"
+    assert infer_route("how do i write an offer letter") == "chat"
+    assert infer_route("how can i get offer letter from company") == "chat"
+    assert infer_route("do not pay deposit for offer letter") == "chat"
+    assert infer_route("never pay for an offer letter") == "chat"
+    assert infer_route("offer letter spelling correction is wrong") == "chat"
+    assert infer_route("i received my offer letter yesterday") == "chat"
+    assert infer_route("i joined the company last month") == "chat"
+    assert infer_route("refund the money to my account") == "support"
+    assert infer_route("write python function to generate offer letter") == "coder"
+
+
+def test_delivery_otp_incidents_route_to_support():
+    assert infer_route("delivery executive asking for otp at doorstep") == "support"
+    assert infer_route("they marked delivered after taking otp but i got nothing") == "support"
+    assert infer_route("marked delivered otp used but nothing received") == "support"
+    assert infer_route("courier executive wants otp before handing package") == "support"
+    assert infer_route("delivery agent is asking otp but parcel not delivered") == "support"
+    assert infer_route("i gave otp to delivery agent but package not received") == "support"
+    assert infer_route("parcel not received but delivery otp was used") == "support"
+    assert infer_route("delivery otp problem order shows delivered") == "support"
+    # Guards: a story, a definition ask, negated
+    # commands, a correction and a plain past
+    # statement stay chat; otp code stays coder.
+    assert infer_route("write a story about delivery otp") == "chat"
+    assert infer_route("what does otp mean") == "chat"
+    assert infer_route("do not share otp with anyone") == "chat"
+    assert infer_route("never share delivery otp") == "chat"
+    assert infer_route("otp spelling correction is wrong") == "chat"
+    assert infer_route("delivery completed last week") == "chat"
+    assert infer_route("write python code for otp generation") == "coder"
